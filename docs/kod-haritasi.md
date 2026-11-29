@@ -233,3 +233,20 @@ Hepsi `window.*` ile açık (1449, 1471):
 - Oyun durumu tek `localStorage` anahtarında ve BigInt ile JSON dönüşümünde tutulur; sürüm migrasyonları (`ov<42` gibi) karmaşık ve test edilmemiş olabilir.
 - `"use strict"` iki kez yazılı (zararsız); `const L` yerel gölgelemesi (544, 1293, 1811, 1899) çağrı yerlerinde hataya yol açabilir.
 - Çok uzun satırlar (base64 görseller, 8 KB üzerinde satırlar) düzenlemeyi ve diff okumayı zorlaştırır.
+
+## v60 (2026-11-29): prestij, ekonomi v2, dar sütun, hareket dili
+
+Satır numarası yerine `grep -n` ile ara:
+- **Saf bölüm** (`/*PURE-START*/` … `const BONEC`, sim de yükler): `PMOD` (Şanslı Pati), `nzAt`/`NZF` (grafik gürültüsü, `ratioAt0` içinde), `calculateTradeResult(b,s,lev,stake,m)`,
+  `PRICE` + `COINS` (fiyat merdiveni; `c.c0` = baz volatilite maliyetleri), `BMAXL/BMAXR`, `RC`, `rlcost`, `SPCP`, `RSLOT/RACCC/RLEVC`, `FOOD` (let),
+  `BTM/RTM` (tur başı işlem sınırı), `STK` (pozisyon payları), `RVMAX`, `PRG`, `PATI`, `TREE`, `econ`, `UTH/UFD`, `needU/needF/foodP`.
+- `let E=econ(...)`, `TMOFF` — `save` tanımının hemen üstünde.
+- **Prestij bloğu** (`v60 PRESTİJ: koşu (S.pr` yorumu, `function cvLoop`'tan önce): eski kayıt dönüşümü (`PRMIG`), `applyCost` (fiyat çarpanı),
+  `levC`, `econSync`, `tmod`, `nextLocked`, `stageNeed`/`checkOpen` (yeniden tanım), `openFood`, başarım izleme (`settle`/`finish` sarmalayıcıları),
+  `renderSide` (yeniden tanım: koşu kilidi + mama satırı), `buyFood`, `finalGuide` (yeniden tanım), `foodFed`, `prestigeFeed` (pati damgası),
+  `newRun`, `startPerks`, `treeHTML/openTree/closeTree/treeClick`, `patiBtn`. Ardından `start` sarmalayıcısı (prestij bekliyorken tur yok),
+  `buzz` (titreşim), `fsToggle` (tam ekran).
+- **CSS:** `</head>` öncesindeki son `<style>` blokları: v60 prestij arayüzü (`#ptree`, `.tk.food`, `#patib`), v60 düzen (sütunlar `--cw`=%70,
+  `--cw0`, `--pk` hayvan ölçeği), dar sütun sıkıştırma, hareket dili (`--e-out`, `--e-spr`, `#pstamp`).
+- **fit():** `cw0` eski sütun genişliği, `cw=cw0×0,7`, `sw=W-2cw-40`; masaüstü de artık `--cw/--sw` ile çizilir.
+- **Test:** smoke.js'e prestij akışı ve v49 kayıt dönüşümü eklendi.

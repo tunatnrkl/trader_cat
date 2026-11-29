@@ -26,6 +26,23 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const ok=await q.evaluate(()=>typeof S==='object'&&S.cash!==undefined&&Array.isArray(S.open)&&Array.isArray(S.rb)&&S.set&&Array.isArray(S.co)&&Array.isArray(S.hist));
   add('Eski kayıt: alan silindi -> '+k,ok&&q.errs.length===0,q.errs.slice(0,2).join(' | '));await q.context().close()}
  await p.context().close();
+ // 3b) v60 prestij: mama satırı → besleme → Pati → ağaç → yeni koşu; eski (v49) kayıt dönüşümü
+ {const q=await open(b,{q:'?nomenu'});
+  const r1=await q.evaluate(()=>{S.fix=1;S.shopOn=1;for(let i=0;i<5;i++)S.open[i]=1;S.cash=D(5e6);S.stp=needF(S.pr,E);S.rs={};ui();const fu=S.fu===1&&!!document.querySelector('#list [data-food="1"]');
+   buyFood(document.querySelector('#list .fbuy'));const bought=S.food===1;foodFed();return {fu,bought,pz:!!S.pz,pati:S.pati,pr:S.pr}});
+  await q.waitForTimeout(2300);
+  const r2=await q.evaluate(()=>{const tree=!!document.querySelector('#ptree.on [data-tn="t1"]');TRSEL='t1';openTree(true);document.querySelector('#ptree [data-tbuy]').click();const t1=S.tree.t1===1&&E.gP>1;
+   document.querySelector('#ptree [data-tgo]').click();return {tree,t1,pr:S.pr,open:S.open.filter(Boolean).length,co:S.co.join(''),cash:String(S.cash),g:E.g,need:String(stageNeed())}});
+  add('Prestij: mama açılır, alınır, beslenince Pati verilir',r1.fu&&r1.bought&&r1.pz&&r1.pati===6,JSON.stringify(r1));
+  add('Prestij: Pati Ağacı açılır, düğüm alınır, yeni koşu başlar',r2.tree&&r2.t1&&r2.pr===1&&r2.open===1&&r2.g>1.14&&r2.need!=='null',JSON.stringify(r2));
+  await q.reload();await q.waitForTimeout(1000);
+  const r3=await q.evaluate(()=>({pr:S.pr,t1:S.tree.t1,pati:S.pati,v:S.v}));add('Prestij kayıtta korunuyor',r3.pr===1&&r3.t1===1&&r3.v===50,JSON.stringify(r3));
+  add('Prestij akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ {const old=JSON.stringify({v:49,cash:'5600000000000n',lc:'5600000000000n',tot:'9000000000000n',stp:'0n',fix:1,shopOn:1,open:[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],co:[1,1,0,0],cl:Array(20).fill(1),ll:Array(20).fill(1),rob:1,rlv:[10,3,1,1],rl:[5,2,1,1],rb:[],hist:[],set:{mk:1,lb:1,snd:0,mus:0},rev:{}});
+  const q=await open(b,{q:'?nomenu',save:old});
+  const r=await q.evaluate(()=>({pr:S.pr,pati:S.pati,v:S.v,cash:String(S.cash),rl:S.rl.join(','),zen:String(COINS[6].p)}));
+  add('Eski kayıt (v49): koşu ve Pati verilir, para yeni fiyatlara ölçeklenir',r.pr===1&&r.pati===5&&r.v===50&&BigInt(r.cash)<5600000000000n&&r.rl==='3,2,1,1',JSON.stringify(r));
+  add('Eski kayıt dönüşümünde konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
