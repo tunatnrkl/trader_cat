@@ -1,5 +1,12 @@
 # Hafıza — oturum özeti ve ölçüt puanları
 
+## Durum (2026-11-29, v60)
+- Prestij (4 koşu, kedi maması, Pati, 12 düğümlü Pati Ağacı) + ekonomi v2 (×12,5 fiyat merdiveni, Bobby 4x/%50, robot 4x/%15, tur başı işlem sınırı,
+  koşu×coin eşikleri sim ile 8 dk). Ayrıntı ve ölçüm: `docs/prestij-ekonomi-v2.md`. Sim: `araclar/denge/sim.js` v2 (koşu, ağaç, kalibrasyon).
+- Düzen: katalog ve mağaza sütunları %30 dar (masaüstü 238, telefon ~336 sahne px), monitör geniş; grafik gürültüsü + ince çizgi; akıcı hareket dili;
+  telefonda tam ekran (destekleyen tarayıcı) ve titreşim.
+- Kayıt v50; eski kayıt (pr alanı yok) koşuya + Pati'ye dönüştürülür.
+
 ## Durum (2026-11-18)
 - Görsel: Adım 7 (kobalt/lacivert/altın/nane, işlem raporu kartı, bitiş sahnesi+ekranı). Kullanıcı memnun.
 - Ekonomi: robot +%8 zinciri; oneri-2 Düzeltme 1 (UNLK [150,375,400,1300], Kat.1 volatilite ⅓, Kat.1 kaldıraç ×2, Bobby Kat.1 kaldıraç ÷2, Quasar/Vortex/Pulsar ucuz). İyi oyuncunun ilk 4 geçişi yavaşladı (2,5→3,9 dk ilk).
