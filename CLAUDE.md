@@ -11,6 +11,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   **kedi maması** açılır (aşama kârıyla), alınıp kediye yedirilince prestij: Pati puanı + **Pati Ağacı** (12 düğüm, 3 dal), koşu baştan.
   4. koşuda mama = final (`endGame` / `playFinal`). Prestij başına kazanç +%15, zarar −%15; telafi: mağaza fiyatları +%15 + kalibre eşikler.
 - Ekonomi v2 ve prestij ayrıntısı: `docs/prestij-ekonomi-v2.md`. Hedef: ortalama oyuncu için coin başına ~8 dk (her koşuda).
+- **Prestij Merkezi (v61):** Pati Ağacı + **Pati Dükkanı** (2 Pati ile açılır, masada düğme): kedi/Bobby kıyafeti, mama kabı, bilgisayar stickerı
+  (bilgisayarın her yerine sürüklenir), oda ve tema rengi — yalnız görünüş, `S.cos`, prestijde korunur. Boss coin başına +2 Pati.
+- **Tasarım (v61, kullanıcı 11-30):** "dengeli olgun" — ne çocuksu ne aşırı ciddi. Renk aynı; sistem yazı tipi + hizalı rakam, ince kenar,
+  yumuşak gölge, ince çerçeveli monitör, sade bildirim kartı. Karikatür kontur, oyuncak buton, yuvarlak kalın font geri gelmez. `docs/tasarim/v61-tasarim.md`.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -20,7 +24,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **Ekonomi tabloları saf bölümde** (`/*PURE-START*/` … `const BONEC`): fiyat merdiveni `PRICE`, `STK`, `BTM/RTM`, `TREE`, `econ`, `UTH/UFD`. Denge simülasyonu (`araclar/denge/sim.js`) bu bölümü doğrudan yükler; burada değişiklik yaparken kalibrasyon çalışıyorsa sonucu bozar.
 - **Eşik değişikliği = simülasyon:** `node araclar/denge/sim.js index.html 5 --kalibre <koşu> 9 8` (her koşu ayrı süreç, paralel çalışabilir); sonra `node araclar/denge/sim.js index.html 8 etiket` ile doğrula.
 - **Yeni metin:** Türkçe yazılır, İngilizcesi `I18N.en`'e eklenir, gösterimde `L()` kullanılır. Not: bazı fonksiyonlarda yerel `const L` global `L()`'yi gölgeler.
-- Kayıt sürümü 50 (v60): yeni alanlar `pr, pati, patiT, tree, fu, rt, runs, rs, pz`. `"pr"` alanı olmayan kayıt eski sayılır: açık en yüksek katalog = koşu, geçilmiş kataloglar için Pati verilir, para yeni fiyat merdivenine ölçeklenir.
+- Kayıt sürümü 50 (v60): yeni alanlar `pr, pati, patiT, tree, fu, rt, runs, rs, pz`. v61: `cos` (kozmetik; yoksa varsayılan). `"pr"` alanı olmayan kayıt eski sayılır: açık en yüksek katalog = koşu, geçilmiş kataloglar için Pati verilir, para yeni fiyat merdivenine ölçeklenir.
 - Kayıt formatı ve anahtarı asla bozulmaz. Sayı/fiyat/denge değişikliği: kullanıcı (2026-11-18) Yöneticiye yetki verdi; değişikliği Oyun tasarımcısı yapar, önce yedek, sonra ölçüm (sim + testçi), oturumda en fazla bir büyük denge değişikliği. Günlük: `ofis/karar-gunlugu.md`. Denge notları: `docs/denge-onerisi.md`.
 - GitHub kaydı: `araclar/surum.sh "mesaj" dosyalar…` (Sürüm sorumlusu): yalnız geliştirme dalı; index.html değiştiyse smoke geçmeden kaydetmez.
 - Ofis görevleri (artifact veritabanı `gorevler`, `durum/oncelik`): ofisteki yöneticinin önerileridir; gerçek döngüde öncelik sırasıyla uygulanır, son karar Yöneticide; sonuç görev notuna yazılır.

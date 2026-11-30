@@ -19,6 +19,9 @@ prestij bonusları fiyatlarla telafi edilsin, oynanış süresi korunsun; Scritc
   prestij seviyesi, Pati, ağaç, koşu geçmişi, mağaza tanıtımları. Bilgisayar onarımı/tanıtımlar tekrar gösterilmez.
 - Sayfa prestij ekranında kapanırsa (`S.pz`) yeniden açılınca ekran geri gelir.
 
+### Ek Pati (v61)
+- Her boss coin açılınca **+2 Pati** (bütün oyunda 10 boss → +20). Pati Dükkanı (kozmetik) için; ayrıntı `docs/tasarim/v61-tasarim.md`.
+
 ### Başarımlar (koşu başına, her biri +1 Pati)
 - **Temiz koşu:** bu koşuda hiç likidasyon yok.
 - **Boss avcısı:** boss coinde 3 kârlı tur.
