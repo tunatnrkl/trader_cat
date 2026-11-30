@@ -22,3 +22,9 @@
 | 11-18 | Adım 6 paleti: oda #080B1E, kobalt #3F6BD8, panel #0F1838, altın #F2B83C, nane #45D6A0 | Kullanıcı: soluk mor, canlı değil | gri-mor K3 paleti |
 | 11-18 | Adım 5 geri alındı (grafit) | Kullanıcı: cansız | — |
 | 11-18 | Denge paketi: Kat.1 fiyatları ÷4, VCM, UNLK 100/250/220/600, kaldıraç fiyatı = coin × hedef kaldıraç | Kat.1 74 dk → 47 dk | docs/denge-onerisi.md |
+
+## 2026-11-30 — v62 prestij tasarımı onaylandı (Yönetici)
+- Prestij tasarımcısı ajanın belgesi `docs/tasarim/prestij-v62.md` incelendi: Scritchy'nin yapısına sadık (koşu içinde jackpot/süper yıldızlardan
+  Pati, prestij anında alınan 24 düğümlü ağaç + solda 4 Tecrübe, Respec, Dükkân = Night Market). Kararlar belgenin 8. bölümünde.
+- Uygulama aynı ajana verildi (Yönetici denetler, commit Yönetici). Görsel yönetmen ajan kopyada (`tasarim/v62/`) bütün oyunu yeniden tasarlıyor;
+  birleştirme sonra yapılacak. Yedek: `yedek/index-v61-oncesi-v62.html`. Büyük denge değişikliği: bu paket (koşu 2–4 yeniden kalibrasyon).
