@@ -3,11 +3,29 @@
 > Hazırlayan: Yönetici, 2026-12-01.
 > Dayanak: oyunun kendisi (`index.html` v61, kayıt sürümü 50) Playwright ile oynanarak yapılan ölçümler (masaüstü 1600×900,
 > iPhone 13 yatay ve dikey dokunma), `docs/` ve `ofis/` notları, kullanıcının 11-07 → 12-01 arasındaki bütün geri bildirimleri.
-> **Kullanım:** Bu belgenin tamamını geliştirici yapay zekâya (ya da ekibe) tek parça ver. Belge kendi başına yeterlidir.
+> **Kullanım:** Bu belgenin tamamını (ekler dahil) geliştirici yapay zekâya (ya da ekibe) tek parça ver. Belge kendi başına yeterlidir.
 > Atıf yapılan dosyalar repoda (`tunatnrkl/trader_cat`, geliştirme dalı `claude/wizardly-cerf-wfimtx`).
 > Bölümler: 0 rol · 1 değişmez kurallar · 2 kullanıcının sesi · 3 bugünkü oyun (sistem haritası) · 4 teşhis (kanıtlı sorunlar) ·
 > 5 hedef deneyim · 6 oyun tasarımı şartnamesi · 7 görsel tasarım sistemi (renk kodları dahil) · 8 ekonomi ve denge · 9 teknik plan ·
 > 10 test planı · 11 çalışma yöntemi ve onay noktaları · 12 önceliklendirme · 13 teslim ve yasaklar · 14 açık kararlar.
+> **Ekler:** A sözlük · B bugünkü sayıların tam dökümü · C ölçülmüş ve hedef yerleşim · D durum makineleri · E kenar durumları · F kayıt şeması v51 ·
+> G ağaç düğümlerinin tam metni · H ikram, coin ve düğüm görselleri · I animasyon zaman çizelgeleri · J ses tarifleri · K metin rehberi ve metin listesi ·
+> L kabul testleri · M alt ajan görev promptları · N risk kaydı · O erişilebilirlik · P Pati Dükkanı fiyat ve görsel listesi · Q sprint bitti tanımları · R ekran görüntüsü listesi.
+
+
+## ÖZET — 1 dakikada ne yapılacak
+1. **Önce anla** (Bölüm 11, Aşama 1–5), sonra değiştir. P0 hatalar beklemez.
+2. **P0 düzeltmeler:** boss coinlerin adı "Kedi Maması" olmaktan çıkar (Meteor, Magnetar, Kara Delik, Big Bang); Pati sayacı ana ekrandan kalkar; Pati Dükkanı'na
+   erişim ve prestij sonrası katmanlar düzelir; liste kırpma, bant çakışması, kesik adlar, aynı fiyatlı dükkan eşyaları (Bölüm 4).
+3. **Prestij yapısı:** her koşu sonunda farklı ikram: **Su $2.5M → Süt $800B → Ton Balığı $250Qa → Altın Mama $80Sx (final)**; fiyat = sonraki kataloğun 1. coini
+   (Bölüm 6.1–6.5). Tekrar koşularında ara katalog sonları ikram değil, **yeni katalog** açar.
+4. **Pati:** koşu içinde **yıldızlarla** beceriyle kazanılır ama **ekranda gösterilmez**; prestijde Koşu Özeti'nde sayılır; her koşu daha çok (43 → 125 → 314) (Bölüm 6.6–6.7, 8.5).
+5. **Ağaç:** Scritchy yapısı: 24 düğüm, 3 dal, solda 4 Tecrübe, Respec, yalnız prestij anında alım (Bölüm 6.8, EK G).
+6. **Denge:** ortalama 8 dk/coin (her koşu), ikram adımı 7–9 dk, oyuncunun gelir payı ≥ %30, otomasyon etkili ama tek başına değil (Bölüm 8).
+7. **Görsel:** "Gece Masası — sıcak premium": canlı ve derin renk, gerçek oda sahnesi, büyük para, tek ışık mantığı; soluk/oyuncak/glow/emoji yok;
+   bütün renkler hex belirteçleriyle (Bölüm 7, EK C, H, I, J). Büyük görsel işten önce **6 maketle kullanıcı onayı** (ONAY 1).
+8. **Test:** 4 mevcut test + 2 yeni test + smoke + sim + 35 kabul testi + gerçek dokunma + görsel ölçek ≥ 4 (Bölüm 10, EK L).
+9. **Kayıt bozulmaz** (v51 göçü, EK F). **PR yok** (kullanıcı istemedikçe). Rapor Türkçe, kanıtlı.
 
 ---
 
@@ -160,6 +178,7 @@ Katalog 1 ile 2 tamamlandı; aynı akış iPhone 13 yatay/dikey dokunmayla tekra
 | H6 | P1 | **"Koşu 2 başladı" bandı grafik başlığının üstüne biniyor** (coin adı + "HAZIR" ile üst üste). | Ekran görüntüsü, `newRun` → `banner` | Bant için ayrı katman/konum; başlıkla çakışma testi smoke'a. |
 | H7 | P0 | **"Prestij dükkanı çalışmıyor"** (kullanıcı). Emülasyonda dükkanı açma, eşya alma, kullanma, sticker yerleştirme masaüstünde ve iPhone dokunmasında **çalışıyor**. Gerçek cihazda yeniden üretilmeli. Olası nedenler: (a) Test akışında mama elle sürüklenmeden yedirildiğinde **çuval katmanı (`#bigsack`, `#sdim`) ve "KEDİ MAMASI HAZIR" spot ışığı (`finalGuide`) prestij ekranının üstünde kalıp onu karartıyor ve dokunuşları yutuyor**; gerçek sürükleme akışında doğrula. (b) 1. koşu sonunda yalnız ~6 Pati var; dükkan 2, ağaç düğümleri de Pati istiyor; yetersizlikte düğmeler **sebepsiz** devre dışı. (c) Dükkan girişi masada küçük ve ana ekrandan anlaşılmıyor. (d) Kullanıcı GitHub Pages'te önbellekli eski sürümü açıyor olabilir. | `phone.js`/`flow.js` (Playwright) çıktıları; `finalGuide` koşulu (`S.fu && !S.food` yemekten sonra da doğru) | Prestij akışı başlarken bütün rehber/çuval katmanlarını kapat (tek "katman yöneticisi"); devre dışı her düğmede neden; erişim Bölüm 6.9–6.10; gerçek cihaz testi (Bölüm 10). |
 | H8 | P1 | Sağ panelde ad kesiliyor ("BOB…"). | 2. koşu ekran görüntüsü | Metin sığdırma kuralı: kısalt değil, satır düzenini değiştir; smoke taşma kontrolüne ekle. |
+| H10 | P1 | **Dükkanda aynı kategoride aynı fiyatlı eşyalar var** (kullanıcı "farklı fiyattan olsun" demişti): Bobby'de Güneş Gözlüğü = Parti Şapkası = 3; kapta Nane = Mercan = 2; stickerlarda 1-1-1, 2-2, 3-3; odada 2-2, 3-3; temada 3-3-3. | `COS` dökümü (EK B.7) | Yeni fiyat listesi EK P (her kategoride hepsi farklı, artan) |
 | H9 | P2 | `finalGuide` beslemeden sonra yeniden tetiklenebilir (`S.fu` 1 kalıyor, `S.food` 0). | Kod | Prestij başlarken `S.fu=0` ya da rehber koşuluna `!S.pz`. |
 
 ### 4.2 Oyun tasarımı sorunları
@@ -168,7 +187,7 @@ Katalog 1 ile 2 tamamlandı; aynı akış iPhone 13 yatay/dikey dokunmayla tekra
 | D1 | P0 | Ağaç içeriği (12 düğüm) Scritchy'nin yapısıyla ilgisiz; kullanıcı "saçma" dedi. | Prestij motivasyonunun kalbi | v62 tasarımı (yıldızlar, 24 düğüm, Tecrübe, Respec) + bu promptun düzeltmeleri |
 | D2 | P1 | Pati yalnız koşu sonunda (5/7/9 + başarım). Koşu içinde beklenti yok, ağaç seçimleri anlamsız küçük. | Beklenti ve merak | Koşu içi **yıldızlar** (beceriyle kazanılır), Pati'ye prestijde çevrilir (K5) |
 | D3 | P1 | **Tekrar sıkıntısı:** koşu r, Katalog 1..r'yi aynı 8 dk/coin hızında yeniden oynatıyor; Katalog 1 dört kez oynanıyor (~4 × 40 dk). | En büyük bırakma riski | Bölüm 6.12 (öneri + karar) |
-| D4 | P1 | Para "kahraman" değil: bakiye küçük, "0 / 1.7M" aşama hedefi açıklamasız. | "Para önemsiz geliyor" (kullanıcı) | Kasa kartı (Bölüm 7.6) |
+| D4 | P1 | Para "kahraman" değil: bakiye **19 px** (masaüstü; telefonda 19 sahne px ≈ 8 pt), "0 / 1.7M" aşama hedefi açıklamasız. Ölçüm: `#cashv` hesaplanmış yazı boyu (EK C). | "Para önemsiz geliyor" (kullanıcı) | Kasa kartı (Bölüm 7.6) |
 | D5 | P1 | İlk 30 saniye: düz menü, sahne ve karakter yok; başlangıç nakdi $2 ile ilk işlem için mama işi gerekiyor (ilk işlem süresi ölçülmeli). | İlk izlenim | Bölüm 6.13 |
 | D6 | P2 | Coin kimliği zayıf: bütün coin ikonları aynı turuncu ailede; `COL` dizisi neon tonlu. | Ezber, ayırt etme | Coin renkleri ve glifleri (Bölüm 7.2) |
 | D7 | P2 | Bildirim dili çok: `reward` A/B/C, `banner`, `milestone`, `toast`, spot ışığı; zaman zaman üst üste. | Gürültü | Tek bildirim kuyruğu ve öncelik (Bölüm 6.14) |
@@ -531,7 +550,7 @@ anlam renkleri `--up`, `--dn`, `--boss` **hiçbir temada değişmez**).
 
 | Rol | Masaüstü (sahne px) | Telefon (sahne px, ≥ 30) | Ağırlık | Harf aralığı | Kullanım |
 |---|---|---|---|---|---|
-| display-xl | 48 / 52 | 96 / 100 | 800 | −0,01em | Bakiye |
+| display-xl | 40 / 44 (sığmazsa 28'e kadar küçülür) | 60 / 64 (en az 44) | 800 | −0,01em | Bakiye (bugün 19 px) |
 | display | 36 / 40 | 72 / 76 | 800 | −0,01em | Kâr yüzdesi, sayaç |
 | h1 | 26 / 32 | 52 / 58 | 800 | 0 | Panel/ekran başlığı ("Katalog 1", "Prestij Merkezi") |
 | h2 | 20 / 26 | 40 / 46 | 700 | 0 | Kart başlığı |
@@ -570,7 +589,7 @@ anlam renkleri `--up`, `--dn`, `--boss` **hiçbir temada değişmez**).
 - Kâr anında bakiye 600 ms sayarak artar; zararda 300 ms azalır (sallanma yok).
 
 **Coin satırı** (sol liste)
-- Yükseklik 72 (telefon 140 sahne px). İkon 40 · ad h2 · fiyat body/700 `--gold-400` hizalı rakam · volatilite pipleri 8 px (dolu `--up-500`, boş `--sf-in`) ·
+- Yükseklik 72 (telefon 112 sahne px; liste yüksekliği 336 olduğundan telefonda 3 satır görünür, kaydırma şart). İkon 40 · ad h2 · fiyat body/700 `--gold-400` hizalı rakam · volatilite pipleri 8 px (dolu `--up-500`, boş `--sf-in`) ·
   sağda iki yıldız pipi 16 px (boş: 1,5 px `--ln-2` çizgi; dolu: `--star-j` / `--star-s`).
 - Hâller: **seçili** (zemin `--sf-2`, solda 3 px coin renginde şerit, kenar `--ln-2`) · **kilitli** (zemin `--sf-in`, kilit ikonu `--tx-3`, ilerleme çubuğu altın, "%63") ·
   **boss** (Bölüm 6.3) · **ikram** (Bölüm 6.2) · **tamamlanmış katalog** (sağda küçük ✓ `--up-500`).
@@ -718,7 +737,7 @@ Koşu 4 geniş pencere, şehir manzarası. İlerleme hissini görselleştirir. M
 | 2 | 74 / 94 / 108 | 16 / 37 | 20 (Süt) | 16 / 24 | **125 / 175** | |
 | 3 | 172 / 219 / 252 | 70 / 111 | 40 (Ton) | 32 / 48 | **314 / 418** | **482 / 647** |
 | 4 | 369 / 470 / 540 | 124 / 186 | — | — | ~490 / ~650 | yalnız Pati Dükkanı |
-- Ağaç toplamı 725 → ortalama oyuncu %60–66, iyi %85–89. Dükkan toplamı ×3 ile 366.
+- Ağaç toplamı 725 → ortalama oyuncu %60–66, iyi %85–89. Dükkan toplamı (açma dahil) 352 (EK P).
 - Ölçüm tahmindir; sim yıldız raporuyla doğrulanır.
 
 ---
@@ -874,3 +893,572 @@ plastik görünüm · ana ekranda Pati sayısı · manipülatif mekanik · kulla
 - [ ] Cihaz matrisi + gerçek dokunma testleri geçti; TR/EN taşma yok.
 - [ ] Görsel ölçek: 12 ekranın her birinde 6 ölçütün hepsi ≥ 4 (önce/sonra görüntüleriyle).
 - [ ] Belgeler ve ofis günlükleri güncellendi; kayıt geliştirme dalında.
+
+---
+---
+
+# EKLER
+
+## EK A — Sözlük (terimler her yerde aynı yazılır)
+| TR | EN | Tanım | Yanlış kullanım (yasak) |
+|---|---|---|---|
+| Coin | Coin | Grafiği oynanan varlık (20 tane, 4 katalog) | "hisse", "token" |
+| Katalog | Catalog | 5 coinlik grup (4 tane) | "bölüm", "seviye" |
+| Boss | Boss | Kataloğun 5. coini; kaldıraç yok, %25 çöküş | "Kedi Maması" (eski ad) |
+| Tur | Round | 15 saniyelik işlem penceresi | "el", "oyun" |
+| İşlem | Trade | Bir alış + satış | |
+| Kaldıraç | Leverage | Kâr/zarar çarpanı (1x…16x) | |
+| Volatilite seviyesi | Volatility level | Coin yükseltmesi: grafik sakinleşir, dönüm sayısı azalır | "zorluk" |
+| Likidasyon | Liquidation | Kaldıraçlı zararın pozisyonu silmesi | "iflas" |
+| Aşama barı | Stage bar | Sonraki coinin açılması için gereken kâr ilerlemesi | |
+| Kasa kartı | Wallet card | Sol üstte bakiye + sonraki hedef | "para plakası" |
+| Mama paketi (günlük iş) | Food packet | $1 öde, $2 kazan; başlangıç ve kurtarma geliri | "Mama Çuvalı" |
+| İkram | Treat | Koşu sonu prestij eşyası (Su, Süt, Ton Balığı, Altın Mama) | "mama" (genel ad olarak) |
+| Koşu | Run | Bir prestijden diğerine (4 tane) | "tur" (tur 15 sn'liktir) |
+| Prestij | Prestige | İkram kediye verilince koşunun sıfırlanması | "reset" (ekranda) |
+| Pati | Paw | Prestij para birimi (yalnız Prestij Merkezi'nde görünür) | "puan" |
+| Yıldız (sarı / mavi) | Star (gold / blue), Jackpot / Super Jackpot | Koşu içi beceri ödülü | |
+| Prestij Merkezi | Prestige Center | Pati Ağacı + Pati Dükkanı ekranı | |
+| Pati Ağacı | Paw Tree | Kalıcı yükseltmeler | "yetenek ağacı" |
+| Pati Dükkanı | Paw Shop | Kozmetik dükkan | "mağaza" (mağaza ana ekrandaki yükseltme paneli) |
+| Mağaza | Shop | Ana ekranın sağ paneli (yükseltmeler) | |
+| Tecrübe | Experience | Sarsıntıyla açılan 4 kalıcı bonus | |
+| Sarsıntı | Setback | Boss çöküşüne pozisyonla yakalanma ya da likidasyon | "ölüm" |
+| Koşu Özeti | Run Summary | Prestijte Pati'nin sayıldığı kart | |
+| Bobby | Bobby | Köpek yardımcı (otomatik işlem) | "robot" |
+| Robot | Robot | Otomasyon Merkezi'ndeki bot (≤ 4) | "Bobby" |
+| Oto-Tur | Auto-Round | Turları kendiliğinden başlatır | |
+| Zaman Kapsülü | Time Capsule | Oyun hızı 2–6x | |
+| Otomasyon Merkezi | Automation Center | Robot yönetim görünümü | |
+
+## EK B — Bugünkü sayıların tam dökümü (v61, oyundan canlı okundu)
+Bu tablolar **taban**dır. Değiştirilen her sayı simülasyonla gerekçelenir; değişmeyen her sayı burada aynen kalır.
+
+### B.1 Coinler (fiyat, volatilite yükseltme maliyetleri, en yüksek seviye, taban dönüm)
+| # | Coin | Fiyat | Volatilite yükseltmeleri | Maks sv | Taban |
+|---|---|---|---|---|---|
+| 0 | Pebble | $10 | $3.7 · $9.2 | 3 | 32 |
+| 1 | Ember | $100 | $37 · $92 · $220 | 4 | 64 |
+| 2 | Nova | $1,200 | $440 · $1,100 · $2,600 | 4 | 128 |
+| 3 | Titan | $15,000 | $5,500 · $13,000 · $33,000 | 4 | 256 |
+| 4 | Boss 1 (Meteor) | $200K | — | 1 | 32 |
+| 5 | Quasar | $2.5M | $2.5M · $6.2M | 3 | 32 |
+| 6 | Zenith | $30M | $30M · $75M · $180M | 4 | 64 |
+| 7 | Omega | $400M | $400M · $1B · $2.4B | 4 | 128 |
+| 8 | Helios | $5B | $5B · $12B · $30B | 4 | 256 |
+| 9 | Boss 2 (Magnetar) | $60B | — | 1 | 32 |
+| 10 | Aurora | $800B | $800B · $2T | 3 | 32 |
+| 11 | Vortex | $10T | $10T · $25T · $60T | 4 | 64 |
+| 12 | Nebula | $125T | $120T · $310T · $750T | 4 | 128 |
+| 13 | Cosmos | $1.6Qa | $1.6Qa · $4Qa · $9.6Qa | 4 | 256 |
+| 14 | Boss 3 (Kara Delik) | $20Qa | — | 1 | 32 |
+| 15 | Eclipse | $250Qa | $250Qa · $620Qa | 3 | 32 |
+| 16 | Pulsar | $3.2Qi | $3.2Qi · $8Qi · $19Qi | 4 | 64 |
+| 17 | Singularity | $40Qi | $40Qi · $100Qi · $240Qi | 4 | 128 |
+| 18 | Infinity | $500Qi | $500Qi · $1.2Sx · $3Sx | 4 | 256 |
+| 19 | Boss 4 (Big Bang) | $6.4Sx | — | 1 | 32 |
+- Dönüm sayısı `VOLN = [4, 8, 16, 32, 64]` (volatilite seviyesine göre). Başlangıç nakdi `cash0 = $2`. Aşama sabiti `FIXT = 5`.
+
+### B.2 Açılma eşikleri `UTH[koşu][coin]` (fiyatın %'si, aşama kârı) ve ikram eşiği `UFD`
+Pebble her zaman açık. Değer = o coinin açılması için gereken aşama kârı, coin fiyatının yüzdesi. %100'ün altı: darboğaz nakit duvarı.
+
+| Koşu | Ember | Nova | Titan | Meteor | Quasar | Zenith | Omega | Helios | Magnetar | Aurora | Vortex | Nebula | Cosmos | K.Delik | Eclipse | Pulsar | Singul. | Infinity | Big Bang | UFD |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 147 | 160 | 594 | 849 | | | | | | | | | | | | | | | | 2220 |
+| 2 | 539 | 1360 | 1670 | 1860 | 607 | 556 | 74,2 | 89,1 | 153 | | | | | | | | | | | 1850 |
+| 3 | 846 | 1410 | 1500 | 2530 | 740 | 715 | 140 | 169 | 563 | 644 | 864 | 2360 | 1280 | 3360 | | | | | | 4210 |
+| 4 | 1260 | 2060 | 2640 | 3070 | 900 | 835 | 482 | 676 | 1150 | 839 | 1220 | 3100 | 1700 | 3600 | 1070 | 1580 | 3900 | 5180 | 6920 | 5780 |
+
+### B.3 Bobby
+| Tablo | Değerler |
+|---|---|
+| Sahiplenme `ROBP` | $2,000 |
+| Seviye maliyeti `RC[katalog]` (sv 2→10) | K1: 2,400 · 4,900 · 10,000 · 21,000 · 43,000 · 90,000 · 180K · 380K · 800K / K2: 800M → 240B / K3: 250T → 80Qa / K4: 79Qi → 25Sx |
+| En yüksek seviye / kaldıraç | `BMAXL = [10,10,10,10]`, `BMAXR = [3,3,3,3]` (≤ 4x) |
+| Tur başı işlem sınırı `BTM(sv)` | sv1–10: 1, 2, 2, 3, 4, 4, 5, 5, 6, 7 |
+| Pozisyon payı | `STK.bobby = .5` |
+| Kemik (enerji/kemik, sn) `EB` | 20, 28, 40, 56, 80, 115, 165, 235, 340, 500 |
+| Kapasite (sn) `CB` | 60, 90, 135, 200, 300, 450, 700, 1100, 1800, 3000 |
+| Kemik yükseltme `BONEC` | 7,500 · 750K · 60M · 10B · 1T · 160T · 32Qa · 2.7Qi · 430Qi |
+| Kapasite yükseltme `CAPC` | 6,000 · 660K · 49M · 8.8B · 920B · 140T · 29Qa · 2.4Qi · 380Qi |
+| Gizli sapma `ROBD` / yakalama `ROBF` | .49 → .12 / .25 → .85 (arayüzde gösterilmez) |
+
+### B.4 Robotlar ve otomasyon
+| Tablo | Değerler |
+|---|---|
+| Bilgisayar Sv2 `PC2P` / Otomasyon Merkezi `SPCP` | $630K / $800M |
+| Robot ekleme `RSLOT` (1.–4.) | $10B · $10B · $11B · $12B |
+| Doğruluk yükseltme `RACCC` (2→10) | 800M · 32B · 1.3T · 55T · 2.2Qa · 92Qa · 3.8Qi · 150Qi · 6.3Sx |
+| Kaldıraç yükseltme `RLEVC` | 120B · 7.7Qa · 500Qi (`RVMAX = 3`, ≤ 4x) |
+| Tur başı işlem sınırı `RTM(doğruluk)` | 1–10: 2, 3, 3, 4, 5, 5, 6, 6, 7, 8 |
+| Hata `RERR` (%) | 54, 52, 51, 48, 43.5, 40, 34.5, 30, 27, 22 |
+| Pozisyon payı / en çok robot | `STK.robot = .4` / `RMAX = 4` |
+| Oto-Tur `AUTOP` / seviyeler `OTC` / bekleme `OTD` | $500 / 4.9M · 140B · 2.1Qa · 2.7Qi / 4 · 3 · 2 · 1 · 0,5 sn |
+| Zaman Kapsülü `TCC` (Sv2–6) | 2Qi · 24Qi · 320Qi · 4Sx · 51Sx |
+
+### B.5 Prestij (v61)
+`PRG = .15` · `PATI = [5,7,9]` · başarımlar 3 × 1 · boss açılışı +2 · `econ(0)` = `{g:1,l:1,cf:1,gP:1,gB:1,stop:false,lmax:4,cl0:0,bob0:false,auto0:false,rdisc:1,ra0:1,cash0:2,mq:1,cq:1,ins:false,mem:false}`.
+Eski ağaç (kaldırılacak): t1 Keskin Göz 1/2/3 · t2 Stop-Loss 2 · t3 Sakin Eller 2/3 · t4 Usta Kaldıraç 4 · a1 Sadık Dost 1 · a2 Bobby Akademisi 1/2/3 · a3 Hazır Tur 2 ·
+a4 Robot Atölyesi 3/4 · m1 Sermaye 1/2/3 · m2 Şanslı Pati 2/3 · m3 Çöküş Sigortası 3 · m4 Piyasa Hafızası 4.
+
+### B.6 Ölçülen süreler (sim v2, ortalama / iyi, dk/coin)
+Koşu 1: 8,1 / 4,0 · Koşu 2: 8,0 / 4,1 · Koşu 3: 7,7 / 4,1 · Koşu 4: 7,9 / 4,5 · toplam ortalama ~406 dk. Gelir payı Koşu 4: oyuncu %2, Bobby %52, robot %45.
+
+### B.7 Pati Dükkanı (v61 fiyatları)
+Kedi: Kırmızı Fular 2 · Mavi Papyon 3 · Yün Bere 4 · Yuvarlak Gözlük 5 · Kaptan Şapkası 6 · Kraliyet Tacı 9.
+Bobby: Yeşil Fular 2 · Güneş Gözlüğü 3 · Parti Şapkası 3 · Kovboy Şapkası 5 · Altın Madalya 6 · Süper Pelerin 8.
+Kap: Gece Mavisi 1 · Nane 2 · Mercan 2 · Mermer 4 · Altın Kap 7. Sticker: Pati 1 · Kalp 1 · Yıldız 1 · Roket 2 · Ay 2 · Kedi 3 · Yeşil Mum 3 · Elmas 5.
+Oda: Bordo Akşam 2 · Orman 2 · Kömür 3 · Okyanus 3 · Gün Batımı 5. Tema: Nane 2 · Mercan 3 · Lavanta 3 · Buz Mavisi 3 · Gül Kurusu 4. Açma: 2.
+
+## EK C — Ölçülmüş yerleşim (bugün) ve hedef yerleşim
+Sahne koordinatları (ölçekten bağımsız). Masaüstü sahne **1600×900** (ölçek 1); telefon yatay (iPhone 13, 844×390) sahne **1948×900**, ölçek **0,425**, sınıf `tel dar`.
+
+### C.1 Bugün (ölçüldü)
+| Öğe | Masaüstü [x, y, g, y] | Telefon [x, y, g, y] |
+|---|---|---|
+| Sol sütun `#left` | 10, 10, 238, 880 | 10, 10, 336, 880 |
+| Kasa kartı `#cashp` | 18, 18, 222, 92 | 18, 18, 320, 104 |
+| Bakiye yazısı `#cashv` | 19 px / 800 | 19 sahne px (≈ 8 pt) |
+| Katalog sekmeleri `#tabs` | 10, 122, 238, 50 | 10, 134, 336, 84 |
+| Coin listesi `#list` | 10, 244, 238, 402 (satır 76) | 10, 310, 336, 336 (satır 104) |
+| Monitör `#mon` | 276, 18, 1048, 778 | 374, 18, 1200, 778 |
+| Ekran / grafik `#screen` | 295, 37, 1012, 692 | 393, 37, 1164, 692 |
+| Süre `#hT` / kâr % `#hP` / coin adı `#hN` | 313,90 · 1201,93 · 623,91 | 403,127 · 1427,127 · 675,117 |
+| Kaldıraç `#lvr` | 313, 643, 89, 59 | 411, 563, 810, 66 |
+| Sağ sütun `#right` / mağaza `#shop` | 1352, 10, 238, 880 / 1355, 77, 232, 533 | 1602, 10, 336, 880 / 1605, 97, 330, 493 |
+| Kedi `#catc` / kabı `#bowl` | 1358, 746, 133, 133 / 1497, 839, 83, 38 | 1608, 746, 134, 134 / 1747, 839, 84, 38 |
+| Pencere `#wallR` | 1355, 727, 233, 139 | 1605, 727, 234, 139 |
+| Bobby kabı `#dbowl` / enerji `#pbar` | 124, 838, 67, 39 / 17, 877, 224, 18 | 124, 838, 67, 39 / 17, 870, 322, 31 |
+| Mama paketi `#foodw` | 281, 824, 38, 52 | 379, 824, 38, 52 |
+
+### C.2 Hedef (sütun genişlikleri **aynı**, R12)
+| Bölge | Masaüstü | Telefon | İçerik |
+|---|---|---|---|
+| Sol üst: kasa kartı | 10, 10, 238, 124 | 10, 10, 336, 150 | bakiye (40 / 60), "SONRAKİ HEDEF" + ad/fiyat, ilerleme çubuğu |
+| Katalog sekmeleri | 10, 142, 238, 44 | 10, 168, 336, 96 | 4 sekme, eşit genişlik; **Pati sekmesi yok** |
+| Katalog başlığı | 10, 194, 238, 32 | 10, 272, 336, 44 | "Katalog 2" + (bitirilmişse) "TAMAMLANDI" rozeti + "★ 9/10" |
+| Coin listesi | 10, 234, 238, 412 | 10, 324, 336, 336 | satır 72 (aralık 8) / 104–112; ikram satırı görünür alana kaydırılır |
+| Bobby alanı (sol alt) | 10, 656, 238, 234 | 10, 668, 336, 222 | minder, Bobby (tek piksel ölçeği), kap, enerji çubuğu, kemik |
+| Monitör | 276, 18, 1048, 778 | 374, 18, 1200, 778 | (Bölüm 7.7) |
+| Masa önü | 276, 800, 1048, 90 | 374, 800, 1200, 90 | mama paketi, kupa, kalemlik, stickerlar, ikram iniş yeri, prestij nesnesi (sağ) |
+| Mağaza | 1352, 10, 238, 636 | 1602, 10, 336, 650 | kaydırılabilir kartlar, bölüm etiketleri |
+| Kedi alanı (sağ alt) | 1352, 656, 238, 234 | 1602, 668, 336, 222 | pencere, kedi (masada), kap |
+- Monitör içi (masaüstü, ekran 1012×692): üst şerit 0–72 (sayaç 40 px, coin adı 22 px, kâr % 40 px) · grafik 72–580 · alt şerit 580–692 (kaldıraç segmenti sol, açıklama orta, eylem düğmesi sağ 280×56).
+- Bildirim bandı: monitörün içinde, üst şeridin **altında** y = 84 (masaüstü) / 140 (telefon), ortalı, genişlik en çok 560 / 900.
+
+## EK D — Durum makineleri
+
+### D.1 Tur (her 15 sn)
+```
+HAZIR ──BAŞLA (nakit ≥ coin fiyatı ya da kurtarma)──▶ AKTİF ──SAT / 15. sn / likidasyon──▶ BİTTİ ──(fiş 1,2 sn | Oto-Tur OTD sn)──▶ HAZIR
+  │                                                     │
+  └─ nakit yok ve kurtarma yok → "Mama paketini dök"     └─ boss: çöküş anı (K.crash) → zorunlu satış, haber bandı, Tecrübe sayacı
+```
+| Durum | Ekranda | İzinli | Yasak |
+|---|---|---|---|
+| HAZIR | "HAZIR · BAŞLA'YA BAS" kartı, BAŞLA düğmesi (altın), kaldıraç seçimi | coin değiştir, kaldıraç, mağaza alımı, ikram alımı | — |
+| AKTİF | grafik akar, SAT düğmesi (nane/mercan), alış/likidasyon/jackpot çizgileri | SAT | coin değiştir, kaldıraç değiştir, ikram alımı ("Tur bitince alabilirsin"), prestij |
+| BİTTİ | fiş (kâr/zarar, yıldız), bakiye sayar | mağaza | yeni tur (fiş bitene kadar) |
+
+### D.2 Koşu ve prestij
+```
+OYNANIYOR ─(koşunun son boss'u açıldı)─▶ BOSS_AÇIK ─(aşama ≥ needF)─▶ İKRAM_HAZIR ─(AL, nakit ≥ itemP)─▶ İKRAM_MASADA
+   ▲                                                                                                   │ (kaba bırak)
+   │                                                                                                   ▼
+YENİ KOŞU ◀─(YENİ KOŞU düğmesi)─ PRESTİJ_MERKEZİ ◀─(Ağaca geç)─ KOŞU_ÖZETİ ◀─(damga)─ DÖKÜLÜYOR
+                                                                      (koşu 4: DÖKÜLÜYOR → FİNAL)
+```
+| Durum | Kayıt | Ekranda | Kurallar |
+|---|---|---|---|
+| OYNANIYOR | `fu=0, food=0, pz=0` | normal | son katalogdan önceki boss açılınca **KATALOG k+1 AÇILDI** (ikram yok) |
+| BOSS_AÇIK | `open[son boss]=1` | ikram satırı kilitli + ikram çubuğu (%) | kasa kartında hedef = ikram |
+| İKRAM_HAZIR | `fu=1` | satır açık, AL düğmesi ya da "$X gerek" + birikim çubuğu | rehber bir kez (`finG`) |
+| İKRAM_MASADA | `food=1` | ikram nesnesi masada, "Kedinin kabına sürükle", "Kediye ver" düğmesi | turlar oynanabilir; **Oto-Tur duraklar** (dikkat dağılmasın); sayfa yenilenirse nesne masada geri gelir |
+| DÖKÜLÜYOR | — (geçici) | dökme + kedi tepkisi | girdi kilitli (dokunuş atlatır); Bobby ve robotlar durur; **Pati ve `pz` bu animasyondan ÖNCE hesaplanıp kaydedilir** (çökmeye dayanıklı) |
+| KOŞU_ÖZETİ | `pz={r, stars, base, ach, tot, ms, coins}` | özet kartı | bütün rehber/çuval/spot katmanları kapalı (H7) |
+| PRESTİJ_MERKEZİ | `pz` dolu | ağaç (alım açık) + dükkan | sayfa yenilenirse buraya döner |
+| YENİ KOŞU | `pr+1`, `pz=0`, koşu alanları sıfır, kalıcılar korunur | "Koşu 2 başladı" (grafik başlığıyla çakışmadan) | ağaç etkileri `startPerks`; Tecrübe `dth` korunur |
+| FİNAL | `over=1` | final sahnesi | serbest oyun seçeneği (öneri) |
+- Kalıcılar (yeni koşuda korunur): `set, ptm, pr, pati, patiT, tree, runs, rev, tmn, cos, dth` + tanıtım bayrakları.
+
+### D.3 Yıldız (coin başına, koşu başına)
+`YOK → SARI` (ham hareket ≥ JPT0) · `SARI → SARI+MAVİ` (≥ JPT1) · aynı işlem ikisini birden verebilir (önce sarı, sonra mavi) · koşu başında sıfırlanır.
+
+## EK E — Kenar durumları (beklenen davranış; bugünkü davranışı doğrula, farklıysa düzelt ve testle)
+| # | Durum | Beklenen |
+|---|---|---|
+| E1 | İkram alınırken tur aktif | Alım reddedilir, toast "Tur bitince alabilirsin", para düşmez |
+| E2 | İkram nesnesi kabın dışına bırakılır | Nesne 240 ms'de masadaki yerine döner; ipucu tekrar |
+| E3 | İkram masadayken sayfa yenilenir | Nesne masada, `food=1`, ipucu |
+| E4 | Dökme sırasında sayfa yenilenir | `pz` zaten kayıtlı → Koşu Özeti / Prestij Merkezi açılır, Pati iki kez eklenmez |
+| E5 | Prestij Merkezi'nde sayfa yenilenir | Merkez açılır, alım açık, YENİ KOŞU düğmesi var |
+| E6 | Prestij ekranında dil değiştirilir | Bütün metinler anında değişir, durum korunur |
+| E7 | Nakit ikram fiyatından az | Düğme "$X gerek", birikim çubuğu; tıklanırsa nazik sallanma (2 px, 160 ms) + ses yok |
+| E8 | Boss çöküşü sırasında oyuncunun ve Bobby'nin pozisyonu | Zorunlu satış; Tecrübe sayacı (koşu başına en çok 2); Çöküş Sigortası varsa zarar ≤ %25 |
+| E9 | Likidasyon ve jackpot aynı turda | Likidasyonla kapanan işlem yıldız vermez |
+| E10 | Bobby ve oyuncu aynı turda eşiği geçer | Yıldız bir kez verilir (ilk geçen); bant sahibini yazar |
+| E11 | Robot eşiği geçer, Yıldız Avcısı yok | Yıldız yok, bant yok |
+| E12 | Sekme arka planda (gizli) | Mevcut davranış korunur (tur/bot zamanlaması); belgede yaz; ses çalmaz |
+| E13 | Test kipi açık | Bakiye yüksek; prestij/Pati sonuçları kaydedilmeden önce uyarı bandı "TEST KİPİ" |
+| E14 | Eski kayıt (v49) yüklenir | PRMIG + v51 göçü; konsol temiz; göç bandı bir kez |
+| E15 | v50 kaydı prestij ekranında (`pz`) yüklenir | `pz.tot` yeni formülle; merkez açılır |
+| E16 | Kayıt bozuk/okunamaz | Yeni oyun başlar, bozuk kayıt `trading-idle-save-bozuk` anahtarına yedeklenir (asıl anahtar formatı değişmez), bant "Kayıt okunamadı, yedeklendi" |
+| E17 | Ağaçta Pati yetmez | Düğme "Pati yetmez · 12/16", tıklanınca sallanma |
+| E18 | Koşu içinde ağaç düğmesine basılır | "Prestijde alınır" (ikincil stil), alım olmaz |
+| E19 | Sıfırla | Onay penceresi; iade = satın alınmış düğümlerin toplamı; Tecrübe ve hediye ot1 korunur (ot1 iade edilmez) |
+| E20 | 4. koşuda Prestij Merkezi | Ağaç yalnız görüntülenir ("Son koşu: ağaç değişmez"), dükkan açık |
+| E21 | Final sonrası sayfa yenilenir | Final özeti ya da serbest oyun (seçime göre) |
+| E22 | Sticker ekran içeriğinin üstünde | %40 opak, dokunuşları geçirir |
+| E23 | Aynı anda iki bildirim | Kuyruk; yüksek öncelik düşüğü keser (Bölüm 6.14) |
+| E24 | Telefon dikey (döndürülmüş) | Dokunma koordinatları doğru; sürükle-bırak ve kaydırma çalışır |
+| E25 | Çok büyük sayılar (Sx, Sp, Oc, No) | Kısaltma tutarlı, taşma yok, kasa kartında otomatik küçülme |
+| E26 | Hareketi azalt açık | Parçacık, titreme, kayma yok; sayaçlar anında |
+| E27 | Ses kapalı | Hiç ses yok; titreşim ayrı ayar |
+| E28 | Asistan açık ve nakit az | Kenarda en pahalı açık coinin fiyatı kadar nakit bırakır, oyuncunun turunu engellemez |
+| E29 | Oto-Tur açık, ikram masada | Oto-Tur duraklar, bant "İkram masada: kediye ver" |
+| E30 | Koşu 2'de Katalog 1 boss'u açılır | İkram satırı **yok**; "KATALOG 2 AÇILDI" |
+| E31 | Kozmetik giyiliyken yeni koşu | Aynen korunur |
+| E32 | Pati Dükkanı açılmadan masadaki nesneye dokunulur | Merkez "Dükkan" sekmesinde, "Dükkanı aç · 6 Pati" ve neden metni |
+| E33 | Çift dokunma (hızlı iki tık) satın almada | Tek alım (düğme 300 ms kilit) |
+| E34 | Kaldıraç tur içinde değiştirilmeye çalışılır | Reddedilir, segment kilitli görünür |
+| E35 | Bakiye 0, kurtarma turu da yok | Kasa kartında "Mama paketini dök: $1 öde, $2 kazan" çağrısı vurgulu |
+
+## EK F — Kayıt şeması (sürüm 51)
+Anahtar `trading-idle-save`, JSON, BigInt alanları mevcut kodlamayla. **Alan adı ve türü değiştirilmez; yalnız eklenir.**
+| Alan | Tür | Varsayılan | Anlam | Koşuda sıfırlanır mı |
+|---|---|---|---|---|
+| `v` | sayı | 51 | sürüm | — |
+| `pr` | 0..3 | 0 | koşu | hayır (artar) |
+| `pati`, `patiT` | sayı | 0 | Pati bakiyesi / toplam kazanılan | hayır |
+| `tree` | nesne | `{}` | düğüm seviyeleri (`tc1..ks8`, `tx1..tx4`) | hayır |
+| `fu`, `food` | 0/1 | 0 | ikram açıldı / alındı (masada) | evet |
+| `rt` | ms | 0 | koşu süresi | evet |
+| `runs` | dizi | `[]` | `{r, ms, pts, stars}` koşu geçmişi | hayır |
+| `rs` | nesne | `{}` | koşu istatistikleri (`liq`, `boss`, …) | evet |
+| `pz` | nesne/0 | 0 | bekleyen prestij ekranı | — |
+| `cos` | nesne | `{shop:0,own:{},eq:{cat:'',dog:'',bowl:'',bg:'',th:''},stk:[]}` | kozmetik | hayır |
+| **`js`, `ss`** | sayı (20 bit) | 0 | sarı / mavi yıldız maskesi (bit i = coin i) | evet |
+| **`dth`** | 0..4 | 0 | Tecrübe sayısı | hayır |
+| **`dthr`** | 0..2 | 0 | bu koşudaki sarsıntı | evet |
+| **`rj`** | sayı | 0 | bu koşunun yıldız Pati'si (özet için) | evet |
+| **`mj`** | 0..3 | 0 | Gurme Mama jackpot bayrakları | evet |
+| **`asi`** | 0/1 | 1 | Asistan anahtarı | hayır |
+| `cash`, `lc`, `tot` | BigInt | 2 / … | nakit, son nakit, toplam | evet (cash = `cash0`) |
+| `open`, `co`, `cl`, `ll` | dizi[20] | | coin açık, görülen, volatilite sv, kaldıraç sv | evet |
+| `rob`, `robOn`, `rlv`, `rl`, `bl`, `bc`, `en`, `enT` | | | Bobby: sahip, açık, seviye[4], kaldıraç[4], kemik, kapasite, enerji, zaman | evet (ağaç başlangıcı hariç) |
+| `auto`, `autoOn`, `al` | | | Oto-Tur | evet |
+| `tc`, `tcOn`, `pc2`, `spc`, `rb`, `rci`, `rbOn`, `rerr`, `rlvl` | | | Zaman Kapsülü, bilgisayar, Otomasyon Merkezi, robotlar | evet |
+| `view` | 'main'/'auto' | 'main' | görünüm | evet |
+| `hist` | dizi | `[]` | son işlemler | evet |
+| `set` | nesne | | ayarlar (dil, ses, test, + yeni `rm` hareketi azalt, `vol` ses düzeyleri) | hayır |
+| `ptm`, `tmn` | | | toplam oyun süresi, tanıtım bayrakları | hayır |
+| `introDone`, `rev`, `hintOff`, `finG`, `bottles`, `over`, `done` | | | tanıtım/rehber/final bayrakları (anlamlarını kodda doğrula ve bu tabloyu tamamla) | bazıları |
+
+## EK G — Ağaç düğümlerinin tam metni (TR / EN, seviye değerleri, Şimdi → Sonraki, ikon, kod)
+Ayrıntı panelinde: dal hapı · ad (26 px) · seviye çubukları · açıklama (TR/EN) · **ŞİMDİ → SONRAKİ** (sayılar 20 px / 750, sonraki `--up-400`) · eylem düğmesi.
+Sv 0'da "ŞİMDİ" = "yok" / "none". Maks seviyede yalnız "ŞİMDİ" ve "TAMAM" rozeti.
+
+| id | Ad TR / EN | Seviye değerleri | Açıklama TR | Açıklama EN | ŞİMDİ → SONRAKİ biçimi | İkon (24 px çizgi) | Kod |
+|---|---|---|---|---|---|---|---|
+| tc1 | Alet Çantası / Tool Kit | 2x · 4x · 8x | Açılan her coin (boss hariç) bu kaldıraçla hazır gelir. | Every coin you unlock (except bosses) starts with this leverage. | "Başlangıç kaldıracı 2x → 4x" | alet çantası | `econ.ll0`, `startPerks`, `openCoin` sarmalayıcı |
+| tc2 | Kendi Emeğin / Self-Made | +%10 · +%20 · +%30 · +%40 | Elle açtığın işlemlerin kârı artar. | Profit from trades you make yourself increases. | "Kârın +%10 → +%20" | coin tutan el | `econ.gP` → `tmod('Sen')` |
+| tc3 | Sakin Grafik / Steady Charts | +1 · +2 sv | Her coin daha sakin grafikle (volatilite seviyesiyle) açılır. | Every coin unlocks with calmer charts (volatility levels). | "Başlangıç volatilitesi +1 → +2" | düzleşen dalga | `econ.cl0`, `openCoin` |
+| tc4 | Hızlı Parmaklar / Quick Fingers | +%15 · 30 · 45 · 60 · 75 | 2 saniyeden kısa tuttuğun kârlı işlemler daha çok kazandırır. | Profitable trades held under 2 seconds earn more. | "Hızlı işlem kârı +%15 → +%30" | kronometre + şimşek | `tr.t0`, `tmod` |
+| tc5 | Seri / Hot Streak | tavan %10 · 20 · 30 | Kârla biten her tur sonrakine +%5 ekler; zararlı ya da boş tur seriyi bitirir. | Each profitable round adds +5% to the next; a losing or empty round ends the streak. | "Seri tavanı %10 → %20" | alev + 3 çizgi | `finish` sarmalayıcı `G.sk` |
+| tc6 | Büyük Vurgun / Big Score | +%20 · 40 · 60 · 80 | Jackpot çizgisini geçen işlemlerin kârı artar (sen ve Bobby). | Trades that cross the jackpot line earn more (you and Bobby). | "Jackpot işlem kârı +%20 → +%40" | tepe üstünde yıldız | `tmod(w,t,tr,u)` |
+| tc7 | Stop-Loss / Stop-Loss | açık | Kaldıraçlı pozisyon −%50'ye inince kendiliğinden satılır; likidasyon olmaz. | Leveraged positions auto-sell at −50%; no liquidation. | "Kapalı → Açık" | kesik ok + kalkan | `E.stop` |
+| tc8 | Usta Kaldıraç / Master Leverage | 16x | Kaldıraç sınırı 8x'ten 16x'e çıkar (boss hariç). | Leverage cap rises from 8x to 16x (except bosses). | "Sınır 8x → 16x" | iki kollu manivela | `E.lmax` |
+| ot1 | Sadık Dost / Loyal Friend | açık | Her koşuya Bobby ile başlarsın. İlk prestijde hediye. | Start every run with Bobby. A gift on your first prestige. | "Kapalı → Açık" | pati + kalp | `E.bob0` |
+| ot2 | Antrenman Kampı / Training Camp | +1 · 2 · 3 · 4 · 5 | Bobby her koşuya fazladan seviye, kemik ve kapasiteyle başlar. | Bobby starts each run with extra level, bone and capacity. | "Bobby başlangıcı +1 → +2" | kemik + dambıl | `econ.bob1`, `startPerks` |
+| ot3 | Hazır Tur / Ready Rounds | açık · 2. seviye | Koşuya Oto-Tur açık başlar; 2. seviyede bekleme 3 sn. | Start runs with Auto-Round on; at level 2 the wait is 3 s. | "Oto-Tur kapalı → açık" / "Bekleme 4 sn → 3 sn" | dairesel ok + oynat | `E.auto0`, `E.al0` |
+| ot4 | Dolu Kap / Full Bowl | −%25 · −%50 · −%75 | Bobby'nin enerjisi daha yavaş biter. | Bobby's energy drains more slowly. | "Enerji tüketimi −%25 → −%50" | dolu kap | `updEn` |
+| ot5 | Asistan / Assistant | açık | Tur aralarında açık coinlerin volatilite seviyesini kendisi alır. Mağazada AÇIK/KAPALI. | Buys volatility levels for unlocked coins between rounds. ON/OFF in the shop. | "Kapalı → Açık" | onay işaretli pano | `asistTick`, `S.asi` |
+| ot6 | Robot Atölyesi / Robot Workshop | Merkez hazır · + 1 robot | Otomasyon Merkezi her koşuda hazır; 2. seviyede bir robotla başlarsın. | Automation Center is ready every run; level 2 starts you with one robot. | "Merkez kapalı → hazır" / "Robot 0 → 1" | anahtar + robot | `S.spc`, `S.rb` |
+| ot7 | Titiz Robotlar / Picky Robots | +1 · 2 · 3 doğruluk, −%15 · 30 · 45 maliyet | Yeni robotlar daha doğru gelir; robot ve doğruluk yükseltmesi ucuzlar. | New robots arrive more accurate; robots and accuracy upgrades cost less. | "Doğruluk +1 → +2 · Maliyet −%15 → −%30" | nişangahlı robot | `E.ra0`, `E.rdisc` |
+| ot8 | Yıldız Avcısı / Star Hunter | açık | Robotların işlemleri de yıldız toplar. | Robot trades can earn stars too. | "Kapalı → Açık" | yıldızlı robot | `rSettle` → `jpCheck(…,'robot')` |
+| ks1 | Sermaye / Seed Money | $25 · $250 · $2.500 | Koşuya daha çok nakitle başlarsın. | Start each run with more cash. | "Başlangıç $2 → $25" | tohum + coin | `E.cash0` |
+| ks2 | Mama Ustası / Food Pro | %4 · 8 · 12 · 16 · 20 | Mama paketi işinin ödülü, seçili coin fiyatının bu kadarı olur (en az $2). | The food packet pays this share of the selected coin's price (min $2). | "Ödül $2 → fiyatın %4'ü" | yukarı oklu paket | `finishDrink` sarmalayıcı |
+| ks3 | Jackpot Gücü / Jackpot Power | +1 · 2 · 3 · 4 · 5 | Her yıldız prestijde daha çok Pati değerinde. | Each star is worth more Paws at prestige. | "Yıldız başına +1 → +2 Pati" | artılı yıldız | `jpAward`, özet |
+| ks4 | Gurme Mama / Fine Dining | açık | Mama paketinde nadir "mama jackpotu" (%10) ve süperi (%3), koşuda birer kez. | Rare food jackpot (10%) and super (3%) on the food packet, once per run each. | "Kapalı → Açık" | servis kapağı | `finishDrink`, `S.mj` |
+| ks5 | Boğa Piyasası / Bull Market | +%25 · 50 · 75 tepe, −%25 · 50 · 75 sert düşüş | Grafikte ani sıçramalar daha sık, sert düşüşler daha seyrek. | Sudden spikes come more often, hard drops less often. | "Sıçrama +%25 → +%50 · Düşüş −%25 → −%50" | boynuz + yükselen çizgi | `E.mq`, `E.cq` |
+| ks6 | Koleksiyoncu / Collector | +%1 · 2 · 3 / yıldız | Bu koşuda topladığın her sarı yıldız, senin ve Bobby'nin kârını artırır. | Each gold star this run boosts your and Bobby's profit. | "Yıldız başına +%1 → +%2 (şimdi: +%9)" | yıldızlı albüm | `tmod` |
+| ks7 | Piyasa Hafızası / Market Memory | −%15 · −%30 | Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır. | Coins in catalogs you finished before unlock more easily. | "Eşik −%15 → −%30" | saat + geri ok | `needU` `e.mem` |
+| ks8 | Çöküş Sigortası / Crash Insurance | açık | Boss çöküşünde senin ve Bobby'nin zararı en fazla %25. | In a boss crash your and Bobby's loss is capped at 25%. | "Kapalı → Açık" | şemsiye | `E.ins` |
+| tx1 | Kas Hafızası / Muscle Memory | +%10 | Senin, Bobby'nin ve robotların kârı artar. | Profit for you, Bobby and robots increases. | "1. sarsıntıda açılır" | bükülmüş kol | `E.g×1.1` |
+| tx2 | Harçlık / Allowance | +$50 | Her koşuya fazladan nakit. | Extra cash every run. | "2. sarsıntıda açılır" | coinli zarf | `E.cash0+50` |
+| tx3 | Süper Şans / Super Lucky | −%20 süper eşik | Mavi yıldızlar daha kolay. | Blue stars come easier. | "3. sarsıntıda açılır" | dört yapraklı yonca | `JPT[ci][1]×.8` |
+| tx4 | Zaman Yolcusu / Time Traveler | bekleme ×0,5 | Oto-Tur turlar arasında yarı yarıya az bekler. | Auto-Round waits half as long between rounds. | "4. sarsıntıda açılır" | kum saati | `OTD×.5` |
+- Gizli düğüm metni: ad yerine "Gizli" / "Hidden", ayrıntıda "Önce: [ebeveyn adı]" / "Requires: [parent]".
+- Eylem düğmesi metinleri: "AL · [pati] 16" / "BUY · [paw] 16" · "Pati yetmez · 12/16" / "Not enough Paws · 12/16" · "Prestijde alınır" / "Buy at prestige" · "TAMAM" / "MAXED".
+
+## EK H — Görseller: ikramlar, coin glifleri, boss glifleri
+### H.1 İkram nesneleri (piksel sprite; masaüstünde 4 sahne px / sanat pikseli, telefonda 3)
+| İkram | Izgara (sanat px) | Palet (hex) | Çizim notu |
+|---|---|---|---|
+| Taze Su | 12×24 | dış hat `#0A0F2E`, cam `#BFE6FF` (+ %35 saydam iç), cam kenarı `#6FB8E8`, su `#3FA9F5` / `#8FD3FF` (üst 2 px açık), kapak `#2D7FD3` / `#1C5FA8`, parlama şeridi `#FFFFFF` 1 px | Şişe boynu 4 px, kapak 6×3; su seviyesi %70; sol kenarda dikey 1 px ışık |
+| Süt | 12×22 | dış hat `#0A0F2E`, cam `#F4F7FB`, süt `#FFFFFF` / gölge `#E6ECF5`, etiket bandı `#2EC5E8` (3 px), kapak `#E8ECF2` / `#B9C3D6` | Geniş ağızlı süt şişesi; etikette 1 px beyaz damla deseni |
+| Ton Balığı | 16×12 | dış hat `#0A0F2E`, gövde `#C9D2E3` / `#8E9AB3`, üst kapak `#E8ECF2` + halka `#8E9AB3`, etiket `#2D6CDF`, balık `#FF8A65` | Yassı konserve; kapak halkası sağ üstte; etikette 6×3 balık silüeti |
+| Altın Mama | 20×24 | dış hat `#0A0F2E`, çuval `#FFB627` / `#E89A0C` / gölge `#B87300`, varak `#FFE9A8`, bağcık `#7A4A10`, etiket `#1E2A6B` + pati `#FFE9A8` | Üstü bağlı çuval; ön yüzde 6×6 lacivert etiket içinde pati |
+- Kaptaki içerik (kap 20×8 sanat px üst yüzeyi): su `#4FB8F7` + 2 parlak piksel `#9AD8FF`; süt `#F7FAFF` + gölge `#E6ECF5`; ton `#F2A07B` parçalar + `#D97F5E`; mama kroketleri `#C8823A`/`#8F5524`.
+- Liste ikonu: aynı nesnenin 40 px (telefonda 72) yuvarlak zeminli hâli; zemin ikram renginin %18'i.
+
+### H.2 Coin glifleri (24 px çizgi, `#0A0F2E` %70, coin dairesinin ortasında)
+Pebble: iki katmanlı oval taş · Ember: tek alev · Nova: 4 köşeli parlama yıldızı · Titan: sütun/kalkan · Quasar: noktadan geçen ışın · Zenith: tepe oku ·
+Omega: Ω · Helios: 8 ışınlı güneş · Aurora: üç dalgalı perde · Vortex: spiral · Nebula: noktalı bulut · Cosmos: halkalı gezegen · Eclipse: üst üste iki daire (hilal) ·
+Pulsar: nokta + 2 eş merkezli yay · Singularity: içe akan 4 çizgi · Infinity: ∞.
+**Boss glifleri** (daha kalın, 2,5 px): Meteor: kuyruklu taş · Magnetar: yıldız + iki manyetik yay · Kara Delik: halka + dolu koyu çekirdek + eğik yığılma yayı · Big Bang: 8 düzensiz patlama çizgisi.
+
+### H.3 Arayüz ikonları
+Ayarlar (dişli 8 diş), yardım (soru işareti daire), kilit, onay, ok (sağ/aşağı), pati (4 parmak + taban), kapat (×), ses (hoparlör + 2 dalga), bilgi (i),
+rapor (3 çubuk), robot (kare kafa + anten), kemik, saat, kaldıraç (manivela), volatilite (dalga), Oto-Tur (dairesel ok), yıldız (5 köşe dolu/boş), süper yıldız (5 köşe + iç halka).
+Hepsi tek SVG sprite tablosunda (`ICN2`), `currentColor`.
+
+## EK I — Animasyon zaman çizelgeleri (ms; t=0 tetikleyici; eğriler Bölüm 7.9)
+### I.1 BAŞLA
+0: düğme basılır (80 ms aşağı) · 0: ses "tık" · 40: alış noktası belirir (ölçek 0 → 1, 160 ms, `--ease-pop`) · 60: alış çizgisi soldan sağa çizilir (240 ms) ·
+80: jackpot/likidasyon çizgileri saydamlıkla gelir (200 ms) · 120: düğme BAŞLA → SAT dönüşür (renk 200 ms) · grafik akmaya başlar.
+### I.2 SAT (kârla)
+0: düğme basılır · 0: satış noktası (10 → 14 px, 120 ms) · 0: "+$1.234" metni doğar (body 700, `--up-400`) · 30: ses (kâr) · 0–600: bakiye sayar (`--ease-out`) ·
+0–900: metin 24 px yükselir, 300 ms'den sonra solar · ≥ +%50 ise 100: 6–10 coin (8 px, `--gold-400`) satış noktasından bakiyeye yay çizer (600 ms, 30 ms arayla) ·
+700: bakiye 1 → 1,04 → 1 (120 ms) · 900: fiş satırı.
+### I.3 SAT (zararla)
+0: basma · 0: kâr etiketi mercana döner (200 ms) · 20: ses (zarar) · 0–160: etiket 2 px yatay titreme (2 gidiş-dönüş) · 0–300: bakiye azalır · 400: fiş.
+### I.4 Likidasyon
+0: zorunlu kapanış · 0–300: ekran kenarı yıkaması `rgba(255,90,106,.18)` gelir, 300–600 gider · 0: "LİKİDASYON" çipi (ölçek .9 → 1, 160 ms) · 0: ses · titreşim 20 ms.
+### I.5 Yıldız
+0: eşik geçildi (satışta) · 0–600: 40 px 6 köşeli yıldız satış noktasında (ölçek .6 → 1,2 → 0; dönme 0 → 20°) · 80: bant (kutlama, 1.400 ms) · 100: ses (jackpot) ·
+200–500: coin satırındaki pip dolar (ölçek 0 → 1, `--ease-pop`) · mavi yıldızda aynısı + 200 ms uzun ses.
+### I.6 Coin açılışı
+0: eşik + nakit hazır · 0–160: kilit iki karede kırılır · 160–480: satır içerik soldan kayar · 200: ses (çan) · 300: bant "Yeni coin: Ember" · 480–1080: satır 2 kez nabız (1 → 1,03).
+### I.7 Katalog açılışı (tekrar koşularında ve ilk kez)
+0: önceki boss açıldı · 0–300: tam genişlik bant yukarıdan iner (yeni katalog renginde sol şerit 6 px; başlık h1 "KATALOG 2 AÇILDI", alt satır "Quasar seni bekliyor") ·
+0: fanfar (1.200 ms) · 200–600: sekme X ekseninde 90° → 0° döner, yeni renginde · 600–920: liste yeni kataloğa kayar · 920–1520: ilk coin satırı 2 nabız · 1400–1700: bant çıkar.
+### I.8 İkram sekansı
+0: AL · 0–500: nesne listeden masaya yay çizer (ölçek .6 → 1) · 500: masaya iner (2 px sekme, 120 ms) · 620: ipucu bandı "Kedinin kabına sürükle" ·
+[oyuncu sürükler: nesne parmağı izler, kaba yaklaşınca (≤ 80 px) kap 1 → 1,06 büyür ve kenarı ikram renginde 2 px olur] ·
+D=0 (bırakma): nesne kabın üstünde 30° eğilir (160 ms) · D+160–1060: dökme (damla/parça parçacıkları 24 adet, yerçekimi, kabın içeriği alttan dolar) · D+200: ikram sesi ·
+D+1060: nesne solarak kaybolur (200 ms) · D+1100–2700: kedi tepkisi (ikrama göre 1,6–3 sn; piksel kalpler 3 adet yükselir) · D+2700: damga (ölçek .8 → 1, 200 ms, 1.000 ms kalır) ·
+D+3900: Koşu Özeti kartı (220 ms) · satırlar 120 ms arayla, her sayı 400 ms sayar · toplam satırı son satırdan 300 ms sonra · "Ağaca geç" düğmesi.
+Herhangi bir dokunuş bir sonraki adıma atlar; Pati ve `pz` D=0'da kaydedilmiştir.
+### I.9 Ağaç düğümü alımı
+0: AL · 0–240: düğüm 1 → 1,06 → 1 · 0–400: ebeveynden çocuğa çizgi dolar (`stroke-dashoffset`) · 0–300: Pati sayısı azalarak sayar · 80: ses (tık + yükselen nota) ·
+400: yeni açılan çocuk düğümler "?" → simge (saydamlık + ölçek .9 → 1, 240 ms, 60 ms arayla).
+### I.10 Yeni koşu
+0: YENİ KOŞU · 0–400: Prestij Merkezi solar · 200–700: oda ışığı sabaha dönüp geceye (kısa, 500 ms; azaltılmış harekette yok) · 700: "Koşu 2 başladı · Katalog 1–2 · kazanç +%15" bandı
+(grafik başlığının **altında**) · 900: rehber yok (tanıtımlar tekrar etmez).
+### I.11 Final
+Altın Mama dökülür → 0–3000 kedi ziyafeti, Bobby yanına gelir · 3000–4500 oda ışıkları yumuşar, pencerede şafak (gök `#23388A` → `#FF9E6B` → `#FFD58A`) ·
+4500: istatistik kartı satır satır · "Yeni oyun" / "Serbest oyun".
+
+## EK J — Ses tarifleri (WebAudio; `master` 0,8 × kategori × olay)
+| Olay | Dalga | Notalar (Hz) | Zarf (atak / bozulma) | Süre | Süzgeç | Not |
+|---|---|---|---|---|---|---|
+| Tık (düğme) | sine | 1200 | 2 / 40 ms | 50 ms | — | arayüz kategorisi 0,4 |
+| Kâr | triangle | 523,25 → 659,25 | 5 / 120 ms her nota | 180 ms | alçak geçiren 4 kHz | nota arası 90 ms |
+| Büyük kâr | triangle | 523,25 · 659,25 · 783,99 + coin şıngırtısı (beyaz gürültü 6 kHz bant, 60 ms) | 5 / 140 | 320 ms | 4 kHz | |
+| Zarar | sine | 110 | 4 / 140 | 140 ms | 800 Hz | yumuşak "tok" |
+| Likidasyon | triangle | 329,63 → 261,63 → 220 | 5 / 130 | 420 ms | 2 kHz | |
+| Jackpot | triangle | 659,25 · 783,99 · 987,77 · 1318,5 | 4 / 160 | 480 ms | 6 kHz | arpej 90 ms |
+| Süper jackpot | triangle + sine (oktav üstü %20) | 659,25 · 783,99 · 987,77 · 1318,5 · 1567,98 · 1975,5 | 4 / 220 | 760 ms | 7 kHz | sonunda 300 ms ince parıltı (yüksek sinüs titreşimi 6 Hz) |
+| Coin açılışı | sine | 880 + 1318,5 (aynı anda) | 3 / 600 | 700 ms | — | çan |
+| Katalog açılışı | square %30 + triangle | 392 · 523,25 · 659,25 · 783,99 (akor sonda) | 6 / 300 | 1.200 ms | 3 kHz | kısa fanfar |
+| Satın alma | sine + gürültü tıkı | 1568 | 2 / 80 | 120 ms | — | "kasa tık" |
+| Su | sine + gürültü | 400 → 900 "bloop" + gürültü 1–3 kHz (200 ms) | 5 / 200 | 500 ms | 3 kHz | |
+| Süt | gürültü (süzgeçli) | 3 darbe "glug", rezonans 300 → 220 | 10 / 120 ×3 | 600 ms | bant geçiren 300 Hz | |
+| Ton | gürültü + sine | "pop" 3 kHz (30 ms) + "plop" 180 | 2 / 100 | 300 ms | — | |
+| Altın Mama | gürültü + triangle | hışırtı 400 ms + çıtırtı ×6 + fanfar 392 · 523,25 · 659,25 | 10 / 300 | 1.500 ms | 4 kHz | |
+| Miyav | sine | 600 → 900 → 500 | 20 / 300 | 450 ms | 2,5 kHz | vibrato 5 Hz |
+| Mırlama | testere | 28 + 56, genlik titreşimi 22 Hz | 100 / 400 | 1.200 ms | 300 Hz | |
+| Hav (Bobby) | kare | 220 → 160 | 5 / 120 | 160 ms | 1,2 kHz | |
+- Kategoriler: efekt 0,6 · arayüz 0,4 · karakter 0,5. Aynı ses 80 ms içinde tekrar çalmaz (yığılma yok). Sekme gizliyken ses kapalı.
+
+## EK K — Metin rehberi ve yeni metin listesi
+**Ses tonu:** sıcak, kısa, doğrudan; ikinci tekil şahıs ("sen"); suçlamayan; emir kipi yalnız eylemde ("Sürükle", "Al"). Ünlem en çok bir; büyük harf yalnız etiket ve düğme.
+Para ve yüzde her zaman rakamla. Kayıpta teselli, kazançta abartı yok. Emoji yok.
+
+| Anahtar (TR) | EN |
+|---|---|
+| Taze Su | Fresh Water |
+| Süt | Fresh Milk |
+| Ton Balığı | Tuna |
+| Altın Mama | Golden Feast |
+| Kedinin susuzluğu geçti! | Thirst quenched! |
+| Süt bıyığı! | Milk mustache! |
+| Ton balığı ziyafeti! | Tuna feast! |
+| Altın ziyafet! | The golden feast! |
+| Boss'u açtın. Sırada kedinin ikramı. | Boss unlocked. Next: a treat for the cat. |
+| İkram hazır: al ve kediye ver. | Treat ready: buy it and give it to the cat. |
+| Kedinin kabına sürükle | Drag it to the cat's bowl |
+| Kediye ver | Give to cat |
+| İkram masada: kediye ver | Treat on the desk: give it to the cat |
+| $X gerek | Need $X |
+| Tur bitince alabilirsin | You can buy after the round |
+| Meteor / Magnetar / Kara Delik / Big Bang | Meteor / Magnetar / Black Hole / Big Bang |
+| BOSS COIN AÇILDI | BOSS COIN UNLOCKED |
+| KATALOG 2 AÇILDI | CATALOG 2 UNLOCKED |
+| Quasar seni bekliyor | Quasar awaits |
+| TAMAMLANDI · Koşu 1 | COMPLETED · Run 1 |
+| JACKPOT | JACKPOT |
+| SÜPER JACKPOT | SUPER JACKPOT |
+| Bobby · JACKPOT | Bobby · JACKPOT |
+| KATALOG 2 TAMAMLANDI | CATALOG 2 COMPLETE |
+| Sarı yıldızlar | Gold stars |
+| Mavi yıldızlar | Blue stars |
+| Jackpot Gücü | Jackpot Power |
+| İkram ödülü | Treat bonus |
+| Temiz koşu | Clean run |
+| Boss avcısı | Boss hunter |
+| Tam koleksiyon | Full collection |
+| Ağaca geç | Go to the tree |
+| Prestij Merkezi | Prestige Center |
+| Pati Ağacı / Pati Dükkanı | Paw Tree / Paw Shop |
+| YENİ KOŞU · Katalog 1–3 | NEW RUN · Catalogs 1–3 |
+| Sıfırla | Respec |
+| Bütün ağaç Pati'si iade edilir. Tecrübe etkilenmez. | All tree Paws are refunded. Experience is kept. |
+| Prestijde alınır | Buy at prestige |
+| Son koşu: ağaç değişmez | Final run: the tree is locked |
+| Pati yetmez · 12/16 | Not enough Paws · 12/16 |
+| Gizli | Hidden |
+| Önce: Sakin Grafik | Requires: Steady Charts |
+| ŞİMDİ / SONRAKİ | NOW / NEXT |
+| Yeni koşu başında uygulanır | Applies at the start of the next run |
+| Çöküşe yakalandın ama ders aldın. | Caught in the crash, but you learned something. |
+| TECRÜBE 2/4: Harçlık (sonraki koşudan) | EXPERIENCE 2/4: Allowance (from next run) |
+| Koşu 2 başladı | Run 2 started |
+| Prestij sistemi yenilendi. Pati'n yeni ölçeğe çevrildi: N Pati. | The prestige system was updated. Your Paws were converted: N Paws. |
+| Dükkanı aç · 6 Pati | Open shop · 6 Paws |
+| Kullanılıyor / Kullan / Yerleştir / Kaldır | Equipped / Equip / Place / Remove |
+| Stickerları düzenle / BİTTİ | Edit stickers / DONE |
+| Hareketi azalt | Reduce motion |
+| Kayıt okunamadı, yedeklendi | Save could not be read; it was backed up |
+| TEST KİPİ | TEST MODE |
+| Kedin için al-sat | Trade for your cat |
+| Devam et | Continue |
+- Bu liste eksiksiz değildir: uygulama sırasında eklenen her metin bu tabloya ve `I18N.en`'e eklenir. Smoke, EN kipinde Türkçe karakterli metin kalmadığını tarar.
+
+## EK L — Kabul testleri (Verilen / Yapılan / Beklenen)
+Her biri ya otomatik teste (`runPrestigeTests`, `runJackpotTests`, smoke) ya da elle senaryoya (Bölüm 10.4) bağlanır.
+
+| # | Verilen | Yapılan | Beklenen |
+|---|---|---|---|
+| L1 | Temiz kayıt | Oyna | ≤ 3 sn'de ana ekran; rehber "Mama paketini dök" |
+| L2 | Temiz kayıt | Rehberi izle | İlk işlem ≤ 20 sn, ilk kâr ≤ 60 sn |
+| L3 | Koşu 1, Meteor kapalı | Titan'dan sonra eşik dolar | Meteor açılır, satırı boss görünümünde; adında "mama" geçmez |
+| L4 | Koşu 1, Meteor açık | Aşama `needF(0)` dolar | "Taze Su" satırı açılır, fiyat **$2.5M** |
+| L5 | Taze Su açık, nakit $1M | AL'a bas | Alım yok; düğme "$1.5M gerek"; birikim çubuğu %40 |
+| L6 | Taze Su alınmış | Kaba sürükle | Su dökülür, kedi içer, damga, Koşu Özeti; Pati bir kez eklenir |
+| L7 | Koşu Özeti açık | Sayfayı yenile | Prestij Merkezi açılır, Pati aynı |
+| L8 | Koşu 1 bitti | YENİ KOŞU | `pr=1`; Katalog 1–2 açık; bant grafik başlığıyla çakışmaz |
+| L9 | Koşu 2 | Katalog 1 boss'u (Meteor) açılır | İkram **yok**; "KATALOG 2 AÇILDI"; Quasar vurgulu |
+| L10 | Koşu 2 | Magnetar açılır, aşama dolar | "Süt" satırı, fiyat **$800B** |
+| L11 | Koşu 3 | Kara Delik sonrası | "Ton Balığı", **$250Qa** |
+| L12 | Koşu 4 | Big Bang sonrası | "Altın Mama", **$80Sx**; dökülünce final |
+| L13 | Herhangi bir koşu, ana ekran | Ekranı tara | Pati sayısı ya da "Pati" kelimesi **görünmez** (EN'de "Paw") |
+| L14 | Koşu 2 | Masadaki prestij nesnesine dokun | Prestij Merkezi; ağaç yalnız görüntülenir; dükkan çalışır |
+| L15 | Prestij Merkezi (prestij anı) | Pati yeten düğümü al | Seviye artar, çizgi dolar, Pati azalır; yeni koşuda etki uygulanır |
+| L16 | Koşu içi | Ağaçta AL'a bas | Alım yok; "Prestijde alınır" |
+| L17 | Ağaçta 30 Pati harcanmış | Sıfırla → onay | 30 Pati iade (ot1 hediyesi hariç); Tecrübe aynı |
+| L18 | Normal coin, oyuncu 2x | Ham +%52 harekette sat | Sarı yıldız, bant "JACKPOT ★ … +%52", pip dolu; Pati gösterilmez |
+| L19 | Aynı coin, aynı koşu | İkinci kez +%60 | Yeni yıldız yok |
+| L20 | Tek işlemde +%160 | Sat | Sarı ve mavi birlikte |
+| L21 | Robot +%60, Yıldız Avcısı yok | — | Yıldız yok |
+| L22 | Likidasyonla kapanan işlem eşiği geçmişti | — | Yıldız yok |
+| L23 | Boss turunda açık pozisyon | Çöküş | Zorunlu satış; Tecrübe sayacı +1 (koşuda en çok 2); bant |
+| L24 | Pati Dükkanı kapalı, 10 Pati | "Dükkanı aç · 6 Pati" | Açılır, kalan 4 |
+| L25 | Dükkan açık | Kedi kıyafeti al → kullan | Kedi sprite'ında görünür; yeni koşuda korunur |
+| L26 | Sticker alındı | Monitörün ayağına sürükle, döndür, BİTTİ | Konum kayıtta; sayfa yenilenince aynı yerde; altındaki düğmeye dokunulabilir |
+| L27 | iPhone yatay | Bütün ekranlar | Yazı ≥ 30 sahne px, dokunma ≥ 104, taşma yok |
+| L28 | iPhone dikey (döndürülmüş) | İkram sürükle, dükkan al | Çalışır |
+| L29 | v50 kaydı (Koşu 2, ağaçta 10 Pati harcanmış, dükkan açık, 3 eşya) | Yükle | v51; Pati = 43 (+ hediye ot1); eşyalar ve stickerlar aynı; göç bandı bir kez |
+| L30 | v49 kaydı | Yükle | PRMIG + v51; konsol temiz |
+| L31 | EN | Bütün ekranlar | Türkçe metin kalmaz; taşma yok |
+| L32 | Hareketi azalt | Kâr, yıldız, ikram | Parçacık/titreme yok; akış aynı |
+| L33 | `runTradeTests()` vb. | Çalıştır | Hepsi geçer, sonuçlar v61 ile aynı |
+| L34 | Sim | `--kalibre` + doğrulama | Bölüm 8.4 hedefleri |
+| L35 | Masaüstü 1600×900 | Ana ekran görüntüsü | Görsel ölçek ≥ 4 (Bölüm 10.5) |
+
+## EK M — Alt ajan görev promptları (Yönetici bu metinleri kopyalayıp görev verir; her ajan sonucu Yöneticiye rapor eder, commit Yöneticidedir)
+Her alt ajan promptunun başına şu ortak blok eklenir:
+> Bu repoda `docs/master-prompt.md` projenin şartnamesidir. Bölüm 1 (değişmez kurallar) ve Bölüm 2 (kullanıcının kuralları K1–K14) her şeyin üstündedir.
+> Kod değiştirmeden önce ilgili bölümleri ve `CLAUDE.md`'yi oku. Commit ve push yapma. Bitince: ne değişti (işlev/blok), kanıt (ekran görüntüsü yolu, test/sim çıktısı),
+> sapmalar ve bitiremediklerin. Yarım iş saklanmaz. Kullanıcıya doğrudan yazma.
+
+### M.1 Oyun tasarımcısı + ekonomist
+> Görev: Bölüm 6.1–6.8 ve 8'i uygula: saf bölümde `itemP`, `JPT`, `JPV`, `PATI=[10,20,40]`, yeni `TREE` (EK G), `econ` alanları, `tmod` ×4 tavan; `sim.js`'e ikram adımı, yıldız raporu,
+> Tecrübe, yeni REF, oyuncu profilleri (8.4). Önce taban ölçümü al. `UTH`/`UFD` kalibrasyonunu koşu 1–4 için paralel çalıştır. Kabul: Bölüm 8.4 tablosu, gelir payı (D8), yıldız oranları.
+> Rapor: önce/sonra sim tablosu (ortalama, iyi, profiller; coin ve ikram adımı süreleri), Pati tablosu, değişen sayılar listesi.
+
+### M.2 Sanat yönetmeni
+> Görev: Bölüm 7'yi (ve EK C, H, I) uygula. Önce **ONAY 1 maketleri**: `tasarim/v62-maket/` içinde 6 ekran, masaüstü 1600×900 ve iPhone 844×390, deviceScaleFactor 2.
+> Belirteçleri birebir kullan; soluklaştırma, glow, kalın kontur, emoji yok. Her ekran için Bölüm 10.5 ölçeğiyle kendini puanla, en az iki iyileştirme turu yap.
+> Önce/sonra görüntülerini yan yana koy. Uygulamada CSS yalnız `<style id="v62">` içinde; `!important` sayısı artmasın.
+
+### M.3 Yazılımcı
+> Görev: Bölüm 9 ve EK D, E, F: ikram akışı, boss adları, Pati'nin ana ekrandan kaldırılması ve erişim, katman yöneticisi, bildirim kuyruğu, yıldız sistemi, ağaç ekranı, Tecrübe,
+> kayıt v51 göçü, I18N (EK K). Mevcut işlevleri sarmalayıcıyla genişlet; sarmalama sırasını belgelendir. Her adımdan sonra konsol testleri + smoke.
+
+### M.4 Testçi (QA)
+> Görev: Bölüm 10 ve EK L'nin tamamı. Gerçek dokunma (Playwright `hasTouch`, `page.tap`, sürükleme için `touchscreen`) ile masaüstü + cihaz matrisi.
+> Her kabul testine geçti/kaldı + kanıt. Kalan her hatayı yeniden üretme adımlarıyla yaz. Görsel ölçeği bağımsız puanla (sanat yönetmeninin puanını görmeden).
+
+## EK N — Risk kaydı
+| # | Risk | Olasılık | Etki | Önlem |
+|---|---|---|---|---|
+| N1 | İkram fiyatı (×4–6) koşu sonunu uzatır | Yüksek | Yüksek | `UFD` kalibrasyonu, ikram adımı 7–9 dk ölçütü, birikim çubuğu |
+| N2 | Yeni görsel yine "bebek oyunu" bulunur | Orta | Yüksek | ONAY 1 maketleri, 10.5 ölçeği, V1 teşhisine göre sahne odaklı çalışma |
+| N3 | CSS katmanları yeni tasarımı bozar | Yüksek | Orta | Tek blok, özgüllük planı, her ekranda görüntü testi |
+| N4 | Kayıt göçü veri kaybettirir | Düşük | Çok yüksek | v49/v50 örnek kayıtlarla test, göç öncesi ham kaydın kopyası (yedek anahtar) |
+| N5 | Yıldız oranları sim'den farklı çıkar | Orta | Orta | Gerçek oyuncu oturum günlüğü (geliştirici kipi), JPV ayarı süreyi etkilemez |
+| N6 | Tecrübe "taban" olur | Orta | Düşük | Koşu başına en çok 2 |
+| N7 | Oyuncu payı ≥ %30 hedefi otomasyonu sönükleştirir | Orta | Orta | Robotsuz +%25–35 yavaşlık şartı korunur |
+| N8 | Telefonda dikey döndürmede dokunma kayar | Orta | Yüksek | Gerçek dokunma testleri (L28) |
+| N9 | Gömülü font dosyayı şişirir | Düşük | Düşük | ≤ 70 KB alt küme, yedek yığın |
+| N10 | Sesler rahatsız eder | Düşük | Orta | Ses düzeyleri, 80 ms tekrar kilidi, ayarlar |
+| N11 | Tekrar katalogları hızlandırmak "oyunu kısalttı" algısı | Orta | Orta | Ortalama 8 dk korunur; kullanıcı kararı (Bölüm 14) |
+| N12 | Ajanlar kullanım sınırına takılır, iş yarım kalır | Orta | Orta | Küçük sprintler, her sprint sonunda kayıt, devam notu |
+
+## EK O — Erişilebilirlik kontrol listesi
+- [ ] Metin kontrastı ≥ 4,5:1 (büyük metin ≥ 3:1); Bölüm 7.2 çiftleri.
+- [ ] Kâr/zarar her yerde renk + işaret (▲▼, +/−).
+- [ ] Odak halkası görünür; klavye ile BAŞLA/SAT (Boşluk), kaldıraç (1–5), coin (↑↓), modal kapatma (Esc).
+- [ ] `aria-label`: ikon düğmeleri, ağaç düğümleri ("Kendi Emeğin, seviye 2/4, sonraki +%30"), dükkan eşyaları.
+- [ ] Hareketi azalt (`prefers-reduced-motion` + ayar).
+- [ ] Ses kapatılabilir; bilgi yalnız sesle verilmez.
+- [ ] Dokunma hedefleri (masaüstü 32, telefon 104 sahne px); sürükleme işlerinin düğme karşılığı ("Kediye ver", sticker konum düğmeleri).
+- [ ] Yanıp sönme yok (3 Hz üstü).
+
+## EK P — Pati Dükkanı: yeni fiyatlar (×3, her kategoride hepsi farklı ve artan) ve görseller
+| Kategori | Eşya: fiyat | Toplam |
+|---|---|---|
+| Kedi kıyafeti | Kırmızı Fular 3 · Mavi Papyon 6 · Yün Bere 9 · Yuvarlak Gözlük 12 · Kaptan Şapkası 18 · Kraliyet Tacı 27 | 75 |
+| Bobby kıyafeti | Yeşil Fular 3 · Güneş Gözlüğü 6 · Parti Şapkası 9 · Kovboy Şapkası 12 · Altın Madalya 18 · Süper Pelerin 24 | 72 |
+| Mama kabı | Gece Mavisi 3 · Nane 5 · Mercan 7 · Mermer 12 · Altın Kap 21 | 48 |
+| Sticker | Pati 3 · Kalp 4 · Yıldız 5 · Roket 6 · Ay 7 · Kedi 9 · Yeşil Mum 10 · Elmas 15 | 59 |
+| Oda rengi | Bordo Akşam 6 · Orman 7 · Kömür 9 · Okyanus 10 · Gün Batımı 15 | 47 |
+| Tema rengi | Nane 6 · Mercan 8 · Lavanta 9 · Buz Mavisi 10 · Gül Kurusu 12 | 45 |
+| Dükkanı açma | 6 | **352** |
+- Görsel: kıyafetler sprite ızgarasına çizilir (dış hat `#0A0F2E`), animasyonla hareket eder. Kart önizlemesi gerçek sprite'tan, 3× ölçek, zemin `--sf-in`.
+- Kap renkleri (gövde / iç / kenar): Gece Mavisi `#2A3A8F`/`#16205A`/`#4F66D1` · Nane `#1FCB8F`/`#0B8A60`/`#8AF0CB` · Mercan `#FF8A70`/`#C2503D`/`#FFC1B3` · Mermer `#E8ECF2`/`#B9C3D6`/`#FFFFFF` (+ `#8E9AB3` damar) · Altın `#FFB627`/`#B87300`/`#FFE9A8`.
+- Oda renkleri (`--room-1` / `--room-2` / `--desk-top`): Bordo Akşam `#2A0F1E`/`#3E1630`/`#4A1D38` · Orman `#0E2A1E`/`#16382A`/`#1C4634` · Kömür `#17171C`/`#212128`/`#2B2B34` · Okyanus `#0A2A3E`/`#0F3A55`/`#14486A` · Gün Batımı `#3A1C2A`/`#55263A`/`#6A3048`.
+  (Bugünkü `ROOMS` değerleri çok koyu; bunlar K1'e uygun, daha doygun karşılıklar.)
+- Tema renkleri (`--gold-*` yerine ana eylem / `--info-*` yerine ikincil vurgu): Nane `#1FCB8F`/`#2EC5E8` · Mercan `#FF8A70`/`#FF5FA2` · Lavanta `#B79CFF`/`#7B6CFF` · Buz Mavisi `#7CC8FF`/`#4C8DFF` · Gül Kurusu `#E8A0B4`/`#C0607A`.
+  Her temada birincil düğme yazı rengi kontrastla seçilir (≥ 4,5:1). Anlam renkleri (`--up`, `--dn`, `--boss`) değişmez.
+
+## EK Q — Sprint "bitti" tanımları
+| Sprint | Bitti sayılması için |
+|---|---|
+| S1 P0 | H1–H10 kapandı (H7 için gerçek dokunma testi); smoke + 4 test; önce/sonra görüntü |
+| S2 Prestij yapısı | L3–L14 geçti; `itemP` saf bölümde; boss adları TR/EN |
+| S3 Yıldız + ağaç + göç | L15–L23, L29–L30 geçti; `runJackpotTests`, `runPrestigeTests` |
+| S4 Denge | Bölüm 8.4 hedefleri; karar günlüğü; yedek alındı |
+| S5 Görsel belirteçler | Bütün renkler belirteçten; kontrast listesi; `!important` artmadı |
+| S6 Sahne | Oda katmanları, monitör, karakter ölçeği; ölçek ≥ 4 (masaüstü + telefon) |
+| S7 Hareket + ses | EK I ve J uygulandı; hareketi azalt; ses ayarları |
+| S8 Telefon | L27, L28; cihaz matrisi |
+
+## EK R — Teslimde istenen ekran görüntüleri (`docs/tasarim/canli/v62/`, önce ve sonra)
+Masaüstü 1600×900 ve iPhone 844×390, deviceScaleFactor 2, TR (ayrıca 3 tanesi EN):
+`01-menu` · `02-ana` · `03-tur-kar` · `04-tur-zarar` · `05-likidasyon` · `06-boss-cokus` · `07-yildiz` · `08-coin-acilis` · `09-katalog-acilis` · `10-ikram-kilitli` ·
+`11-ikram-hazir` · `12-ikram-masada` · `13-dokme` · `14-kosu-ozeti` · `15-agac-prestij` · `16-agac-kosu-ici` · `17-agac-telefon-dal-sekmesi` · `18-dukkan` · `19-sticker-duzenle` ·
+`20-otomasyon-merkezi` · `21-ayarlar` · `22-rapor` · `23-final` · `24-en-ana` · `25-en-agac` · `26-en-dukkan`.
+Her görüntünün yanında bir satır: neyi gösteriyor, hangi kuralı (K/H/D/V) kanıtlıyor.
