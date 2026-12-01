@@ -76,6 +76,11 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const r3=await q.evaluate(()=>{S.pz={r:1,stars:{j:0,s:0,max:10,pj:0,ps:0},jp:0,gm:0,base:20,ach:[],achP:8,tot:20,ms:0,coins:10};newRun();return {pr:S.pr,eq:S.cos.eq.cat,own:Object.keys(S.cos.own).length,shop:S.cos.shop}});
   add('Dükkan: yeni koşuda kozmetik korunur',r3.pr===2&&r3.eq==='ktac'&&r3.own===6&&r3.shop===1,JSON.stringify(r3));
   add('Dükkan akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3d) v63 sprite'lar: kedi ve Bobby 64×64, kedi yalnız kendi paletini kullanır, formalar çizilir
+ {const q=await open(b,{q:'?nomenu'});
+  const r=await q.evaluate(()=>{const p=paletDenetim3();const c=catGrid3({}),d=dogGrid3({});const kit=['fsb','fsl','fbm','fkb','fsk'].every(k=>{const g=catGrid3({_kit:k}),h=dogGrid3({_kit:k});return JSON.stringify(g.a)!==JSON.stringify(c.a)&&JSON.stringify(h.a)!==JSON.stringify(d.a)});return {ok:p.gecti,w:[c.w,c.h,d.w,d.h].join(','),kit,dis:JSON.stringify([p.kedi.paletDisi,p.kopek.paletDisi])}});
+  add('v63 sprite: 64×64, palet dışı renk yok, 5 forma çizilir',r.ok&&r.w==='64,64,64,64'&&r.kit,JSON.stringify(r));
+  add('v63 sprite akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
