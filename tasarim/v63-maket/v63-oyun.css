@@ -1,0 +1,50 @@
+/* v63 MAKET katmanı — yalnız oyun-kopya.html içinde. Oyundaki !important katmanını ezmek için burada !important var;
+   uygulamada (Faz 3) gölgelenen eski kurallar SİLİNECEK, !important eklenmeyecek (bkz. v63-ilerleme-maket.md). */
+/* ---- Monitör varyant A: açık-orta mavi kasa ---- */
+html.monA{--mon-face-0:#4A70E0;--mon-face-1:#3A5CCB;--mon-face-2:#2F4DB4;--mon-lip:#142063;--mon-edge-hi:#8FB0FF;--mon-edge-lo:#23399A;--mon-chin-0:#3A5CCB;--mon-chin-1:#2C48AA;--mon-neck:#2A43A6;--mon-base:#22378F;--mon-base-hi:#4C6FE0;--mon-side:#1F3590;--mon-txt:#E3EBFF;--mon-shadow:0 26px 50px rgba(3,6,22,.55),0 8px 16px rgba(3,6,22,.35)}
+html.monA[data-bg="rorman"],html.monA[data-bg="rokyanus"],html.monA[data-bg="rgunbatimi"]{--mon-face-1:#4166D2;--mon-face-2:#3D60D0}
+/* ---- Monitör varyant B: lacivert gövde + buz mavisi kenar ---- */
+html.monB{--mon-face-0:#24328A;--mon-face-1:#24328A;--mon-face-2:#24328A;--mon-lip:#142063;--mon-edge-hi:#7CC8FF;--mon-edge-lo:#3E8FE0;--mon-neck:#1C2770;--mon-base:#1C2770;--mon-base-hi:#7CC8FF;--mon-side:#16205F;--mon-txt:#CFE6FF;--mon-shadow:0 26px 50px rgba(3,6,22,.55),0 8px 16px rgba(3,6,22,.35)}
+html:is(.monA,.monB) #stage#stage#stage #mon{background:linear-gradient(180deg,var(--mon-face-0) 0%,var(--mon-face-1) 55%,var(--mon-face-2) 100%)!important}
+html.monA #stage#stage#stage #mon{box-shadow:inset 0 2px 0 var(--mon-edge-hi),inset 0 -3px 0 var(--mon-edge-lo),6px 0 0 var(--mon-side),var(--mon-shadow)!important}
+html.monB #stage#stage#stage #mon{box-shadow:0 0 0 3px var(--mon-edge-hi),inset 0 0 0 1px var(--mon-edge-lo),6px 0 0 3px var(--mon-side),var(--mon-shadow)!important}
+html:is(.monA,.monB) #stage#stage#stage #mon::after{display:none}
+html:is(.monA,.monB) #stage#stage#stage #mon .swrap{box-shadow:0 0 0 3px var(--mon-lip),0 0 0 4px rgba(4,8,30,.35),inset 0 2px 4px rgba(4,8,30,.6)!important}
+html:is(.monA,.monB) #stage#stage#stage .chin span{color:var(--mon-txt)!important;font:700 12px/1 var(--font)!important;letter-spacing:.18em!important}
+html:is(.monA,.monB) #stage#stage#stage.tel .chin span:not(.l2){font-size:30px!important;display:inline!important}
+html:is(.monA,.monB) #stage#stage#stage .chin .pled{background:#1FCB8F!important}
+html:is(.monA,.monB) #stage#stage#stage #scene .stand.n,html:is(.monA,.monB) #stage#stage#stage .stand.n{background:linear-gradient(90deg,var(--mon-side),var(--mon-neck) 40%,var(--mon-neck))!important}
+html:is(.monA,.monB) #stage#stage#stage #scene .stand.f,html:is(.monA,.monB) #stage#stage#stage .stand.f{background:var(--mon-base)!important;box-shadow:inset 0 2px 0 var(--mon-base-hi),0 6px 8px rgba(0,0,0,.45)!important}
+html:is(.monA,.monB) #stage#stage#stage .stand.f::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-9px;height:12px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px);z-index:-1}
+/* ---- Çerçeve genişliği (stickerlar için): 30 / 76 px (telefonda aynı sahne px) ---- */
+html.frame30 #stage#stage#stage #mon{padding:30px 30px 0!important}
+html.frame30 #stage#stage#stage .chin{height:76px!important}
+html.frame30 #stage#stage#stage.tel #mon{padding:48px 48px 0!important}html.frame30 #stage#stage#stage.tel .chin{height:104px!important}
+html.frame30 #stage#stage#stage #autob{position:absolute!important;top:auto!important;bottom:22px!important}
+html.frame30 #stage#stage#stage.tel #autob{bottom:10px!important;left:40px!important;height:56px!important}
+/* ---- Sticker çerçeve kipi ---- */
+html.frame30 #stage #stkl .stk,html.frame30 #stage.tel #stkl .stk{width:var(--d,26px);height:var(--d,26px);transition:width .12s,height .12s,left .18s ease-out,top .18s ease-out;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+html.frame30 #stkl .stk.warn{outline:2px dashed #FF5A6A!important;outline-offset:4px;border-radius:50%}
+html.frame30 #stkl .stk.drag{transition:width .12s,height .12s}
+html.frame30.stkedit #stkl .stk:not(.warn){outline:1.5px dashed rgba(255,255,255,.75);outline-offset:4px;border-radius:50%}
+#stkband{position:absolute;inset:0;pointer-events:none;z-index:39;display:none}
+html.stkedit.frame30 #stkband{display:block}
+#stkband i{position:absolute;outline:1px dashed #FFB627;outline-offset:-3px;border-radius:6px}
+#stkband i.on{background:rgba(255,182,39,.10)}
+#stkhint{position:absolute;z-index:60;display:none;padding:6px 10px;border-radius:8px;background:#FF5A6A;color:#1E0006;font:700 13px/1.1 var(--font);white-space:nowrap;pointer-events:none}
+#stage.tel #stkhint{font-size:26px;padding:10px 16px}
+/* ---- Bobby kartı sabit satır düzeni (4.5) ---- */
+html.bobfix #stage#stage#stage #right#right .sc.bob .br{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;grid-template-rows:auto!important;column-gap:8px!important;align-items:center!important;min-width:0}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br small{grid-column:1!important;grid-row:1!important;width:auto!important;flex:none!important;white-space:nowrap!important;overflow:visible!important}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br .sg{grid-column:2!important;grid-row:1!important;min-width:0!important;overflow:hidden!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;margin:0!important}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br .sg i{flex:none}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br>.go,html.bobfix #stage#stage#stage #right#right .sc.bob .br>.mx,html.bobfix #stage#stage#stage #right#right .sc.bob .br>.pbtn{grid-column:3!important;grid-row:1!important;justify-self:end!important;min-width:56px;max-width:100%;margin:0!important}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br.en .sg.hp{display:block!important;height:10px!important;border-radius:5px;background:linear-gradient(90deg,#1FCB8F var(--ep,60%),rgba(255,255,255,.08) 0)!important}
+html.bobfix #stage#stage#stage #right#right .sc.bob .br.en .sg.hp i{display:none!important}
+/* dar kart / telefon: iki kat (üstte etiket + pip, altta sağa yaslı fiyat çipi) */
+html.bobfix #stage#stage#stage.tel #right#right .sc.bob .br:not(.en),html.bobfix #stage#stage#stage #right#right .sc.bob.narrow .br:not(.en){grid-template-columns:max-content minmax(0,1fr)!important;grid-template-rows:auto auto!important;row-gap:6px!important}
+html.bobfix #stage#stage#stage.tel #right#right .sc.bob .br:not(.en)>.go,html.bobfix #stage#stage#stage.tel #right#right .sc.bob .br:not(.en)>.mx,html.bobfix #stage#stage#stage #right#right .sc.bob.narrow .br:not(.en)>.go{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important}
+html.bobfix #stage#stage#stage.tel #right#right .sc.bob .br>.go{min-height:64px!important;min-width:150px!important}
+/* düzenleme çubuğu çerçeveyi örtmesin: monitörün altına, masaya */
+html.frame30 #stkbar{top:auto!important;bottom:calc(var(--sab,0px) + 10px)!important}
+html.frame30 #stage.tel~#stkbar,html.frame30 body:has(#stage.tel) #stkbar{left:auto!important;right:10px!important;transform:none!important;max-width:300px}

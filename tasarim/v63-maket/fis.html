@@ -1,0 +1,51 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Koşu Özeti fişi</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0F1745;color:#F5F7FF;font-family:Inter,system-ui,sans-serif}
+#oda{position:absolute;inset:0}.abs{position:absolute}canvas{image-rendering:pixelated}
+.fis{position:absolute;background:#F3E6C8;color:#1E1A2A;font-variant-numeric:tabular-nums}
+.fis .r{display:flex;justify-content:space-between;align-items:baseline;font:600 18px/1 Inter;padding:9px 0;border-bottom:2px dotted #B9A276;animation:yaz .01s both}
+.fis .r b{font-weight:800}.fis .r small{display:block;font:500 13px Inter;color:#4A4258;margin-top:3px}
+.fis .tp{display:flex;justify-content:space-between;align-items:baseline;font:800 22px Inter;padding:14px 0 4px;border-top:3px solid #1E1A2A;margin-top:10px}
+.fis .tp b{font:800 46px/1 Inter;color:#5A2A9A}.fis .tp>span:last-child{white-space:nowrap}
+.fis h3{font:800 15px Inter;text-align:center;margin:0 0 2px}.fis .alt{font:500 13px Inter;text-align:center;color:#4A4258;margin-bottom:10px}
+.zig{position:absolute;left:0;right:0;height:9px}
+.dmg{position:absolute;width:132px;height:132px;border-radius:50%;border:5px solid #8A5ACF;color:#8A5ACF;display:grid;place-items:center;text-align:center;font:800 17px/1.1 Inter;transform:rotate(4deg);mix-blend-mode:multiply}
+.dmg::before{content:"";position:absolute;inset:7px;border:2px solid #8A5ACF;border-radius:50%}
+.git{position:absolute;padding:16px 28px;background:#FFB627;color:#1E1300;font:800 22px Inter;clip-path:polygon(0 6%,98% 0,100% 100%,2% 94%)}
+.git::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(30,19,0,.5)}
+.bas{font:700 19px Inter}
+</style></head><body><div id="oda"></div>
+<script src="eski-sprite.js"></script><script src="sprites-v63.js"></script><script src="agac-veri.js"></script><script src="ikonlar-v63.js"></script><script src="prestij-ortak.js"></script>
+<script>
+const TEL=innerWidth<1000,O=document.getElementById('oda'),s=TEL?2:3;O.style.background=KUMAS(s);
+/* örnek: 3. prestij (Ton Balığı), ONAY B formülüyle; 0 olan satırlar basılmaz (E2) */
+const SAT=[['İkram ödülü','Ton Balığı',330],['Katalog bitirme','1 · 2 · 3',60],['Sarı yıldızlar','7 coin',42],['Mavi yıldızlar','2 coin',24],['Temiz koşu','başarım',30],['Boss avcısı','başarım',0],['Jackpot Gücü','düğüm',9]].filter(r=>r[2]>0);
+const TOP=SAT.reduce((a,r)=>a+r[2],0);
+function yazici(sx){const [c,x]=tuval(80,30,sx);for(let j=0;j<30;j++)for(let i=0;i<80;i++){const e=i===0||i===79||j===0||j===29;P(x,e?'#0A0F2E':j<3?'#8FB0FF':j>24?'#23399A':(i+j)%9===0?'#3A5CCB':'#4A70E0',i,j)}
+ P(x,'#0A0F2E',8,20,64,4);P(x,'#142063',9,21,62,2);P(x,'#1FCB8F',70,6,3,3);P(x,'#0E5E46',64,6,3,3);for(let k=0;k<5;k++)P(x,'#E3EBFF',8+k*4,7,2,2);return c}
+function zig(top){const z=el('div','');z.className='zig';z.style[top?'top':'bottom']='-9px';z.style.background=`linear-gradient(${top?'135deg':'45deg'},transparent 33%,#F3E6C8 33% 66%,transparent 66%) 0 0/18px 18px, linear-gradient(${top?'225deg':'-45deg'},transparent 33%,#F3E6C8 33% 66%,transparent 66%) 0 0/18px 18px`;return z}
+if(!TEL){
+ O.appendChild(el('div','position:absolute;left:40px;top:28px','<div class="bas">Prestij 3 · 3. katalog bitti</div>'));
+ const y=yazici(5);y.className='abs';y.style.left='600px';y.style.top='30px';O.appendChild(y);
+ const f=el('div','left:620px;top:148px;width:380px;padding:22px 26px 24px;transform:rotate(-.8deg)');f.className='fis';
+ f.appendChild(zig(0));f.appendChild(zig(1));
+ f.insertAdjacentHTML('beforeend','<h3>TRADE-OS 3000 · KOŞU FİŞİ</h3><div class="alt">Koşu 3 · 01.12</div>');
+ SAT.forEach(([a,b,v])=>f.insertAdjacentHTML('beforeend',`<div class="r"><span>${a}<small>${b}</small></span><b>+${v}</b></div>`));
+ f.insertAdjacentHTML('beforeend',`<div class="tp"><span>TOPLAM</span><span><b>+${TOP}</b> Pati</span></div>`);
+ O.appendChild(f);
+ const d=el('div','left:646px;top:640px');d.className='dmg';d.innerHTML='<span>PATİ<br>ALINDI</span>';O.appendChild(d);
+ const cat=catCanvas3({tail:1},3);cat.className='abs';cat.style.left='360px';cat.style.top='560px';cat.style.width=cat.style.height='192px';O.appendChild(cat);
+ O.appendChild(el('div','position:absolute;left:250px;top:752px;width:700px;height:18px;background:#7A4A26;box-shadow:inset 0 3px 0 #9A6236'));
+ const g=el('div','left:1060px;top:780px','Ağaca geç →');g.className='git';O.appendChild(g);
+ O.appendChild(el('div','position:absolute;left:1060px;top:180px;width:420px;font:600 15px/1.45 Inter;color:#C9D2F5','<b style="color:#F5F7FF;font-size:17px">Notlar (maket)</b><br>Satırlar yazıcıdan tek tek gelir: 80 ms aralık, tık sesi.<br>0 olan satır basılmaz (örnekte "Boss avcısı +0" yok).<br>TOPLAM sayarak gelir, sonra mor damga 4° dönük basılır.<br>Sayılar örnektir; Pati formülü ONAY B ile kesinleşir.'));
+}else{
+ O.appendChild(el('div','position:absolute;left:16px;top:10px','<div class="bas" style="font-size:15px">Prestij 3 · 3. katalog bitti</div>'));
+ const y=yazici(3);y.className='abs';y.style.left='90px';y.style.top='40px';O.appendChild(y);
+ const f=el('div','left:300px;top:14px;width:330px;padding:14px 18px;transform:rotate(-.6deg)');f.className='fis';f.appendChild(zig(0));f.appendChild(zig(1));
+ SAT.forEach(([a,b,v])=>f.insertAdjacentHTML('beforeend',`<div class="r" style="font-size:15px;padding:5px 0"><span>${a} · <span style="font-weight:500;color:#4A4258">${b}</span></span><b>+${v}</b></div>`));
+ f.insertAdjacentHTML('beforeend',`<div class="tp" style="font-size:17px;padding:8px 0 0"><span>TOPLAM</span><span><b style="font-size:36px">+${TOP}</b> Pati</span></div>`);O.appendChild(f);
+ const d=el('div','left:560px;top:250px;width:96px;height:96px;font-size:13px');d.className='dmg';d.innerHTML='<span>PATİ<br>ALINDI</span>';O.appendChild(d);
+ const cat=catCanvas3({},2);cat.className='abs';cat.style.left='96px';cat.style.top='190px';cat.style.width=cat.style.height='128px';O.appendChild(cat);
+ const g=el('div','left:672px;top:318px;font-size:17px;padding:12px 18px','Ağaca geç →');g.className='git';O.appendChild(g);
+}
+</script></body></html>

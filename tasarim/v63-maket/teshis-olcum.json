@@ -1,0 +1,378 @@
+{
+ "masa-tr": {
+  "olcek": 1,
+  "mon": {
+   "l": 276,
+   "t": 18,
+   "r": 1324,
+   "b": 796,
+   "w": 1048,
+   "h": 778
+  },
+  "ekran": {
+   "l": 294,
+   "t": 36,
+   "r": 1306,
+   "b": 728,
+   "w": 1012,
+   "h": 692
+  },
+  "cerceve_ekranpx": {
+   "ust": 18,
+   "sol": 18,
+   "sag": 18,
+   "cene": 68
+  },
+  "cerceve_sahnepx": {
+   "ust": 18,
+   "sol": 18,
+   "sag": 18,
+   "cene": 68
+  },
+  "monBg": "linear-gradient(rgb(27, 36, 99), rgb(16, 23, 74))",
+  "duvar": [
+   "#0F1745",
+   "#16205A"
+  ],
+  "tasmalar": [
+   {
+    "kart": "rb",
+    "dugme": "rlup",
+    "kartSag": 1580,
+    "dugmeSag": 1591,
+    "tasma": 11,
+    "metin": "$920M"
+   }
+  ],
+  "bobby": [
+   {
+    "etiket": "SEVİYE 1/10",
+    "kartSag": 1580,
+    "dugmeSag": 1591,
+    "fiyat": "$920M"
+   },
+   {
+    "etiket": "KALDIRAÇ 1x",
+    "kartSag": 1580,
+    "dugmeSag": 1572.9,
+    "fiyat": "$340M"
+   },
+   {
+    "etiket": "ENERJİ",
+    "kartSag": 1580,
+    "dugmeSag": 1569,
+    "fiyat": ""
+   }
+  ],
+  "sanat": {
+   "kedi": {
+    "izgara": "48×48",
+    "css": 192,
+    "spx_css": 4
+   },
+   "kopek": {
+    "izgara": "40×42",
+    "css": 160,
+    "spx_css": 4
+   },
+   "apx": "4px"
+  },
+  "hatalar": []
+ },
+ "masa-en": {
+  "olcek": 1,
+  "mon": {
+   "l": 276,
+   "t": 18,
+   "r": 1324,
+   "b": 796,
+   "w": 1048,
+   "h": 778
+  },
+  "ekran": {
+   "l": 294,
+   "t": 36,
+   "r": 1306,
+   "b": 728,
+   "w": 1012,
+   "h": 692
+  },
+  "cerceve_ekranpx": {
+   "ust": 18,
+   "sol": 18,
+   "sag": 18,
+   "cene": 68
+  },
+  "cerceve_sahnepx": {
+   "ust": 18,
+   "sol": 18,
+   "sag": 18,
+   "cene": 68
+  },
+  "monBg": "linear-gradient(rgb(27, 36, 99), rgb(16, 23, 74))",
+  "duvar": [
+   "#0F1745",
+   "#16205A"
+  ],
+  "tasmalar": [
+   {
+    "kart": "rb",
+    "dugme": "rlup",
+    "kartSag": 1580,
+    "dugmeSag": 1584.4,
+    "tasma": 4.4,
+    "metin": "$920M"
+   }
+  ],
+  "bobby": [
+   {
+    "etiket": "LEVEL 1/10",
+    "kartSag": 1580,
+    "dugmeSag": 1584.4,
+    "fiyat": "$920M"
+   },
+   {
+    "etiket": "LEVERAGE 1x",
+    "kartSag": 1580,
+    "dugmeSag": 1574.2,
+    "fiyat": "$340M"
+   },
+   {
+    "etiket": "ENERGY",
+    "kartSag": 1580,
+    "dugmeSag": 1569,
+    "fiyat": ""
+   }
+  ],
+  "sanat": {
+   "kedi": {
+    "izgara": "48×48",
+    "css": 192,
+    "spx_css": 4
+   },
+   "kopek": {
+    "izgara": "40×42",
+    "css": 160,
+    "spx_css": 4
+   },
+   "apx": "4px"
+  },
+  "hatalar": []
+ },
+ "tel-tr": {
+  "olcek": 0.425,
+  "mon": {
+   "l": 167,
+   "t": 11.4,
+   "r": 677,
+   "b": 342.1,
+   "w": 510,
+   "h": 330.7
+  },
+  "ekran": {
+   "l": 174.6,
+   "t": 42.9,
+   "r": 669.4,
+   "b": 337,
+   "w": 494.7,
+   "h": 294.1
+  },
+  "cerceve_ekranpx": {
+   "ust": 31.5,
+   "sol": 7.599999999999994,
+   "sag": 7.600000000000023,
+   "cene": 5.100000000000023
+  },
+  "cerceve_sahnepx": {
+   "ust": 74.1,
+   "sol": 17.9,
+   "sag": 17.9,
+   "cene": 12
+  },
+  "monBg": "linear-gradient(rgb(27, 36, 99), rgb(16, 23, 74))",
+  "duvar": [
+   "#0F1745",
+   "#16205A"
+  ],
+  "tasmalar": [
+   {
+    "kart": "rb",
+    "dugme": "rlup",
+    "kartSag": 826.6,
+    "dugmeSag": 874.3,
+    "tasma": 47.7,
+    "metin": "$920M"
+   },
+   {
+    "kart": "rb",
+    "dugme": "rlev",
+    "kartSag": 826.6,
+    "dugmeSag": 881.7,
+    "tasma": 55.1,
+    "metin": "$340M"
+   }
+  ],
+  "bobby": [
+   {
+    "etiket": "SEVİYE 1/10",
+    "kartSag": 826.6,
+    "dugmeSag": 874.3,
+    "fiyat": "$920M"
+   },
+   {
+    "etiket": "KALDIRAÇ 1x",
+    "kartSag": 826.6,
+    "dugmeSag": 881.7,
+    "fiyat": "$340M"
+   },
+   {
+    "etiket": "ENERJİ",
+    "kartSag": 826.6,
+    "dugmeSag": 819.4,
+    "fiyat": ""
+   }
+  ],
+  "sanat": {
+   "kedi": {
+    "izgara": "48×48",
+    "css": 96,
+    "spx_css": 4.706
+   },
+   "kopek": {
+    "izgara": "40×42",
+    "css": 80,
+    "spx_css": 4.706
+   },
+   "apx": "4.705882214168738px"
+  },
+  "hatalar": []
+ },
+ "tel-en": {
+  "olcek": 0.425,
+  "mon": {
+   "l": 167,
+   "t": 11.4,
+   "r": 677,
+   "b": 342.1,
+   "w": 510,
+   "h": 330.7
+  },
+  "ekran": {
+   "l": 174.6,
+   "t": 42.9,
+   "r": 669.4,
+   "b": 337,
+   "w": 494.7,
+   "h": 294.1
+  },
+  "cerceve_ekranpx": {
+   "ust": 31.5,
+   "sol": 7.599999999999994,
+   "sag": 7.600000000000023,
+   "cene": 5.100000000000023
+  },
+  "cerceve_sahnepx": {
+   "ust": 74.1,
+   "sol": 17.9,
+   "sag": 17.9,
+   "cene": 12
+  },
+  "monBg": "linear-gradient(rgb(27, 36, 99), rgb(16, 23, 74))",
+  "duvar": [
+   "#0F1745",
+   "#16205A"
+  ],
+  "tasmalar": [
+   {
+    "kart": "rb",
+    "dugme": "rlup",
+    "kartSag": 826.6,
+    "dugmeSag": 867.3,
+    "tasma": 40.7,
+    "metin": "$920M"
+   },
+   {
+    "kart": "rb",
+    "dugme": "rlev",
+    "kartSag": 826.6,
+    "dugmeSag": 883.1,
+    "tasma": 56.5,
+    "metin": "$340M"
+   }
+  ],
+  "bobby": [
+   {
+    "etiket": "LEVEL 1/10",
+    "kartSag": 826.6,
+    "dugmeSag": 867.3,
+    "fiyat": "$920M"
+   },
+   {
+    "etiket": "LEVERAGE 1x",
+    "kartSag": 826.6,
+    "dugmeSag": 883.1,
+    "fiyat": "$340M"
+   },
+   {
+    "etiket": "ENERGY",
+    "kartSag": 826.6,
+    "dugmeSag": 819.4,
+    "fiyat": ""
+   }
+  ],
+  "sanat": {
+   "kedi": {
+    "izgara": "48×48",
+    "css": 96,
+    "spx_css": 4.706
+   },
+   "kopek": {
+    "izgara": "40×42",
+    "css": 80,
+    "spx_css": 4.706
+   },
+   "apx": "4.705882214168738px"
+  },
+  "hatalar": []
+ },
+ "saf": {
+  "kediRenkleri": [
+   "#0A0F2E",
+   "#1A1420",
+   "#3A2214",
+   "#4AA3E0",
+   "#5A3724",
+   "#8B5A3C",
+   "#8ECBF2",
+   "#B8825A",
+   "#CDB084",
+   "#D98F8F",
+   "#E8CFA5",
+   "#EFE3C8",
+   "#F3DFBA",
+   "#FF8A8D",
+   "#FFFFFF"
+  ],
+  "pozSayisi": 192,
+  "agacDugum": 42,
+  "agacOrnek": "{\"id\":\"tc1\",\"br\":0,\"n\":\"Alet Çantası\",\"en\":\"Tool Kit\",\"c\":[1,3,12],\"d\":\"Açılan her coin (boss hariç) bu kaldıraçla hazır gelir.\",\"de\":\"Every coin you unlock (except bosses) starts with this leverage.\"",
+  "dalToplam": {
+   "undefined": 730
+  },
+  "SHOPP": 6,
+  "COSham": "kfular:3 kpapyon:6 kbere:9 kgozluk:12 kkaptan:18 ktac:27 dfular:3 dgozluk:6 dparti:9 dkovboy:12 dmadalya:18 dpelerin:24 bgece:3 bnane:5 bmercan:7 bmermer:12 baltin:21 spati:3 skalp:4 syildiz:5 sroket:6 say:7 skedi:9 smum:10 selmas:15 rbordo:6 rorman:7 rkomur:9 rokyanus:10 rgunbatimi:15 tnane:6 tmercan:8 tlavanta:9 tbuz:10 tgul:12",
+  "PATI": [
+   10,
+   20,
+   40
+  ],
+  "JPV": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "stkClamp": 330,
+  "important": 2082
+ }
+}

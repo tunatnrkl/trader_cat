@@ -1,0 +1,84 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>K2 Pati Defteri</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0F1745;color:#F5F7FF;font-family:Inter,system-ui,sans-serif}
+#oda{position:absolute;inset:0}.abs{position:absolute}canvas{image-rendering:pixelated}
+.kap{position:absolute;background:#1B2A6B;border-radius:10px 14px 12px 8px;box-shadow:inset 0 0 0 4px #121C4A,0 18px 30px rgba(3,6,22,.55)}
+.kap::before{content:"";position:absolute;inset:9px;border:2px dashed #FFB627;border-radius:6px 10px 8px 6px;opacity:.9}
+.say{position:absolute;color:#1E1A2A}
+.sirt{position:absolute;width:18px;background:linear-gradient(90deg,#D9C59C,#B9A276 45%,#E2CFA6);}
+.rib{position:absolute;width:44px;padding:10px 0 22px;text-align:center;font:800 13px/1.05 Inter;color:#0A0F2E;writing-mode:vertical-rl;clip-path:polygon(0 0,100% 0,100% 100%,50% 90%,0 100%)}
+.nm{position:absolute;font:700 12px/1.12 Inter;color:#2A2438;text-align:center;width:104px;margin-left:-52px}
+.not{position:absolute;background:#FFF4D6;color:#1E1A2A;padding:26px 24px 22px;box-shadow:2px 3px 0 rgba(30,26,42,.25);transform:rotate(-1.4deg)}
+.not .bant{position:absolute;top:-12px;width:86px;height:26px;background:#E9D7AA;opacity:.95;clip-path:polygon(3% 0,97% 6%,100% 100%,0 92%)}
+.not h2{font:800 28px/1.1 Inter;margin:10px 0 8px}.not p{font:500 16px/1.4 Inter;margin:0 0 14px;color:#3A3550}
+.not .cm{font:700 18px/1.3 Inter;padding:8px 0;border-top:2px solid #1E1A2A;border-bottom:2px solid #1E1A2A;margin-bottom:16px}
+.dmg{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px solid #8A5ACF;color:#6A3AAF;font:800 26px Inter;transform:rotate(-8deg)}
+.bas{display:inline-flex;align-items:center;gap:10px;margin-left:16px;padding:13px 24px;background:#FFB627;color:#1E1300;font:800 19px Inter;border-radius:4px 10px 6px 12px}
+.tab{position:absolute;right:-34px;width:44px;padding:16px 0;writing-mode:vertical-rl;font:800 15px Inter;text-align:center;color:#1E1300;border-radius:0 10px 10px 0}
+.yk{position:absolute;padding:16px 26px;background:#2DD4A7;color:#062018;font:800 22px Inter;border-radius:6px 14px 8px 12px}
+.sf{position:absolute;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border:2px solid #3A3550;border-radius:8px 4px 10px 6px;color:#2A2438;font:700 15px Inter}
+.dal{position:absolute;font:800 18px Inter;display:flex;gap:6px;align-items:center}
+</style></head><body><div id="oda"></div>
+<script src="agac-veri.js"></script><script src="ikonlar-v63.js"></script><script src="prestij-ortak.js"></script>
+<script>
+const TEL=innerWidth<1000,O=document.getElementById('oda');O.style.background=KUMAS(TEL?2:3);
+const PENCIL='#3A3550',FAINT='#A8987A';
+/* damga / mühür düğümü (kâğıt üstünde) */
+function dugumK2(n,s){const st=durum(n),D=DAL[n.br],b=bicim(n),lk=st==='lk'||st==='q',W=b==='madalya'?26:b==='dugme'?20:22,H=W,[c,x]=tuval(W,H+4,s),cx=W/2,cy=H/2;
+ const ink=D.koyu,rough=(i,j)=>rnd(i,j,n.id.length*7)<.09;
+ if(b==='madalya'){ /* balmumu mühür: düzensiz kenar */
+  disk(x,cx,cy,W/2-.5,(i,j,d)=>{const a=Math.atan2(j-cy,i-cx),rr=W/2-1.2+Math.sin(a*5+n.id.length)*1.1;if(d>rr)return;if(lk){if(d>rr-1&&(i+j)%3)P(x,FAINT,i,j);return}if(st==='av'){if(d>rr-1&&(i+j)%3)P(x,PENCIL,i,j);return}P(x,d>rr-1.2?'#6E0E1E':(i+j<cx+cy-4?'#D7263D':'#A3182B'),i,j)});
+  if(!lk&&st!=='av'){disk(x,cx,cy,8.6,(i,j,d)=>{if(d>7.6)P(x,'#6E0E1E',i,j)})}
+ }else if(b==='dugme'){disk(x,cx,cy,W/2-.5,(i,j,d)=>{if(d>W/2-2.2){if(lk){if((i+j)%3===0)P(x,FAINT,i,j)}else if(st==='av'){if((i*3+j)%4)P(x,PENCIL,i,j)}else if(!rough(i,j))P(x,ink,i,j)}})}
+ else{for(let j=0;j<H;j++)for(let i=0;i<W;i++){const e=i<2||j<2||i>W-3||j>H-3,notch=(i===0||i===W-1)&&j%4===1||(j===0||j===H-1)&&i%4===1;if(!e||notch)continue;if(lk){if((i+j)%3===0&&(i<1||j<1||i>W-2||j>H-2))P(x,FAINT,i,j)}else if(st==='av'){if((i<1||j<1||i>W-2||j>H-2)&&(i+j)%4)P(x,PENCIL,i+(j%5===0?1:0),j)}else if(!rough(i,j))P(x,ink,i,j)}}
+ const ox=(W-16)/2|0,oy=(H-16)/2|0;
+ if(st==='q'){P(x,FAINT,ox+6,oy+4,4,1);P(x,FAINT,ox+10,oy+5,1,3);P(x,FAINT,ox+8,oy+8,2,1);P(x,FAINT,ox+8,oy+9,1,2);P(x,FAINT,ox+8,oy+12)}
+ else if(lk)x.drawImage(ikonSil(n.id,1,FAINT),ox,oy);
+ else if(st==='av')x.drawImage(ikonSil(n.id,1,PENCIL),ox,oy),x.drawImage(ikonCanvas(n.id,1),ox,oy),(x.globalCompositeOperation='source-atop',x.fillStyle='rgba(243,230,200,.0)',x.globalCompositeOperation='source-over');
+ else x.drawImage(ikonCanvas(n.id,1),ox,oy);
+ if(!lk&&n.max>1){const l=lv(n.id);for(let k=0;k<n.max;k++){if(k<l){P(x,ink,ox-1+k*3,H+1,2,2)}else{P(x,PENCIL,ox-1+k*3,H+2,2,1)}}}
+ if(st==='max'){/* köşe: tik işareti mürekkeple */[[W-6,2],[W-5,3],[W-4,2],[W-3,1],[W-2,0]].forEach(([i,j])=>P(x,ink,i,j,1,2))}
+ return c}
+/* kurşun kalem çizgisi (titrek, el çizimi) */
+function kalem(x,a,b,st,D,s){const N=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/s);for(let k=0;k<=N;k++){const t=k/N,X=a.x+(b.x-a.x)*t+Math.sin(t*9+a.x)*1.6,Y=a.y+(b.y-a.y)*t+Math.cos(t*7+a.y)*1.2;
+ if(st==='lk'){if(k%3)continue;x.fillStyle=FAINT}else x.fillStyle=st==='al'?D.koyu:PENCIL;x.fillRect(Math.round(X/s)*s,Math.round(Y/s)*s,st==='al'?s:s-1,st==='al'?s:s-1)}}
+if(!TEL){
+ const kp=el('div','left:36px;top:70px;width:1528px;height:812px');kp.className='kap';O.appendChild(kp);
+ const L=el('div','left:62px;top:92px;width:740px;height:768px;border-radius:6px 2px 2px 10px');L.className='say';L.style.background=KAGIT(3);O.appendChild(L);
+ const R=el('div','left:820px;top:92px;width:718px;height:768px;border-radius:2px 8px 12px 2px');R.className='say';R.style.background=KAGIT(3);O.appendChild(R);
+ const sr=el('div','left:802px;top:92px;height:768px');sr.className='sirt';O.appendChild(sr);
+ /* başlık: tek satır + Pati */
+ const h=el('div','position:absolute;left:44px;top:10px;display:flex;align-items:center;gap:14px');h.appendChild(ICANVAS('kese',3));h.appendChild(el('span','font:800 48px/1 Inter;color:#C08BFF','180'));h.appendChild(el('span','font:700 20px Inter;color:#C08BFF;margin-right:16px','Pati'));h.appendChild(el('span','font:700 19px Inter','Prestij 2 · 3. katalog bitti'));O.appendChild(h);
+ /* defter kenarı sekmeleri */
+ [['Pati Ağacı','#FFB627',150],['Pati Dükkanı','#7CC8FF',330]].forEach(([t,c,y],i)=>{const a=el('div',`top:${y}px;right:2px;background:${c};${i?'right:12px;':''}`,t);a.className='tab';O.appendChild(a)});
+ /* dal kurdele ayraçları (üst kenardan sarkar) */
+ const CX=[176,428,690],ROW=[790,652,514,376,226];
+ [0,1,2].forEach(b=>{const r=el('div',`left:${CX[b]+78}px;top:64px;height:${b===1?120:96}px;background:${DAL[b].ana}`,DAL[b].ad);r.className='rib';O.appendChild(r)});
+ const POS={};AGAC.filter(n=>!n.tx).forEach(n=>{const [dx,dz]=YER[n.id];POS[n.id]={x:CX[n.br]+dx*.66+jit(n.id,5),y:ROW[dz]+jit(n.id+'y',6)}});
+ const [lc,lx]=tuval(1600,900,1);lc.className='abs';lc.style.left=lc.style.top='0';O.appendChild(lc);
+ AGAC.filter(n=>n.q).forEach(n=>{const a=POS[n.q],b=POS[n.id],sp=durum(n);kalem(lx,{x:a.x,y:a.y-30},{x:b.x,y:b.y+30},(sp==='al'||sp==='max')?'al':sp==='av'?'av':'lk',DAL[n.br],2)});
+ AGAC.filter(n=>!n.tx).forEach(n=>{const c=dugumK2(n,3),w=parseFloat(c.style.width),hh=parseFloat(c.style.height),p=POS[n.id],d=el('div',`position:absolute;left:${p.x-w/2}px;top:${p.y-hh/2}px;transform:rotate(${jit(n.id,4).toFixed(1)}deg)`);d.appendChild(c);if(n.id===DURUM.sel){d.style.outline='3px solid #D7263D';d.style.outlineOffset='4px';d.style.borderRadius='50%'}O.appendChild(d);
+  if(n.dz===0){const nm=el('div',`left:${p.x}px;top:${p.y+44}px;color:${DAL[n.br].koyu};font-size:14px;font-weight:800`,n.n);nm.className='nm';O.appendChild(nm)}});
+ /* sağ sayfa: bantla yapıştırılmış not kâğıdı */
+ const n=NOD[DURUM.sel],m=etiketMetni(n),nt=el('div','left:880px;top:132px;width:440px');nt.className='not';
+ nt.innerHTML='<div class="bant" style="left:40px"></div><div class="bant" style="right:30px;transform:rotate(4deg)"></div>';const ic=ICANVAS(n.id,4);nt.appendChild(ic);
+ nt.insertAdjacentHTML('beforeend',`<h2>${m.ad}</h2><p>${m.acik}</p><div class="cm">${m.cumle}</div><div style="display:flex;align-items:center"><span class="dmg">${m.fiyat}</span><span class="bas">Damgala</span></div>`);O.appendChild(nt);
+ /* Tecrübe: sayfaya yapışmış yara bantları */
+ const tx=el('div','position:absolute;left:880px;top:566px;display:grid;grid-template-columns:repeat(3,110px);gap:8px 22px');tx.appendChild(el('div','grid-column:1/-1;font:800 18px Inter;color:#C45F2A','Tecrübe'));
+ AGAC.filter(n=>n.tx).forEach((n,i)=>{const w=el('div','');const c=bantCanvas(n,2,i);c.style.width='68px';c.style.height='40px';c.style.transform=`rotate(${jit(n.id,7).toFixed(0)}deg)`;w.appendChild(c);w.appendChild(el('div','font:600 12px/1.15 Inter;color:'+(durum(n)==='al'?'#7A3A10':'#6A5E48'),durum(n)==='al'?n.n:(TXNOT[n.id]||'')));tx.appendChild(w)});O.appendChild(tx);
+ const yk=el('div','left:1310px;top:778px;transform:rotate(-1.5deg)','Yeni koşu →');yk.className='yk';O.appendChild(yk);
+ const sf=el('div','left:1130px;top:790px');sf.className='sf';sf.appendChild(ICANVAS('makara',2));sf.appendChild(el('span','','Sıfırla'));O.appendChild(sf);
+}else{
+ const kp=el('div','left:6px;top:42px;width:832px;height:344px');kp.className='kap';O.appendChild(kp);
+ const L=el('div','left:20px;top:54px;width:804px;height:236px');L.className='say';L.style.background=KAGIT(2);O.appendChild(L);
+ const h=el('div','position:absolute;left:12px;top:4px;right:10px;display:flex;align-items:center;gap:10px');h.appendChild(ICANVAS('kese',2));h.appendChild(el('span','font:800 28px Inter;color:#C08BFF','180'));h.appendChild(el('span','font:700 14px Inter;flex:1','Prestij 2 · 3. katalog bitti'));
+ const yk=el('div','position:relative;font-size:15px;padding:8px 14px','Yeni koşu →');yk.className='yk';h.appendChild(yk);O.appendChild(h);
+ [0,1,2,3].forEach(b=>{const r=el('div',`left:${24+b*48}px;top:44px;height:${b===1?78:56}px;width:40px;font-size:11px;background:${DAL[b].ana}`,DAL[b].ad);r.className='rib';O.appendChild(r)});
+ const br=1,ns=AGAC.filter(n=>n.br===br),POS={};ns.forEach(n=>{const [dx,dz]=YER[n.id];POS[n.id]={x:262+dz*136+jit(n.id,5),y:170+dx*.5+jit(n.id+'y',4)}});
+ const [lc,lx]=tuval(844,390,1);lc.className='abs';lc.style.left=lc.style.top='0';O.appendChild(lc);
+ ns.filter(n=>n.q).forEach(n=>{const a=POS[n.q],b=POS[n.id],sp=durum(n);kalem(lx,{x:a.x+22,y:a.y},{x:b.x-22,y:b.y},(sp==='al'||sp==='max')?'al':sp==='av'?'av':'lk',DAL[br],2)});
+ ns.forEach(n=>{const c=dugumK2(n,2),w=parseFloat(c.style.width),hh=parseFloat(c.style.height),p=POS[n.id],d=el('div',`position:absolute;left:${p.x-w/2}px;top:${p.y-hh/2}px;transform:rotate(${jit(n.id,4).toFixed(1)}deg)`);d.appendChild(c);if(n.id===DURUM.sel){d.style.outline='3px solid #D7263D';d.style.outlineOffset='3px';d.style.borderRadius='50%'}O.appendChild(d)});
+ const n=NOD[DURUM.sel],m=etiketMetni(n),nt=el('div','left:96px;top:292px;width:740px;padding:10px 16px;display:flex;align-items:center;gap:12px;transform:rotate(-.6deg)');nt.className='not';nt.appendChild(ICANVAS(n.id,3));
+ nt.appendChild(el('div','flex:1',`<div style="font:800 19px Inter">${m.ad}</div><div style="font:600 14px Inter;color:#3A3550">${m.cumle}</div>`));nt.insertAdjacentHTML('beforeend',`<span class="dmg" style="width:50px;height:50px;font-size:20px">${m.fiyat}</span><span class="bas" style="margin-left:4px;padding:12px 20px">Damgala</span>`);O.appendChild(nt);
+}
+</script></body></html>

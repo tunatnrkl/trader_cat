@@ -1,0 +1,69 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>v63 sprite sayfası</title>
+<style>
+:root{--room:#0F1745;--desk:#1E2A6B;--t1:#F5F7FF;--t2:#B9C3F0;--gold:#FFB627}
+body{margin:0;background:var(--room);color:var(--t1);font:500 14px/1.35 Inter,system-ui,sans-serif;padding:24px 28px;width:1544px}
+h1{font:800 28px Inter,system-ui;margin:0 0 4px}h2{font:800 19px Inter,system-ui;margin:26px 0 10px;color:var(--gold)}
+p.n{color:var(--t2);margin:0 0 6px;max-width:1300px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.c{display:flex;flex-direction:column;align-items:center;gap:6px;background:#16205A;border-radius:6px 14px 8px 12px;padding:10px 10px 8px;border-bottom:3px solid #0A0F2E}
+.c small{color:var(--t2);font-size:12px;text-align:center;max-width:220px}
+canvas{image-rendering:pixelated;display:block}
+.desk{background:linear-gradient(#16205A 0 78%,#5A3A22 78% 82%,#3E2716 82%);padding:14px 18px 22px}
+.pair{display:flex;gap:30px;align-items:flex-end}
+.tag{font:700 12px Inter;color:#1E1300;background:var(--gold);padding:2px 8px;border-radius:3px}
+.bad{background:#FF5A6A;color:#1E0006}
+</style></head><body>
+<h1>v63 sprite sayfası: kedi ve Bobby 64×64</h1>
+<p class="n">Ekranda 1 sprite pikseli = 3 css px (iki hayvanda aynı), kapladığı alan bugünkü gibi 192 css px. Işık sol üstten. Kedi yalnız eski paletin 15 hex'ini kullanır (palet denetimi aşağıda). "1×" = ekrandaki gerçek boy, "4×" = inceleme büyütmesi.</p>
+<div id="app"></div>
+<script src="eski-sprite.js"></script>
+<script src="sprites-v63.js"></script>
+<script>
+const app=document.getElementById('app');
+const H=(t,n)=>{const h=document.createElement('h2');h.textContent=t;app.appendChild(h);if(n){const p=document.createElement('p');p.className='n';p.textContent=n;app.appendChild(p)}};
+const R=(cls)=>{const d=document.createElement('div');d.className='row '+(cls||'');app.appendChild(d);return d};
+const show=(row,cv,cssPx,label,gridW)=>{const c=document.createElement('div');c.className='c';const sc=cv.width/gridW;cv.style.width=cv.width/sc*cssPx+'px';cv.style.height=cv.height/sc*cssPx+'px';c.appendChild(cv);const s=document.createElement('small');s.innerHTML=label;c.appendChild(s);row.appendChild(c);return c};
+const cat=(o,px)=>catCanvas3(o,1), dog=o=>dogCanvas3(o,1);
+const both=(row,mk,label,w)=>{show(row,mk(),3,label+' · 1×',w);show(row,mk(),12,label+' · 4×',w)};
+
+H('1. Önce / sonra (aynı ekran alanı, masa üstünde)','Solda v62: kedi 48×48, Bobby 40×42, 1 px = 4 css px. Sağda v63: ikisi de 64×64, 1 px = 3 css px. Bobby artık kedinin yaklaşık %88 boyunda (önce %83).');
+{const r=R('desk');const a=document.createElement('div');a.className='pair';
+ const o1=catCanvas2({}, 1),o2=dogCanvas2({},1);[[o2,4,40],[o1,4,48]].forEach(([c,p,w])=>{c.style.width=c.width*p+'px';c.style.height=c.height*p+'px';a.appendChild(c)});
+ const t=document.createElement('span');t.className='tag bad';t.textContent='ÖNCE (v62)';a.appendChild(t);
+ const n1=dogCanvas3({},1),n2=catCanvas3({},1);[n1,n2].forEach(c=>{c.style.width=c.width*3+'px';c.style.height=c.height*3+'px';a.appendChild(c)});
+ const t2=document.createElement('span');t2.className='tag';t2.textContent='SONRA (v63, seçici kontur)';a.appendChild(t2);r.appendChild(a)}
+{const r=R();const big=(cv,w,p,l)=>show(r,cv,p,l,w);
+ big(catCanvas2({},1),48,6,'v62 kedi 48×48 · büyütülmüş');big(catCanvas3({},1),64,4.5,'v63 kedi 64×64 · aynı boyda büyütülmüş');
+ big(dogCanvas2({},1),40,6,'v62 Bobby 40×42');big(dogCanvas3({},1),64,4.5,'v63 Bobby 64×64');}
+
+H('2. Kontur seçenekleri (ONAY A)','Solda tek renk kontur V62.OL #0A0F2E. Sağda seçici kontur: üst/sol kenarda komşu bölgenin en koyu tonu (#5A3724 kürk, #CDB084 krem; Bobby\'de #CFC7B4 / #1A1A20), sahneye bakan alt ve sağ kenarda #0A0F2E.');
+{const r=R('desk');for(const ol of ['ol','sel']){show(r,catCanvas3({_ol:ol},1),4.5,ol==='ol'?'Kedi · tek renk kontur':'Kedi · seçici kontur',64);show(r,dogCanvas3({_ol:ol},1),4.5,ol==='ol'?'Bobby · tek renk kontur':'Bobby · seçici kontur',64)}}
+{const r=R('desk');for(const ol of ['ol','sel']){show(r,catCanvas3({_ol:ol},1),3,(ol==='ol'?'tek renk':'seçici')+' · 1×',64);show(r,dogCanvas3({_ol:ol},1),3,(ol==='ol'?'tek renk':'seçici')+' · 1×',64)}}
+
+H('3. Kedi pozları (catGrid2 parametrelerinin hepsi)','by nefes, tail 0–3, eye kırpma, ear seğirme, eat 1/2 (mama ve ikram tepkisi: su/süt/ton/mama hepsi kaptan yer), lick yalanma. Animasyon kare sayıları ve zamanlamaları değişmez.');
+{const P=[['dinlenme',{}],['nefes by=1',{by:1}],['kuyruk 1',{tail:1}],['kuyruk 2',{tail:2}],['kuyruk 3',{tail:3}],['göz kırpma',{eye:'c'}],['kulak seğirme',{ear:1}],['yeme 1',{eat:1}],['yeme 2',{eat:2}],['yalanma',{eat:1,lick:1}],['yeme + kuyruk hızlı',{eat:2,tail:2,by:1}]];
+ const r=R();P.forEach(([l,o])=>show(r,catCanvas3(Object.assign({_cos:'',_kit:''},o),1),3,l+' · 1×',64));
+ const r2=R();P.slice(0,6).concat(P.slice(7,10)).forEach(([l,o])=>show(r2,catCanvas3(Object.assign({_cos:'',_kit:''},o),1),5,l+' · 4×',64))}
+
+H('4. Bobby pozları (dogGrid2 parametrelerinin hepsi)','jump, by, tail 0–3 (3 = yerde), head eat/down, ear 0/1/2, eye kırpma, brow (üzgün), tongue.');
+{const P=[['dinlenme',{}],['nefes',{by:1}],['zıplama + dil',{jump:1,tongue:1,tail:1}],['kuyruk 0',{tail:0}],['kuyruk 1',{tail:1}],['kuyruk 2',{tail:2}],['kuyruk yerde',{tail:3}],['yemek',{head:'eat',tongue:1}],['yorgun (enerji 0)',{head:'down',ear:2,tail:3,eye:'c'}],['aç (üzgün)',{ear:2,brow:'s',tail:0}],['havlama',{ear:1}],['göz kırpma',{eye:'c'}]];
+ const r=R();P.forEach(([l,o])=>show(r,dogCanvas3(Object.assign({_cos:'',_kit:''},o),1),3,l+' · 1×',64));
+ const r2=R();P.forEach(([l,o])=>show(r2,dogCanvas3(Object.assign({_cos:'',_kit:''},o),1),4.5,l,64))}
+
+H('5. Mevcut kıyafetler yeni ızgarada (önce / sonra, bağlantı noktaları yemek pozunda)','Her kıyafet: v62 (solda, 48/40 ızgara) ve v63 (dinlenme + yemek pozu: şapka başla birlikte iner).');
+{const C=[['kfular','Kırmızı Fular'],['kpapyon','Mavi Papyon'],['kbere','Yün Bere'],['kgozluk','Yuvarlak Gözlük'],['kkaptan','Kaptan Şapkası'],['ktac','Kraliyet Tacı']];
+ const r=R();C.forEach(([id,n])=>{const g=CATG0({},id);show(r,render(g,1,{ol:V62OL}),3,n+' · v62',48);show(r,catCanvas3({_cos:id,_kit:''},1),3,n+' · v63',64);show(r,catCanvas3({_cos:id,_kit:'',eat:2},1),3,'yemek',64)})}
+{const C=[['dfular','Yeşil Fular'],['dgozluk','Güneş Gözlüğü'],['dparti','Parti Şapkası'],['dkovboy','Kovboy Şapkası'],['dmadalya','Altın Madalya'],['dpelerin','Süper Pelerin']];
+ const r=R();C.forEach(([id,n])=>{const g=DOGG0({},id);show(r,render(g,1,{ol:V62OL}),3,n+' · v62',40);show(r,dogCanvas3({_cos:id,_kit:''},1),3,n+' · v63',64);show(r,dogCanvas3({_cos:id,_kit:'',head:'eat'},1),3,'yemek',64)})}
+
+H('6. Çubuklu formalar (4 forma × iki hayvan, yeni yuva catKit / dogKit)','Dikey çubuk 2 px, aralık 2 px; V yaka ve kol ağzı şerit renginde; kıvrım gölgesi sağ altta ve kol altında; numara/arma/yazı yok. Kuyruk ve bacaklar formanın dışında.');
+{const K=Object.keys(KITS);const r=R('desk');K.forEach(k=>{show(r,catCanvas3({_kit:k,_cos:''},1),4,KITS[k].n,64);show(r,dogCanvas3({_kit:k,_cos:''},1),4,'',64)})}
+{const r=R();Object.keys(KITS).forEach(k=>{show(r,catCanvas3({_kit:k,_cos:''},1),3,'1×',64);show(r,dogCanvas3({_kit:k,_cos:''},1),3,'1×',64)})}
+H('7. Forma + baş/aksesuar birlikte (katman sırası: gövde → forma → tasma/fular/papyon/madalya → pelerin → baş)');
+{const r=R('desk');[['fsl','kkaptan'],['fbm','kpapyon'],['fkb','kfular'],['fsb','ktac']].forEach(([k,c])=>show(r,catCanvas3({_kit:k,_cos:c},1),4,KITS[k].n.split(' ')[0]+' + '+c,64));
+ [['fsl','dkovboy'],['fbm','dfular'],['fkb','dmadalya'],['fsb','dpelerin'],['fsl','dgozluk',{head:'eat'}]].forEach(([k,c,o])=>show(r,dogCanvas3(Object.assign({_kit:k,_cos:c},o||{}),1),4,KITS[k].n.split(' ')[0]+' + '+c+(o?' (yemek)':''),64))}
+
+H('8. Palet denetimi (paletDenetim3)');
+{const res=paletDenetim3();const p=document.createElement('pre');p.style.cssText='background:#0A0F2E;padding:12px;border-radius:6px;color:#B9C3F0;white-space:pre-wrap;font:12px monospace';
+ p.textContent=`Kedi: ${res.kedi.poz} poz (2 kontur × 192), ${res.kedi.renkSayisi} renk, palet dışı: ${res.kedi.paletDisi.length?res.kedi.paletDisi.join(' '):'YOK'}\n  ${res.kedi.renkler.join(' ')}\nBobby: ${res.kopek.poz} poz, ${res.kopek.renkSayisi} renk, palet dışı: ${res.kopek.paletDisi.length?res.kopek.paletDisi.join(' '):'YOK'}\n  ${res.kopek.renkler.join(' ')}\nSONUÇ: ${res.gecti?'GEÇTİ':'KALDI'}`;app.appendChild(p);window.__palet=res}
+</script></body></html>
