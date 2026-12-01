@@ -33,3 +33,6 @@
 
 ## 2026-12-01 (ONAY 1 sonrası)
 - "ayrıca prestij sistemi en az 3 dallı ve en az 40 ögeli olsun" → Pati Ağacı ≥ 3 dal, ≥ 40 düğüm.
+
+## 2026-12-01 (v63 maketleri sonrası)
+- Sarı-lacivert forma → sarı + belirgin koyu mavi. Yeni sarı-kırmızı forma: alırken "yanında hakem de gelir" uyarısı; giyilince kedinin sağından düdüklü, kediden biraz küçük bir hakem gelir (easter egg). → docs/v63-prompt.md EK 1 (U12–U15).

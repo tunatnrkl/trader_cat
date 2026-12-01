@@ -772,3 +772,16 @@ Türkçe, kısa başlıklar, önce sonuç:
 - istenmeden PR
 - model adını repoya yazmak
 - yarım işi gizlemek
+
+---
+
+## EK 1 — Kullanıcı ekleri (2026-12-01, maketlerden sonra)
+
+> "bir de sarı lacivert olan forma sarı ve koyu mavi olsun ama mavi olduğu belli olsun ve sarı kırmızı forma da ekle ama onu alırken uyarı çıksın yanında hakem de gelir diye. ve o formayı satın aldığın zaman ve giydiğin zaman kedinin sağından düdükle bir hakem gelsin kediden bi tık ufak, minik bir easter egg olcak bu"
+
+| Kod | Kural |
+|---|---|
+| **U12** | Sarı-Lacivert forma → **Sarı-Mavi**: sarı `#FFC72C` / `#D99A12`, mavi **belirgin koyu mavi** `#1F4FC8` / `#163A96` (lacivert `#1B2A6B` değil; oda zemininde mavi olduğu açıkça görünür, kontrast ≥ 3:1 odaya karşı). Şerit `#163A96`. Rozet sticker da aynı renkler (`#FFC72C` / `#1F4FC8`). Ad: "Sarı-Mavi Çubuklu Forma" / "Yellow & Blue Striped Kit" (rozet: "Sarı-Mavi Rozet"). |
+| **U13** | 5. forma: **Sarı-Kırmızı Çubuklu Forma** / "Yellow & Red Striped Kit", id `fsk`: sarı `#FFC72C` / `#D99A12`, kırmızı `#C8102E` / `#8E0B20`, şerit `#8E0B20`. Fiyat forma dizisinde en yüksek (ör. 46). Kulüp adı/arma yok. |
+| **U14** | Satın alırken onay penceresi: **"Dikkat: Bu formayla birlikte bir hakem de gelir."** (EN: "Heads up: this kit comes with a referee.") — düğmeler "Yine de al" / "Vazgeç" ("Buy anyway" / "Cancel"). |
+| **U15** | **Hakem (easter egg):** Sarı-Kırmızı forma kedinin üstündeyken (alındığı anda giydirilirse hemen) kedinin **sağından** küçük piksel bir hakem yürüyerek girer ve kedinin yanında durur. Boyu kediden **bir tık küçük** (~%80), aynı piksel ölçeği (64 ızgara, aynı `--apx`). Görünüm: siyah hakem forması (`#17171F`, yaka `#F2F2F5`), siyah şort, ten rengi, düdük (`#C9CBD6` metal, ip `#F2F2F5`). Davranış: girişte ve rastgele 20–40 sn'de bir düdük çalar (kısa tiz WebAudio sesi, efekt ayarı kapalıysa sessiz), ara sıra sarı kart kaldırır (1 sn). Oyuncu kedi zarar ettiğinde/likidasyonda düdük + kart tepkisi (hareketi azalt açıksa yalnız statik duruş). Forma çıkarılınca hakem sağa yürüyüp çıkar. Kayıtta ayrı alan gerekmez (`eq.catKit==='fsk'` yeterli). Masaüstünde ve telefonda kedinin sağında yer yoksa kedi alanı içinde sağa yaslanır; hiçbir paneli/düğmeyi örtmez. Bobby giyerse hakem gelmez (yalnız kedi). |
