@@ -38,7 +38,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (84 kontrol), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (92 kontrol; v63: kart dışına taşan düğme kontrolü), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

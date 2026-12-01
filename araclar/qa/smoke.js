@@ -85,6 +85,8 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await q.evaluate(()=>{S.fix=1;S.cash=D(200000);S.rob=1;S.open[0]=1;S.open[1]=1;S.open[2]=1;S.spc=1;save();ui()});await q.waitForTimeout(600);
   await q.screenshot({path:DIR+'/smoke_'+tag+'_main.png'});
   const o1=await q.evaluate(OVF);add('Taşma ana ekran '+tag,o1.length===0,o1.join(' ; '));
+  const o1b=await q.evaluate(()=>{const bad=[];document.querySelectorAll('#right .sc,#list .tk').forEach(c=>{const cr=c.getBoundingClientRect();if(!cr.width)return;c.querySelectorAll('button,.go,.mx,.pbtn').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;if(r.left<cr.left-.5||r.right>cr.right+.5||r.top<cr.top-.5||r.bottom>cr.bottom+.5)bad.push((c.className+' > '+(e.className||e.tagName)).slice(0,60)+' '+Math.round(r.right-cr.right))})});return bad});
+  add('Kart dışına taşan düğme yok '+tag,o1b.length===0,o1b.slice(0,4).join(' ; '));
   await q.evaluate(()=>{setView&&setView('auto')});await q.waitForTimeout(500);await q.screenshot({path:DIR+'/smoke_'+tag+'_auto.png'});
   const o2=await q.evaluate(OVF);add('Taşma otomasyon '+tag,o2.length===0,o2.join(' ; '));
   await q.evaluate(()=>{setView('main');G.mod='s';renderMod()});await q.waitForTimeout(400);await q.screenshot({path:DIR+'/smoke_'+tag+'_settings.png'});

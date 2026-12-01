@@ -793,9 +793,9 @@ body.rm .pl{animation:none!important}
 /* Bobby kartı: etiket tam satır, altında noktalar + buton (telefonda büyük etiket sığsın) */
 .br small,#right .sc.bob .br small,body.soft .br small{}
 #right .sc.bob .br{grid-template-rows:auto auto!important}
-#right .sc.bob .br small{grid-column:1/-1!important;grid-row:1!important}
+#right .sc.bob .br small{grid-column:var(--bsc,1)!important;grid-row:1!important}
 #right .sc.bob .br .sg{grid-column:1!important;grid-row:2!important}
-#right .sc.bob .br>.go,#right .sc.bob .br>.mx,#right .sc.bob .br>.pbtn{grid-column:2!important;grid-row:2!important}
+#right .sc.bob .br>.go,#right .sc.bob .br>.mx,#right .sc.bob .br>.pbtn{grid-column:2!important;grid-row:var(--bbr,1 / 3)!important}
 #right .rcb.on{}#right .rcb.on span{color:var(--k-li)!important}
 /* "daha fazla": paneli örtmez — panelin alt kenarının altında durur; liste altta yumuşakça kaybolur */
 #shint,body.soft #shint{bottom:248px!important;padding:0 16px!important;font:900 18px/28px var(--k-fr)!important}
@@ -2185,10 +2185,10 @@ html,body{background:var(--room-0)!important}
 #stage#stage#stage #right .sc.bob .bh:not(:has(> .sb .go.unl)){display:flex!important;align-items:center;gap:9px!important}
 #stage#stage#stage.tel #right .sc.bob .bh{gap:14px!important}
 #stage#stage#stage #right .sc.bob .bh .sm{flex:1;min-width:0;display:flex;flex-direction:column}
-#stage#stage#stage #right .sc.bob .br{display:flex!important;align-items:center;gap:8px!important;margin:0;padding:0;background:none;box-shadow:none}
+#stage#stage#stage #right .sc.bob .br{display:grid!important;align-items:center;gap:8px!important;margin:0;padding:0;background:none;box-shadow:none}
 #stage#stage#stage #right .sc.bob .br small{font:700 12px/16px var(--font)!important;color:var(--tx-2)!important;letter-spacing:.02em!important;white-space:nowrap;min-width:0}
 #stage#stage#stage.tel #right .sc.bob .br small{font-size:30px!important;line-height:34px!important}
-#stage#stage#stage #right .sc.bob .br .sg{flex:1}
+#stage#stage#stage #right .sc.bob .br .sg{min-width:0;overflow:hidden;justify-self:start}
 #stage#stage#stage #right .sc.bob .br .pbtn{height:30px!important;width:36px!important;padding:0!important;margin:0!important;border-radius:9px!important;background:linear-gradient(180deg,var(--gold-400),var(--gold-500))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 var(--gold-700)!important;display:grid;place-items:center}
 #stage#stage#stage.tel #right .sc.bob .br .pbtn{height:64px!important;width:76px!important;border-radius:16px!important}
 #stage#stage#stage #right .sw{white-space:nowrap;flex:none;height:22px!important;padding:0 3px 0 8px!important;border-radius:999px!important;font:800 11px/1 var(--font)!important;letter-spacing:.06em;display:inline-flex;align-items:center;gap:5px;flex-direction:row;background:var(--sf-in)!important;color:var(--tx-2)!important;box-shadow:inset 0 0 0 1px var(--ln)!important;width:auto!important;min-width:0!important}
@@ -2438,6 +2438,11 @@ html.rot #menu#menu{padding-top:calc(var(--sat,0px) + 9vw)!important}
 html[data-bg="rorman"],html[data-bg="rokyanus"],html[data-bg="rgunbatimi"]{--mon-face-1:#4166D2;--mon-face-2:#3D60D0}
 /* masaya temas gölgesi */
 #stage .stand.f::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-9px;height:12px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(6px);z-index:-1}
+/* Bobby kartı (4.5): masaüstünde etiket+pip solda iki satır, düğme sağda; telefonda etiket üstte, pip+düğme altta. Hiçbir düğme kart dışına çıkmaz. */
+#stage #right .sc.bob .br{grid-template-columns:minmax(0,1fr) max-content;row-gap:4px}
+#stage.tel #right .sc.bob .br{--bsc:1 / -1;--bbr:2}
+#stage #right .sc.bob .br>:is(.go,.mx,.pbtn){justify-self:end}
+#stage #right .sc .mx{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
@@ -3649,7 +3654,7 @@ const I18N={en:{
  '▼ daha fazla':'▼ more','MAXED':'MAXED','BAŞLA':'START','YENİ TUR':'NEW ROUND','OYUN BİTTİ':'GAME OVER','KALDIRAÇ':'LEVERAGE','En az':'At least','gerek. Kedi mamasını kaba götür!':'needed. Bring the cat food to the bowl!','En az $10 gerek. Mama paketini kediye dök: $1 öde, $2 kazan.':'At least $10 needed. Pour a food pack for the cat: pay $1, get $2.','(tüm nakit, 1x).':'(all cash, 1x).','Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür. Fiyat = coin fiyatı × hedef kaldıraç (Katalog 1\'de × 2).':'Leverage: profit and loss grow by the leverage multiple. Price = coin price × target leverage (× 2 in Catalog 1).','Mama paketi $1. Kabın üstüne bırak, 4 sn bekle: +$2 (net +$1).':'Food pack costs $1. Drop it on the bowl, wait 4 s: +$2 (net +$1).','Paketi kabımın üstüne bırak ve biraz bekle. Paket $1, kedi yiyince $2 verir; 10$ biriktirince bilgisayarı onarabilirsin.':'Drop the bag over my bowl and wait a bit. A pack costs $1 and pays $2 when the cat eats; save $10 to fix the computer.',
  'Yetersiz bakiye · Gerekli:':'Not enough cash · Needed:','Pozisyon:':'Position:','(katalog fiyatı).':'(catalog price).','Yeterli nakit yok.':'Not enough cash.',"15. sn'de otomatik satılır.":'Auto-sells at 15 s.','Likidasyon:':'Liquidation:',
  'COİN':'COIN','OTOMASYON':'AUTOMATION','ÖZEL':'SPECIAL','VOLATİLİTE':'VOLATILITY','SABİT':'FIXED','Köpek yavrusu':'Puppy','ENERJİ':'ENERGY','KEMİK':'BONE','KAPASİTE':'CAPACITY','OTO-TUR':'AUTO-ROUND','Yeni turu başlatır':'Next round',
- 'OTO-TUR SÜRE':'AUTO-ROUND DELAY','Önce Oto-Tur':'Auto-round first','ZAMAN KAPSÜLÜ':'TIME CAPSULE','BİLGİSAYAR SV.2':'COMPUTER LV.2','Daha büyük ekran':'Bigger screen','KURULU':'INSTALLED','Merkez kurulu':'Installed',
+ 'OTO-TUR SÜRE':'AUTO-ROUND DELAY','Önce Oto-Tur':'Auto-round first','ZAMAN KAPSÜLÜ':'TIME CAPSULE','BİLGİSAYAR SV.2':'COMPUTER LV.2','Daha büyük ekran':'Bigger screen','KURULU':'BUILT','Merkez kurulu':'Installed',
  'Robot merkezi':'Robot center','16 robotluk merkez':'16-robot center','KEDİ MAMASI':'CAT FOOD','ALINDI':'BOUGHT','MAKS':'MAX','AÇIK':'ON','KAPALI':'OFF','Kilitli':'Locked','ROBOT EKLE':'ADD ROBOT','Sapma':'Deviation','Kaldıraç':'Leverage',
  'Tahmini/tur':'Est./round','Grafik':'Chart','32 dönüm':'32 turning points','YENİ TUR…':'NEW ROUND…','BOŞ BÖLME':'EMPTY SLOT','NAKİT YETERSİZ':'NOT ENOUGH CASH','LİK':'LIQ','hav!':'woof!','Yetersiz bakiye':'Insufficient balance',
  "Önce Bobby'yi sahiplen":'Adopt Bobby first','Bobby tok':'Bobby is full','Bobby küstü ve evden gitti… Mağazadan yeniden sahiplenebilirsin.':'Bobby got upset and ran away… You can adopt him again in the shop.','Bobby artık senin!':'Bobby is yours!',
