@@ -1,0 +1,113 @@
+/* =====================================================================
+   Trading Idle v62 — "Gece Masası · sıcak premium" tasarım belirteçleri
+   Kaynak: docs/master-prompt.md Bölüm 7.2 (renk), 7.4 (yazı), 7.5 (ölçü/derinlik), 7.9 (hareket).
+   Bu dosya uygulamada <style id="v62"> içine olduğu gibi kopyalanabilir.
+   Değerler şartnameyle birebirdir; sapmalar NOTLAR.md "Belirteç sapmaları" bölümünde.
+   ===================================================================== */
+:root{
+  /* --- oda ve sahne --- */
+  --room-0:#070B24;      /* kenar vinyeti */
+  --room-1:#0F1745;      /* duvar üstü */
+  --room-2:#16205A;      /* duvar altı */
+  --floor:#0C1238;
+  --desk-top:#1E2A6B;
+  --desk-hl:#2B3A8C;
+  --desk-front:#121A4E;
+  --lamp:rgba(255,184,107,.12);
+  --win-frame:#2A3A8F;
+  --sky-1:#0E1A52;
+  --sky-2:#23388A;
+  --city:#0A1030;
+  --city-lit-1:#FFC857;
+  --city-lit-2:#7FD1FF;
+  --moon:#F4F1E1;
+
+  /* --- arayüz yüzeyleri ve metin --- */
+  --sf-0:#141E5C;        /* panel */
+  --sf-1:#1A2670;        /* kart */
+  --sf-2:#22318A;        /* seçili kart */
+  --sf-in:#0D1546;       /* gömük alan */
+  --scrim:rgba(5,8,28,.72);
+  --ln:#2C3D99;
+  --ln-2:#3F55BE;
+  --focus:#FFFFFF;
+  --tx-1:#F5F7FF;
+  --tx-2:#BAC5F2;
+  --tx-3:#8C99D6;
+  --tx-dis:#5D6AA8;
+
+  /* --- anlam renkleri (300/400/500/600/700 + üstüne yazı) --- */
+  --gold-300:#FFD98A; --gold-400:#FFC94D; --gold-500:#FFB627; --gold-600:#E89A0C; --gold-700:#B87300; --on-gold:#1E1300;
+  --up-300:#8AF0CB;   --up-400:#4FE3AE;   --up-500:#1FCB8F;   --up-600:#15A976;   --up-700:#0B8A60;   --on-up:#02261A;
+  --dn-300:#FFB0B7;   --dn-400:#FF8791;   --dn-500:#FF5A6A;   --dn-600:#E5414F;   --dn-700:#C42A3E;   --on-dn:#2B0509;
+  --info-300:#B5D0FF; --info-400:#7EAEFF; --info-500:#4C8DFF; --info-600:#3A73E6; --info-700:#2559D6; --on-info:#06112E;
+  --boss-300:#FFA3AD; --boss-400:#FF7682; --boss-500:#FF4D5E; --boss-600:#E0354A; --boss-700:#7A1E3C; --on-boss:#2B0509;
+  --boss-bg:#3A0F2A;  --boss-ln:#7A1E3C;
+  --pati-300:#E3CFFF; --pati-400:#D0AEFF; --pati-500:#C08BFF; --pati-600:#9F66F0; --pati-700:#6B42D6; --on-pati:#160A33;
+  --star-j:#FFD23F; --on-star-j:#1A1204;
+  --star-s:#5CC8FF; --on-star-s:#03192B;
+
+  /* --- katalog renk dünyaları --- */
+  --cat1:#FFB627; --cat1-d:#8A5E00; --on-cat1:#1E1300;
+  --cat2:#2EC5E8; --cat2-d:#0E6F86; --on-cat2:#03202A;
+  --cat3:#7B6CFF; --cat3-d:#3D2FB8; --on-cat3:#FFFFFF;
+  --cat4:#FF5FA2; --cat4-d:#A8245E; --on-cat4:#2A0516;
+
+  /* --- prestij ağacı dalları --- */
+  --br-tc:#FFB627; --br-tc-d:#8A5E00;   /* Tüccar */
+  --br-ot:#2DD4A7; --br-ot-d:#137A5F;   /* Otomasyon */
+  --br-ks:#4C8DFF; --br-ks-d:#2347A8;   /* Kasa */
+  --br-tx:#FF8A4C; --br-tx-d:#A8481A;   /* Tecrübe */
+  --tree-bg:#0D1546;
+  --tree-dot:rgba(126,174,255,.12);
+
+  /* --- grafik (monitör içi, Bölüm 7.3) --- */
+  --ch-bg:#0A1240;
+  --ch-grid:rgba(126,174,255,.08);
+  --ch-line:#E8ECFF;
+
+  /* --- monitör (Bölüm 7.7) --- */
+  --mon-a:#1B2463;
+  --mon-b:#10174A;
+  --mon-neck:#141A40;
+
+  /* --- yazı tipi (Bölüm 7.4) --- */
+  --font:"Inter","Inter Variable",-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  /* masaüstü sahne px; telefon değerleri .tel altında */
+  --fs-dxl:40px; --lh-dxl:44px;     /* bakiye */
+  --fs-d:36px;   --lh-d:40px;       /* kâr yüzdesi, sayaç */
+  --fs-h1:26px;  --lh-h1:32px;
+  --fs-h2:20px;  --lh-h2:26px;
+  --fs-body:16px;--lh-body:22px;
+  --fs-label:13px;--lh-label:16px;  /* BÜYÜK HARF, .08em */
+  --fs-cap:12px; --lh-cap:16px;
+  --fs-cta:20px; --lh-cta:24px;     /* BÜYÜK HARF, .04em */
+
+  /* --- ölçü, köşe, derinlik (Bölüm 7.5) --- */
+  --r-chip:6px; --r-btn:10px; --r-card:14px; --r-panel:18px; --r-modal:24px; --r-pill:999px;
+  --e1:inset 0 1px 0 rgba(255,255,255,.06),0 2px 8px rgba(2,5,24,.35);
+  --e2:inset 0 1px 0 rgba(255,255,255,.07),0 12px 32px rgba(2,5,24,.50);
+  --e3:0 24px 64px rgba(2,5,24,.65);
+
+  /* --- hareket (Bölüm 7.9) --- */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);
+  --t-micro:120ms; --t-short:200ms; --t-mid:320ms; --t-long:600ms;
+
+  /* --- piksel ölçeği: masaüstü 4 sahne px / sanat pikseli --- */
+  --px:4px;
+}
+/* Telefon yatay (sahne 1948×900, ölçek ≈ 0,433). Yazılar ≥ 30 sahne px. */
+.tel{
+  --fs-dxl:60px; --lh-dxl:64px;
+  --fs-d:72px;   --lh-d:76px;
+  --fs-h1:52px;  --lh-h1:58px;
+  --fs-h2:40px;  --lh-h2:46px;
+  --fs-body:34px;--lh-body:42px;
+  --fs-label:30px;--lh-label:34px;
+  --fs-cap:30px; --lh-cap:34px;
+  --fs-cta:40px; --lh-cta:44px;
+  /* sanat pikseli = 3 cihaz pikseli (DPR 2'de 1,5 CSS px = 3,46 sahne px); NOTLAR.md sapma S3 */
+  --px:3.4615px;
+}

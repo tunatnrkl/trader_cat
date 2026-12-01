@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v62 maket 3 · Koşu Özeti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v62-tokens.css"><link rel="stylesheet" href="maket.css">
+<style>
+.v-sum{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;padding:9px 4px;border-bottom:1px solid rgba(63,85,190,.35)}
+.v-sum .ic{width:32px;height:32px;border-radius:9px;background:var(--sf-in);display:grid;place-items:center}
+.v-sum .ic svg{width:20px;height:20px}
+.v-sum b{font-size:17px;font-weight:700}.v-sum small{display:block;font-size:13px;line-height:17px;color:var(--tx-2);font-weight:500}
+.v-sum .val{font-size:22px;font-weight:800;color:var(--pati-400)}
+.v-sum.off b,.v-sum.off .val{color:var(--tx-3)}
+.tel .v-sum{column-gap:24px;padding:12px 6px}
+.tel .v-sum .ic{width:64px;height:64px;border-radius:16px}.tel .v-sum .ic svg{width:38px;height:38px}
+.tel .v-sum b{font-size:36px;line-height:40px}.tel .v-sum small{font-size:30px;line-height:34px}.tel .v-sum .val{font-size:40px}
+</style>
+</head><body>
+<script src="sprites-oyun.js"></script><script src="sprites-yeni.js"></script><script src="maket.js"></script>
+<script>
+/* Durum: Koşu 2 sonu. Süt kediye döküldü (kap süt dolu, kedi yalanıyor) → damga geçti → Koşu Özeti kartı.
+   Pati yalnız burada ve Prestij Merkezi'nde görünür (K5). Sayılar master-prompt 6.7 örneğiyle aynı. */
+const S = mkStage();
+room(S);
+const { scr, sw, sh } = monitor(S);
+deskProps(S, { plaque: true });
+bobby(S, { dog: { tail: 2, tongue: 1 } });
+const C = cat(S, { pose: { eat: 1, lick: 1, tail: 2 }, bowl: 'sut' });
+/* arka plandaki ana ekran (karartılmış) */
+monTop(scr, { t: '15.0', name: 'Magnetar', state: 'Hazır · boss', stCol: 'var(--boss-300)', p: '%0.0' });
+cashCard(S, { cash: '1.2K', target: 'Koşu Özeti', pct: 100, barCls: '', pctCol: 'var(--up-400)' });
+catalogPanel(S, { tabs: ['done', 'on', 'lock', 'lock'], title: 'Katalog 2', rows: [
+  { id: 'helios', price: '5B', vol: 4, stars: [true, true] },
+  { id: 'magnetar', price: '60B', boss: true, stars: [true, false] },
+], headR: '' });
+shopPanel(S, { items: [{ label: 'Coin · Magnetar' }, { icon: 'vol', title: 'Volatilite', sub: 'Sv 3/5', pips: [3, 5], chip: { ok: false, t: '1.2B', pct: 10 } }] });
+bobbyHud(S, { lv: 6, en: 70, t: '1 dk' });
+
+/* scrim: kedi köşesi daha açık kalır (kedi tepkisi görünsün) */
+const kx = C.cx + 24 * PX, ky = C.bottom - 20 * PX;
+add(S, `<div class="abs" style="inset:0;background:radial-gradient(circle ${TEL ? 300 : 230}px at ${kx}px ${ky}px,rgba(5,8,28,.10),rgba(5,8,28,.72) 100%)"></div>`);
+
+const P = (sz) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="9" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="17.5" cy="9" r="2.2"/><path d="M7 17.2c0-3.3 2.4-5.7 5-5.7s5 2.4 5 5.7c0 2.2-2.3 2.8-5 2.8s-5-.6-5-2.8z"/></svg>`;
+const plusStar = `<svg viewBox="0 0 24 24"><path d="${STAR5}" fill="var(--star-j)"/><path d="M17 15v6M14 18h6" stroke="var(--pati-400)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const milk = (() => { const c = sprMilk(); return `<img src="${c.toDataURL()}" style="height:${TEL ? 50 : 26}px;image-rendering:pixelated">`; })();
+const okI = `<span style="color:var(--up-400);display:flex">${ico('check', TEL ? 38 : 20, 2.6)}</span>`;
+const noI = `<span style="color:var(--tx-3);display:flex">${ico('close', TEL ? 34 : 18, 2.4)}</span>`;
+const rows = [
+  ['<span style="display:flex">' + starSvg('j', true).replace('<svg ', '<svg width="100%" ') + '</span>', 'Sarı yıldızlar', '9/10 · her biri 4–8', '+48'],
+  ['<span style="display:flex">' + starSvg('s', true).replace('<svg ', '<svg width="100%" ') + '</span>', 'Mavi yıldızlar', '6/10 · her biri 8–16', '+60'],
+  [plusStar, 'Jackpot Gücü', 'Sv 1 · 16 yıldız × 1', '+16'],
+  [milk, 'İkram ödülü (Süt)', 'Koşu 2 ikramı', '+20'],
+  [okI, 'Temiz koşu', 'Hiç likidasyon yok', '+8'],
+  [okI, 'Boss avcısı', "Magnetar'da 3 kârlı tur", '+8'],
+  [noI, 'Tam koleksiyon', "Omega'da sarı yıldız eksik", '—', 'off'],
+];
+const rowsHtml = rows.map(([ic, t, s, v, c]) => `<div class="v-sum ${c || ''}"><span class="ic">${ic}</span><span><b>${t}</b><small>${s}</small></span><span class="val num">${v}</span></div>`).join('');
+const head = `<div class="t-label" style="color:var(--pati-400)">Katalog 2 tamamlandı · Süt</div>
+  <div class="t-h1" style="margin-top:${TEL ? 6 : 4}px">Koşu 2 özeti</div>
+  <div class="t-body c2" style="margin-top:${TEL ? 6 : 4}px">Bu koşuda topladığın yıldızlar Pati'ye çevrildi.</div>`;
+const total = `<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px">
+   <div style="display:flex;align-items:center;gap:${TEL ? 16 : 10}px;color:var(--pati-500)">${P(TEL ? 64 : 34)}<span class="num" style="font-size:${TEL ? 80 : 40}px;line-height:1;font-weight:800;letter-spacing:-.01em">+160</span><span style="font-size:${TEL ? 34 : 16}px;font-weight:800;letter-spacing:.08em;margin-top:${TEL ? 16 : 8}px">PATİ</span></div>
+   <div class="c2 num" style="font-size:${TEL ? 32 : 15}px;font-weight:600;text-align:right">Toplam<br><b style="color:var(--tx-1);font-size:${TEL ? 40 : 20}px">228 Pati</b></div></div>`;
+const btn = `<div class="v-btn pri t-cta" style="width:100%">Ağaca geç ${ico('arrow', TEL ? 40 : 22, 2.6)}</div>`;
+if (!TEL) {
+  add(S, `<div class="abs" style="${st({ left: 800 - 280, top: 92, width: 560, padding: '24px 28px 24px', background: 'linear-gradient(180deg,rgba(192,139,255,.10),rgba(192,139,255,0) 160px),var(--sf-0)', border: '1px solid var(--ln-2)', 'border-radius': 24, 'box-shadow': 'var(--e3)' })}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div>${head}</div>
+      <span style="flex:none;width:64px;height:64px;border-radius:16px;background:rgba(46,197,232,.14);box-shadow:inset 0 0 0 1.5px #2EC5E8;display:grid;place-items:center">${(() => { const c = sprMilk(); return `<img src="${c.toDataURL()}" style="width:${c.width * 2.4}px;image-rendering:pixelated">`; })()}</span></div>
+    <div style="margin-top:14px;border-top:1px solid rgba(63,85,190,.35)">${rowsHtml}</div>
+    <div style="margin-top:18px">${total}</div>
+    <div style="margin-top:18px">${btn}</div>
+    <div class="c3" style="text-align:center;font-size:12px;font-weight:600;margin-top:10px">Dokununca bir sonraki adıma geçer</div></div>`);
+} else {
+  add(S, `<div class="abs" style="${st({ left: 24, top: 24, width: L.W - 48, height: L.H - 48, padding: '40px 48px', display: 'grid', 'grid-template-columns': '640px 1fr', gap: 56, background: 'linear-gradient(180deg,rgba(192,139,255,.10),rgba(192,139,255,0) 260px),var(--sf-0)', border: '1px solid var(--ln-2)', 'border-radius': 40, 'box-shadow': 'var(--e3)' })}">
+    <div style="display:flex;flex-direction:column">${head}
+      <div style="display:flex;align-items:flex-end;gap:28px;margin-top:20px"><span id="mini" style="position:relative;width:300px;height:180px;flex:none;border-radius:24px;background:linear-gradient(180deg,var(--room-1),var(--room-2) 70%,var(--desk-top) 70%);overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln)"></span><div class="t-body c2">Süt bıyığı!<br>Kedin çok mutlu.</div></div>
+      <div style="margin-top:auto">${total}</div>
+      <div style="margin-top:28px">${btn}</div></div>
+    <div style="border-top:1px solid rgba(63,85,190,.35);align-self:start">${rowsHtml}</div></div>`);
+}
+if (TEL) { const m = $('#mini'); const c = sprCat({ eat: 1, lick: 1, tail: 2 }), b = sprBowl('sut'); const k = 3.4615;
+  c.className = 'px abs'; c.style.cssText = st({ left: 120, top: 180 - 12 - 48 * k + 4, width: 48 * k, height: 48 * k }); m.appendChild(c);
+  b.className = 'px abs'; b.style.cssText = st({ left: 30, top: 180 - 14 - 11 * k, width: 24 * k, height: 11 * k }); m.appendChild(b); }
+fitText(S);
+</script></body></html>

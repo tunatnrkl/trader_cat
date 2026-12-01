@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v62 maket 1 · Ana ekran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v62-tokens.css"><link rel="stylesheet" href="maket.css">
+</head><body>
+<script src="sprites-oyun.js"></script><script src="sprites-yeni.js"></script><script src="maket.js"></script>
+<script>
+/* Durum: Koşu 2, Katalog 2 açık; Quasar'da 4x kârlı pozisyon (tur ortası, 8,4 sn kaldı). Pati hiçbir yerde yok (K5). */
+const S = mkStage();
+room(S);
+const { scr, sw, sh } = monitor(S);
+deskProps(S, { plaque: true });
+bobby(S, { dog: { tail: 2 } });
+cat(S, { pose: { tail: 1 }, bowl: 'mama' });
+
+/* --- monitör içi --- */
+const TP = L.scr.top, BT = L.scr.bot;
+scr.insertAdjacentHTML('beforeend', `
+ <div class="abs" style="left:0;right:0;top:0;height:${TP}px;display:flex;align-items:center;justify-content:space-between;padding:0 ${TEL ? 28 : 20}px;border-bottom:1px solid rgba(126,174,255,.10)">
+   <div style="display:flex;align-items:center;gap:${TEL ? 16 : 12}px;min-width:${TEL ? 360 : 260}px">
+     <span class="t-d num" style="color:var(--tx-1)">08.4</span>
+     <span class="v-chip" style="background:var(--sf-in);color:var(--tx-2);border:1px solid var(--ln)">ZAMAN ×1</span></div>
+   <div style="text-align:center">
+     <div class="t-h2" style="${TEL ? '' : 'font-size:22px'}">Quasar</div>
+     <div class="t-label" style="color:var(--up-400)">Pozisyon açık · 4x</div></div>
+   <div style="min-width:${TEL ? 360 : 260}px;text-align:right" class="t-d num"><span style="color:var(--up-400)"><span style="font-size:.62em;vertical-align:.12em">▲</span> +%83.2</span></div>
+ </div>
+ <div class="abs" id="chartHost" style="left:0;right:0;top:${TP}px;height:${sh - TP - BT}px"></div>
+ <div class="abs" style="left:0;right:0;bottom:0;height:${BT}px;display:flex;align-items:center;gap:${TEL ? 28 : 20}px;padding:0 ${TEL ? 24 : 18}px;border-top:1px solid rgba(126,174,255,.10);background:linear-gradient(180deg,rgba(13,21,70,.6),rgba(13,21,70,.9))">
+   <div><div class="t-label" style="margin-bottom:${TEL ? 6 : 6}px">Kaldıraç</div>
+     <div class="v-seg num"><b>1x</b><b>2x</b><b class="on">4x</b><b class="lk">8x</b>${TEL ? '' : '<b class="lk">16x</b>'}</div></div>
+   <div style="flex:1;min-width:0">
+     ${TEL ? '' : `<div class="t-body" style="font-weight:600">Kâr <span class="num" style="color:var(--up-400);font-weight:800">+$2.1M</span></div>`}
+     <div class="t-body c2" style="${TEL ? 'font-size:30px;line-height:36px' : 'font-size:15px'}">Sarı yıldıza <b class="num" style="color:var(--star-j)">%3.5</b> kaldı</div></div>
+   <div class="v-btn up t-cta num" style="width:${TEL ? 400 : 280}px;flex:none">SAT · +$2.1M ▲</div>
+ </div>`);
+chart($('#chartHost'), sw, sh - TP - BT, {
+  pmin: 1.72, pmax: 4.62, now: 6.6, noise: .035, up: true,
+  path: [[0, 2.50], [.8, 2.43], [1.8, 2.30], [2.6, 2.47], [3.2, 2.63], [4.0, 2.49], [4.8, 2.72], [5.6, 2.86], [6.1, 2.94], [6.6, 3.02]],
+  buy: 2.5, liq: 1.875, jp: 3.125, jpPct: 25, sjp: 4.375, sjpPct: 75, cur: 3.02,
+  fmt: p => (p >= 10 ? p.toFixed(0) : p.toFixed(2)).replace(/0$/, '').replace(/\.$/, '') + 'M',
+});
+
+/* --- sol sütun --- */
+cashCard(S, { cash: '21.84M', target: 'Zenith · $30M', pct: 63 });
+catalogPanel(S, {
+  tabs: ['done', 'on', 'lock', 'lock'], title: 'Katalog 2',
+  headR: `<span class="num" style="display:flex;align-items:center;gap:${TEL ? 8 : 4}px;color:var(--tx-2);font-weight:700;font-size:${TEL ? 30 : 13}px"><span class="v-stars" style="display:inline-flex">${starSvg('j', false)}</span>0/10</span>`,
+  rows: [
+    { id: 'quasar', price: '2.5M', state: 'sel', vol: 2, stars: [false, false] },
+    { id: 'zenith', price: '30M', lock: true, prog: 63 },
+    { id: 'omega', price: '400M', lock: true },
+    { id: 'helios', price: '5B', lock: true },
+    { id: 'magnetar', price: '60B', lock: true, boss: true },
+  ], fadeBot: TEL,
+});
+bobbyHud(S, { lv: 3, en: 64, t: '40 sn' });
+
+/* --- sağ sütun: mağaza --- */
+const dogIcon = (() => { const c = render((() => { const g = new Grid(16, 16); g.ell(3, 8, 2, 4, 'Y'); g.ell(8, 8, 6, 6, 'y'); g.ell(13, 8, 2, 4, 'Y'); g.ell(8, 11, 3, 2.5, 'y'); g.rect(7, 10, 2, 1, '#1a1a20'); g.px(5, 7, '#2b1d16'); g.px(10, 7, '#2b1d16'); [[6, 4], [11, 5], [9, 13]].forEach(p => g.px(p[0], p[1], '#2a2a32')); return g; })(), 1, { ol: OLN }); return `<span style="width:${TEL ? 64 : 34}px;height:${TEL ? 64 : 34}px;border-radius:${TEL ? 16 : 9}px;background:#2A3A8F;display:grid;place-items:center;flex:none"><img src="${c.toDataURL()}" style="width:${TEL ? 48 : 26}px;height:${TEL ? 48 : 26}px;image-rendering:pixelated"></span>`; })();
+shopPanel(S, { items: [
+  { label: 'Coin · Quasar' },
+  { icon: 'vol', title: 'Volatilite', sub: 'Grafik sakinleşir · Sv 2/5', subT: 'Sv 2/5', pips: [2, 5], chip: { ok: true, t: '1.1M' }, ic: 'var(--up-400)' },
+  { icon: 'lev', title: 'Kaldıraç', sub: '4x → 8x', pips: [3, 5], chip: { ok: false, t: '48M', pct: 45 }, ic: 'var(--gold-400)' },
+  { label: 'Yardımcılar' },
+  { iconHtml: dogIcon, title: 'Bobby', sub: 'Sv 3/10 · 2x · Zenith', subT: 'Sv 3/10 · 2x', toggle: true, left: `<span class="num c3" style="font-weight:700;font-size:${TEL ? 30 : 12}px">Seviye 3/10</span>`, chip: { ok: true, t: '2.4M' } },
+  { icon: 'auto', title: 'Oto-Tur', sub: 'Bekleme 3 sn · Sv 2/5', subT: 'Bekleme 3 sn', pips: [2, 5], chip: { ok: true, t: '9.6M' }, ic: 'var(--info-400)' },
+  { icon: 'time', title: 'Zaman Kapsülü', sub: 'Hız ×1 → ×2', subT: '×1 → ×2', pips: [0, 5], chip: { ok: false, t: '30M', pct: 72 }, ic: 'var(--pati-400)' },
+] });
+fitText(S);
+</script></body></html>

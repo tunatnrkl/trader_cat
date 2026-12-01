@@ -1,0 +1,83 @@
+/* =====================================================================
+   v62-maket bileşenleri. Yalnız v62-tokens.css belirteçlerini kullanır.
+   Sınıf öneki "v-" (mevcut oyun sınıflarıyla çakışmasın; ogrenilenler.md).
+   ===================================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--room-0)}
+body{font-family:var(--font);color:var(--tx-1);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;transform-origin:0 0;background:var(--room-1)}
+#stage.tel{width:1948px;height:900px}
+.abs{position:absolute}
+canvas.px{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- tipografi rolleri ---------- */
+.t-dxl{font-size:var(--fs-dxl);line-height:var(--lh-dxl);font-weight:800;letter-spacing:-.01em}
+.t-d{font-size:var(--fs-d);line-height:var(--lh-d);font-weight:800;letter-spacing:-.01em}
+.t-h1{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:800}
+.t-h2{font-size:var(--fs-h2);line-height:var(--lh-h2);font-weight:700}
+.t-body{font-size:var(--fs-body);line-height:var(--lh-body);font-weight:500}
+.t-label{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3)}
+.t-cap{font-size:var(--fs-cap);line-height:var(--lh-cap);font-weight:600;color:var(--tx-2)}
+.t-cta{font-size:var(--fs-cta);line-height:var(--lh-cta);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.c1{color:var(--tx-1)}.c2{color:var(--tx-2)}.c3{color:var(--tx-3)}.cg{color:var(--gold-400)}.cu{color:var(--up-400)}.cd{color:var(--dn-400)}.cp{color:var(--pati-400)}
+
+/* ---------- yüzeyler ---------- */
+.v-panel{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 120px),var(--sf-0);border:1px solid var(--ln);border-radius:var(--r-panel);box-shadow:var(--e2)}
+.v-card{background:var(--sf-1);border:1px solid rgba(63,85,190,.55);border-radius:var(--r-card);box-shadow:var(--e1)}
+.v-in{background:var(--sf-in);border-radius:var(--r-btn)}
+
+/* ---------- düğmeler (Bölüm 7.6) ---------- */
+.v-btn{display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:var(--r-btn);height:56px;padding:0 20px;font-family:var(--font);white-space:nowrap}
+.tel .v-btn{height:112px;border-radius:20px;padding:0 36px;gap:16px}
+.v-btn.pri{background:linear-gradient(180deg,var(--gold-400),var(--gold-500));color:var(--on-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 var(--gold-700),0 6px 16px rgba(2,5,24,.45)}
+.v-btn.up{background:linear-gradient(180deg,var(--up-400),var(--up-500));color:var(--on-up);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 var(--up-700),0 6px 16px rgba(2,5,24,.45)}
+.v-btn.dn{background:linear-gradient(180deg,var(--dn-400),var(--dn-500));color:var(--on-dn);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 var(--dn-700)}
+.v-btn.sec{background:var(--sf-2);border:1px solid var(--ln-2);color:var(--tx-1);height:40px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.tel .v-btn.sec{height:104px}
+.v-btn.ghost{background:transparent;color:var(--tx-2);height:36px}
+.tel .v-btn.ghost{height:80px}
+.v-btn.dis{background:var(--sf-in);border:1px dashed var(--ln);color:var(--tx-3);box-shadow:none}
+.v-btn.k{height:40px}.tel .v-btn.k{height:104px}
+
+/* ---------- ilerleme çubuğu (tek tip) ---------- */
+.v-bar{height:8px;border-radius:var(--r-pill);background:var(--sf-in);overflow:hidden;box-shadow:inset 0 1px 0 rgba(0,0,0,.25)}
+.tel .v-bar{height:16px}
+.v-bar>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--up-700),var(--up-500))}
+.v-bar.gold>i{background:linear-gradient(90deg,var(--gold-700),var(--gold-500))}
+.v-bar.su>i{background:linear-gradient(90deg,#2D7FD3,#3FA9F5)}
+.v-bar.pati>i{background:linear-gradient(90deg,var(--pati-700),var(--pati-500))}
+
+/* ---------- coin ikonu ---------- */
+.v-coin{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center}
+.tel .v-coin{width:72px;height:72px}
+.v-coin::after{content:"";position:absolute;inset:3px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.tel .v-coin::after{inset:5px;box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.35)}
+.v-coin svg{width:24px;height:24px;opacity:.72;color:#0A0F2E}
+.tel .v-coin svg{width:42px;height:42px}
+
+/* ---------- yıldız pipleri ---------- */
+.v-stars{display:flex;gap:4px;flex:none}
+.tel .v-stars{gap:8px}
+.v-stars svg{width:16px;height:16px}
+.tel .v-stars svg{width:30px;height:30px}
+
+/* ---------- monitör ---------- */
+.v-mon{border-radius:26px;background:linear-gradient(180deg,var(--mon-a),var(--mon-b));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.25),0 30px 60px rgba(2,5,24,.55),0 4px 0 #0B1036}
+.v-screen{position:absolute;border-radius:12px;background:var(--ch-bg);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 2px 0 rgba(0,0,0,.35)}
+.v-screen::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.04)}
+
+/* ---------- segment (kaldıraç) ---------- */
+.v-seg{display:flex;gap:4px;padding:4px;background:var(--sf-in);border-radius:12px}
+.v-seg b{min-width:52px;height:40px;display:grid;place-items:center;border-radius:8px;font-size:16px;font-weight:800;color:var(--tx-2)}
+.v-seg b.on{background:linear-gradient(180deg,var(--gold-400),var(--gold-500));color:var(--on-gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 var(--gold-700)}
+.v-seg b.lk{color:var(--tx-dis)}
+.tel .v-seg{gap:8px;padding:8px;border-radius:22px}
+.tel .v-seg b{min-width:112px;height:104px;font-size:36px;border-radius:16px}
+
+/* ---------- çip ---------- */
+.v-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:var(--r-chip);font-size:12px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.tel .v-chip{height:48px;padding:0 14px;font-size:30px;border-radius:12px;gap:10px}
+
+/* ---------- vinyet ve örtü ---------- */
+.v-scrim{position:absolute;inset:0;background:var(--scrim)}

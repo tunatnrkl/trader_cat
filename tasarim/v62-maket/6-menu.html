@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v62 maket 6 · Menü</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v62-tokens.css"><link rel="stylesheet" href="maket.css">
+</head><body>
+<script src="sprites-oyun.js"></script><script src="sprites-yeni.js"></script><script src="maket.js"></script>
+<script>
+/* Menü: canlı oda sahnesinin üstünde (arayüz sütunları yok), %40 örtü, tek birincil düğme (6.13, 7.11-1). Kayıt var: "Devam et". */
+const S = mkStage();
+room(S);
+const { scr, sw, sh } = monitor(S);
+/* bekleme ekranı: sakin grafik + TRADE-OS */
+{ const d = `M0 ${sh * .74} C ${sw * .15} ${sh * .72}, ${sw * .22} ${sh * .62}, ${sw * .33} ${sh * .65} S ${sw * .5} ${sh * .5}, ${sw * .62} ${sh * .53} S ${sw * .85} ${sh * .36}, ${sw} ${sh * .30}`;
+  let grid = ''; for (let i = 1; i < 6; i++) grid += `<path d="M0 ${sh * i / 6}H${sw}M${sw * i / 6} 0V${sh}" stroke="rgba(126,174,255,.10)"/>`;
+  scr.insertAdjacentHTML('beforeend', `<div class="abs" style="inset:0;background:linear-gradient(160deg,#20318C 0%,#14206A 55%,#0E1650 100%)"></div>
+  <svg class="abs" style="left:0;top:0" width="${sw}" height="${sh}"><defs><linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FE3AE" stop-opacity=".28"/><stop offset="1" stop-color="#4FE3AE" stop-opacity="0"/></linearGradient></defs>${grid}
+  <path d="${d} L${sw} ${sh} L0 ${sh}Z" fill="url(#mf)"/><path d="${d}" fill="none" stroke="#4FE3AE" stroke-width="${TEL ? 6 : 3.5}" stroke-linecap="round"/></svg>
+  <div class="abs t-label" style="left:${TEL ? 36 : 24}px;bottom:${TEL ? 30 : 20}px;color:var(--tx-2);letter-spacing:.2em">TRADE-OS 3000 · Hazır</div>`); }
+deskProps(S, { plaque: true });
+bobby(S, { dog: { tail: 2, tongue: 1 } });
+cat(S, { pose: { tail: 2 }, bowl: 'mama' });
+add(S, `<div class="abs" style="inset:0;background:rgba(5,8,28,.30)"></div>`);
+const M = L.mon, cx = M.x + M.w / 2;
+const T = TEL, cw = T ? 920 : 500;
+const logo = `<span style="width:${T ? 120 : 64}px;height:${T ? 120 : 64}px;border-radius:${T ? 30 : 16}px;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-400),var(--gold-600));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 var(--gold-700),var(--e1);flex:none">
+  <svg viewBox="0 0 24 24" width="${T ? 70 : 38}" height="${T ? 70 : 38}" fill="none" stroke="#1E1300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-8"/><path d="M15 7h5v5"/><circle cx="6" cy="20.5" r=".6" fill="#1E1300"/></svg></span>`;
+add(S, `<section class="abs" style="${st({ left: cx - cw / 2, top: T ? 120 : 150, width: cw, padding: T ? '52px 64px 44px' : '30px 34px 26px', 'border-radius': T ? 40 : 24, background: 'linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 160px),var(--sf-0)', border: '1px solid var(--ln-2)', 'box-shadow': 'var(--e3)' })}">
+  <div style="display:flex;align-items:center;gap:${T ? 30 : 18}px">${logo}
+    <div><div style="font-size:${T ? 84 : 52}px;line-height:1;font-weight:800;letter-spacing:-.02em">Trading Idle</div>
+    <div style="font-size:${T ? 38 : 19}px;font-weight:600;color:var(--gold-300);margin-top:${T ? 12 : 8}px">Kedin için al-sat</div></div></div>
+  <div class="v-btn pri t-cta" style="margin-top:${T ? 48 : 28}px;height:${T ? 120 : 60}px;font-size:${T ? 44 : 22}px">Devam et ${ico('arrow', T ? 44 : 24, 2.6)}</div>
+  <div class="num c2" style="text-align:center;margin-top:${T ? 16 : 10}px;font-size:${T ? 32 : 14}px;font-weight:600">Koşu 2 · Katalog 2 · 1 sa 24 dk</div>
+  <div style="display:flex;gap:${T ? 20 : 12}px;margin-top:${T ? 32 : 20}px">
+    <div class="v-btn sec" style="flex:1;font-weight:700;font-size:${T ? 34 : 16}px">${ico('gear', T ? 34 : 18)}Ayarlar</div>
+    <div class="v-btn sec" style="flex:1;font-weight:700;font-size:${T ? 34 : 16}px">${ico('paw', T ? 34 : 18)}Prestij Merkezi</div></div>
+</section>`);
+/* dil ve ses (sağ üst, sessiz) */
+add(S, `<div class="abs" style="${st({ right: T ? 40 : 28, top: T ? 30 : 24, display: 'flex', gap: T ? 16 : 10 })}">
+  <div style="display:flex;padding:${T ? 6 : 4}px;border-radius:${T ? 22 : 12}px;background:var(--sf-in);border:1px solid var(--ln)">
+    <span style="height:${T ? 92 : 36}px;min-width:${T ? 104 : 46}px;display:grid;place-items:center;border-radius:${T ? 16 : 9}px;background:var(--sf-2);font-weight:800;font-size:${T ? 32 : 14}px">TR</span>
+    <span style="height:${T ? 92 : 36}px;min-width:${T ? 104 : 46}px;display:grid;place-items:center;font-weight:700;font-size:${T ? 32 : 14}px;color:var(--tx-2)">EN</span></div>
+  <span style="width:${T ? 104 : 44}px;height:${T ? 104 : 44}px;border-radius:${T ? 22 : 12}px;display:grid;place-items:center;background:var(--sf-in);border:1px solid var(--ln);color:var(--tx-2)">${ico('sound', T ? 44 : 22)}</span></div>`);
+fitText(S);
+</script></body></html>

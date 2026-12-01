@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v62 maket 5 · Pati Dükkanı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="v62-tokens.css"><link rel="stylesheet" href="maket.css">
+</head><body>
+<script src="sprites-oyun.js"></script><script src="sprites-yeni.js"></script><script src="maket.js"></script><script src="prestij.js"></script>
+<script>
+/* Durum: koşu içinde Prestij Merkezi → Pati Dükkanı sekmesi, 12 Pati. Kategori: Kedi kıyafeti (EK P fiyatları 3·6·9·12·18·27).
+   Seçili kart: Yün Bere (önizleme sağda). Devre dışı düğmeler nedenini yazar (K10). */
+const S = mkStage();
+const { P, HH } = pcFrame(S, { tab: 1, pati: 12, sub: 'koşu içinde de alınır', kicker: 'Koşu 3 · Katalog 1', bowl: 'mama' });
+const PATI = 12, SEL = 'kbere';
+const CATS = [['shirt', 'Kedi kıyafeti', '2/6'], ['dogb', 'Bobby kıyafeti', '1/6'], ['bowl', 'Mama kabı', '1/5'], ['sticker', 'Sticker', '3/8'], ['room', 'Oda rengi', '0/5'], ['palette', 'Tema rengi', '0/5']];
+const ITEMS = [['kfular', 'Kırmızı Fular', 3, 'on'], ['kpapyon', 'Mavi Papyon', 6, 'own'], ['kbere', 'Yün Bere', 9], ['kgozluk', 'Yuvarlak Gözlük', 12], ['kkaptan', 'Kaptan Şapkası', 18], ['ktac', 'Kraliyet Tacı', 27]];
+const catWith = (id, o) => { const g = catGrid2(o || { tail: 1 }); catOutfit(g, o || {}, id); return render(g, 1, { ol: OLN }); };
+const T = TEL;
+const dogWith = (id) => { const g = dogGrid2({ tail: 1 }); dogOutfit(g, {}, id); return render(g, 1, { ol: OLN }); };
+/* ölçüler */
+const W = L.W - 32, H = L.H - 32, body = H - HH;
+const catW = T ? 300 : 236, prevW = T ? 540 : 470, gridX = catW, gridW = W - catW - prevW;
+/* kategori sütunu */
+let ch = '';
+CATS.forEach(([ic, nm, c], i) => {
+  const on = i === 0;
+  ch += `<div style="display:flex;align-items:center;gap:${T ? 16 : 10}px;height:${T ? 92 : 48}px;padding:0 ${T ? 18 : 12}px;border-radius:${T ? 18 : 10}px;${on ? 'background:var(--sf-2);box-shadow:inset 3px 0 0 var(--gold-500),inset 0 1px 0 rgba(255,255,255,.07)' : ''}">
+    <span style="color:${on ? 'var(--gold-400)' : 'var(--tx-2)'};display:flex">${ico(ic, T ? 36 : 20)}</span>
+    <span style="flex:1;font-weight:${on ? 700 : 600};font-size:${T ? 30 : 15}px;color:${on ? 'var(--tx-1)' : 'var(--tx-2)'};white-space:nowrap">${nm}</span>
+    ${T ? '' : `<span class="num c3" style="font-size:12px;font-weight:700">${c}</span>`}</div>`;
+});
+add(P, `<aside class="abs" style="${st({ left: 0, top: HH, width: catW, height: body, padding: T ? 12 : 12, display: 'flex', 'flex-direction': 'column', gap: T ? 8 : 4, 'border-right': '1px solid var(--ln)' })}">
+  ${T ? '' : '<div class="t-label" style="padding:6px 12px 8px">Kategoriler</div>'}${ch}
+  ${T ? '' : `<div class="c3" style="margin-top:auto;padding:12px;font-size:12px;line-height:17px;font-weight:600">Yalnız görünüş: dengeyi etkilemez. Prestijde korunur.</div>`}</aside>`);
+/* ızgara */
+const cols = 3, gap = T ? 16 : 18, padG = T ? 18 : 22;
+const cw = Math.floor((gridW - 2 * padG - (cols - 1) * gap) / cols), chH = T ? 312 : 236;
+let gh = '';
+ITEMS.forEach(([id, nm, pr, stt]) => {
+  const sel = id === SEL, can = !stt && pr <= PATI, poor = !stt && pr > PATI;
+  const cv = id[0] === 'd' ? dogWith(id) : catWith(id); const k = T ? 3.4615 : 3;
+  const img = `<img src="${cv.toDataURL()}" style="position:absolute;left:50%;top:${T ? -2 : -4}px;transform:translateX(-50%);width:${48 * k}px;height:${48 * k}px;image-rendering:pixelated">`.replace('top:' + (T ? -2 : -4) + 'px', 'top:' + (T ? 2 : 4) + 'px');
+  let btn;
+  if (stt === 'on') btn = `<div style="height:${T ? 104 : 40}px;border-radius:${T ? 18 : 10}px;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(31,203,143,.14);border:1px solid var(--up-500);color:var(--up-300);font-weight:800;font-size:${T ? 32 : 15}px">${ico('check', T ? 30 : 16, 3)}Kullanılıyor</div>`;
+  else if (stt === 'own') btn = `<div class="v-btn sec" style="font-weight:700;font-size:${T ? 32 : 15}px">Kullan</div>`;
+  else if (can) btn = `<div class="v-btn pri k t-cta num" style="font-size:${T ? 34 : 16}px">AL · ${PAWF(T ? 30 : 15, '#1E1300')} ${pr}</div>`;
+  else btn = `<div class="num" style="position:relative;overflow:hidden;height:${T ? 104 : 40}px;border-radius:${T ? 18 : 10}px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--sf-in);border:1px dashed var(--ln);color:var(--dn-400);font-weight:700;font-size:${T ? 30 : 14}px">Pati yetmez · ${PATI}/${pr}<i style="position:absolute;left:0;bottom:0;height:${T ? 6 : 3}px;width:${Math.round(PATI / pr * 100)}%;background:var(--pati-500)"></i></div>`;
+  gh += `<div style="position:relative;width:${cw}px;height:${chH}px;border-radius:${T ? 24 : 14}px;padding:${T ? 16 : 12}px;display:flex;flex-direction:column;background:${sel ? 'var(--sf-2)' : 'var(--sf-1)'};border:1px solid ${stt === 'on' ? 'var(--up-500)' : sel ? 'var(--ln-2)' : 'rgba(63,85,190,.55)'};box-shadow:${sel ? `0 0 0 ${T ? 4 : 2}px var(--gold-500),` : ''}var(--e1)">
+    <div style="position:relative;height:${T ? 112 : 104}px;border-radius:${T ? 16 : 10}px;overflow:hidden;background:linear-gradient(180deg,var(--sf-in),#101A50)">${img}${T ? `<span class="num" style="position:absolute;right:8px;top:8px;height:44px;padding:0 12px;border-radius:12px;display:flex;align-items:center;gap:6px;background:rgba(13,21,70,.92);font-size:30px;font-weight:800;color:${stt ? 'var(--tx-2)' : 'var(--pati-400)'}">${stt ? 'Sende' : PAWF(26) + pr}</span>` : ''}</div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin:${T ? '8px 2px 8px' : '10px 2px 10px'}"><span class="t-h2" data-fit="${T ? 30 : 14}" style="white-space:nowrap;overflow:hidden;${T ? 'font-size:34px;line-height:40px' : 'font-size:17px;line-height:22px'}">${nm}</span>
+      ${T ? '' : (stt ? `<span class="c3" style="font-size:12px;font-weight:700">Sende</span>` : `<span class="num" style="display:flex;align-items:center;gap:4px;color:var(--pati-400);font-weight:800;font-size:14px">${PAWF(13)}${pr}</span>`)}</div>
+    <div style="margin-top:auto">${btn}</div></div>`;
+});
+let BOB = '';
+[['dfular', 'Yeşil Fular', 3, 'on'], ['dgozluk', 'Güneş Gözlüğü', 6], ['dparti', 'Parti Şapkası', 9]].forEach(([id, nm, pr, stt]) => {
+  const cv = dogWith(id);
+  BOB += `<div style="width:${cw}px;height:${chH}px;border-radius:14px;padding:12px;background:var(--sf-1);border:1px solid ${stt ? 'var(--up-500)' : 'rgba(63,85,190,.55)'};box-shadow:var(--e1)">
+    <div style="position:relative;height:104px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,var(--sf-in),#101A50)"><img src="${cv.toDataURL()}" style="position:absolute;left:50%;top:6px;transform:translateX(-50%);width:120px;height:126px;image-rendering:pixelated"></div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px"><span class="t-h2" style="font-size:17px;line-height:22px">${nm}</span>${stt ? '<span class="c3" style="font-size:12px;font-weight:700">Sende</span>' : `<span class="num" style="display:flex;align-items:center;gap:4px;color:var(--pati-400);font-weight:800;font-size:14px">${PAWF(13)}${pr}</span>`}</div></div>`;
+});
+add(P, `<div class="abs" style="${st({ left: gridX, top: HH, width: gridW, height: body, padding: `${T ? 20 : 20}px ${padG}px`, overflow: 'hidden' })}">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:${T ? 16 : 14}px"><span class="t-h2" style="${T ? '' : 'font-size:20px'}">Kedi kıyafeti</span><span class="c2" style="font-size:${T ? 30 : 13}px;font-weight:600">Her biri farklı fiyat · artan sırada</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:${gap}px">${gh}</div>
+  ${T ? '' : `<div style="display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 14px"><span class="t-h2" style="font-size:20px">Bobby kıyafeti</span><span class="c2" style="font-size:13px;font-weight:600">1/6 sende</span></div><div style="display:flex;gap:${gap}px">${BOB}</div>`}</div>`);
+if (!T) add(P, `<div class="abs" style="${st({ left: gridX, top: L.H - 32 - 70, width: gridW, height: 70, background: 'linear-gradient(0deg,var(--sf-0) 10%,rgba(20,30,92,0))' })}"></div>`);
+
+/* önizleme: küçük oda, kedi 4× (sahnedeki ölçek) yeni eşyayla */
+const pv = add(P, `<aside class="abs" style="${st({ right: 0, top: HH, width: prevW, height: body, padding: T ? '20px 28px' : '20px 22px', 'border-left': '1px solid var(--ln)', display: 'flex', 'flex-direction': 'column' })}"></aside>`);
+const stageH = T ? 330 : 360;
+const box = add(pv, `<div style="position:relative;height:${stageH}px;border-radius:${T ? 24 : 16}px;overflow:hidden;background:linear-gradient(180deg,var(--room-1),var(--room-2) 72%);box-shadow:inset 0 0 0 1px var(--ln)"></div>`);
+add(box, `<div class="abs" style="${st({ right: T ? 40 : 30, top: 24, width: T ? 150 : 140, height: T ? 180 : 200, background: 'linear-gradient(180deg,var(--sky-1),var(--sky-2))', border: '8px solid var(--win-frame)', 'border-radius': 6 })}"><i style="position:absolute;right:20px;top:24px;width:24px;height:24px;border-radius:50%;background:var(--moon)"></i><i style="position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--city)"></i></div>`);
+add(box, `<div class="abs" style="left:0;right:0;bottom:0;height:${T ? 70 : 80}px;background:linear-gradient(180deg,var(--desk-top),#223079);border-top:2px solid var(--desk-hl)"></div>`);
+add(box, `<div class="abs" style="left:0;right:0;top:0;bottom:0;background:radial-gradient(ellipse 70% 80% at 10% 30%,rgba(255,184,107,.14),rgba(255,184,107,0) 70%)"></div>`);
+const pc = catWith(SEL, { tail: 2 }); const k4 = T ? 3.4615 * 1.0 : 4;
+pc.className = 'px abs'; pc.style.cssText = st({ left: (T ? 504 : 426) / 2 - 24 * k4 + 20, bottom: (T ? 70 : 80) - 22, width: 48 * k4, height: 48 * k4 }); box.appendChild(pc);
+const bw = sprBowl('mama'); bw.className = 'px abs'; bw.style.cssText = st({ left: T ? 40 : 34, bottom: (T ? 70 : 80) - 34, width: 24 * k4, height: 11 * k4 }); box.appendChild(bw);
+add(pv, `<div class="t-label" style="margin-top:${T ? 18 : 16}px">Önizleme</div>
+  <div class="t-h1" style="margin-top:4px">Yün Bere</div>
+  <div class="t-body c2" style="${T ? '' : 'font-size:15px;line-height:21px'};margin-top:6px">Kedinin başında, animasyonla birlikte hareket eder.</div>
+  ${T ? '' : `<div style="margin-top:16px;border-radius:12px;background:var(--sf-in);padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600"><div style="display:flex;justify-content:space-between"><span class="c3">Kedi şu an</span><span>Kırmızı Fular</span></div><div style="display:flex;justify-content:space-between"><span class="c3">Prestijde</span><span style="color:var(--up-400)">Korunur</span></div></div>`}
+  <div style="margin-top:auto" class="v-btn pri t-cta num">AL · ${PAWF(T ? 36 : 20, '#1E1300')} 9</div>
+  ${T ? '' : `<div class="c3 num" style="text-align:center;font-size:12px;font-weight:600;margin-top:8px">Alınca kalan: 3 Pati</div>`}`);
+fitText(S);
+</script></body></html>
