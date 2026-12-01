@@ -18,9 +18,8 @@ const IKON = {
   tc4: { n: 'kronometre', p: { a: '#E3EBFF', b: '#9AA8D6', c: '#FF5A6A', d: '#FFB627' }, g: [
     '......oooo......', '......oddo......', '.......oo....oo.', '....oooooooo.oo.', '...oaaaaaaaao...', '..oaaaaoaaaaao..', '.oaaaaaoaaaaabo.', '.oaaaaaoaaaaabo.',
     '.oaaaaaocccaabo.', '.oaaaaaaaaaaabo.', '.oaaaaaaaaaaabo.', '..oabaaaaaabbo..', '...obbbbbbbbo...', '....oooooooo....', '................', '................'] },
-  tc5: { n: 'alev (seri)', p: { a: '#FF8A4C', b: '#D7263D', c: '#FFD23F', d: '#FFF1BE' }, g: [
-    '.......o........', '......oao.......', '......oaao......', '.....oaaao..o...', '.....oaaaao.oo..', '....oabaaaaoao..', '...oabbaacaaao..', '...oabaacccaao..',
-    '..oabaacccccaao.', '..oabaccdddcaao.', '..oabacdddddcao.', '..obbacddddcabo.', '...obaaccccaabo.', '....obbaaaabbo..', '.....oooooooo...', '................'] },
+  tc5: { n: 'pati izi (seri)', p: { a: '#FF8A4C', b: '#C45F2A', c: '#FFC2A0' }, g: [
+    '................', '...........oo...', '..........ocao..', '.........oo.oo..', '..........ocbo..', '..........oaao..', '......oo...oo...', '.....ocao.......', '....oo.oo.......', '.....ocbo.......', '.....oaao.......', '.oo...oo........', 'ocaoo...........', 'oaoo.o..........', '.ocbo...........', '.oaao...........'] },
   tc6: { n: 'altın yığını', p: { a: '#FFB627', b: '#B8861F', c: '#FFE39A', d: '#8E5E12' }, g: [
     '................', '................', '......oooo......', '.....occaao.....', '.....oaaabo.....', '...ooooooooo....', '..occaaoccaaoo..', '..oaaabooaaabo..',
     '.ooooooooooooooo', 'occaaoccaaoccaao', 'oaaaboaaaboaaabo', 'oddddoddddoddddo', 'oaaabbaaabbaaabo', 'obbbbbbbbbbbbbbo', '.oooooooooooooo.', '................'] },
@@ -67,9 +66,8 @@ const IKON = {
   ot8: { n: 'yıldız filesi', p: { a: '#F5F7FF', b: '#9AA8D6', c: '#FFD23F', d: '#B8861F', e: '#8B5A3C' }, g: [
     '...oooooo.......', '..oababababo....', '.obabaocabao....', '.oabaoccoabo....', '.obaoccccoao....', '.oaboccddobo....', '..obaocdoao.....', '...obabbao......',
     '....oooooeo.....', '..........oeo...', '...........oeo..', '............oeo.', '.............oeo', '..............oo', '................', '................'] },
-  ot9: { n: 'ampul (akıllı kemik)', p: { a: '#FFD23F', b: '#FFB627', c: '#FFF1BE', d: '#9AA8D6', e: '#5E6A8A' }, g: [
-    '.....oooooo.....', '....occaaaao....', '...occaaaaaao...', '..occaoaaoaabo..', '..ocaaoooooabo..', '..oaaaoaaoaabo..', '..oaaaaaaaaabo..', '...oaaaaaaabo...',
-    '....obaaaabo....', '.....obbbbo.....', '.....oddddo.....', '.....oeeeeo.....', '.....oddddo.....', '......oeeo......', '.......oo.......', '................'] },
+  ot9: { n: 'parıltılı kemik', p: { a: '#F4EFE4', b: '#CFC7B4', c: '#FFD23F' }, g: [
+    '............o...', '...........oco..', '............o...', '.........o......', '..oo....ocoo....', '.oaao....o......', '.oaaaoooooooo...', '..oaaaaaaaaaao..', '..obbaaaaaabbbo.', '.oabo.oooooobbo.', '.oao........oaao', '..o.........oabo', '.............oo.', '................', '................', '................'] },
   ot10: { n: 'düdük', p: { a: '#E3EBFF', b: '#8C99D6', c: '#FF8A4C', d: '#C45F2A' }, g: [
     '................', '................', '..oo............', '.occo...........', '.ocdo...........', '..oco...........', '...ocooooooooo..', '...ocaaaaaaaaaoo',
     '..ooaaaaaaaaaaao', '.oaaaaooaaaaaaao', 'oaaaaobboaaaaabo', 'oaaaaobboooooooo', 'oaaaaaoo........', '.obbbbbo........', '..ooooo.........', '................'] },
@@ -92,18 +90,16 @@ const IKON = {
   ks4: { n: 'tabakta balık', p: { a: '#7CC8FF', b: '#3E8FE0', c: '#C9ECFF', d: '#F5F7FF', e: '#BAC5F2' }, g: [
     '................', '................', '................', '.....oooooo.....', '...oocaccaaoo.oo', '..ocaccaaaaaaoao', '.ocaoaaaaaaaaaao', '.oaaaaaaaaaaaobo',
     '..obbaabbaabbo.o', '...oobbbbbboo...', 'oooooooooooooooo', 'odddddddddddddeo', '.oeeeeeeeeeeeeo.', '..oooooooooooo..', '................', '................'] },
-  ks5: { n: 'boğa başı', p: { a: '#8B5A3C', b: '#5A3724', c: '#B8825A', d: '#F3E6C8', e: '#D98F8F' }, g: [
-    'oo............oo', 'odo..........odo', '.odo........odo.', '.oddooooooooddo.', '..oocaaaaaaaoo..', '..ocaaaaaaaabo..', '.ocaooaaaaooabo.', 'ocaaooaaaaooaabo',
-    '.oaaaaaaaaaaabo.', '..oaaaaaaaaabo..', '..oaeeeeeeeabo..', '..oeeoeeoeeebo..', '...oeeeeeeebo...', '....ooooooooo...', '................', '................'] },
+  ks5: { n: 'yükselen grafik + pati', p: { a: '#E8CFA5', c: '#F3E6C8', d: '#1FCB8F' }, g: [
+    'oooooooooooooooo', 'occccccccccccco.', 'oc..........dco.', 'oc.........ddco.', 'oc...d....dd.co.', 'oc..ddd..dd..co.', 'oc.dd.dddd...co.', 'ocdd...dd....co.', 'oc...........co.', 'oc.oo.oo.....co.', 'oc.oaooao....co.', 'oc..oaao.....co.', 'oc.oaaaao....co.', 'oc..oooo.....co.', 'occccccccccccco.', 'oooooooooooooo..'] },
   ks6: { n: 'yıldız albümü', p: { a: '#4C8DFF', b: '#2F63C8', c: '#F3E6C8', d: '#FFD23F', e: '#A9C6FF' }, g: [
     '................', '.ooooooo.ooooooo', '.oeaaaaaoaaaaaao', '.oaccccoocccccbo', '.oacdccoocdcccbo', '.oaddccooccddcbo', '.oacdccoocdcccbo', '.oaccccoocccccbo',
     '.oaccdcoocccdcbo', '.oacdddoocccdcbo', '.oaccdcooccdddbo', '.oaccccoocccccbo', '.oaaaaaooaaaaabo', '.oooooooooooooo.', '................', '................'] },
   ks7: { n: 'parşömen', p: { a: '#F3E6C8', b: '#C9A46A', c: '#8E5E2A', d: '#5E6A8A' }, g: [
     '................', '..oooooooooooo..', '.obcbaaaaaaaaao.', '.obbboaaaaaaaabo', '..oooaddddddabo.', '....oaaaaaaaabo.', '....oaddddaaabo.', '....oaaaaaaaabo.',
     '....oadddddaabo.', '....oaaaaaaaabo.', '....oaddaaaaabo.', '..oooaaaaaaaabo.', '.obbboaaaaaaabo.', '.obcbbbbbbbbbo..', '..oooooooooooo..', '................'] },
-  ks8: { n: 'şemsiye', p: { a: '#4C8DFF', b: '#2F63C8', c: '#A9C6FF', d: '#BAC5F2', e: '#8E5E2A' }, g: [
-    '.......oo.......', '.....ooccoo.....', '...oocaaaaaoo...', '..ocaaaaaaaabo..', '.ocaaaaaaaaaabo.', '.ocaaaaaaaaaabo.', 'ocaaaaaaaaaaaabo', 'obbobbobbobbobbo',
-    'oo.oo.oddo.oo.oo', '.......odo......', '.......odo......', '.......odo......', '.......odo......', '...oo..odo......', '...odoodo.......', '....ooo.........'] },
+  ks8: { n: 'kedi kulaklı şemsiye', p: { a: '#4C8DFF', b: '#2F63C8', c: '#A9C6FF', d: '#BAC5F2' }, g: [
+    '...oo......oo...', '..oao.oo..oao...', '..oaaoccoooaao..', '..ocaaaaaaaaabo.', '.ocaaaaaaaaaabo.', '.ocaaaaaaaaaabo.', 'ocaaaaaaaaaaaabo', 'obbobbobbobbobbo', 'oo.oo.oddo.oo.oo', '.......odo......', '.......odo......', '.......odo......', '.......odo......', '...oo..odo......', '...odoodo.......', '....ooo.........'] },
   ks9: { n: 'tek gözlük', p: { a: '#FFB627', b: '#B8861F', c: '#C9ECFF', d: '#7CC8FF', e: '#FFE39A' }, g: [
     '................', '....oooooo......', '...oeaaaaao.....', '..oeaoooooao....', '.oeaoccccdoao...', '.oaocccccddoao..', '.oaoccccdddoao..', '.oaocccdddddoao.',
     '.oaoccddddddobo.', '.obaoddddddobo..', '..obaoooooobo...', '...obbbbbbbo.o..', '....oooooooo.o..', '..............o.', '..............o.', '...............o'] },
@@ -148,9 +144,15 @@ const IKONX = {
 const IKONALL = Object.assign({}, IKON, IKONX);
 /* satır uzunluğu düzeltmesi (el çiziminde kayan satırlar 16'ya kırpılır/doldurulur) */
 for (const k in IKONALL) IKONALL[k].g = IKONALL[k].g.map(r => (r.replace(/ /g, '.') + '................').slice(0, 16));
+const _mix = (h, t, k) => { const a = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), b = [1, 3, 5].map(i => parseInt(t.substr(i, 2), 16)); return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * k).toString(16).padStart(2, '0')).join('') };
+/* ortak stil (tur 3): aynı kontur, sol üstten ışık (kenar 1 ton açık), sağ alt 1 ton koyu, tek parıltı pikseli */
+function ikonRenk(ic, i, j) { const ch = ic.g[j][i]; if (ch === '.') return null; if (ch === 'o') return IKO; let c = ic.p[ch] || IKO; const at = (u, v) => v < 0 || v > 15 || u < 0 || u > 15 ? '.' : ic.g[v][u];
+  const up = at(i, j - 1), lf = at(i - 1, j), dn = at(i, j + 1), rt = at(i + 1, j);
+  if ((up === 'o' || up === '.') && (lf === 'o' || lf === '.')) return ic._p ? c : (ic._p = 1, '#FFFFFF');
+  if (up === 'o' || lf === 'o') return _mix(c, '#FFFFFF', .28); if (dn === 'o' || rt === 'o') return _mix(c, '#0A0F2E', .22); return c }
 function ikonCanvas(id, sc, opt) {
   const ic = IKONALL[id]; sc = sc || 1; const c = document.createElement('canvas'); c.width = c.height = 16 * sc; const x = c.getContext('2d');
-  ic.g.forEach((r, y) => [...r].forEach((ch, i) => { if (ch === '.') return; x.fillStyle = ch === 'o' ? ((opt && opt.ol) || IKO) : ic.p[ch] || IKO; x.fillRect(i * sc, y * sc, sc, sc) }));
+  ic._p = 0; ic.g.forEach((r, y) => [...r].forEach((ch, i) => { const col = ikonRenk(ic, i, y); if (!col) return; x.fillStyle = col; x.fillRect(i * sc, y * sc, sc, sc) }));
   return c
 }
 /* kilitli: ikonun siluet dikişi (yalnız dış kenar, 2-1 aralıklı) */

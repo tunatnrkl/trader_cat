@@ -24,10 +24,10 @@ const MAT3 = {
 const SELC = { fur: '#5A3724', cream: '#CDB084', dw: '#CFC7B4', dk: '#1A1A20' };
 /* formalar (4.3): [renk1 açık, renk1 koyu], [renk2 açık, renk2 koyu], şerit, siyah çubuk iç parıltısı */
 const KITS = {
-  fsb: { a: ['#17171F', '#0B0B10'], b: ['#F2F2F5', '#C9CBD6'], t: '#17171F', hi: '#2A2A36', n: 'Siyah-Beyaz Çubuklu Forma', en: 'Black & White Striped Kit' },
-  fsl: { a: ['#FFC72C', '#D99A12'], b: ['#1B2A6B', '#121C4A'], t: '#1B2A6B', n: 'Sarı-Lacivert Çubuklu Forma', en: 'Yellow & Navy Striped Kit' },
-  fbm: { a: ['#7B1E3A', '#561228'], b: ['#4FA3E6', '#2F7EC2'], t: '#7B1E3A', n: 'Bordo-Mavi Çubuklu Forma', en: 'Claret & Blue Striped Kit' },
-  fkb: { a: ['#D7263D', '#A3182B'], b: ['#F2F2F5', '#C9CBD6'], t: '#D7263D', n: 'Kırmızı-Beyaz Çubuklu Forma', en: 'Red & White Striped Kit' }
+  fsb: { a: ['#17171F', '#0B0B10'], b: ['#F2F2F5', '#C9CBD6'], t: '#17171F', hi: '#2A2A36', yk: 'v', n: 'Siyah-Beyaz Çubuklu Forma', en: 'Black & White Striped Kit' },
+  fsl: { a: ['#FFC72C', '#D99A12'], b: ['#1B2A6B', '#121C4A'], t: '#1B2A6B', yk: 'bisiklet', n: 'Sarı-Lacivert Çubuklu Forma', en: 'Yellow & Navy Striped Kit' },
+  fbm: { a: ['#7B1E3A', '#561228'], b: ['#4FA3E6', '#2F7EC2'], t: '#7B1E3A', yk: 'polo', n: 'Bordo-Mavi Çubuklu Forma', en: 'Claret & Blue Striped Kit' },
+  fkb: { a: ['#D7263D', '#A3182B'], b: ['#F2F2F5', '#C9CBD6'], t: '#D7263D', yk: 'patlet', n: 'Kırmızı-Beyaz Çubuklu Forma', en: 'Red & White Striped Kit' }
 };
 
 /* ---- katmanlı ızgara: her piksel {p: parça z sırası, m: malzeme ya da '#hex'} ---- */
@@ -96,16 +96,21 @@ function kitDraw(L, id, A) {
     const z = L.zat(x, y), m = L.at(x, y); if (!m) continue;
     const body = A.zs.includes(z), slv = A.sl.includes(z) && y <= A.slv; /* benek/çizgi gibi gövde desenleri formanın altında kalır */
     if (!body && !slv) continue;
-    /* V yaka: krem göğüs 2–3 px görünür, kenarı şerit renginde */
-    const dv = Math.abs(x + .5 - A.cx), vy = y - A.top;
-    if (body && vy < A.v && dv < A.v - vy - 1) continue;
-    if (body && vy < A.v && dv < A.v - vy) { L.px(x, y, k.t); continue }
+    /* yaka (formaya göre değişir): v = V yaka, bisiklet = yuvarlak bant, polo = iki kanatlı yaka + düğme, patlet = dar V + iki düğme */
+    const dv = Math.abs(x + .5 - A.cx), vy = y - A.top, yk = k.yk || 'v';
+    if (body && (yk === 'v' || yk === 'patlet')) { const w = yk === 'patlet' ? A.v - 1 : A.v; if (vy < w && dv < w - vy - 1) continue; if (vy < w && dv < w - vy) { L.px(x, y, k.t); continue } if (yk === 'patlet' && dv < 1 && (vy === w + 1 || vy === w + 3)) { L.px(x, y, k.b[0]); continue } }
+    if (body && (yk === 'bisiklet' || yk === 'polo')) { if (vy === 0 && dv < A.v + 2 || vy === 1 && dv < A.v) { L.px(x, y, k.t); continue }
+      if (yk === 'polo' && vy >= 1 && vy <= 3 && dv >= 1 && dv < 5 && dv > vy - 1) { L.px(x, y, vy === 3 || dv > 3.5 ? k.a[1] : k.t); continue }
+      if (yk === 'polo' && dv < 1 && (vy === 2 || vy === 4)) { L.px(x, y, k.b[0]); continue } }
     if (slv && y === A.slv) { L.px(x, y, k.t); continue }          /* kol ağzı şeridi */
     if (body && y === A.y1 && A.hem) { L.px(x, y, k.t); continue } /* etek */
     let s = stripe(x);
+    /* gövdenin sağ kenarı (gölge tarafı) 2 px koyu ton; koltuk altından çapraz kıvrım */
+    const sagK = body && (A.zs.indexOf(L.zat(x + 2, y)) < 0 || A.zs.indexOf(L.zat(x + 1, y)) < 0) && x > A.cx;
+    const capraz = body && y > A.slv && y < A.slv + 6 && (x - A.armx[1] - 1 === y - A.slv);
     /* kıvrım gölgesi: sağ alt yarı ve kol altı (koyu ton, açık renk dokusu bozulmadan) */
     const fold = (body && x > A.cx + 3 && y > (A.top + A.y1) / 2 && ((x * 2 + y) % 7 === 0)) || (body && A.sl.length && y > A.slv && y < A.slv + 3 && Math.abs(x - A.armx[0]) < 2) || (body && A.sl.length && y > A.slv && y < A.slv + 3 && Math.abs(x - A.armx[1]) < 2);
-    L.px(x, y, fold ? (s === 'K1' ? k.a[1] : k.b[1]) : s);
+    L.px(x, y, (fold || sagK || capraz) ? (s === 'K1' ? k.a[1] : k.b[1]) : s);
   }
 }
 

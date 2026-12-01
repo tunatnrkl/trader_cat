@@ -7,6 +7,8 @@ const DAL = [
   { ad: 'Kasa', ana: '#4C8DFF', koyu: '#2F63C8', acik: '#A9C6FF' },
   { ad: 'Tecrübe', ana: '#FF8A4C', koyu: '#C45F2A', acik: '#FFC2A0' }];
 const PATI_R = '#C08BFF';
+/* kilitli siluet: kumaş zemine karşı ≥ 3:1 (kör test tur 1: soluk görünüyordu) */
+const LKC = '#7A8AD8', LKI = '#6F7FD0';
 /* örnek durum: Prestij 2 ekranı (3. katalog bitti), birikim 180 Pati */
 const DURUM = { pati: 180, sel: 'ot7', tree: { ot1: 1, ks1: 3, tc1: 2, ks3: 4, ot2: 5, tc2: 4, tc3: 2, ot3: 2, ks2: 2, tc6: 4, tc4: 3, ks5: 2, ot4: 2, tc5: 2, ot6: 2, tc7: 1, ks6: 2, ks4: 1, tx1: 1, tx2: 1, tx3: 1 } };
 const NOD = Object.fromEntries(AGAC.map(n => [n.id, n]));
@@ -39,7 +41,7 @@ const rnd = (i, j, k) => { let h = (i * 374761393 + j * 668265263 + (k || 0) * 1
 const KUMAS = s => doku(16, 16, (x, w, h) => { for (let j = 0; j < h; j++)for (let i = 0; i < w; i++) { const t = ((i + j) % 4 < 2) ? '#18225E' : '#1C276A'; P(x, rnd(i, j) < .06 ? '#22307A' : t, i, j) } }, s);
 const KAGIT = s => doku(32, 32, (x, w, h) => { for (let j = 0; j < h; j++)for (let i = 0; i < w; i++) { const r = rnd(i, j, 2); P(x, r < .05 ? '#E2CFA6' : r < .09 ? '#FBF1DA' : '#F3E6C8', i, j) } for (let k = 0; k < 6; k++) { const i0 = Math.floor(rnd(k, 1, 3) * 28), j0 = Math.floor(rnd(k, 2, 3) * 32); P(x, '#DCC79C', i0, j0, 3 + (k % 3), 1) } }, s);
 const MANTAR = s => doku(24, 24, (x, w, h) => { for (let j = 0; j < h; j++)for (let i = 0; i < w; i++) { const r = rnd(i, j, 5); P(x, r < .10 ? '#8E6435' : r < .18 ? '#D4A56C' : r < .22 ? '#6E4A26' : '#B98A55', i, j) } }, s);
-const AHSAP = (s, a, b, c) => doku(32, 8, (x, w, h) => { for (let j = 0; j < h; j++)for (let i = 0; i < w; i++) P(x, j === 0 ? (c || '#C98A52') : (rnd(i >> 2, j, 7) < .2 || (i + j * 5) % 13 === 0) ? (b || '#7A4A26') : (a || '#9A6236'), i, j); P(x, b || '#7A4A26', 20, 3, 6, 1) }, s);
+const AHSAP = (s, a, b, c, t) => { t = t || 0; return doku(32, 8, (x, w, h) => { for (let j = 0; j < h; j++)for (let i = 0; i < w; i++) P(x, j === 0 ? (c || '#C98A52') : (rnd(i >> 2, j, 7 + t) < .2 || (i + j * (5 + t % 3)) % (13 + t % 5) === 0) ? (b || '#7A4A26') : (a || '#9A6236'), i, j); P(x, b || '#7A4A26', 6 + (t * 7) % 20, 2 + t % 4, 6, 1); if (t % 2) { P(x, b || '#7A4A26', 3 + t % 9, 5, 2, 2) } }, s) };
 
 /* ---------- düğüm çizimi (K1: kumaş) ---------- */
 function dugumK1(n, s) {
@@ -49,10 +51,10 @@ function dugumK1(n, s) {
   const stitch = (pts, col) => pts.forEach(([i, j], k) => { if (k % 3 !== 2) P(x, col, i, j) });
   if (b === 'dugme') {
     const cx = 11, cy = 11, r = 10.6;
-    if (!lk) disk(x, cx, cy, r, (i, j, d) => P(x, d > r - 1.2 ? '#1A1420' : d > r - 2.4 ? (i + j < 20 ? D.acik : D.koyu) : st === 'av' ? '#1A2670' : D.ana, i, j));
-    else { const ring = []; disk(x, cx, cy, r, (i, j, d) => { if (d > r - 1) ring.push([i, j]) }); ring.sort((a, b2) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b2[1] - cy, b2[0] - cx)); stitch(ring, '#2B3A8C') }
+    disk(x, cx, cy, r, (i, j, d) => P(x, lk ? (d > r - 1.2 ? LKC : '#26357F') : d > r - 1.2 ? '#1A1420' : d > r - 2.4 ? (i + j < 20 ? D.acik : D.koyu) : st === 'av' ? '#1A2670' : D.ana, i, j));
+    if (lk) disk(x, cx, cy, r, (i, j, d) => { if (d > r - 1.2) P(x, LKC, i, j) });
     if (!lk) [[cx - 8, cy - 1], [cx + 7, cy - 1], [cx - 1, cy - 8], [cx - 1, cy + 7]].forEach(([i, j]) => { P(x, '#0A0F2E', i, j, 2, 2) });
-    if (st === 'av') { const ring = []; disk(x, cx, cy, r - 1.4, (i, j, d) => { if (d > r - 2.6) ring.push([i, j]) }); ring.sort((a, b2) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b2[1] - cy, b2[0] - cx)); stitch(ring, '#FFB627') }
+    if (st === 'av') disk(x, cx, cy, r - 1.2, (i, j, d) => { if (d > r - 2.4) P(x, '#FFB627', i, j) });
   } else if (b === 'yama') {
     /* hafif yamuk yama: köşeler farklı kesik */
     const cut = [2 + (jit(n.id, 1) > 0 ? 1 : 0), 1, 3, 2];
@@ -60,35 +62,36 @@ function dugumK1(n, s) {
     const edge = (i, j) => inP(i, j) && (!inP(i - 1, j) || !inP(i + 1, j) || !inP(i, j - 1) || !inP(i, j + 1));
     for (let j = 0; j < H; j++)for (let i = 0; i < W; i++) {
       if (!inP(i, j)) continue;
-      if (lk) { if (edge(i, j) && (i + j) % 3 !== 2) P(x, '#2B3A8C', i, j); continue }
-      if (edge(i, j)) { P(x, '#1A1420', i, j); continue }
+      if (lk) { P(x, edge(i, j) ? LKC : '#26357F', i, j); continue }
+      if (edge(i, j)) { P(x, st === 'av' ? '#FFB627' : '#1A1420', i, j); continue }
       const fab = st === 'av' ? ((i + j) % 4 < 2 ? '#1A2670' : '#1E2B78') : ((i * 2 + j) % 5 === 0 ? D.koyu : D.ana);
       P(x, fab, i, j);
     }
-    if (!lk) { const sc = st === 'av' ? '#FFB627' : '#F5F7FF'; for (let i = 3; i < W - 3; i++) { if (i % 3 !== 2) { P(x, sc, i, 2); P(x, sc, i, H - 3) } } for (let j = 3; j < H - 3; j++) { if (j % 3 !== 2) { P(x, sc, 2, j); P(x, sc, W - 3, j) } } }
+    if (!lk && st !== 'av') { for (let i = 4; i < W - 4; i++) if (i % 3 !== 2) { P(x, '#F5F7FF', i, 2); P(x, '#F5F7FF', i, H - 3) } }
   } else {
     /* madalya: kurdele + tırtıklı disk */
     const cx = 14, cy = 22, r = 12.6;
-    if (!lk) { for (let j = 0; j < 11; j++) { for (let i = 0; i < 6; i++) { P(x, j > 8 && i > 3 ? '#1A1420' : (i === 0 || i === 5 ? '#1A1420' : D.koyu), 6 + i - (j >> 2), j); P(x, (i === 0 || i === 5 ? '#1A1420' : j % 4 === 1 ? '#F5F7FF' : D.ana), 16 + i + (j >> 2), j) } } }
+    if (!lk) { for (let j = 0; j < 11; j++) for (let i = 0; i < 6; i++) { const e = i === 0 || i === 5; P(x, e ? '#1A1420' : D.koyu, 6 + i - (j >> 2), j); P(x, e ? '#1A1420' : D.ana, 16 + i + (j >> 2), j) } }
     disk(x, cx, cy, r, (i, j, d) => {
       const a = Math.atan2(j + .5 - cy, i + .5 - cx), sc = r - .9 + Math.cos(a * 12) * .7;
-      if (d > sc) return; if (lk) { if (d > sc - 1 && (i + j) % 3 !== 2) P(x, '#2B3A8C', i, j); return }
+      if (d > sc) return; if (lk) { P(x, d > sc - 1 ? LKC : '#26357F', i, j); return }
       P(x, d > sc - 1 ? '#1A1420' : d > sc - 2.2 ? (i + j < cx + cy ? D.acik : D.koyu) : st === 'av' ? '#1A2670' : D.ana, i, j)
     });
-    if (st === 'av') { for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; if (k % 3 !== 2) P(x, '#FFB627', Math.round(cx - .5 + Math.cos(a) * 9.5), Math.round(cy - .5 + Math.sin(a) * 9.5)) } }
+    if (st === 'av') disk(x, cx, cy, 10.4, (i, j, d) => { if (d > 9.4) P(x, '#FFB627', i, j) });
   }
   /* ikon */
   const cy0 = b === 'madalya' ? 14 : (H - 16) / 2 | 0, cx0 = (W - 16) / 2 | 0;
-  if (st === 'q') { x.fillStyle = '#2B3A8C'; x.font = 'bold 12px monospace'; P(x, '#2B3A8C', cx0 + 6, cy0 + 4, 4, 1); P(x, '#2B3A8C', cx0 + 10, cy0 + 5, 1, 3); P(x, '#2B3A8C', cx0 + 8, cy0 + 8, 2, 1); P(x, '#2B3A8C', cx0 + 8, cy0 + 9, 1, 2); P(x, '#2B3A8C', cx0 + 8, cy0 + 12, 1, 1) }
-  else if (lk) x.drawImage(ikonSil(n.id, 1, '#33449A'), cx0, cy0);
+  if (st === 'q') { P(x, LKC, cx0 + 5, cy0 + 3, 5, 2); P(x, LKC, cx0 + 9, cy0 + 4, 2, 4); P(x, LKC, cx0 + 7, cy0 + 7, 3, 2); P(x, LKC, cx0 + 7, cy0 + 9, 2, 2); P(x, LKC, cx0 + 7, cy0 + 12, 2, 2) }
+  else if (lk) x.drawImage(ikonSilDolu(n.id, LKC), cx0, cy0);
   else x.drawImage(ikonCanvas(n.id, 1), cx0, cy0);
   /* seviye boncukları */
-  if (!lk && n.max > 1) { const l = lv(n.id), w = n.max * 3 - 1, x0 = (W - w) / 2 | 0; for (let k = 0; k < n.max; k++) { P(x, '#1A1420', x0 + k * 3 - 0, H + 1, 2, 2); P(x, k < l ? (st === 'max' ? '#FFB627' : '#F5F7FF') : '#33449A', x0 + k * 3, H + 1, 2, 2) } }
+  if (!lk && n.max > 1) { const l = lv(n.id), w = n.max * 3 - 1, x0 = (W - w) / 2 | 0; for (let k = 0; k < n.max; k++) { P(x, '#1A1420', x0 + k * 3 - 0, H + 1, 2, 2); P(x, k < l ? (st === 'max' ? '#FFB627' : '#F5F7FF') : '#5C6CC0', x0 + k * 3, H + 1, 2, 2) } }
   /* maks: köşede düğüm */
   if (st === 'max') { P(x, '#1A1420', W - 6, 0, 5, 5); P(x, '#FFB627', W - 5, 1, 3, 3); P(x, '#B8861F', W - 4, 2, 1, 1) }
   c.dataset.st = st; return c
 }
 
+function ikonSilDolu(id, col) { const ic = IKONALL[id], [c, x] = tuval(16, 16, 1); ic.g.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === 'o') P(x, col, i, j) })); return c }
 /* ---------- iplik bağlantıları (K1) ---------- */
 function iplik(x, a, b, st, D, s) {
   /* a,b: {x,y} css; hafif sarkma; piksel adım = s */
@@ -97,8 +100,8 @@ function iplik(x, a, b, st, D, s) {
     const t = k / N, X = (1 - t) * (1 - t) * a.x + 2 * (1 - t) * t * mx + t * t * b.x, Y = (1 - t) * (1 - t) * a.y + 2 * (1 - t) * t * my + t * t * b.y;
     const gx = Math.round(X / s) * s, gy = Math.round(Y / s) * s;
     if (st === 'al') { x.fillStyle = D.koyu; x.fillRect(gx, gy + s, s, s); x.fillStyle = D.ana; x.fillRect(gx, gy, s, s) }
-    else if (st === 'av') { if (Math.floor(k / 2) % 2 === 0) { x.fillStyle = '#FFB627'; x.fillRect(gx, gy, s, s) } }
-    else { if (k % 2 === 0) { x.fillStyle = '#2B3A8C'; x.fillRect(gx, gy, s - 1, s - 1) } }
+    else if (st === 'av') { x.fillStyle = '#FFB627'; x.fillRect(gx, gy, s, s) }
+    else { x.fillStyle = LKI; x.fillRect(gx, gy, s, Math.max(2, s - 1)) }
   }
 }
 
@@ -118,6 +121,15 @@ function bantCanvas(n, s, i) {
   return c
 }
 
+function txYama(n, s, i) {
+  const al = durum(n) === 'al', W = 22, H = 22, [c, x] = tuval(W, H, s), D = DAL[3];
+  const cuts = [[3, 1, 1, 3], [1, 3, 3, 1], [4, 4, 1, 1], [2, 2, 2, 2], [1, 1, 4, 4], [3, 3, 3, 3]][i % 6];
+  const inP = (u, v) => u >= 0 && v >= 0 && u < W && v < H && !(u + v < cuts[0]) && !((W - 1 - u) + v < cuts[1]) && !(u + (H - 1 - v) < cuts[2]) && !((W - 1 - u) + (H - 1 - v) < cuts[3]);
+  for (let v = 0; v < H; v++)for (let u = 0; u < W; u++) { if (!inP(u, v)) continue; const e = !inP(u - 1, v) || !inP(u + 1, v) || !inP(u, v - 1) || !inP(u, v + 1);
+    if (!al) { if (e) P(x, LKC, u, v); continue } P(x, e ? '#1A1420' : ((u * 2 + v) % 5 === 0 ? D.koyu : D.ana), u, v) }
+  if (al) for (let u = 4; u < W - 4; u++) if (u % 3 !== 2) P(x, '#F5F7FF', u, 2);
+  x.drawImage(al ? ikonCanvas(n.id, 1) : ikonSilDolu(n.id, LKC), 3, 4); return c
+}
 /* ---------- ortak metinler ---------- */
 function etiketMetni(n) {
   const l = lv(n.id), nx = Math.min(n.max, l + 1);
