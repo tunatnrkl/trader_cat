@@ -43,3 +43,9 @@
   bant grafik başlığının altında; prestij başlarken spot/çuval katmanları kapanır, rehber prestij ekranında tetiklenmez; dükkan ve ağaçta devre dışı düğmeler
   nedenini yazar; Bobby kartında ad kesilmez. H4 (ikramlar) ve H10 (dükkan fiyatları) S2/S3'te prestij ajanıyla.
 - Sanat yönetmeni ajan: ONAY 1 maketleri (`tasarim/v62-maket/`), oyun dosyasına dokunmuyor.
+
+## 2026-12-01 — ONAY 1 verildi
+- Kullanıcı: "onaylıyorum, uygulamaya başla" — `tasarim/v62-maket/` görsel yönü (6 ekran, masaüstü + telefon) onaylandı.
+- Karar: S5–S8 (belirteçler, sahne, hareket + ses, telefon) prestij ajanı (S2–S4) bitip kaydedildikten sonra başlar. Neden: iki ajan aynı
+  `index.html`'i aynı anda değiştirirse çakışır; görsel katman yeni prestij ekranlarını (ikram satırı, Koşu Özeti, ağaç) da biçimlendirmeli.
+- Bilinen zayıflıklar uygulamada giderilecek: oda çoğunlukla mavi (sıcak ikinci ışık), telefonda hayvanlar küçük, telefon panelleri kayıyor.
