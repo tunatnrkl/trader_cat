@@ -55,3 +55,18 @@
   Yeni düğümler çoğunlukla yan etkili (kullanım kolaylığı, bilgi, küçük adımlar); güç ×4 tavanında, D8 korunur.
   Kapsama hedefi: tipik oyuncu son koşuda ağacın %55–70'i, iyi oyuncu %85–90. Kalibrasyon ağaç kesinleştikten sonra.
   Master prompt EK G (24 düğüm) bu konuda geçersiz; prestij ajanına iletildi.
+
+## 2026-12-01 — v62 S2–S4 (prestij ajanı): ikramlar, yıldızlar, 42 düğümlü ağaç, tek büyük denge değişikliği
+- İkramlar Taze Su / Süt / Ton Balığı / Altın Mama, fiyat = sonraki kataloğun 1. coini (`itemP`); tekrar koşularında ara boss → "KATALOG k AÇILDI".
+- Yıldızlar (ham hareket, oyuncu + Bobby; robot yalnız Yıldız Avcısı), Pati yalnız prestijde (Koşu Özeti), ana ekranda Pati sayısı yok.
+- Ağaç 36 + 6 Tecrübe (kullanıcı isteği ≥ 40), 730 Pati; tipik oyuncu 4. koşu başında %64, yıldız avcısı üst sınırı ~%90.
+- D8 için Bobby'nin boss kaldıracı ≤ 2x (`BLEV`). Oyuncu payı %46 / 75 / 60 / 72.
+- UTH/UFD yeniden kalibre: ortalama 7,8 / 7,8 / 7,9 / 7,9 dk/coin; tekrar kataloglar 5,3 / 6,8 / 7,2, ilk kez ~9,8; ikram adımı 7,6–8,4.
+- Sağlanamayanlar: robotsuz yavaşlık +%6–8 (hedef +%25–35, D8 ile çelişiyor); iyi oyuncu koşu 1'de 3,4 (hedef ≥ 3,5).
+- Ayrıntı: `docs/prestij-ekonomi-v2.md` v62 bölümü.
+
+## 2026-12-01 — v62 S2–S4 incelemesi (Yönetici)
+- Prestij ajanı raporu incelendi: konsol testleri (6/6) yeniden çalıştırıldı, hepsi geçti; kayıt v51, ağaç 42 düğüm.
+- Düzeltme: masaüstünde ikram satırı alınabilir olunca AL düğmesi adı 10 px'e eziyordu ("T $ i.") → AL düğmesi satırın altına alındı (v62p). Liste kaydırma payı 8 → 18 px (uzayan satır tam görünsün).
+- Kabul edilen sapmalar: robotsuz yavaşlama +%6–8 (hedef +%25–35; D8 ile çelişiyor), iyi oyuncu koşu 1'de 3,4 dk (hedef ≥ 3,5).
+- Not: koşu 4'te Bobby payı %8 (v61: %52). Otomasyon toplamı %28–40. Görsel geçişten sonra gerçek oyunda izlenecek.

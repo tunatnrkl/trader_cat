@@ -20,15 +20,23 @@ Kural: commit/push YOK (Yönetici yapar). `tasarim/v62-maket/` dokunulmaz. Yeni 
 - [x] CSS `<style id="v62p">`.
 - [x] Konsol testleri: runTradeTests, runBobbyTests, runBobbyE2E, runRobotE2E, runJackpotTests, runPrestigeTests → hepsi geçti (scratchpad t1.js).
 
-## Sıradaki
-- [ ] Kalibrasyon (4 paralel süreç): `node araclar/denge/sim.js index.html 5 --kalibre <r> 9 8` (r=0..3) → çıktıdaki UTH[r]/UFD[r] index.html'e
-- [ ] Doğrulama: `node araclar/denge/sim.js index.html 8 v62` + `ROBOTYOK=1 node araclar/denge/sim.js index.html 8 v62norob 2,3 ortalama` + profiller
-- [ ] smoke.js güncelle (eski prestij/dükkan testleri v62'ye; yeni: v50→v51 göçü, prestij→Sıfırla→yeni koşu, bant/başlık çakışması, ikram satırı görünür)
-- [ ] Ekran görüntüleri `docs/tasarim/canli/v62/`
-- [ ] docs/prestij-ekonomi-v2.md v62 bölümü, ofis/karar-gunlugu.md
+## Ek (kullanıcı isteği, 12-01): ağaç ≥ 3 dal, ≥ 40 düğüm
+- [x] TREE 36 satın alınan (dal başına 12) + 6 Tecrübe = 42 düğüm; maliyet toplamı 730 Pati (Tüccar 208, Otomasyon 246, Kasa 276).
+  Yeni: tc9 Hedef Satış, tc10 Çöküş Radarı, tc11 Soğukkanlı, tc12 Kâr Kilidi, ot9 Akıllı Kemik, ot10 Bobby Koçu, ot11 Oto-Tur Ritmi, ot12 Robot Bakımı,
+  ks9 Altın Göz, ks10 Boss Ödülü, ks11 Sabır, ks12 Mama Sepeti, tx5 Sağlam Eller, tx6 Gazi. Yeni kayıt alanları: tpo (otomatik satış anahtarı, 1), sbn (akıllı kemik sayacı).
+- [x] Ağaç ekranı 5 satır (masaüstü kaydırmasız sığar; telefonda dal sekmesi içinde kaydırma).
+- [x] r0 kalibrasyonu geçerli (koşu 1 ağaçsız): UTH[0], UFD[0]=129 yazıldı. r1–r3 yeni ağaçla yeniden çalışıyor (scratchpad kal_1..3.txt, cal.html kopyası).
+- Kalibrasyon sonrası: `python3 scratchpad/setuth.py index.html <r> '<UTH dizi>' <UFD>` (dikkat: önce r=3'ün satır sonu "]]" kontrolü).
 
-## Açık konular / kararlar
-- 6.12 tekrar hızı: "ilk kez 9–10, tekrar 5–6, ortalama 8" koşu 3–4'te aritmetik olarak birlikte olamaz (koşu 4: 15 tekrar + 5 yeni adım).
-  Öncelik koşu ortalaması (K11): hedef yeni katalog 10 dk, ikram 8 dk, tekrar koşu 2: 5,5 · koşu 3: 6,5 · koşu 4: 6,9 dk.
-- D8: Bobby'nin boss turlarındaki kaldıracı ≤ 2x (BLEV). Ölçüm (kalibrasyon öncesi, 4 tohum): oyuncu payı %58–70.
-- Göç bandı (bir kez) ana ekranda Pati sayısını gösterir: şartname 9.3 bunu açıkça istiyor (K5 istisnası).
+## Durum: TAMAMLANDI (2026-12-01)
+- Kalibrasyon r0–r3 bitti, UTH/UFD index.html'de. Doğrulama: `araclar/denge/sonuc-v62_r0..3.json`, robotsuz `sonuc-v62norob_r2/3.json`, profiller `sonuc-v62prof_r0/2.json`.
+- Konsol testleri (6) geçti; `node araclar/qa/smoke.js` 84/84 geçti.
+- Ekran görüntüleri `docs/tasarim/canli/v62/` (TR masaüstü, TR telefon, EN masaüstü, 42 düğümlü ağaç TR/EN masaüstü + telefon).
+- Belgeler: `docs/prestij-ekonomi-v2.md` v62 bölümü, `ofis/karar-gunlugu.md`.
+
+## Açık konular
+- Robotsuz yavaşlık +%6–8 (hedef +%25–35; D8 ile çelişiyor, bkz. ekonomi belgesi).
+- İyi oyuncu koşu 1'de 3,4 dk/coin (hedef ≥ 3,5; v61 4,0).
+- Profil modelleri (ilk, temkinli, bosta) kaba; sonuçları gerçek oyuncu testiyle doğrulanmalı.
+- 6.12 hedefleri koşu 3–4'te aritmetik olarak birlikte sağlanamaz (tekrar 6,8 / 7,2).
+- CLAUDE.md (kayıt v51, 42 düğüm, ikramlar) Yönetici tarafından güncellenmeli.
