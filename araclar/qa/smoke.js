@@ -81,6 +81,22 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const r=await q.evaluate(()=>{const p=paletDenetim3();const c=catGrid3({}),d=dogGrid3({});const kit=['fsb','fsl','fbm','fkb','fsk'].every(k=>{const g=catGrid3({_kit:k}),h=dogGrid3({_kit:k});return JSON.stringify(g.a)!==JSON.stringify(c.a)&&JSON.stringify(h.a)!==JSON.stringify(d.a)});return {ok:p.gecti,w:[c.w,c.h,d.w,d.h].join(','),kit,dis:JSON.stringify([p.kedi.paletDisi,p.kopek.paletDisi])}});
   add('v63 sprite: 64×64, palet dışı renk yok, 5 forma çizilir',r.ok&&r.w==='64,64,64,64'&&r.kit,JSON.stringify(r));
   add('v63 sprite akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3e) v63 formalar + hakem + rozet; sticker yalnız çerçevede (ekranın üstüne bırakılsa da çerçeveye kayar)
+ {const q=await open(b,{q:'?nomenu'});
+  await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.pr=1;S.patiT=300;S.pati=300;S.cos.shop=1;S.pz={r:1,stars:{j:0,s:0,max:10,pj:0,ps:0},jp:0,gm:0,base:20,ach:[],achP:8,tot:20,ms:0,coins:10};econSync();CTAB='kit';openTree(true,'shop');document.querySelector('#ptree [data-cbuy="fsk"]').click()});
+  const r1=await q.evaluate(()=>{const ask=!!document.querySelector('#kitask [data-kaok]'),pre=S.pati;document.querySelector('[data-kaok]').click();document.querySelector('#ptree [data-kw="dog"][data-kid="fsk"]').click();return {ask,paid:pre-S.pati,cat:S.cos.eq.catKit,dog:S.cos.eq.dogKit}});
+  add('v63 forma: Sarı-Kırmızı alınırken hakem uyarısı, alınınca kediye giyer, Bobby\'ye de giyilir',r1.ask&&r1.paid===46&&r1.cat==='fsk'&&r1.dog==='fsk',JSON.stringify(r1));
+  await q.evaluate(()=>closeTree());await q.waitForTimeout(3600);
+  const r2=await q.evaluate(()=>{const c=$('#refc'),cr=c&&c.getBoundingClientRect(),ct=$('#catc').getBoundingClientRect();return {on:REF.on,ph:REF.ph,vis:!!c&&c.style.display==='block',right:cr&&cr.right>ct.left+ct.width*.5}});
+  await q.evaluate(()=>{S.cos.eq.catKit='';});await q.waitForTimeout(2600);
+  const r3=await q.evaluate(()=>({on:REF.on}));
+  add('v63 hakem: forma kedideyken sağdan gelir, çıkarılınca gider',r2.on&&r2.ph==='idle'&&r2.vis&&r2.right&&!r3.on,JSON.stringify([r2,r3]));
+  await q.evaluate(()=>{S.cos.own.rsl=1;S.cos.stk=[{id:'rsl',x:.5,y:.5,r:0}];stkMigrate()});await q.waitForTimeout(500);
+  const r4=await q.evaluate(async()=>{const Z=stkZones(),s=S.cos.stk[0],p={x:s.x*Z.W,y:s.y*Z.H},sc=Z.scr;
+   const el=document.querySelector('#stkl .stk'),er=el.getBoundingClientRect(),mr=$('#mon').getBoundingClientRect(),scr=$('#mon .swrap').getBoundingClientRect();
+   const inter=!(er.right<=scr.left||er.left>=scr.right||er.bottom<=scr.top||er.top>=scr.bottom);return {z:s.z,inter,svg:!!el.querySelector('svg')}});
+  add('v63 sticker: ekrandaki sticker çerçeveye taşınır, ekranla kesişmez',!r4.inter&&!!r4.z&&r4.svg,JSON.stringify(r4));
+  add('v63 forma/sticker akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
