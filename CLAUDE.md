@@ -7,14 +7,18 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - Oyuncu coin grafiğinde dipten alıp tepeden satar; kaldıraç kâr/zararı katlar; volatilite seviyesi arttıkça grafik sakinleşir.
 - 4 katalog × 5 coin = 20 coin; her kataloğun 5. coini "boss" (ani çöküş, `K.crash`).
 - Bobby (köpek) ve en fazla 4 robot (Otomasyon Merkezi) otomatik işlem yapar.
-- **Prestij (v60):** 4 koşu (`S.pr` 0..3). Koşu r'de yalnız Katalog 1..r+1 açılır. Son kataloğun boss'u açılınca listede boss'un altında
-  **kedi maması** açılır (aşama kârıyla), alınıp kediye yedirilince prestij: Pati puanı + **Pati Ağacı** (12 düğüm, 3 dal), koşu baştan.
-  4. koşuda mama = final (`endGame` / `playFinal`). Prestij başına kazanç +%15, zarar −%15; telafi: mağaza fiyatları +%15 + kalibre eşikler.
+- **Prestij (v62):** 4 koşu (`S.pr` 0..3). Koşu r'de yalnız Katalog 1..r+1 açılır. Boss coinleri: Meteor / Magnetar / Kara Delik / Big Bang.
+  Son kataloğun boss'u açılınca boss'un altında o kataloğun **ikramı** açılır: Taze Su / Süt / Ton Balığı / Altın Mama (`itemOf(r)`);
+  fiyat = sonraki kataloğun ilk coini (`itemP(r)`: $2.5M, $800B, $250Qa, $80Sx). Alınınca masaya iner, "Kediye ver" → dökme → Koşu Özeti →
+  Prestij Merkezi → yeni koşu. 4. koşuda Altın Mama = final (`endGame`). Prestij başına kazanç +%15, zarar −%15; telafi: fiyatlar + kalibre eşikler.
+- **Yıldızlar:** her coinde sarı/mavi eşik (`JPT`, `JPV`), oyuncu + Bobby sayar (robotlar yalnız Yıldız Avcısı ile). Pati = `PATI[r]` + yıldız + başarım.
 - Ekonomi v2 ve prestij ayrıntısı: `docs/prestij-ekonomi-v2.md`. Hedef: ortalama oyuncu için coin başına ~8 dk (her koşuda).
-- **Prestij Merkezi (v61):** Pati Ağacı + **Pati Dükkanı** (2 Pati ile açılır, masada düğme): kedi/Bobby kıyafeti, mama kabı, bilgisayar stickerı
-  (bilgisayarın her yerine sürüklenir), oda ve tema rengi — yalnız görünüş, `S.cos`, prestijde korunur. Boss coin başına +2 Pati.
-- **Tasarım (v61, kullanıcı 11-30):** "dengeli olgun" — ne çocuksu ne aşırı ciddi. Renk aynı; sistem yazı tipi + hizalı rakam, ince kenar,
-  yumuşak gölge, ince çerçeveli monitör, sade bildirim kartı. Karikatür kontur, oyuncak buton, yuvarlak kalın font geri gelmez. `docs/tasarim/v61-tasarim.md`.
+- **Prestij Merkezi:** **Pati Ağacı** 42 düğüm (Tüccar 12, Otomasyon 12, Kasa 12 + Tecrübe 6; kullanıcı 12-01: en az 3 dal, en az 40 öge),
+  `TREE` saf bölümde, ağaç çarpanı tavanı ×4 (`TMCAP`), satın alma yalnız prestij ekranında, Sıfırla (respec). Tecrübe: açık pozisyonla çöküş/likidasyon (koşu başı en fazla 2).
+  **Pati Dükkanı** (6 Pati ile açılır): kıyafet, kap, sticker, oda/tema rengi — yalnız görünüş, `S.cos`, prestijde korunur. Pati ana ekranda gösterilmez.
+- **Tasarım (v62, ONAY 1 kullanıcı 12-01):** onaylı maket `tasarim/v62-maket/`, uygulama `<style id="v62">` + "v62 GÖRSEL" JS bloğu, belge `docs/tasarim/v62-tasarim.md`.
+  Belirteçler master prompt 7.2 (oda #0F1745, altın #FFB627, yeşil #1FCB8F, kırmızı #FF5A6A, Pati #C08BFF), Inter gömülü, oda sahnesi + kedi masada.
+  "Dengeli olgun": ne çocuksu ne aşırı ciddi; **soluk renk yasak**, glow/neon/emoji yok, kalın kontur/oyuncak buton yok. Yeni CSS'te `!important` artırma.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -24,15 +28,17 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **Ekonomi tabloları saf bölümde** (`/*PURE-START*/` … `const BONEC`): fiyat merdiveni `PRICE`, `STK`, `BTM/RTM`, `TREE`, `econ`, `UTH/UFD`. Denge simülasyonu (`araclar/denge/sim.js`) bu bölümü doğrudan yükler; burada değişiklik yaparken kalibrasyon çalışıyorsa sonucu bozar.
 - **Eşik değişikliği = simülasyon:** `node araclar/denge/sim.js index.html 5 --kalibre <koşu> 9 8` (her koşu ayrı süreç, paralel çalışabilir); sonra `node araclar/denge/sim.js index.html 8 etiket` ile doğrula.
 - **Yeni metin:** Türkçe yazılır, İngilizcesi `I18N.en`'e eklenir, gösterimde `L()` kullanılır. Not: bazı fonksiyonlarda yerel `const L` global `L()`'yi gölgeler.
-- Kayıt sürümü 50 (v60): yeni alanlar `pr, pati, patiT, tree, fu, rt, runs, rs, pz`. v61: `cos` (kozmetik; yoksa varsayılan). `"pr"` alanı olmayan kayıt eski sayılır: açık en yüksek katalog = koşu, geçilmiş kataloglar için Pati verilir, para yeni fiyat merdivenine ölçeklenir.
+- Kayıt sürümü 51 (v62): v60 alanları `pr, pati, patiT, tree, fu, rt, runs, rs, pz`, v61 `cos`, v62 `js, ss, dth, dthr, rj, mj, asi, tpo, sbn`.
+  v50 → v51 göçü bir kez (eski ağaç Pati olarak iade + hediye, kozmetik korunur); `"pr"` alanı olmayan kayıt önce v60 göçünden geçer.
 - Kayıt formatı ve anahtarı asla bozulmaz. Sayı/fiyat/denge değişikliği: kullanıcı (2026-11-18) Yöneticiye yetki verdi; değişikliği Oyun tasarımcısı yapar, önce yedek, sonra ölçüm (sim + testçi), oturumda en fazla bir büyük denge değişikliği. Günlük: `ofis/karar-gunlugu.md`. Denge notları: `docs/denge-onerisi.md`.
 - GitHub kaydı: `araclar/surum.sh "mesaj" dosyalar…` (Sürüm sorumlusu): yalnız geliştirme dalı; index.html değiştiyse smoke geçmeden kaydetmez.
 - Ofis görevleri (artifact veritabanı `gorevler`, `durum/oncelik`): ofisteki yöneticinin önerileridir; gerçek döngüde öncelik sırasıyla uygulanır, son karar Yöneticide; sonuç görev notuna yazılır.
 - Yönetici çalışma düzeni ve hafıza: `ofis/` (hafiza, ogrenilenler, karar-gunlugu, oyuncu-geri-bildirimi, ajan-performansi). Oturum başında oku.
-- Görsel: kullanıcı modern, yuvarlak, "oyun gibi" bir arayüz istiyor (örnek: `docs/tasarim/ornek/`); arayüz pixel art olmak zorunda değil, hayvan sprite'ları pixel kalabilir. Göz yormayan, glow/neon yok, emoji yok. Süren yeniden tasarım: `docs/tasarim/durum.md`.
+- Görsel: kullanıcı modern, yuvarlak, "oyun gibi" bir arayüz istiyor (örnek: `docs/tasarim/ornek/`); arayüz pixel art olmak zorunda değil, hayvan sprite'ları pixel kalabilir. Göz yormayan, glow/neon yok, emoji yok. Şartname: `docs/master-prompt.md` (v62).
 
 ## Test
-- Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()` — durumu yedekleyip geri yükler.
+- Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
+- `node araclar/qa/smoke.js` (84 kontrol), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.
