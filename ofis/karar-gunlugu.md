@@ -28,3 +28,10 @@
   Pati, prestij anında alınan 24 düğümlü ağaç + solda 4 Tecrübe, Respec, Dükkân = Night Market). Kararlar belgenin 8. bölümünde.
 - Uygulama aynı ajana verildi (Yönetici denetler, commit Yönetici). Görsel yönetmen ajan kopyada (`tasarim/v62/`) bütün oyunu yeniden tasarlıyor;
   birleştirme sonra yapılacak. Yedek: `yedek/index-v61-oncesi-v62.html`. Büyük denge değişikliği: bu paket (koşu 2–4 yeniden kalibrasyon).
+
+## 2026-12-01 — Master prompt (Yönetici)
+- İki ajan (prestij tasarımcısı, görsel yönetmen) 5 saatlik kullanım sınırına takılıp durdu; ana oyun dosyası değişmedi, `tasarim/v62/` yarım taslak.
+- Kullanıcının isteğiyle `docs/master-prompt.md` yazıldı: değişmez kurallar, geri bildirim geçmişi, sistem haritası, kanıtlı teşhis (H1–H9, D1–D8, V1–V6, T1–T5),
+  hedef deneyim, ikramlar (Su/Süt/Ton Balığı/Altın Mama; fiyat = sonraki kataloğun 1. coini; 4. koşu sanal $80Sx), boss adları (Meteor/Magnetar/Kara Delik/Big Bang),
+  Pati ana ekrandan kalkar, v62 ağacı, renk belirteçleri, bileşenler, hareket, ses, ekonomi hedefleri, test planı, onay noktaları.
+- v62 prestij belgesiyle çelişkide master prompt geçerli (Pati gizli, ikramlar, erişim).
