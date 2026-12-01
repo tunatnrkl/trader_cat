@@ -1785,6 +1785,15 @@ html[data-th="tlavanta"]{--acc:#B79CFF;--acc2:#D6C8FF;--accT:#160A33;--rim:#7C63
 html[data-th="tbuz"]{--acc:#7CC8FF;--acc2:#B8E2FF;--accT:#04182B;--rim:#3E8FE0;--sf:rgba(7,20,38,.94);--sf2:#0E223E;--sf3:#153156;--mon1:#122B4D;--mon2:#0A1B34;--ln:rgba(140,200,255,.14);--ln2:rgba(140,200,255,.26)}
 html[data-th="tgul"]{--acc:#E8A0B4;--acc2:#F5CAD6;--accT:#2A0F17;--rim:#C0607A;--sf:rgba(30,17,27,.94);--sf2:#291723;--sf3:#392131;--mon1:#331C2B;--mon2:#21111C;--ln:rgba(240,170,190,.13);--ln2:rgba(240,170,190,.24)}
 </style>
+<style id="v62s1">
+/* v62 S1: neden metinleri, Bobby kartı adı kesilmez */
+#ptree .ps-b.nm{color:#FF8791!important}
+#ptree .ps-why{display:block;margin-top:8px;color:#FF8791;font-weight:700;font-size:14px}
+#stage.tel #ptree .ps-why{font-size:30px}
+#stage#stage #right .sc.bob .bh:has(> .sb .go.unl){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;row-gap:8px!important}
+#stage#stage #right .sc.bob .bh:has(> .sb .go.unl) > .sb{grid-column:1 / -1!important;justify-content:flex-end!important}
+#stage#stage #right .sc.bob .bh:has(> .sb .go.unl) .sm b{overflow:visible!important;text-overflow:clip!important}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -1865,10 +1874,10 @@ const cp=u=>{const v=Math.abs(Number(u))/1e4;
  return Number.isInteger(+v.toFixed(1))?v.toLocaleString('en-US',{maximumFractionDigits:0}):v.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})};
 /* Ekonomi v10: coin fiyatları katalog bazında ×10/×10/×~24/×~45 merdiven. Seviye maliyeti = fiyat × [0.75,2,5,12,30,75]. */
 const DEF=[
-[['Pebble','10','7.5 20 50'],['Ember','100','75 200 500 1.2K'],['Nova','1.2K','900 2.4K 6K 14K 36K'],['Titan','15K','11K 30K 75K 180K 450K 1.1M'],['Kedi Maması','200K','']],
-[['Quasar','4M','3M 8M 20M'],['Zenith','70M','53M 140M 350M 840M'],['Omega','1.2B','900M 2.4B 6B 14B 36B'],['Helios','20B','15B 40B 100B 240B 600B 1.5T'],['Kedi Maması','400B','']],
-[['Aurora','20T','15T 40T 100T'],['Vortex','1Qa','750T 2Qa 5Qa 12Qa'],['Nebula','40Qa','30Qa 80Qa 200Qa 480Qa 1.2Qi'],['Cosmos','2Qi','1.5Qi 4Qi 10Qi 24Qi 60Qi 150Qi'],['Kedi Maması','100Qi','']],
-[['Eclipse','10Sx','7.5Sx 20Sx 50Sx'],['Pulsar','1Sp','750Sx 2Sp 5Sp 12Sp'],['Singularity','100Sp','75Sp 200Sp 500Sp 1.2Oc 3Oc'],['Infinity','10Oc','7.5Oc 20Oc 50Oc 120Oc 300Oc 750Oc'],['Kedi Maması','1No','']]];
+[['Pebble','10','7.5 20 50'],['Ember','100','75 200 500 1.2K'],['Nova','1.2K','900 2.4K 6K 14K 36K'],['Titan','15K','11K 30K 75K 180K 450K 1.1M'],['Meteor','200K','']],
+[['Quasar','4M','3M 8M 20M'],['Zenith','70M','53M 140M 350M 840M'],['Omega','1.2B','900M 2.4B 6B 14B 36B'],['Helios','20B','15B 40B 100B 240B 600B 1.5T'],['Magnetar','400B','']],
+[['Aurora','20T','15T 40T 100T'],['Vortex','1Qa','750T 2Qa 5Qa 12Qa'],['Nebula','40Qa','30Qa 80Qa 200Qa 480Qa 1.2Qi'],['Cosmos','2Qi','1.5Qi 4Qi 10Qi 24Qi 60Qi 150Qi'],['Kara Delik','100Qi','']],
+[['Eclipse','10Sx','7.5Sx 20Sx 50Sx'],['Pulsar','1Sp','750Sx 2Sp 5Sp 12Sp'],['Singularity','100Sp','75Sp 200Sp 500Sp 1.2Oc 3Oc'],['Infinity','10Oc','7.5Oc 20Oc 50Oc 120Oc 300Oc 750Oc'],['Big Bang','1No','']]];
 const COL=['#ffd24a','#ff9a3d','#c77dff','#ff6fae','#ff4d4d','#4dffb8','#ffe14d','#7ee0ff','#ff8f5a','#ff6a3a','#9be15d','#6aa8ff','#e07cff','#ffb3c7','#ff3a6a','#8be8d0','#f2c14e','#b0b8ff','#ffffff','#ff2a2a'];
 const CF=2000000n,CM=[1n,4n,16n,64n],VOLN=[4,8,16,32,64],VCM=[10n,25n,60n];
 /* oneri-2 (2026-11-18): Quasar ×0,7 (80M->56M), Vortex 24->16 (7.68Qa->5.12Qa), Pulsar 112->70 (287Sx->179Sx); Kat.1 volatilite maliyeti üçte bire (PP*m/30); Kat.1 kaldıraç fiyatı = coin × hedef kaldıraç × 2 (renderShop + lup). Aurora/Eclipse/Boss fiyatları aynı (RSLOT, TCC, FOOD bunlara bağlı). */
@@ -1923,7 +1932,7 @@ const mkErr=(n,end)=>{const a=[29,24,17.5];for(let i=3;i<n;i++)a.push(17.5*Math.
 const ERRC=[mkErr(10,4),mkErr(10,4),mkErr(10,4),mkErr(10,4)];
 const errOf=(ci,L)=>Math.min(1,ERRC[COINS[ci].cat][L-1]/100*Math.pow(2,(ci%5)-4));
 /*PURE-END*/
-const BN='Kedi Maması';
+const BN='Boss';
 const $=s=>document.querySelector(s);
 const fm=u=>(u<0n?'-':'')+'$'+cp(u),sg=u=>(u>=0n?'+':'')+fm(u),pcs=x=>(x>=0?'+':'-')+'%'+(+Math.abs(x*100).toFixed(1)),fa=v=>cp(BigInt(Math.round(Math.max(0,v)*1e4)));
 const OLDP=[];DEF.forEach((cat,k)=>cat.forEach(r=>OLDP.push(P(r[1])*CM[k])));
@@ -2350,7 +2359,7 @@ const UNLK=[150n,375n,400n,1300n];   /* coin açılma eşiği: sonraki coin fiya
 const FRV=51800n;   /* final kartı toplam kazanç >= 518 x final fiyatı olunca görünür (x100) */
 function checkOpen(){syncTot();let ch=0;COINS.forEach(c=>{if(!S.open[c.i]&&S.tot*100n>=c.p*UNLK[c.cat]){spotCoin(c.i);S.open[c.i]=1;ch=1;S.hist.unshift({k:'u',x:c.n+' coini açıldı',cost:0n});const nc=!S.co[c.cat];
  if(nc){S.co[c.cat]=1;G.unl=c.cat;setTimeout(()=>{G.unl=-1;SD='';renderSide()},1500)}
- if(c.boss)reward('C','BOSS COIN AÇILDI','Kedi Maması · Katalog '+(c.cat+1));else if(nc)reward('B','Katalog '+(c.cat+1)+' açıldı',c.n+' hazır');else reward('B','Yeni coin: '+c.n)}});if(ch){save();SD=''}}
+ if(c.boss)reward('C','BOSS COIN AÇILDI',c.n+' · Katalog '+(c.cat+1));else if(nc)reward('B','Katalog '+(c.cat+1)+' açıldı',c.n+' hazır');else reward('B','Yeni coin: '+c.n)}});if(ch){save();SD=''}}
 
 /* =====================================================================
    GÖRÜNÜM KATMANI A: ölçek, ipuçları, sayaç, bar, sol liste, mağaza
@@ -3207,7 +3216,7 @@ const FIXT=D(5);
 function stageNeed(){if(!S.fix)return FIXT;const nl=S.open.indexOf(0);if(nl<0)return null;return COINS[nl].p*UNLK[COINS[nl].cat]/100n}
 function openCoin(i){const c=COINS[i];spotCoin(i);S.open[i]=1;S.stp=0n;S.hist.unshift({k:'u',x:c.n+' coini açıldı',cost:0n});const nc=!S.co[c.cat];
  if(nc){S.co[c.cat]=1;G.unl=c.cat;setTimeout(()=>{G.unl=-1;SD='';renderSide()},1500)}
- if(c.boss)reward('C','BOSS COIN AÇILDI','Kedi Maması · Katalog '+(c.cat+1));else if(nc)reward('B','Katalog '+(c.cat+1)+' açıldı',c.n+' hazır');else reward('B','Yeni coin: '+c.n);save();SD='';SH=''}
+ if(c.boss)reward('C','BOSS COIN AÇILDI',c.n+' · Katalog '+(c.cat+1));else if(nc)reward('B','Katalog '+(c.cat+1)+' açıldı',c.n+' hazır');else reward('B','Yeni coin: '+c.n);save();SD='';SH=''}
 function autoFix(){document.body.classList.add('rvc');setTimeout(()=>document.body.classList.remove('rvc'),1500);S.fix=1;S.stp=0n;S.open[0]=1;S.co[0]=1;S.shopOn=0;S.hist.unshift({k:'u',x:'Bilgisayar onarıldı · Pebble açıldı',cost:0n});save();SD='';SH='';G.ci=0;G.cat=0;ready();crtOn();
  if(!new URLSearchParams(location.search).has('nomenu'))setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],anchor:'#catc',t:L('Miyav! Bilgisayar düzeldi.'),s:L("10$ biriktirince Pebble ile ilk trade'ini yapabilirsin. Devam etmek için tıkla")}])},1300);else S.shopOn=1}
 checkOpen=function(){syncTot();if(S.over)return;if(S.stp===undefined)S.stp=0n;if(!S.fix){if(S.stp>=FIXT)autoFix();return}const nl=S.open.indexOf(0);if(nl<0)return;const c=COINS[nl];if(S.stp*100n>=c.p*UNLK[c.cat])openCoin(nl)};
@@ -3465,7 +3474,7 @@ renderSide=function(){const k=G.cat;
   h+=`<div class="tk ${i===G.ci?'on':''} ${c.boss?'boss':''}" data-i="${i}">${i===G.ci?`<img class="ptr" src="${ICN.arrow}" alt="">`:''}<img class="ci" src="${ICONS[i]}" alt=""><div class="tn"><b>${c.n}${mx?' <img class="ic" src="'+ICN.star+'" width="22" height="22" alt="">':''}</b><span class="num">$ ${cp(c.p)}</span>${seg(S.cl[i],c.max)}</div>${c.boss?'<em class="bb">BOSS</em>':''}</div>`}
  if(k===S.pr&&S.open[lastCi()]&&!S.over){const fin=S.pr>=3,nm=fin?L('Altın Çuval'):L('Mama Çuvalı');
   if(!S.fu){const nd=stageNeed()||1n,pr=Math.floor(Math.min(100,Number((S.stp||0n)*1000n/nd)/10));h+=`<div class="tk lk food nx" data-food="0"><span class="ci fic">${FOODSVG}</span><div class="tn"><b>${nm}</b><span class="lkp"><span class="lbar"><i style="width:${Math.max(4,pr)}%"></i></span><small>%${pr}</small></span></div></div>`}
-  else if(!S.food)h+=`<div class="tk food can" data-food="1"><span class="ci fic">${FOODSVG}</span><div class="tn"><b>${nm}</b><span class="num">$ ${cp(FOOD)}</span><small class="fpt">${fin?L('Kediyi doyur, oyunu bitir'):'+'+patiPreview()+' '+L('Pati')}</small></div><button class="go fbuy" data-food="1" data-cost="${FOOD}" ${afford(FOOD)?'':'data-dis="1"'}><span>${L('AL')}</span></button></div>`;
+  else if(!S.food)h+=`<div class="tk food can" data-food="1"><span class="ci fic">${FOODSVG}</span><div class="tn"><b>${nm}</b><span class="num">$ ${cp(FOOD)}</span><small class="fpt">${fin?L('Kediyi doyur, oyunu bitir'):L('Kediye ver, prestij yap')}</small></div><button class="go fbuy" data-food="1" data-cost="${FOOD}" ${afford(FOOD)?'':'data-dis="1"'}><span>${L('AL')}</span></button></div>`;
   else h+=`<div class="tk food on" data-food="2"><span class="ci fic">${FOODSVG}</span><div class="tn"><b>${nm}</b><small class="fpt">${L('Çuvalı kedinin kabına sürükle')}</small></div></div>`}
  const key=tabs+h+G.ci+S.pr+afford(FOOD);if(key!==SD){SD=key;$('#tabs').innerHTML=tabs;$('#list').innerHTML=h;$('#sign').textContent=CATN[k];fitPass()}};
 const FOODSVG='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 11h22l-2 24H11z" fill="#F2B83C" stroke="#7a4a10" stroke-width="2" stroke-linejoin="round"/><path d="M8 7h24v5H8z" fill="#ffd877" stroke="#7a4a10" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="23" r="5.5" fill="#fff4d6"/><circle cx="17.6" cy="20.6" r="1.5" fill="#7a4a10"/><circle cx="22.4" cy="20.6" r="1.5" fill="#7a4a10"/><path d="M17.5 25.5q2.5 2 5 0" stroke="#7a4a10" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>';
@@ -3600,7 +3609,8 @@ function stkEdit(on){document.documentElement.classList.toggle('stkedit',!!on);l
 /* ---- uygula: oda/tema değişkenleri, hayvan ve kap yeniden çizimi, stickerlar, dükkan düğmesi ---- */
 function applyCos(){const h=document.documentElement,eq=S.cos.eq;h.dataset.bg=eq.bg||'';h.dataset.th=eq.th||'';
  try{CH.cat.key='';BOB.key='';BOB.bk='';setBowl.k=-1;setBowl(BOWL.fill)}catch(e){}renderStk();
- let d=$('#pdukkan');if(S.cos.shop&&!d){d=document.createElement('button');d.id='pdukkan';d.innerHTML=PAWSVG+'<span><b>'+L('PATİ DÜKKANI')+'</b><small>'+L('kıyafet · kap · sticker · renk')+'</small></span>';d.addEventListener('click',e=>{e.stopPropagation();openTree(true,'shop')});$('#scene').appendChild(d)}if(d)d.style.display=S.cos.shop&&!S.over?'':'none'}
+ const pcOn=!!(S.cos.shop||S.pr>0||S.patiT>0);let d=$('#pdukkan');if(pcOn&&!d){d=document.createElement('button');d.id='pdukkan';d.addEventListener('click',e=>{e.stopPropagation();openTree(true,S.cos.shop?'shop':'tree')});$('#scene').appendChild(d)}
+ if(d){const t=PAWSVG+(S.cos.shop?'<span><b>'+L('PATİ DÜKKANI')+'</b><small>'+L('kıyafet · kap · sticker · renk')+'</small></span>':'<span><b>'+L('PRESTİJ MERKEZİ')+'</b><small>'+L('Pati Ağacı · Pati Dükkanı')+'</small></span>');if(d._t!==t){d._t=t;d.innerHTML=t}d.setAttribute('aria-label',S.cos.shop?L('PATİ DÜKKANI'):L('PRESTİJ MERKEZİ'));d.style.display=pcOn&&!S.over?'':'none'}}
 /* boss coin açılınca +2 Pati */
 {const oc=openCoin;openCoin=function(i){const r=oc.apply(this,arguments);if(COINS[i]&&COINS[i].boss){S.pati+=2;S.patiT+=2;save();setTimeout(()=>toast('+2 '+L('Pati')+' · '+L('Boss coin açıldı')),1200)}return r}}
 /* ---- ağaç: konumlar ve etki metinleri ---- */
@@ -3629,7 +3639,7 @@ function treeBodyHTML(){const TPP=TEL?TP2T:TP2;let h='<div class="pt"><div class
  const n=tnode(TRSEL),lv=tlv(n.id),cs=tCost(n),can=!tMax(n)&&tReq(n)&&S.pati>=cs;
  h+=`</div><div class="pt-det" style="--bc:${BRN[n.br][1]}"><small>${L(BRN[n.br][0])}</small><b>${L(n.n)}</b><div class="pt-lv">${n.c.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}<span>${L('Seviye')} ${lv}/${n.c.length}</span></div><p>${L(n.d)}</p>
  <dl><dt>${L('Şimdi')}</dt><dd>${effTxt(n.id,lv)}</dd>${tMax(n)?'':`<dt>${L('Sonraki')}</dt><dd class="nx">${effTxt(n.id,lv+1)}</dd>`}</dl>${n.q&&!tReq(n)?`<p class="req">${L('Önce')}: ${L(tnode(n.q).n)}</p>`:''}
- <button class="pt-buy" data-tbuy="${n.id}" ${can?'':'disabled'}>${tMax(n)?L('Tamamlandı'):`${L('Satın al')} · ${cs} ${L('Pati')}`}</button>
+ <button class="pt-buy" data-tbuy="${n.id}" ${can?'':'disabled'}>${tMax(n)?L('Tamamlandı'):!tReq(n)?`${L('Önce')}: ${L(tnode(n.q).n)}`:S.pati<cs?`${L('Pati yetmez')} · ${S.pati}/${cs}`:`${L('Satın al')} · ${cs} ${L('Pati')}`}</button>
  <div class="pt-mk"><small>${L('Piyasa seviyesi')} ${S.pz?S.pz.r+1:S.pr}</small><span>${L('Kazanç')} <b class="up">+%${Math.round(PRG*(S.pz?S.pz.r+1:S.pr)*100)}</b> · ${L('Zarar')} <b class="up">−%${Math.round(PRG*(S.pz?S.pz.r+1:S.pr)*100)}</b> · ${L('Fiyatlar')} <b class="dn">+%${Math.round(PRG*(S.pz?S.pz.r+1:S.pr)*100)}</b></span></div></div></div>`;
  return h}
 /* ---- dükkan ---- */
@@ -3644,12 +3654,12 @@ function cosPrev(it){if(PRV[it.id])return PRV[it.id];let v='';
  return PRV[it.id]=v}
 const CATG0=(o,id)=>{const g=catGrid2(Object.assign({},o,{_cos:''}));catOutfit(g,o,id);return g},DOGG0=(o,id)=>{const g=dogGrid2(Object.assign({},o,{_cos:''}));dogOutfit(g,o,id);return g};
 let CTAB='cat';
-function shopHTML(){if(!S.cos.shop)return `<div class="ps-lock"><span class="ps-lock-ic">${PAWSVG}</span><b>${L('Pati Dükkanı kapalı')}</b><p>${L('Dükkanı açınca bilgisayarın altında masada belirir. Kediye ve Bobby\'ye kıyafet, mama kabı, bilgisayar stickerı, oda ve tema rengi alırsın. Hepsi yalnız görünüş; gücü etkilemez.')}</p><button class="pt-buy" data-shopopen="1" ${S.pati>=SHOPP?'':'disabled'}>${L('Dükkanı aç')} · ${SHOPP} ${L('Pati')}</button></div>`;
+function shopHTML(){if(!S.cos.shop)return `<div class="ps-lock"><span class="ps-lock-ic">${PAWSVG}</span><b>${L('Pati Dükkanı kapalı')}</b><p>${L('Dükkanı açınca bilgisayarın altında masada belirir. Kediye ve Bobby\'ye kıyafet, mama kabı, bilgisayar stickerı, oda ve tema rengi alırsın. Hepsi yalnız görünüş; gücü etkilemez.')}</p><button class="pt-buy" data-shopopen="1" ${S.pati>=SHOPP?'':'disabled'}>${L('Dükkanı aç')} · ${SHOPP} ${L('Pati')}</button>${S.pati>=SHOPP?'':`<small class="ps-why">${L('Pati yetmez')} · ${S.pati}/${SHOPP}</small>`}</div>`;
  let h='<div class="ps"><div class="ps-cats">'+COSC.map(([k,n])=>`<button data-ctab="${k}" class="${CTAB===k?'on':''}">${L(n)}<small>${COS.filter(x=>x.c===k&&S.cos.own[x.id]).length}/${COS.filter(x=>x.c===k).length}</small></button>`).join('')+'</div><div class="ps-grid">';
  const items=(['cat','dog','bowl','bg','th'].includes(CTAB)?[{id:'',c:CTAB,n:CTAB==='bowl'?'Klasik':CTAB==='bg'?'Gece':CTAB==='th'?'Altın':'Yok',p:0}]:[]).concat(COS.filter(x=>x.c===CTAB));
  for(const it of items){const own=!it.id||S.cos.own[it.id],eqd=CTAB!=='stk'&&S.cos.eq[CTAB]===it.id,placed=CTAB==='stk'&&S.cos.stk.some(s=>s.id===it.id);
   const pv=it.id?cosPrev(it):(CTAB==='bg'?`<span class="sw-room" style="background:radial-gradient(80% 70% at 50% 30%,${ROOMS[''][1]},${ROOMS[''][0]})"><i style="background:${ROOMS[''][2]}"></i></span>`:CTAB==='th'?`<span class="sw-th"><i style="background:${THEMES[''][0]}"></i><i style="background:${THEMES[''][1]}"></i></span>`:CTAB==='bowl'?`<img src="${render(bowlGrid2(.6,''),3,{}).toDataURL()}" alt="">`:`<span class="ps-none">—</span>`);
-  let btn;if(!own)btn=`<button class="ps-b buy" data-cbuy="${it.id}" ${S.pati>=it.p?'':'disabled'}>${PAWSVG} ${it.p}</button>`;
+  let btn;if(!own)btn=S.pati>=it.p?`<button class="ps-b buy" data-cbuy="${it.id}">${PAWSVG} ${it.p}</button>`:`<button class="ps-b buy nm" data-cbuy="${it.id}" disabled aria-label="${L('Pati yetmez')} ${S.pati}/${it.p}">${PAWSVG} ${S.pati}/${it.p}</button>`;
   else if(CTAB==='stk')btn=placed?`<button class="ps-b" data-cunplace="${it.id}">${L('Kaldır')}</button>`:`<button class="ps-b use" data-cplace="${it.id}">${L('Yerleştir')}</button>`;
   else btn=eqd?`<button class="ps-b on" disabled>${L('Kullanılıyor')}</button>`:`<button class="ps-b use" data-cuse="${it.id}" data-cc="${CTAB}">${L('Kullan')}</button>`;
   h+=`<div class="ps-it ${eqd||placed?'eq':''} ${own?'own':''}"><div class="ps-pv">${pv}</div><b>${L(it.n)}</b>${btn}</div>`}
@@ -3712,4 +3722,26 @@ setView(S.view||'main',false);ready();G.revOK=true;if(S.food&&!S.over)sackIntro(
 /* v30: rakam fontu yüklenince yeniden çiz */
 document.fonts&&document.fonts.load('20px TINum').then(()=>{cashLast='';SD=SH=LH='';RBK='';ui()});
 
+
+/* =====================================================================
+   v62 S1 (master-prompt Bölüm 4, P0): ana ekranda Pati yok, liste ikram satırına kayar,
+   bant grafik başlığının altında, prestij başlarken rehber/çuval katmanları kapanır, boss adları.
+   ===================================================================== */
+/* H3: Pati sayacı ana ekranda gösterilmez (K5) — Prestij Merkezi girişi masadaki nesnede */
+patiBtn=function(){const b=$('#patib');if(b)b.remove()};
+/* H5: ikram satırı açılınca / durumu değişince liste o satıra kayar */
+{const rs0=renderSide;let fk='';renderSide=function(){const r=rs0.apply(this,arguments);try{const f=$('#list [data-food]');const k=f?f.dataset.food+'|'+G.cat:'';if(f&&k!==fk){const box=$('#list'),fr=f.getBoundingClientRect(),br=box.getBoundingClientRect(),sc=br.height/box.offsetHeight||1;if(fr.bottom>br.bottom||fr.top<br.top)box.scrollTop+=(fr.bottom-br.bottom)/sc+8}fk=k}catch(e){}return r}}
+/* H6: bant grafik başlığıyla çakışmaz: başlık satırının altına yerleşir */
+function bnPlace(){const c=$('#bn');if(!c)return;try{let y=0;['#hT','#hP','#hN'].forEach(q=>{const e=$(q);if(e&&e.offsetParent){const r=e.getBoundingClientRect();y=Math.max(y,r.bottom)}});if(y>0)c.style.top=Math.round(y+10)+'px'}catch(e){}}
+{const bn0=banner;banner=function(){const r=bn0.apply(this,arguments);bnPlace();return r}}
+/* H7/H9: prestij başlarken bütün rehber/spot/çuval katmanları kapanır; rehber prestij ekranında tetiklenmez */
+function layersOff(){try{SPQ.length=0;G.spt=(G.spt||0)+1;SPON=0;spotClear()}catch(e){}try{const b=$('#bigsack');if(b)b.className='';$('#sdim').classList.remove('on')}catch(e){}}
+{const pf0=prestigeFeed;prestigeFeed=function(){layersOff();const r=pf0.apply(this,arguments);setTimeout(layersOff,1700);return r}}
+{const fg0=finalGuide;finalGuide=function(){if(S.pz||G.treeOn)return;return fg0.apply(this,arguments)}}
+{const ot0=openTree;openTree=function(){layersOff();return ot0.apply(this,arguments)}}
+{const nr0=newRun;newRun=function(){const r=nr0.apply(this,arguments);try{$('#list').scrollTop=0;bnPlace()}catch(e){}return r}}
+Object.assign(I18N.en,{'Kara Delik':'Black Hole','Meteor':'Meteor','Magnetar':'Magnetar','Big Bang':'Big Bang','Kediye ver, prestij yap':'Give it to the cat to prestige',
+ 'PRESTİJ MERKEZİ':'PRESTIGE CENTER','Pati Ağacı · Pati Dükkanı':'Paw Tree · Paw Shop','Pati yetmez':'Not enough Paws','Önce':'Requires'});
+try{I18N.en.pat.push([/^Kara Delik · BOSS$/,'Black Hole · BOSS'],[/^Kara Delik · (\d+)x$/,'Black Hole · $1x'],[/^(.+) · Katalog (\d+)$/,'$1 · Catalog $2'])}catch(e){}
+try{patiBtn();applyCos();SD='';SH='';ui()}catch(e){}
 </script></body></html>

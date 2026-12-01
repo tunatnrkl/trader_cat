@@ -35,3 +35,11 @@
   hedef deneyim, ikramlar (Su/Süt/Ton Balığı/Altın Mama; fiyat = sonraki kataloğun 1. coini; 4. koşu sanal $80Sx), boss adları (Meteor/Magnetar/Kara Delik/Big Bang),
   Pati ana ekrandan kalkar, v62 ağacı, renk belirteçleri, bileşenler, hareket, ses, ekonomi hedefleri, test planı, onay noktaları.
 - v62 prestij belgesiyle çelişkide master prompt geçerli (Pati gizli, ikramlar, erişim).
+
+## 2026-12-01 — Uygulama başladı (kullanıcı: "evet başla, varsayılanlar olsun")
+- Varsayılanlar kesin: 3. ikram Ton Balığı, final ikramı Altın Mama, tekrar kataloglar hızlı (ilk kez 9–10 dk, tekrar 5–6 dk, ortalama 8).
+- S1 (Yönetici, P0): boss adları Meteor/Magnetar/Kara Delik/Big Bang; `#patib` kaldırıldı (ana ekranda Pati yok); masadaki nesne ilk prestijden sonra
+  "PRESTİJ MERKEZİ" (dükkan açıksa "PATİ DÜKKANI"); ikram satırında Pati önizlemesi yerine "Kediye ver, prestij yap"; liste ikram satırına kayar, yeni koşuda başa döner;
+  bant grafik başlığının altında; prestij başlarken spot/çuval katmanları kapanır, rehber prestij ekranında tetiklenmez; dükkan ve ağaçta devre dışı düğmeler
+  nedenini yazar; Bobby kartında ad kesilmez. H4 (ikramlar) ve H10 (dükkan fiyatları) S2/S3'te prestij ajanıyla.
+- Sanat yönetmeni ajan: ONAY 1 maketleri (`tasarim/v62-maket/`), oyun dosyasına dokunmuyor.
