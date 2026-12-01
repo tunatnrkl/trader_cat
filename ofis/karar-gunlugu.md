@@ -49,3 +49,9 @@
 - Karar: S5–S8 (belirteçler, sahne, hareket + ses, telefon) prestij ajanı (S2–S4) bitip kaydedildikten sonra başlar. Neden: iki ajan aynı
   `index.html`'i aynı anda değiştirirse çakışır; görsel katman yeni prestij ekranlarını (ikram satırı, Koşu Özeti, ağaç) da biçimlendirmeli.
 - Bilinen zayıflıklar uygulamada giderilecek: oda çoğunlukla mavi (sıcak ikinci ışık), telefonda hayvanlar küçük, telefon panelleri kayıyor.
+
+## 2026-12-01 — Ağaç ≥ 40 düğüm
+- Kullanıcı isteği: en az 3 dal, en az 40 öge. Karar: Tüccar / Otomasyon / Kasa 8 → 12 düğüm (36 satın alınan) + Tecrübe 4–6 = 40–42.
+  Yeni düğümler çoğunlukla yan etkili (kullanım kolaylığı, bilgi, küçük adımlar); güç ×4 tavanında, D8 korunur.
+  Kapsama hedefi: tipik oyuncu son koşuda ağacın %55–70'i, iyi oyuncu %85–90. Kalibrasyon ağaç kesinleştikten sonra.
+  Master prompt EK G (24 düğüm) bu konuda geçersiz; prestij ajanına iletildi.

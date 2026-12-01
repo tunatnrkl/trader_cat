@@ -30,3 +30,6 @@
 - Renk kodlarına kadar, baştan sona düşünülmüş çok detaylı bir geliştirme promptu istedi (kendi genel "MASTER PROMPT" şablonunu da verdi).
 - Teşhis (Playwright): mantık doğru (2. koşuda Katalog 1 sonunda eşya yok) ama **her boss coinin adı "Kedi Maması"** → kullanıcı mama sanıyor.
   Dükkan emülasyonda çalışıyor; gerçek cihazda yeniden üretilecek (olası: prestij sonrası rehber/çuval katmanı, sebepsiz devre dışı düğmeler).
+
+## 2026-12-01 (ONAY 1 sonrası)
+- "ayrıca prestij sistemi en az 3 dallı ve en az 40 ögeli olsun" → Pati Ağacı ≥ 3 dal, ≥ 40 düğüm.
