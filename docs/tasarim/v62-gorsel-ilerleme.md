@@ -22,7 +22,8 @@ Yedek: `yedek/index-v62-gorsel-oncesi.html` (değişiklikten önceki dosya, comm
 - [x] Ağaç düğüm çipi/ad (42 düğüm), telefonda iki satır ad ve uzun harita; Koşu Özeti telefonda iki sütun
 - [x] S7 ses (EK J: kâr, büyük kâr, zarar, likidasyon, çan, tık; gizli sekmede sessiz, 80 ms tekrar engeli) ve hareket (EK I.2–I.4, I.6), hareketi azalt
 
-## Sıradaki
-- [ ] Konsol testleri + smoke; `!important` azaltma (`del.py` mantığı: v62'nin gölgelediği eski bildirimleri silmek)
-- [ ] Kozmetik denetimi (her kategori), kontrast (`tasarim/v62-maket/kontrast.js`), dokunma hedefi ölçümü
-- [ ] Sonra görüntüleri + önce/sonra birleşik görseller, `docs/tasarim/v62-tasarim.md`, puan tablosu
+- [x] Konsol testleri (6) geçti, smoke 84/84, taşma 24/24; `!important` 2362 → 2077 (gölgelenen eski bildirimler silindi, görüntü farkı yok)
+- [x] Kozmetik denetimi (kedi tacı, Bobby kovboy, altın kap, sticker, Orman oda, Nane tema; masaüstü + telefon), kontrast (41 çift + canlı sayfa AA), dokunma hedefleri
+- [x] Sonra görüntüleri `docs/tasarim/canli/v62/sonra/` (51) + 4 önce/sonra birleşik görsel; belge `docs/tasarim/v62-tasarim.md` (puan tablosu, sapmalar)
+
+## Durum: TAMAMLANDI (2026-12-01). Açık kalanlar `v62-tasarim.md` §11.

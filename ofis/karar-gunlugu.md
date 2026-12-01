@@ -70,3 +70,8 @@
 - Düzeltme: masaüstünde ikram satırı alınabilir olunca AL düğmesi adı 10 px'e eziyordu ("T $ i.") → AL düğmesi satırın altına alındı (v62p). Liste kaydırma payı 8 → 18 px (uzayan satır tam görünsün).
 - Kabul edilen sapmalar: robotsuz yavaşlama +%6–8 (hedef +%25–35; D8 ile çelişiyor), iyi oyuncu koşu 1'de 3,4 dk (hedef ≥ 3,5).
 - Not: koşu 4'te Bobby payı %8 (v61: %52). Otomasyon toplamı %28–40. Görsel geçişten sonra gerçek oyunda izlenecek.
+
+## 2026-12-01 — v62 görsel (S5–S8) incelemesi (Yönetici)
+- Görsel ajan raporu incelendi: konsol testleri 6/6 yeniden geçti; `!important` 2362 → 2077; önce/sonra görüntüleri onaylı maketle uyumlu.
+- Düzeltmeler: telefonda OTO-TUR düğmesi yazısı okunmayacak kadar küçüktü (12 → 24 sahne px); ikram açılış kartı coin glifi gösteriyordu → ikramın kendi simgesi.
+- Yapılmayanlar (sonraki tur): EK I.1 alış çizgisi koreografisi, I.10 sabah ışığı, 7.7 koşuya göre oda, ayrı ses kaydırıcıları; gerçek iOS cihaz denemesi.
