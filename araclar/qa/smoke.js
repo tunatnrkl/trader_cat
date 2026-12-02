@@ -103,7 +103,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const out={};for(const bg of ['','rbordo','rorman','rkomur','rokyanus','rgunbatimi']){document.documentElement.dataset.bg=bg;const cs=getComputedStyle(document.documentElement),f=lum(cs.getPropertyValue('--mon-face-1')),w=lum(cs.getPropertyValue('--room-1'));out[bg||'gece']=+((Math.max(f,w)+.05)/(Math.min(f,w)+.05)).toFixed(2)}
    document.documentElement.dataset.bg='';S.rob=1;ui();await new Promise(r=>setTimeout(r,600));artFit();return {k:out,cat:$('#catc').style.width,dog:$('#dogc').style.width}});
   add('v63 monitör kasası her odada duvardan ayrışır (≥ 2:1)',Object.values(r.k).every(v=>v>=2),JSON.stringify(r.k));
-  add('v63 kedi ve Bobby aynı piksel ölçeğinde (64 ızgara)',!!r.cat&&r.cat===r.dog,r.cat+' / '+r.dog);
+  add('v64 kedi ve Bobby aynı görünür boyda (kedi 53/60 ölçek)',!!r.cat&&Math.abs(parseFloat(r.cat)*60/64-parseFloat(r.dog)*53/64)<1,r.cat+' / '+r.dog);
   await q.context().close()}
  // 3g) GERÇEK tıklama akışı (v63 hatası: programatik .click() hit-test'i atlıyordu): fiş → ağaç → düğüm seç → satın al → dükkân aç → ürün al
  {for(const [nm,ctx] of [['masa',{viewport:{width:1600,height:900}}],['tel',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}]]){

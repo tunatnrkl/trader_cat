@@ -799,7 +799,7 @@ body.rm .pl{animation:none!important}
 #right .rcb.on{}#right .rcb.on span{color:var(--k-li)!important}
 /* "daha fazla": paneli örtmez — panelin alt kenarının altında durur; liste altta yumuşakça kaybolur */
 #shint,body.soft #shint{bottom:248px!important;padding:0 16px!important;font:900 18px/28px var(--k-fr)!important}
-#shop,body.soft #shop{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+#shop,body.soft #shop{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
 /* hayvan alanı etiketleri (BOBBY / KEDİ) */
 .botp .cap,body.soft .botp .cap{font:900 28px/36px var(--k-fr)!important;padding:0 16px!important;top:2px!important}
 /* monitör: altın sayısı bire insin (Ortak tavsiye 1 · madde 2) */
@@ -912,7 +912,7 @@ body.rm .pl{animation:none!important;transform:translate(-50%,-50%)!important}
 /* fiş eksen sayılarını örtmez */
 #rcpt{right:86px!important}#receipt{border-radius:20px!important}
 /* "daha fazla" üstündeki yarım kart daha erken solar (kesik değil "devamı var" okunur) */
-#shop,body.soft #shop{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+#shop,body.soft #shop{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
 /* afiş kenarı bir ton sönük; ekranda tek parlak turuncu BAŞLA */
 .sign,#sign,#msign,body.soft .sign,#robsec .rsign{box-shadow:inset 0 0 0 3px #B9824A,0 4px 0 0 var(--k-ol)!important}
 .br .pbtn,.br.en .pbtn{}
@@ -1129,7 +1129,7 @@ body{font-variant-numeric:tabular-nums}
 #stage:not(.tel) #scene .mp .pbtn.on,#stage:not(.tel) .mp .pbtn.on{}
 #stage:not(.tel) #mc{width:38px!important;height:38px!important}#stage:not(.tel) #mc::before,#stage:not(.tel) #mc::after{left:10px;top:16px;width:18px}
 /* tur sonu fişi: termal kâğıt; kâr/zarar renkleri canlı */
-#receipt{color:#2A2520!important;font-weight:700!important;border-radius:0!important;padding:12px 16px 18px!important;-webkit-mask-image:linear-gradient(135deg,transparent 4px,#000 0) bottom left/8px 8px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat;mask-image:linear-gradient(135deg,transparent 4px,#000 0) bottom left/8px 8px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat}
+#receipt{color:#2A2520!important;font-weight:700!important;border-radius:0!important;padding:12px 16px 18px!important;-webkit-mask-image:linear-gradient(135deg,transparent 4px,#000 0) bottom left/8px 8px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat;-webkit-mask-image:linear-gradient(135deg,transparent 4px,#000 0) bottom left/8px 8px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat;mask-image:linear-gradient(135deg,transparent 4px,#000 0) bottom left/8px 8px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 6px) no-repeat}
 #receipt h3{font-family:inherit!important;letter-spacing:2px!important;text-align:center;border-bottom:2px dashed #A79F8E;color:#2A2520!important}
 #receipt h3.up{color:#16805F!important}#receipt h3.dn{color:#9A5C1E!important}
 #receipt .rw,#receipt .strip{border-top:1px dashed #B5AD9C!important;color:#2A2520!important}
@@ -1227,7 +1227,7 @@ html,body{}
 /* ---------- TUR 2 / ADIM 7: işlem raporu kartı, bitiş ekranı, ciddiyet 7→6 (çok az) ---------- */
 /* tur sonu: işlem raporu (kobalt çerçeve, lacivert, altın başlık, tabular rakam, nane ▲ / kehribar ▼) */
 #receipt{color:#F4EEE3!important;font-weight:700!important;border-radius:12px!important;padding:10px 14px 12px!important;
- -webkit-mask-image:none!important;mask-image:none!important;font-variant-numeric:tabular-nums}
+ -webkit-mask-image:none!important;-webkit-mask-image:none!important;mask-image:none!important;font-variant-numeric:tabular-nums}
 #receipt h3,#receipt h3.up,#receipt h3.dn{font-family:var(--k-fr)!important;font-weight:800!important;color:#F2B83C!important;letter-spacing:2px!important;text-align:left!important;border-bottom:1px dashed #2A3F8F!important;padding-bottom:4px;
  text-shadow:0 2px 0 #0A1030!important}
 #receipt .rw{border-top:1px dashed #22336E!important;color:#F4EEE3!important}#receipt .rw>span:first-child{color:#B4C4F0}
@@ -1302,7 +1302,7 @@ html.kisa .mbtn{}
 html.kisa .mbtn.sm{height:44px!important;font-size:18px!important}
 /* katalog listesi: kart yarım kesik durmasın (kaydırma kartın başına oturur) */
 #list{scroll-snap-type:y proximity;scroll-padding-top:8px}#list .tk{scroll-snap-align:start}
-#list{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 22px),transparent 100%)}
+#list{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 22px),transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 22px),transparent 100%)}
 #shop{scroll-padding-top:8px}
 /* telefon mağaza kartı: başlık üstte; ikon başlık+alt yazıyla hizalı; fiyat düğmesi alt yazının yanında (dikeyde ~%25 daha az yer) */
 #stage.tel #right .sc:not(.bob):not(.rcoin){}
@@ -2314,7 +2314,7 @@ html.rm62 #room *,html.rm62 .v62fx{animation:none!important;transition:none!impo
 @keyframes steam62{0%,100%{opacity:.5;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
 #stage#stage#stage #hN{color:var(--tx-1)!important}#stage#stage#stage #hP{color:var(--tx-1)!important}
 #stage#stage#stage #hP[data-d="up"]{color:var(--up-400)!important}#stage#stage#stage #hP[data-d="dn"]{color:var(--dn-400)!important}
-#stage#stage#stage #shop{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent)}
+#stage#stage#stage #shop{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent)}
 #room2{position:absolute;inset:0;z-index:2;pointer-events:none}#room2 canvas{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges;display:block}#room2 .a{position:absolute}
 #room2 .steam{animation:steam62 4s ease-in-out infinite}
 #stage#stage#stage:not(.tel) #autob{left:132px!important}
@@ -2583,8 +2583,17 @@ html.stkedit #stkband{display:block}
 #stage#stage#stage #ptree.p63 .ps-b.on{color:#1FCB8F;box-shadow:inset 0 0 0 2px #1FCB8F;border-radius:3px 9px 5px 8px}
 #stage#stage#stage #ptree.p63 .ps-it.kit63 .kitb .ps-b:not(.use){background:#22318A;color:#F5F7FF;box-shadow:inset 0 0 0 2px #7A8AD8}
 /* E4: aşağıda devamı var */
-#stage #list.sc63,#stage #shop.sc63{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
+#stage #list.sc63,#stage #shop.sc63{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 </style>
+<style id="v64">
+/* v64: docs/v64-prompt.md */
+#mb .it.v64ver small{font:600 12px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#C9D2F5}
+#stage.tel #mb .it.v64ver small{font-size:24px}
+#hkta{position:fixed;left:5%;right:5%;bottom:5%;height:30%;z-index:200;display:none;background:#0D1546;color:#F5F7FF;border:2px solid #FFB627;font:12px ui-monospace,Menlo,monospace}
+#dbgt{position:fixed;z-index:9999;display:none;pointer-events:none;outline:2px solid #FF5A6A}
+#dbgt::after{content:attr(data-n);position:absolute;left:0;top:-18px;white-space:nowrap;background:#FF5A6A;color:#1E0006;font:700 11px/16px ui-monospace,Menlo,monospace;padding:0 4px}
+</style>
+
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -2618,7 +2627,15 @@ html.stkedit #stkband{display:block}
 <div id="sil"><canvas id="silc"></canvas><div class="sb"><b></b><small></small><i></i></div></div>
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
-<script>
+<script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
+const BUILD='v64 · e4ed30a+ · 2026-12-02';
+/* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
+const HKEY='trading-idle-hata';
+function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
+addEventListener('error',e=>hataYaz(e.message,e.filename,e.lineno));
+addEventListener('unhandledrejection',e=>hataYaz('promise: '+(e.reason&&e.reason.message||e.reason)));
+console.info('Trading Idle',BUILD);
+</script><script>
 /* =====================================================================
    TELEFON KATMANI (oyuna dokunmaz): ekran dikeyse tüm oyun 90° döndürülür ve oyun hep yatay düzende çalışır.
    Döndürme açıkken dokunma/fare koordinatları, eleman konumları ve pencere boyutu oyuna "yatay" olarak verilir,
@@ -5002,7 +5019,7 @@ Object.assign(I18N.en,{'ÇÖKÜŞ YAKLAŞIYOR':'CRASH INCOMING','sn':'s','Hedef 
 TREE.forEach(n=>{I18N.en[n.n]=n.en;I18N.en[n.d]=n.de});
 try{I18N.en.pat.push([/^(.+) · Asistan$/,'$1 · Assistant'])}catch(e){}
 /* ---------- testler (Bölüm 10.1): runJackpotTests, runPrestigeTests — durumu yedekleyip geri yükler ---------- */
-function _v62bk(){return {S:structuredClone(S),G:{ci:G.ci,cat:G.cat,K:G.K,pt:G.pt,rbp:G.rbp,tl:G.tl,st:G.st,tn:G.tn,curU:G.curU,sbK:G.sbK,sk:G.sk,jpFx:G.jpFx,treeOn:G.treeOn},TM:TMOFF,PZ:PAUSED,PT:PTAB}}
+function _v62bk(){return {S:(typeof structuredClone==='function'?structuredClone(S):JSON.parse(JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v),(k,v)=>typeof v==='string'&&/^-?\d+n$/.test(v)?BigInt(v.slice(0,-1)):v)),G:{ci:G.ci,cat:G.cat,K:G.K,pt:G.pt,rbp:G.rbp,tl:G.tl,st:G.st,tn:G.tn,curU:G.curU,sbK:G.sbK,sk:G.sk,jpFx:G.jpFx,treeOn:G.treeOn},TM:TMOFF,PZ:PAUSED,PT:PTAB}}
 function _v62rs(k){(catCelebrate.tm||[]).forEach(clearTimeout);try{$('#catcel').className='';layersOff();document.querySelectorAll('.ms').forEach(e=>e.remove())}catch(e){}S=k.S;Object.assign(G,k.G);TMOFF=k.TM;PAUSED=k.PZ;PTAB=k.PT;econSync();SD=SH='';try{closeSum();const o=$('#ptree');if(o)o.classList.remove('on');document.querySelectorAll('#bn .bn,.it-drop,.it-heart,#pstamp,#pseq').forEach(e=>e.remove());const b=$('#bigsack');if(b){b.className='';b.innerHTML=''}}catch(e){}if(G.pour){G.pour.tm.forEach(clearTimeout);G.pour=null}save();ui()}
 function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;S.pr=0;S.pz=0;S.over=0;S.js=0;S.ss=0;S.rj=0;S.tree={};econSync();
@@ -5600,7 +5617,9 @@ function dev3(){const st=$('#stage');if(!st)return 3;const k=(st.getBoundingClie
 /* #catc/#dogc (sc 4) cihaz ölçeğinde çizilir; sahne çizimleri (FK) eski 48'lik ölçeğin 3/4'ü (aynı boy) */
 catCanvas2=function(o,sc){return catCanvas3(o,(!sc||sc===4)?dev3():Math.max(1,Math.round(sc*.75)))};
 dogCanvas2=function(o,sc){return dogCanvas3(o,(!sc||sc===4)?dev3():Math.max(1,Math.round(sc*.75)))};
-{const af=artFit;artFit=function(){af.apply(this,arguments);const a=apx3();for(const s of ['#catc','#dogc']){const c=$(s);if(!c||!c.width)continue;const w=64*a+'px';if(c.style.width!==w){c.style.setProperty('width',w,'important');c.style.setProperty('height',w,'important')}}}}
+/* v64: kedi Bobby ile aynı boyda (kedi içerik yüksekliği 60 px, Bobby 53 px → kedi 53/60 ölçekte; çizim aynı) */
+const CATK=53/60;
+{const af=artFit;artFit=function(){af.apply(this,arguments);const a=apx3();for(const s of ['#catc','#dogc']){const c=$(s);if(!c||!c.width)continue;const w=64*a*(s==='#catc'?CATK:1)+'px';if(c.style.width!==w){c.style.setProperty('width',w,'important');c.style.setProperty('height',w,'important')}}}}
 try{CH.cat.key='';BOB.key='';artFit()}catch(e){}
 /* ---- v63 adım 4: formalar (U5, U12, U13), rozet stickerlar (U6), yalnız çerçeve kuralı (U7), hakem uyarısı (U14) ve hakem (U15) ---- */
 COSC.splice(2,0,['kit','Forma']);
@@ -6121,4 +6140,22 @@ rsFinish=function(){const o=$('#rsum');if(!o)return;cancelAnimationFrame(o._raf)
 setInterval(()=>{for(const q of ['#list','#shop']){const e=$(q);if(!e)continue;const more=e.scrollHeight>e.clientHeight+2&&e.scrollTop+e.clientHeight<e.scrollHeight-4;e.classList.toggle('sc63',more)}},400);
 Object.assign(I18N.en,{'Dükkanı açmak için':'To open the shop you need','Pati daha gerek':'more Paws'});
 /* v63 SON */
+/* v64 BAŞLA — docs/v64-prompt.md (varsayılanlar; kedi/Bobby çizimi v63 kalır, kedi Bobby boyunda) */
+</script><script>
+</script><script>
+/* ---- 8.1/8.2 ayarlar: sürüm etiketi + hata kaydını kopyala ---- */
+Object.assign(I18N.en,{'Sürüm':'Version','Hata kaydı':'Error log','Kopyala':'Copy','Kopyalandı':'Copied','Hata yok':'No errors','Hata kaydını seç ve kopyala':'Select and copy the error log'});
+{const rm=renderMod;renderMod=function(){const r=rm.apply(this,arguments);try{const mb=$('#mb');if(G.mod==='s'&&mb&&!mb.querySelector('[data-hkopy]')){
+  const n=(()=>{try{return JSON.parse(localStorage.getItem(HKEY)||'[]').length}catch(e){return 0}})();
+  const d=document.createElement('div');d.className='it';d.innerHTML=`<span>${L('Hata kaydı')} · ${n?n:L('Hata yok')}</span><button class="pbtn" data-hkopy="1">${L('Kopyala')}</button>`;mb.appendChild(d);
+  const v=document.createElement('div');v.className='it v64ver';v.innerHTML=`<span>${L('Sürüm')}</span><small>${BUILD}</small>`;mb.appendChild(v)}}catch(e){}return r}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hkopy]');if(!b)return;e.stopPropagation();
+ const txt=BUILD+'\n'+(localStorage.getItem(HKEY)||'[]');const ok=()=>toast(L('Kopyalandı'));
+ const fb=()=>{let ta=$('#hkta');if(!ta){ta=document.createElement('textarea');ta.id='hkta';ta.setAttribute('aria-label',L('Hata kaydını seç ve kopyala'));document.body.appendChild(ta)}ta.value=txt;ta.style.display='block';ta.select()};
+ try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb()}catch(x){fb()}},true);
+/* ---- 8.2 ?debug: dokunulan noktadaki hedef 1 sn çerçevelenir (görünmez engelleri bulmak için) ---- */
+if(/[?&]debug\b/.test(location.search)){const tag=document.createElement('div');tag.id='dbgt';document.body.appendChild(tag);
+ addEventListener('pointerdown',e=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(!t)return;const r=t.getBoundingClientRect();
+  tag.style.cssText=`display:block;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;tag.dataset.n=(t.id?'#'+t.id:'')+(t.className&&typeof t.className==='string'?'.'+t.className.trim().split(/\s+/).join('.'):'')+' <'+t.tagName.toLowerCase()+'>';
+  clearTimeout(tag._t);tag._t=setTimeout(()=>tag.style.display='none',1000)},true)}
 </script></body></html>
