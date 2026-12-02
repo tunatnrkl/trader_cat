@@ -122,6 +122,16 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await q.reload();await q.waitForTimeout(1200);const b2=await q.evaluate(()=>S.pati);
   add('v64 göç v52→v53: ağaç iadesi eski fiyatla (2+3 + 2+3+6 = 16), bir kez',a.v===53&&a.pati===56&&(()=>{const o=JSON.parse(a.tree);return Object.keys(o).sort().join()==='g1,ot1,tx1'})()&&a.shop===1&&b2===56,JSON.stringify(a)+' sonra '+b2);
   add('v64 göç akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3i) v65 el yapımı Prestij Merkezi: yapay kalıplar yok; dükkân aynası gerçek tıklamayla dener, kayıt değişmez
+ {const q=await open(b,{q:'?nomenu'});
+  await q.evaluate(()=>{S.fix=1;S.pr=2;S.pati=300;S.patiT=700;S.cos.shop=1;S.pz={r:2,stars:{j:1,s:0,max:15,pj:6,ps:0},jp:0,gm:0,base:300,cb:45,ach:[],achP:30,tot:351,ms:0,coins:15};econSync();TRSEL2='tc2';openTree(true,'tree')});
+  const a=await q.evaluate(()=>({sign:!!document.querySelector('#ptree .sign65'),eyebrow:!!document.querySelector('#ptree .pc-t:not(.w65) small'),nn:!!document.querySelector('#ptree .p2-nn'),jar:!!document.querySelector('#ptree .jar65 img'),slate:!!document.querySelector('#ptree .slate65')}));
+  add('v65 Prestij Merkezi: tabela, kavanoz, kara tahta var; üst başlık ve ŞİMDİ/SONRAKİ kutusu yok',a.sign&&a.jar&&a.slate&&!a.eyebrow&&!a.nn,JSON.stringify(a));
+  await q.evaluate(()=>{CTAB='cat';openTree(true,'shop')});await q.waitForTimeout(300);
+  const eq0=await q.evaluate(()=>JSON.stringify(S.cos.eq));await q.click('#ptree .ps-it[data-try="ktac"] .ps-pv');await q.waitForTimeout(300);
+  const m=await q.evaluate(()=>({t:G.try65,eq:JSON.stringify(S.cos.eq),note:document.querySelector('#ptree .mir65 small').textContent}));
+  add('v65 Ayna: ürüne tıklayınca denenir, kayıt değişmez',m.t==='ktac'&&m.eq===eq0&&/Kraliyet|Royal/.test(m.note),JSON.stringify(m));
+  add('v65 akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
