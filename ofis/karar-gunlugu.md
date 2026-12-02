@@ -80,3 +80,9 @@
 - Kullanıcı "devam ediyor musun" dedi, ONAY sorularına cevap yok → önerilen varsayılanlarla uygulandı (monitör A, sel-out, 48/104, final Pati, otomasyon sonraki tur, 4.9 yok).
 - Tek büyük denge değişikliği: Pati ekonomisi (taban + katalog + yıldız tavanı), kayıt v52 göçü. Sim 7,5/8,1/8,0/8,0 dk/coin.
 - Ayrıntı: docs/tasarim/v63-tasarim.md.
+
+## 2026-12-02 — v64 uygulandı
+- Kullanıcı: kedi/Bobby mevcut çizim, kedi Bobby boyunda; "kalan promtu uygula". ONAY 1–7 varsayılan; ONAY 0 (main) sorulmadı → yapılmadı.
+- Tek büyük denge değişikliği: süre bütçesi (Hatıra + zaman bütçeli ikram + kalibre UTH), ağaç 1065, final Pati 385. Sim: toplam 6,5 → 4,6 sa.
+- v63 hatası bulundu ve düzeltildi: göç işaretleri yeni koşuda kayboluyordu (telafi tekrar veriliyordu).
+- Açık: otomasyon payı (koşu 2–3 %17–19), koşu 1 Bobby %41; Safari'de gerçek test yok.
