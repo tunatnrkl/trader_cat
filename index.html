@@ -4496,7 +4496,7 @@ function cosPrev(it){if(PRV[it.id])return PRV[it.id];let v='';
  return PRV[it.id]=v}
 const CATG0=(o,id)=>{const g=catGrid2(Object.assign({},o,{_cos:''}));catOutfit(g,o,id);return g},DOGG0=(o,id)=>{const g=dogGrid2(Object.assign({},o,{_cos:''}));dogOutfit(g,o,id);return g};
 let CTAB='cat';
-function shopHTML(){if(!S.cos.shop)return `<div class="ps-lock"><span class="ps-lock-ic">${PAWSVG}</span><b>${L('Pati Dükkanı kapalı')}</b><p>${L('Dükkanı açınca bilgisayarın altında masada belirir. Kediye ve Bobby\'ye kıyafet, mama kabı, bilgisayar stickerı, oda ve tema rengi alırsın. Hepsi yalnız görünüş; gücü etkilemez.')}</p><button class="pt-buy" data-shopopen="1" ${S.pati>=SHOPP?'':'disabled'}>${L('Dükkanı aç')} · ${SHOPP} ${L('Pati')}</button>${S.pati>=SHOPP?'':`<small class="ps-why">${L('Pati yetmez')} · ${S.pati}/${SHOPP}</small>`}</div>`;
+function shopHTML(){if(!S.cos.shop)return `<div class="ps-lock"><span class="ps-lock-ic">${PAWSVG}</span><b>${L('Pati Dükkanı kapalı')}</b><p>${L('Dükkanı açınca bilgisayarın altında masada belirir. Kediye ve Bobby\'ye kıyafet, mama kabı, bilgisayar stickerı, oda ve tema rengi alırsın. Hepsi yalnız görünüş; gücü etkilemez.')}</p><button class="pt-buy" data-shopopen="1" ${S.pati>=SHOPP?'':'disabled'}>${L('Dükkanı aç')} · ${SHOPP} ${L('Pati')}</button>${S.pati>=SHOPP?'':`<small class="ps-why">${L('Pati yetmez')} · ${S.pati}/${SHOPP} · ${L('Dükkanı açmak için')} ${SHOPP-S.pati} ${L('Pati daha gerek')}</small>`}</div>`;
  let h='<div class="ps"><div class="ps-cats">'+COSC.map(([k,n])=>`<button data-ctab="${k}" class="${CTAB===k?'on':''}">${L(n)}<small>${COS.filter(x=>x.c===k&&S.cos.own[x.id]).length}/${COS.filter(x=>x.c===k).length}</small></button>`).join('')+'</div><div class="ps-grid">';
  const items=(['cat','dog','bowl','bg','th'].includes(CTAB)?[{id:'',c:CTAB,n:CTAB==='bowl'?'Klasik':CTAB==='bg'?'Gece':CTAB==='th'?'Altın':'Yok',p:0}]:[]).concat(COS.filter(x=>x.c===CTAB));
  for(const it of items){const own=!it.id||S.cos.own[it.id],eqd=CTAB!=='stk'&&S.cos.eq[CTAB]===it.id,placed=CTAB==='stk'&&S.cos.stk.some(s=>s.id===it.id);
@@ -5724,7 +5724,7 @@ setInterval(refTick,90);
 /* ---- v63 Pati ekonomisi: kayıt v51 → v52 (bir kez) ve final koşusunun Pati'si ---- */
 /* biten her farklı prestij r (0..2) için yeni taban − eski taban + katalog bonusu; oyunu bitirmiş kayda final Pati'si (taban + katalog) */
 {const OLDP=[10,20,40];
- if(S.v===51&&!S.pmig52){let n=0;const rs=new Set((S.runs||[]).map(x=>x.r|0).filter(r=>r>=0&&r<=2));rs.forEach(r=>{n+=PATI[r]-OLDP[r]+CATB(r)});
+ if(S.v===51&&!S.pmig52){let n=0;const rs=new Set((S.runs||[]).map(x=>x.r|0).filter(r=>r>=0&&r<=2));for(let r=0;r<Math.min(3,S.pr|0);r++)rs.add(r); /* runs boş kalmış eski kayıtlar da biten her prestij için telafi alır */rs.forEach(r=>{n+=PATI[r]-OLDP[r]+CATB(r)});
   if(S.over)n+=PATI[3]+CATB(3);if(n>0){S.pati=(S.pati|0)+n;S.patiT=(S.patiT|0)+n;setTimeout(()=>notify62(L('Pati ödülleri artırıldı'),'+'+n+' '+L('Pati'),'i'),2600)}S.pmig52=1}
  if(S.v===51)S.v=52;save()}
 I18N.en['Pati ödülleri artırıldı']='Paw rewards increased';I18N.en['Final Pati\'si']='Final Paws';
@@ -6119,5 +6119,6 @@ runSummary=function(){const pz=S.pz;if(!pz)return;layersOff();let o=$('#rsum');i
 rsFinish=function(){const o=$('#rsum');if(!o)return;cancelAnimationFrame(o._raf);o.querySelectorAll('[data-v]').forEach(e=>{const v=+e.dataset.v;e.textContent=(v<0?'−':'+')+Math.abs(v)});o.classList.add('done')};
 /* ---- v63 E4: kaydırılabilir mağaza paneli ve coin listesi alt kenarda yumuşak geçişle belli olur ---- */
 setInterval(()=>{for(const q of ['#list','#shop']){const e=$(q);if(!e)continue;const more=e.scrollHeight>e.clientHeight+2&&e.scrollTop+e.clientHeight<e.scrollHeight-4;e.classList.toggle('sc63',more)}},400);
+Object.assign(I18N.en,{'Dükkanı açmak için':'To open the shop you need','Pati daha gerek':'more Paws'});
 /* v63 SON */
 </script></body></html>
