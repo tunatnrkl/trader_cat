@@ -2713,7 +2713,7 @@ html[data-th="tgul"]{--mon-face-0:#CF7891;--mon-face-1:#BA627C;--mon-face-2:#A45
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v64 · 16d0d76+ · 2026-12-02';
+const BUILD='v64 · c8b2065+ · 2026-12-02';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4548,7 +4548,7 @@ const STKR={
  smum:SVGW('<rect x="10" y="10" width="44" height="44" rx="8" fill="#0E1530"/><path d="M18 40v8M18 26v6" stroke="#3FD3A0" stroke-width="2"/><rect x="15" y="30" width="6" height="12" fill="#3FD3A0"/><path d="M30 30v6M30 18v4" stroke="#3FD3A0" stroke-width="2"/><rect x="27" y="22" width="6" height="12" fill="#3FD3A0"/><path d="M42 22v4M42 12v4" stroke="#3FD3A0" stroke-width="2"/><rect x="39" y="15" width="6" height="10" fill="#3FD3A0"/>'),
  selmas:SVGW('<path d="M18 14h28l10 12-24 28L8 26z" fill="#7CC8FF"/><path d="M18 14l6 12h16l6-12M8 26h48M24 26l8 28 8-28" fill="none" stroke="#3E8FE0" stroke-width="2"/>')};
 function stkLayer(){let l=$('#stkl');const m=$('#mon');if(!m)return null;if(!l){l=document.createElement('div');l.id='stkl';m.appendChild(l);l.addEventListener('pointerdown',stkDown)}return l}
-function renderStk(){const l=stkLayer();if(!l)return;l.innerHTML=S.cos.stk.map((s,i)=>STKR[s.id]?`<div class="stk" data-si="${i}" style="left:${(s.x*100).toFixed(2)}%;top:${(s.y*100).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${s.r||0}deg)">${STKR[s.id]}<button class="stkx" data-sx="${i}" aria-label="Kaldır">×</button></div>`:'').join('')}
+function renderStk(){const l=stkLayer();if(!l||!S.cos||!S.cos.stk)return;l.innerHTML=S.cos.stk.map((s,i)=>STKR[s.id]?`<div class="stk" data-si="${i}" style="left:${(s.x*100).toFixed(2)}%;top:${(s.y*100).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${s.r||0}deg)">${STKR[s.id]}<button class="stkx" data-sx="${i}" aria-label="Kaldır">×</button></div>`:'').join('')}
 let STKD=null;
 function stkDown(e){if(!document.documentElement.classList.contains('stkedit'))return;const x=e.target.closest('[data-sx]');if(x){e.preventDefault();S.cos.stk.splice(+x.dataset.sx,1);save();renderStk();return}
  const el=e.target.closest('.stk');if(!el)return;e.preventDefault();STKD={i:+el.dataset.si,el};el.classList.add('drag')}
@@ -5769,7 +5769,7 @@ function stkSettle(i,Z){Z=Z||stkZones();const s=S.cos.stk[i];if(!Z||!s)return;le
  const free=(x,y)=>others.every(o=>Math.hypot(o.x-x,o.y-y)>=.6*(o.d+p.d)/2); /* en fazla %40 binme */
  if(!free(p.px,p.py)){for(let n=1;n<40;n++){const st=p.d*.6*Math.ceil(n/2)*(n%2?1:-1),q=stkSnap(p.px+(hor?st:0),p.py+(hor?0:st),Z);if(q.z===p.z&&free(q.px,q.py)){p=q;break}}}
  s.x=+p.x.toFixed(4);s.y=+p.y.toFixed(4);s.z=p.z[0]}
-{const rs=renderStk;renderStk=function(){rs.apply(this,arguments);const Z=stkZones();if(!Z)return;
+{const rs=renderStk;renderStk=function(){rs.apply(this,arguments);if(!S.cos||!S.cos.stk)return;const Z=stkZones();if(!Z)return;
   document.querySelectorAll('#stkl .stk').forEach(el=>{const s=S.cos.stk[+el.dataset.si];if(!s)return;const p=stkSnap(s.x*Z.W,s.y*Z.H,Z),d=p.d/Z.k+'px';el.style.width=d;el.style.height=d;el.dataset.z=p.z});
   let band=$('#stkband');if(!band){band=document.createElement('div');band.id='stkband';$('#mon').appendChild(band)}
   band.innerHTML=Object.entries(Z.z).map(([z,b])=>`<i data-z="${z}" style="left:${b.x0/Z.k}px;top:${b.y0/Z.k}px;width:${(b.x1-b.x0)/Z.k}px;height:${(b.y1-b.y0)/Z.k}px"></i>`).join('')}}

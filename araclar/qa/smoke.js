@@ -132,6 +132,11 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const m=await q.evaluate(()=>({t:G.try65,eq:JSON.stringify(S.cos.eq),note:document.querySelector('#ptree .mir65 small').textContent}));
   add('v65 Ayna: ürüne tıklayınca denenir, kayıt değişmez',m.t==='ktac'&&m.eq===eq0&&/Kraliyet|Royal/.test(m.note),JSON.stringify(m));
   add('v65 akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3j) sıfırlama ("Yeniden Oyna", ayarlar) çökmez; kozmetik isteğe göre korunur (v65 para/prestij denetiminde bulundu)
+ {const q=await open(b,{q:'?nomenu'});
+  const r=await q.evaluate(()=>{const o={};try{S.cos.own.ktac=1;S.cos.eq.cat='ktac';G.keepCos=1;resetAll();o.keep=S.cos.eq.cat;G.keepCos=0;resetAll();o.clear=S.cos.eq.cat;o.pr=S.pr;o.cash=String(S.cash)}catch(e){o.err=e.message}return o});
+  add('Sıfırlama çökmez; Yeniden Oyna kozmetiği korur, tam sıfırlama temizler',!r.err&&r.keep==='ktac'&&r.clear===''&&r.pr===0&&r.cash==='20000',JSON.stringify(r));
+  add('Sıfırlama akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
