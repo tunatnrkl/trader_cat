@@ -36,3 +36,7 @@
 
 ## 2026-12-01 (v63 maketleri sonrası)
 - Sarı-lacivert forma → sarı + belirgin koyu mavi. Yeni sarı-kırmızı forma: alırken "yanında hakem de gelir" uyarısı; giyilince kedinin sağından düdüklü, kediden biraz küçük bir hakem gelir (easter egg). → docs/v63-prompt.md EK 1 (U12–U15).
+
+## 2026-12-02 — kullanıcı
+- "prestij sisteminde bug var tıklanıp satın alınamıyor ayrıca pati dükkanı açılmıyor" → dalda gerçek tıklamayla üretilemedi (7 ekran, masa+tel, eski kayıt). Canlı site `main` eski sürüm (v50/v61 prestij); kullanıcı büyük olasılıkla oradan oynuyor. Smoke'a gerçek tıklama akışı eklendi (f251aba).
+- "prestij sistemini ve ... süt su ton balığı vs fiyatları ... kedi ve köpek tasarımı dahil her şeyi baştan düşün ... fiyatlandırma da dahil ... sadece promt yaz" → `docs/v64-prompt.md` (Hatıra/tekrar hızı, zaman bütçeli ikram fiyatı + hazırlık çubuğu, Pati/ağaç/dükkân yeniden fiyat, koşu içi ağaç alımı, dükkân ücretsiz açılış, kedi/Bobby doğal oran yönü, hata avı + sürüm etiketi). Uygulama yok; 8 ONAY sorusu.
