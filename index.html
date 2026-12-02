@@ -2637,7 +2637,7 @@ html.stkedit #stkband{display:block}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v64 · 4dc2229+ · 2026-12-02';
+const BUILD='v64 · 2527b0a+ · 2026-12-02';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4974,7 +4974,7 @@ treeHTML=function(){const pz=S.pz,lvP=pz?pz.r+1:S.pr;
   h+=`<div class="p2-g">${tabs}${mapHTML()}${detHTML()}</div>`}
  h+='</div><div class="pc-f">';
  if(pz)h+=`<div class="pc-sum p2-sum">${sumChips(pz)}</div><button class="pc-go sec p2-rsp" data-rspc="1" ${tPaid()>0?'':'disabled'}>${L('Sıfırla')}</button><button class="pc-go" data-tgo="1">${L('YENİ KOŞU')} · ${L('Katalog')} 1–${Math.min(4,pz.r+2)} <i>→</i></button>`;
- else h+=`<div class="pc-sum"><span>${L('Toplam kazanılan')} <b>${S.patiT} ${L('Pati')}</b></span><span class="mut">${S.pr>=3?L('Son koşu: ağaç değişmez'):L('Ağaç prestij ekranında alınır')}</span></div><button class="pc-go sec" data-tclose="1">${L('Kapat')}</button>`;
+ else h+=`<div class="pc-sum"><span>${L('Toplam kazanılan')} <b>${S.patiT} ${L('Pati')}</b></span><span class="mut">${S.pr>=3?L('Son koşu: ağaç değişmez'):L('Ağaç her zaman alınır; Sıfırla yalnız prestijde')}</span></div><button class="pc-go sec" data-tclose="1">${L('Kapat')}</button>`;
  if(RSPC&&pz)h+=`<div class="p2-cf"><div><b>${L('Ağacı sıfırla?')}</b><p>${L('Bütün ağaç Pati\'si iade edilir. Tecrübe etkilenmez.')}</p><div class="p2-cfb"><button class="pc-go sec" data-rspn="1">${L('Vazgeç')}</button><button class="pc-go" data-rspy="1">${L('Sıfırla')} · +${tPaid()} ${L('Pati')}</button></div></div></div>`;
  return h+'</div></div>'};
 function respec(){if(!S.pz)return 0;const back=tPaid();TREE.filter(buyable).forEach(n=>{if(n.id==='ot1'&&S.tree.g1)S.tree.ot1=1;else delete S.tree[n.id]});S.pati+=back;econSync();save();return back}
@@ -6205,6 +6205,7 @@ $('#again').onclick=()=>{const b=$('#again');if(!AGN){b.textContent=L('Emin misi
 Object.assign(I18N.en,{'Hatıra yükseltmeleri':'Memory upgrades','Kestirme':'Shortcut','Eski Defter':'Old Ledger',"3. koşudan itibaren Katalog 1 bitmiş başlar: coinleri açık, en az $600K nakit.":'From run 3 on, Catalog 1 starts finished: its coins are open, at least $600K cash.','Önceki koşularda bitirdiğin kataloglarda volatilite ve kaldıraç yükseltmeleri seviye başına %20 ucuz.':'In catalogs you finished in earlier runs, volatility and leverage upgrades are 20% cheaper per level.'});
 /* ---- v64 5.2: HATIRA görünürlüğü — bitmiş katalogların sekmesinde işaret, katalog başlığında açıklama ---- */
 Object.assign(I18N.en,{'HATIRA':'MEMORY','Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.':'You finished this catalog before: coins open easier, upgrades are half price.'});
-{const rs=renderSide;renderSide=function(){const r=rs.apply(this,arguments);try{const pr=S.pr|0,tb=$('#tabs');if(tb)[...tb.children].forEach((b,i)=>b.classList.toggle('hat64',i<pr));
-  const sn=$('#sign'),k=G.cat|0;if(sn&&k<pr&&!sn.querySelector('.sg-hat'))sn.insertAdjacentHTML('beforeend',`<em class="sg-hat" title="${L('Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.')}">${L('HATIRA')}</em>`)}catch(e){}return r}}
+{const rs=renderSide;renderSide=function(){const r=rs.apply(this,arguments);try{const pr=S.pr|0,tb=$('#tabs');if(tb)[...tb.children].forEach((b,i)=>{b.classList.toggle('hat64',i<pr);if(i<pr)b.title=L('HATIRA')+': '+L('Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.')});
+  const sn=$('#sign'),ti=tb?[...tb.children].findIndex(x=>x.classList.contains('on')):-1,k=ti>=0?ti:(G.cat|0);if(sn&&k<pr&&!sn.querySelector('.sg-hat'))sn.insertAdjacentHTML('beforeend',`<em class="sg-hat" title="${L('Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.')}">${L('HATIRA')}</em>`)}catch(e){}return r}}
+I18N.en['Ağaç her zaman alınır; Sıfırla yalnız prestijde']='The tree can be bought any time; Respec only at prestige';
 </script></body></html>
