@@ -2651,11 +2651,18 @@ const EB=[20,28,40,56,80,115,165,235,340,500],CB=[60,90,135,200,300,450,700,1100
 const BTM=l=>1+Math.floor(l*.6),RTM=a=>2+Math.floor(a*.6);
 /* v62 (D8): boss coinde Bobby'nin kaldıracı en çok 2x (oyuncuda boss kaldıracı yok; Bobby'nin boss turlarından gelen payı oyuncunun işlemlerini önemsizleştiriyordu) */
 const BLEV=(ci,lv)=>COINS[ci].boss?Math.min(2,lv):lv;
-const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[10,20,40];   /* v62: PATI = ikram ödülü (koşu 1..3) */
+const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[65,180,300,230];   /* v63: PATI = prestij tabanı (koşu 1..4; 4. = final, dükkan için). sim 2026-12-01: tipik 87/225/428/445 */
 /* v62 YILDIZLAR: tek işlemin HAM hareketi (satış/alış − 1, kaldıraçsız) eşiği geçerse coinin koşu başına sarı (jackpot) / mavi (süper) yıldızı.
    JPT[ci]=[sarı, mavi]: kataloğun 1. coini +%25/+%75, 2.–4. coin +%50/+%150, boss +%25/+%50. JPV[katalog] = sarı yıldızın Pati değeri (mavi 2×, boss 2×). */
-const JPT=COINS.map(c=>c.boss?[.25,.5]:c.k===0?[.25,.75]:[.5,1.5]),JPV=[2,4,8,16];
+const JPT=COINS.map(c=>c.boss?[.25,.5]:c.k===0?[.25,.75]:[.5,1.5]),JPV=[3,6,12,24];   /* v63: ×1,5 */
 const jpVal=(ci,s)=>JPV[COINS[ci].cat]*(s?2:1)*(COINS[ci].boss?2:1);
+/* v63 PATİ ÖDÜLÜ (saf; oyunda pzCalc, simde araclar/denge/sim.js aynı formülü kullanır). Taban garantili, yıldızlar bonus.
+   CATB(r): koşuda ilk kez bitirilen katalog (r+1) 10 × no, önceki koşularda bitirilmiş kataloglar 5 × no. ACHP(r): başarım başına 10 × (r+1).
+   YCAP(r): yıldız Pati'si (yıldız + Jackpot Gücü + Boss Ödülü) en fazla garantili kısmın (taban + katalog) %35'i — yıldız bonus kalır, robot/Yıldız Avcısı
+   finalde tabanı ezemez (sim: sınırsızken final koşusunda ~790 yıldız Pati'si).
+   o = {pj: yıldız Pati'si (sarı+mavi, boss ödülü dahil), n: yıldız sayısı, jpp: Jackpot Gücü/yıldız, gm: Gurme Mama, ach: başarım sayısı} */
+const CATB=r=>{let s=0;for(let k=1;k<=r+1;k++)s+=(k===r+1?10:5)*k;return s},ACHP=r=>10*(r+1),YCAPK=.35,YCAP=r=>Math.round(YCAPK*(PATI[Math.min(3,r)]+CATB(r)));
+const patiOf=(r,o)=>{const base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r),yr=(o.pj|0)+(o.jpp|0)*(o.n|0),ycap=YCAP(r),ys=Math.min(ycap,yr);return {base,cb,a1,yr,ycap,ys,tot:base+cb+ys+(o.gm|0)+(o.ach|0)*a1}};
 /* v62 PATİ AĞACI (Scritchy yapısı): br 0 Tüccar, 1 Otomasyon, 2 Kasa, 3 Tecrübe (satın alınmaz, sarsıntıyla açılır).
    c = seviye başına Pati; q = ebeveyn (alınmış olmalı); n/en ad, d/de açıklama. Bütün etkiler yeni koşu başında uygulanır (econ). */
 const TREE=[
@@ -2692,7 +2699,7 @@ const TREE=[
  {id:'ks7',br:2,n:'Piyasa Hafızası',en:'Market Memory',c:[12,36],q:'ks6',d:'Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır.',de:'Coins in catalogs you finished before unlock more easily.'},
  {id:'ks8',br:2,n:'Çöküş Sigortası',en:'Crash Insurance',c:[30],q:'ks5',d:'Boss çöküşünde senin ve Bobby\'nin zararı en fazla %25.',de:'In a boss crash your and Bobby\'s loss is capped at 25%.'},
  {id:'ks9',br:2,n:'Altın Göz',en:'Golden Eye',c:[6,12],q:'ks8',d:'Sarı yıldız eşiği düşer: yıldızı daha küçük harekette alırsın.',de:'The gold star threshold drops: you earn it on a smaller move.'},
- {id:'ks10',br:2,n:'Boss Ödülü',en:'Boss Bounty',c:[16],q:'ks7',d:'Boss coinlerde aldığın her yıldız prestijde +4 Pati daha değerli.',de:'Every star you earn on a boss coin is worth +4 more Paws at prestige.'},
+ {id:'ks10',br:2,n:'Boss Ödülü',en:'Boss Bounty',c:[16],q:'ks7',d:'Boss coinlerde aldığın her yıldız prestijde +6 Pati daha değerli.',de:'Every star you earn on a boss coin is worth +6 more Paws at prestige.'},
  {id:'ks11',br:2,n:'Sabır',en:'Patience',c:[5,14],q:'ks12',d:'İkramın açılması için gereken aşama kârı azalır.',de:'The stage profit needed to unlock the treat drops.'},
  {id:'ks12',br:2,n:'Mama Sepeti',en:'Food Basket',c:[4],q:'ks4',d:'Mama paketi kaba iki kat hızlı dökülür (4 sn → 2 sn).',de:'The food packet pours twice as fast (4 s → 2 s).'},
  {id:'tx1',br:3,tx:1,n:'Kas Hafızası',en:'Muscle Memory',c:[0],d:'Senin, Bobby\'nin ve robotların kârı artar (+%10).',de:'Profit for you, Bobby and robots increases (+10%).'},
@@ -2708,17 +2715,17 @@ function econ(pr,tr){const lv=id=>(tr&&tr[id])|0;pr=pr|0;
   lP:(1-.05*lv('tc11'))*(lv('tx5')?.95:1),lB:lv('tx5')?.95:1,lq:lv('tx6')?.1:0,
   bob0:lv('ot1')>0,bob1:lv('ot2'),auto0:lv('ot3')>0,al0:lv('ot3')>=2?2:1,dr:1-.25*lv('ot4'),asi:lv('ot5')>0,
   spc0:lv('ot6')>0,rb0:lv('ot6')>=2,ra0:1+lv('ot7'),rdisc:1-.15*lv('ot7'),jr:lv('ot8')>0,bone:3*lv('ot9'),coach:1-.15*lv('ot10'),rlev:1-.2*lv('ot12'),
-  cash0:[2,25,250,2500][lv('ks1')]+(lv('tx2')?50:0),mama:.04*lv('ks2'),jpp:lv('ks3'),gm:lv('ks4')>0,mq:1+.25*lv('ks5'),cq:Math.max(0,1-.25*lv('ks5')),mem:lv('ks7'),ins:lv('ks8')>0,
-  jg:1-.1*lv('ks9'),bb:lv('ks10')?4:0,fd:lv('ks11'),bask:lv('ks12')>0,sup:lv('tx3')?.8:1,otd:(lv('tx4')?.5:1)*(1-.15*lv('ot11'))}}
+  cash0:[2,25,250,2500][lv('ks1')]+(lv('tx2')?50:0),mama:.04*lv('ks2'),jpp:Math.round(1.5*lv('ks3')),gm:lv('ks4')>0,mq:1+.25*lv('ks5'),cq:Math.max(0,1-.25*lv('ks5')),mem:lv('ks7'),ins:lv('ks8')>0,
+  jg:1-.1*lv('ks9'),bb:lv('ks10')?6:0,fd:lv('ks11'),bask:lv('ks12')>0,sup:lv('tx3')?.8:1,otd:(lv('tx4')?.5:1)*(1-.15*lv('ot11'))}}
 const TMCAP=4;
 /* Açılma eşiği (aşama kârı, coin fiyatının %'si): UTH[koşu][coin]. araclar/denge/sim.js --kalibre ile ayarlandı (2026-11-29: ortalama oyuncu, örnek ağaç,
    hedef coin başına 8 dk; 5 seed × 9 tur). 100'ün altı: o coinde darboğaz aşama kârı değil, yeni coine girecek nakit. */
 const UTH=[
  [0,147,87.7,378,715,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
- [0,746,1280,1710,1600,329,1160,2520,3110,4230,300,300,300,300,300,300,300,300,300,300],
- [0,2270,4020,3860,4270,372,1910,3320,3640,6040,657,2860,8390,8930,10800,300,300,300,300,300],
- [0,7700,13800,15100,15700,1160,7040,13700,17000,16400,1540,7510,15900,16600,19900,2420,10700,23400,29800,31700]];
-const UFD=[129,276,803,2410];   /* kedi maması açılma eşiği: mama fiyatının %'si (aşama kârı) */
+ [0,1690,3620,3280,3240,522,2710,5490,6680,8380,300,300,300,300,300,300,300,300,300,300],
+ [0,4990,11500,10500,9540,991,4820,9210,9680,11200,1540,7470,17900,19200,22300,300,300,300,300,300],
+ [0,8410,18600,16500,16200,1390,7820,14300,16300,20700,1500,8260,21000,18700,24100,2350,10900,27400,30400,33900]];
+const UFD=[129,449,1480,2710];   /* kedi maması açılma eşiği: mama fiyatının %'si (aşama kârı) */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
 const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*100))/10000n;
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
@@ -3045,7 +3052,7 @@ function sirenGrid2(fr){const g=new Grid(26,15),cx=13;g.rect(7,0,12,2,'S2');g.re
  return g}
 
 /* ---------- kayıt ---------- */
-const defS=()=>({v:51,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map((c,i)=>i===0?2:1),ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
+const defS=()=>({v:52,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map((c,i)=>i===0?2:1),ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
 const KEY='trading-idle-save';let S=defS();
 /* v62: göç için yüklemeden önceki ham kayıt */
 const RAW0=(()=>{try{return localStorage.getItem('trading-idle-save')}catch(e){return null}})();
@@ -4276,7 +4283,7 @@ setTimeout(()=>{if(S.pz)openTree(true);else if(S.newPr){S.newPr=0;save();if(!NOM
    Kozmetik yalnız görünüştür; prestijde ve yeni koşuda korunur (S.cos). Boss coin açılınca +2 Pati (dükkan için ek gelir).
    ===================================================================== */
 S.cos=Object.assign({shop:0,own:{},eq:{},stk:[]},S.cos||{});S.cos.own=S.cos.own||{};S.cos.stk=Array.isArray(S.cos.stk)?S.cos.stk:[];S.cos.eq=Object.assign({cat:'',dog:'',bowl:'',bg:'',th:''},S.cos.eq||{});
-const SHOPP=6;   /* v62: EK P (×3) */
+const SHOPP=15;   /* v63: 4.7.5 (6 → 15) */
 const COSC=[['cat','Kedi kıyafeti'],['dog','Bobby kıyafeti'],['bowl','Mama kabı'],['stk','Bilgisayar stickerı'],['bg','Oda rengi'],['th','Tema rengi']];
 const COS=[
  {id:'kfular',c:'cat',n:'Kırmızı Fular',p:2},{id:'kpapyon',c:'cat',n:'Mavi Papyon',p:3},{id:'kbere',c:'cat',n:'Yün Bere',p:4},{id:'kgozluk',c:'cat',n:'Yuvarlak Gözlük',p:5},{id:'kkaptan',c:'cat',n:'Kaptan Şapkası',p:6},{id:'ktac',c:'cat',n:'Kraliyet Tacı',p:9},
@@ -4663,10 +4670,10 @@ function giveTreat(){if(!S.food||S.over||S.pz||G.pour)return;foodFed()}
 foodFed=function(){if(G.pour||S.pz||S.over)return;if(S.pr>=3){const r=S.pr;S.food=0;save();pourSeq(r,()=>endGame());return}prestigeFeed()};
 function pzCalc(r){const last=5*r+4,js=S.js|0,ss=S.ss|0;let nj=0,ns=0,pj=0,ps=0,all=1;
  for(let ci=0;ci<=last;ci++){const bb=COINS[ci].boss?(E.bb|0):0;if(js&bit(ci)){nj++;pj+=jpVal(ci,0)+bb}else all=0;if(ss&bit(ci)){ns++;ps+=jpVal(ci,1)+bb}}
- const jp=(E.jpp|0)*(nj+ns),mj=S.mj|0,gm=(mj&1?JPV[Math.min(3,r)]:0)+(mj&2?2*JPV[Math.min(3,r)]:0),base=PATI[Math.min(2,r)],a1=2*JPV[Math.min(3,r)];
+ const jp=(E.jpp|0)*(nj+ns),mj=S.mj|0,gm=(mj&1?JPV[Math.min(3,r)]:0)+(mj&2?2*JPV[Math.min(3,r)]:0),base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r);
  const ach=[];if(!(S.rs&&S.rs.liq))ach.push('liq');if(((S.rs&&S.rs.boss)||0)>=3)ach.push('boss');if(all)ach.push('col');
- const tot=pj+ps+jp+gm+base+ach.length*a1;
- return {r,stars:{j:nj,s:ns,max:last+1,pj,ps},jp,gm,base,ach,achP:a1,tot,ms:S.rt||0,coins:S.open.filter(Boolean).length}}
+ const tot=patiOf(r,{pj:pj+ps,n:nj+ns,jpp:E.jpp|0,gm,ach:ach.length}).tot;
+ return {r,stars:{j:nj,s:ns,max:last+1,pj,ps},jp,gm,base,cb,ach,achP:a1,tot,ms:S.rt||0,coins:S.open.filter(Boolean).length}}
 prestigeFeed=function(){if(S.pz)return;layersOff();clearTimeout(G.tm);clearTimeout(G.at);cancelAnimationFrame(G.raf);if(G.drink)cancelDrink();
  if(G.st==='active'){G.tn=Math.min(15,G.tn||0);for(const t of G.tl)if(t.open)settle(t,'time')}G.st='done';
  /* Pati ve pz dökme animasyonundan ÖNCE hesaplanıp kaydedilir (çökmeye dayanıklı, E4) */
@@ -4770,11 +4777,11 @@ function eff2(id,l){const yok=L('yok'),pct=v=>'+%'+v;switch(id){
  case 'tc1':return l?[2,4,8][l-1]+'x':'1x';case 'tc2':return l?pct(10*l):yok;case 'tc3':return l?'+'+l+' '+L('sv'):yok;case 'tc4':return l?pct(15*l):yok;case 'tc5':return l?L('tavan')+' %'+10*l:yok;case 'tc6':return l?pct(20*l):yok;
  case 'tc7':return l?L('Açık'):L('Kapalı');case 'tc8':return l?'16x':'8x';case 'ot1':return l?L('Açık'):L('Kapalı');case 'ot2':return l?'+'+l+' '+L('sv'):yok;case 'ot3':return l===0?L('Oto-Tur kapalı'):l===1?L('Oto-Tur açık')+' · 4 sn':L('Oto-Tur açık')+' · 3 sn';
  case 'ot4':return l?'−%'+25*l:yok;case 'ot5':return l?L('Açık'):L('Kapalı');case 'ot6':return l===0?L('Merkez kapalı'):l===1?L('Merkez hazır'):L('Merkez hazır')+' · 1 '+L('robot');case 'ot7':return l?'+'+l+' '+L('doğruluk')+' · −%'+15*l:yok;case 'ot8':return l?L('Açık'):L('Kapalı');
- case 'ks1':return ['$2','$25','$250','$2.500'][l];case 'ks2':return l?L('fiyatın')+' %'+4*l+L("'ü"):'$2';case 'ks3':return '+'+l+' '+L('Pati / yıldız');case 'ks4':return l?L('Açık'):L('Kapalı');case 'ks5':return l?pct(25*l)+' · −%'+25*l:yok;
+ case 'ks1':return ['$2','$25','$250','$2.500'][l];case 'ks2':return l?L('fiyatın')+' %'+4*l+L("'ü"):'$2';case 'ks3':return '+'+Math.round(1.5*l)+' '+L('Pati / yıldız');case 'ks4':return l?L('Açık'):L('Kapalı');case 'ks5':return l?pct(25*l)+' · −%'+25*l:yok;
  case 'ks6':return l?pct(l)+' / ★'+(S.pz?'':' ('+L('şimdi')+': +%'+l*jCount()+')'):yok;case 'ks7':return l?'−%'+15*l:yok;case 'ks8':return l?'%25':yok;
  case 'tc9':return l?L('Açık')+' · ★ +%'+Math.round(100*(JPT[G.ci]?JPT[G.ci][0]:.5)*(E.jg||1)):L('Kapalı');case 'tc10':return l?L('çöküşten')+' '+l+' '+L('sn önce'):yok;case 'tc11':return l?L('zarar')+' −%'+5*l:yok;case 'tc12':return l?'+%30 → +%10':L('Kapalı');
  case 'ot9':return l?3*l+' '+L('kemik / koşu'):yok;case 'ot10':return l?L('hata')+' −%'+15*l:yok;case 'ot11':return l?L('bekleme')+' −%'+15*l:yok;case 'ot12':return l?'−%'+20*l:yok;
- case 'ks9':return l?'★ −%'+10*l:yok;case 'ks10':return l?'+4 '+L('Pati / boss yıldızı'):yok;case 'ks11':return l?L('eşik')+' −%'+10*l:yok;case 'ks12':return l?'2 sn':'4 sn'}return ''}
+ case 'ks9':return l?'★ −%'+10*l:yok;case 'ks10':return l?'+6 '+L('Pati / boss yıldızı'):yok;case 'ks11':return l?L('eşik')+' −%'+10*l:yok;case 'ks12':return l?'2 sn':'4 sn'}return ''}
 function txTxt(n){return n+'. '+L('sarsıntıda açılır')}
 function nodeState(n){const lv=tlv(n.id);if(n.tx)return txOn(n.tx)?'pn2-txon':'pn2-txlk';if(lv>=n.c.length)return 'pn2-mx';if(lv>0)return 'pn2-own';if(!tReq(n))return 'pn2-hid';return S.pati>=tCost(n)?'pn2-av':'pn2-nm'}
 function nodeHTML(n,x,y){const st=nodeState(n),lv=tlv(n.id),bc=BR62[n.br],hid=st==='pn2-hid',cs=tCost(n),txl=st==='pn2-txlk';
@@ -4851,11 +4858,12 @@ document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest
 $('#mb').addEventListener('click',e=>{if(e.target.closest('[data-pcen]')){e.stopPropagation();G.mod='';renderMod();openTree(true,'tree')}},true);
 /* ---------- yeni koşu: Tecrübe aktarılır, koşu alanları sıfırlanır ---------- */
 {const nr62=newRun;newRun=function(){const dth=S.dth|0,asi=S.asi===undefined?1:S.asi;for(let n=1;n<=Math.min(TXMAX,dth);n++)S.tree['tx'+n]=1;closeSum();RSPC=0;
- const tpo=S.tpo===undefined?1:S.tpo;const r=nr62.apply(this,arguments);Object.assign(S,{dth,asi,tpo,js:0,ss:0,rj:0,mj:0,dthr:0,sbn:0,v:51});G.sk=0;G.fdN=0;G.sbK=null;BOWLK='';SD='';save();try{ui()}catch(e){}return r}}
-{const ra62=resetAll;resetAll=function(){const r=ra62.apply(this,arguments);Object.assign(S,{js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,v:51});save();return r}}
+ const tpo=S.tpo===undefined?1:S.tpo;const r=nr62.apply(this,arguments);Object.assign(S,{dth,asi,tpo,js:0,ss:0,rj:0,mj:0,dthr:0,sbn:0,v:52});G.sk=0;G.fdN=0;G.sbK=null;BOWLK='';SD='';save();try{ui()}catch(e){}return r}}
+{const ra62=resetAll;resetAll=function(){const r=ra62.apply(this,arguments);Object.assign(S,{js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,v:52});save();return r}}
 /* ---------- Pati Dükkanı fiyatları (EK P: ×3, her kategoride hepsi farklı ve artan) ---------- */
-{const PP={kfular:3,kpapyon:6,kbere:9,kgozluk:12,kkaptan:18,ktac:27,dfular:3,dgozluk:6,dparti:9,dkovboy:12,dmadalya:18,dpelerin:24,bgece:3,bnane:5,bmercan:7,bmermer:12,baltin:21,
- spati:3,skalp:4,syildiz:5,sroket:6,say:7,skedi:9,smum:10,selmas:15,rbordo:6,rorman:7,rkomur:9,rokyanus:10,rgunbatimi:15,tnane:6,tmercan:8,tlavanta:9,tbuz:10,tgul:12};COS.forEach(it=>{if(PP[it.id])it.p=PP[it.id]})}
+{/* v63 (4.7.5): toplam 644 + açma 15 = 659 Pati. Forma (f*) ve rozet sticker (z*) kimlikleri öneridir; uygulamada COS.a eklenir (forma bir kez alınır, iki hayvana giydirilir). */
+ const PP={kfular:5,kpapyon:8,kbere:12,kgozluk:18,kkaptan:26,ktac:38,dfular:5,dgozluk:8,dparti:11,dkovboy:16,dmadalya:24,dpelerin:34,bgece:4,bnane:7,bmercan:10,bmermer:16,baltin:28,
+ spati:2,skalp:3,syildiz:4,sroket:5,say:6,skedi:7,smum:8,selmas:10,rbordo:8,rorman:10,rkomur:12,rokyanus:15,rgunbatimi:22,tnane:8,tmercan:10,tlavanta:12,tbuz:15,tgul:19};COS.forEach(it=>{if(PP[it.id])it.p=PP[it.id]})}
 /* göç bandı (bir kez) */
 setTimeout(()=>{if(S.migB!==undefined){const n=S.migB;delete S.migB;save();notify62(L('Prestij sistemi yenilendi.'),L("Pati'n yeni ölçeğe çevrildi")+': '+n+' '+L('Pati')+'.','i')}},2200);
 
@@ -4886,7 +4894,7 @@ function _v62rs(k){(catCelebrate.tm||[]).forEach(clearTimeout);try{$('#catcel').
 function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;S.pr=0;S.pz=0;S.over=0;S.js=0;S.ss=0;S.rj=0;S.tree={};econSync();
   ok('Eşik: 1. coin +%25/+%75',JPT[0][0]===.25&&JPT[0][1]===.75&&JPT[5][0]===.25);ok('Eşik: normal coin +%50/+%150',JPT[1][0]===.5&&JPT[3][1]===1.5);ok('Eşik: boss +%25/+%50',JPT[4][0]===.25&&JPT[4][1]===.5);
-  ok('Değer: JPV=[2,4,8,16], mavi 2×, boss 2×',JPV.join()==='2,4,8,16'&&jpVal(1,0)===2&&jpVal(1,1)===4&&jpVal(4,0)===4&&jpVal(9,1)===16);
+  ok('Değer: JPV=[3,6,12,24], mavi 2×, boss 2×',JPV.join()==='3,6,12,24'&&jpVal(1,0)===3&&jpVal(1,1)===6&&jpVal(4,0)===6&&jpVal(9,1)===24);
   ok('Eşik altı yıldız yok',jpCheck(1,.49,'p')===0&&!S.js);
   ok('İlk yıldız: +%52 sarı',jpCheck(1,.52,'p')===1&&(S.js&2)&&!(S.ss&2));ok('Aynı koşuda ikinci kez yok',jpCheck(1,.6,'p')===0);
   ok('Tek işlemde sarı + mavi',jpCheck(2,1.6,'p')===2&&(S.js&4)&&(S.ss&4));
@@ -4927,12 +4935,12 @@ function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v}
   S.pz=0;S.pr=0;S.runs=[];S.tree={};S.pati=0;S.patiT=0;S.fu=1;S.food=1;S.js=1|2;S.ss=1;S.rs={boss:3};S.open=COINS.map((_,i)=>i<5?1:0);G.st='done';$('#sdim').classList.add('on');econSync();
   prestigeFeed();const pz=S.pz;let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   ok('Prestij: Pati dökmeden önce kaydedilir',!!pz&&saved&&saved.pz&&saved.pz.tot===pz.tot&&saved.pati===pz.tot);
-  ok('Prestij: Pati formülü (yıldız + ikram + başarım)',pz.tot===2+2+4+10+2*4&&pz.stars.j===2&&pz.stars.s===1);
+  ok('Prestij: Pati formülü (taban + katalog + yıldız + başarım)',pz.tot===65+10+(3+3+6)+2*10&&pz.stars.j===2&&pz.stars.s===1);
   ok('İlk prestijde Sadık Dost hediye',S.tree.ot1===1&&pz.gift==='ot1');ok('Prestij başında spot/çuval katmanları kapalı (H7)',!$('#sdim').classList.contains('on')&&!$('#spot').classList.contains('on'));
   pourSkip();ok('Koşu Özeti açılır',!!$('#rsum.on'));closeSum();
   /* kozmetik yeni koşuda korunur */
   S.cos.eq.cat='kfular';S.cos.own.kfular=1;S.dth=3;newRun();ok('Yeni koşuda kozmetik korunur',S.cos.eq.cat==='kfular'&&S.cos.own.kfular===1);ok('Yeni koşu: Tecrübe aktarılır, yıldızlar sıfır',S.dth===3&&S.tree.tx3===1&&!S.tree.tx4&&S.js===0&&S.pr===1);
-  ok('Dükkan fiyatları: açma 6, kategoride hepsi farklı',SHOPP===6&&COSC.every(([c])=>{const a=COS.filter(x=>x.c===c).map(x=>x.p);return new Set(a).size===a.length&&a.every((v,i)=>!i||v>a[i-1])}));
+  ok('Dükkan fiyatları: açma 15, kategoride hepsi farklı',SHOPP===15&&COSC.every(([c])=>{const a=COS.filter(x=>x.c===c).map(x=>x.p);return new Set(a).size===a.length&&a.every((v,i)=>!i||v>a[i-1])}));
  }catch(e){out['HATA']=e.message+' '+(e.stack||'').split('\n')[1]}
  _v62rs(k);out.ok=Object.values(out).every(v=>v===true);console.table(out);return out}
 try{SD='';SH='';ui();applyCos()}catch(e){}
@@ -5485,7 +5493,7 @@ try{CH.cat.key='';BOB.key='';artFit()}catch(e){}
 COSC.splice(2,0,['kit','Forma']);
 COS.push({id:'fsb',c:'kit',n:'Siyah-Beyaz Çubuklu Forma',p:30},{id:'fsl',c:'kit',n:'Sarı-Mavi Çubuklu Forma',p:34},{id:'fbm',c:'kit',n:'Bordo-Mavi Çubuklu Forma',p:38},
  {id:'fkb',c:'kit',n:'Kırmızı-Beyaz Çubuklu Forma',p:42},{id:'fsk',c:'kit',n:'Sarı-Kırmızı Çubuklu Forma',p:46},
- {id:'rsb',c:'stk',n:'Siyah-Beyaz Rozet',p:16},{id:'rsl',c:'stk',n:'Sarı-Mavi Rozet',p:17},{id:'rbm',c:'stk',n:'Bordo-Mavi Rozet',p:18},{id:'rkb',c:'stk',n:'Kırmızı-Beyaz Rozet',p:19},{id:'rsk',c:'stk',n:'Sarı-Kırmızı Rozet',p:20});
+ {id:'rsb',c:'stk',n:'Siyah-Beyaz Rozet',p:12},{id:'rsl',c:'stk',n:'Sarı-Mavi Rozet',p:13},{id:'rbm',c:'stk',n:'Bordo-Mavi Rozet',p:14},{id:'rkb',c:'stk',n:'Kırmızı-Beyaz Rozet',p:15},{id:'rsk',c:'stk',n:'Sarı-Kırmızı Rozet',p:16});
 /* yuvarlak, yarısı bir renk yarısı öbür renk; kesim kenarı beyaz yarılılarda gri ki beyazla kaynaşmasın */
 const ROZ={rsb:['#17171F','#F2F2F5','#DDE2EE'],rsl:['#FFC72C','#1F4FC8','#F2F2F5'],rbm:['#7B1E3A','#4FA3E6','#F2F2F5'],rkb:['#D7263D','#F2F2F5','#DDE2EE'],rsk:['#FFC72C','#C8102E','#F2F2F5']};
 const rozSVG=id=>{const [a,b,e]=ROZ[id];return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${e}"/><circle cx="20" cy="20" r="19.5" fill="none" stroke="#0A0F2E" stroke-width="1"/><path d="M20 4A16 16 0 0 0 20 36Z" fill="${a}"/><path d="M20 4A16 16 0 0 1 20 36Z" fill="${b}"/><path d="M10.8 9.3A13 13 0 0 1 29.2 9.3" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2" stroke-linecap="round"/></svg>`};
@@ -5600,5 +5608,15 @@ function refTick(){const want=S.cos&&S.cos.eq&&S.cos.eq.catKit==='fsk',now=perfo
 setInterval(refTick,90);
 /* oyuncu zarar edince düdük, likidasyonda düdük + sarı kart */
 {const st=settle;settle=function(tr){const r=st.apply(this,arguments);try{if(tr&&tr.w==='Sen'&&REF.on){if(tr.liq)refAct('card',1200);else if(tr.pl<0n)refAct('wh',800)}}catch(e){}return r}}
+/* ---- v63 Pati ekonomisi: kayıt v51 → v52 (bir kez) ve final koşusunun Pati'si ---- */
+/* biten her farklı prestij r (0..2) için yeni taban − eski taban + katalog bonusu; oyunu bitirmiş kayda final Pati'si (taban + katalog) */
+{const OLDP=[10,20,40];
+ if(S.v===51&&!S.pmig52){let n=0;const rs=new Set((S.runs||[]).map(x=>x.r|0).filter(r=>r>=0&&r<=2));rs.forEach(r=>{n+=PATI[r]-OLDP[r]+CATB(r)});
+  if(S.over)n+=PATI[3]+CATB(3);if(n>0){S.pati=(S.pati|0)+n;S.patiT=(S.patiT|0)+n;setTimeout(()=>notify62(L('Pati ödülleri artırıldı'),'+'+n+' '+L('Pati'),'i'),2600)}S.pmig52=1}
+ if(S.v===51)S.v=52;save()}
+I18N.en['Pati ödülleri artırıldı']='Paw rewards increased';I18N.en['Final Pati\'si']='Final Paws';
+/* son koşu (Altın Mama): Pati verir — ağaç doluysa dükkan için */
+{const eg=endGame;endGame=function(){if(S.over)return eg.apply(this,arguments);let z=null;try{z=pzCalc(S.pr|0)}catch(e){}const r=eg.apply(this,arguments);
+  if(z&&z.tot>0){S.pati=(S.pati|0)+z.tot;S.patiT=(S.patiT|0)+z.tot;S.pfin=z.tot;save();setTimeout(()=>notify62(L("Final Pati'si"),'+'+z.tot+' '+L('Pati'),'i'),4000)}return r}}
 /* v63 SON */
 </script></body></html>

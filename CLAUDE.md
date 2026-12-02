@@ -28,7 +28,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **Ekonomi tabloları saf bölümde** (`/*PURE-START*/` … `const BONEC`): fiyat merdiveni `PRICE`, `STK`, `BTM/RTM`, `TREE`, `econ`, `UTH/UFD`. Denge simülasyonu (`araclar/denge/sim.js`) bu bölümü doğrudan yükler; burada değişiklik yaparken kalibrasyon çalışıyorsa sonucu bozar.
 - **Eşik değişikliği = simülasyon:** `node araclar/denge/sim.js index.html 5 --kalibre <koşu> 9 8` (her koşu ayrı süreç, paralel çalışabilir); sonra `node araclar/denge/sim.js index.html 8 etiket` ile doğrula.
 - **Yeni metin:** Türkçe yazılır, İngilizcesi `I18N.en`'e eklenir, gösterimde `L()` kullanılır. Not: bazı fonksiyonlarda yerel `const L` global `L()`'yi gölgeler.
-- Kayıt sürümü 51 (v62): v60 alanları `pr, pati, patiT, tree, fu, rt, runs, rs, pz`, v61 `cos`, v62 `js, ss, dth, dthr, rj, mj, asi, tpo, sbn`.
+- Kayıt sürümü 52 (v63; v51 → v52 göçü: Pati telafisi bir kez, `pmig52`): v60 alanları `pr, pati, patiT, tree, fu, rt, runs, rs, pz`, v61 `cos`, v62 `js, ss, dth, dthr, rj, mj, asi, tpo, sbn`.
   v50 → v51 göçü bir kez (eski ağaç Pati olarak iade + hediye, kozmetik korunur); `"pr"` alanı olmayan kayıt önce v60 göçünden geçer.
 - Kayıt formatı ve anahtarı asla bozulmaz. Sayı/fiyat/denge değişikliği: kullanıcı (2026-11-18) Yöneticiye yetki verdi; değişikliği Oyun tasarımcısı yapar, önce yedek, sonra ölçüm (sim + testçi), oturumda en fazla bir büyük denge değişikliği. Günlük: `ofis/karar-gunlugu.md`. Denge notları: `docs/denge-onerisi.md`.
 - GitHub kaydı: `araclar/surum.sh "mesaj" dosyalar…` (Sürüm sorumlusu): yalnız geliştirme dalı; index.html değiştiyse smoke geçmeden kaydetmez.
