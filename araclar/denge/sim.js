@@ -61,8 +61,8 @@ const TYPES = {
 /* SIMTIP ortam değişkeni (JSON): profilleri ayarlamak için geçici üzerine yazma, ör. SIMTIP='{"gercekci":{"att":.5}}' */
 if (process.env.SIMTIP) { const o = JSON.parse(process.env.SIMTIP); for (const k in o) TYPES[k] = Object.assign({}, TYPES[k] || TYPES.ortalama, o[k]) }
 /* örnek Pati Ağacı yolu (her koşunun başındaki ağaç; prestij-v62 4.3, 36+6 düğümlü ağaca uyarlandı: R1 ≈ 30, R2 ≈ 132, R3 ≈ 374 Pati) */
-const R1 = { ot1: 1, ks1: 2, tc1: 1, ks3: 1, ot2: 2, tc2: 2, tc3: 1, ot3: 1, ks2: 1, tc6: 1, tc4: 1, ks5: 1, tx1: 1, tx2: 1 };
-const R2 = Object.assign({}, R1, { ks3: 3, ot2: 4, tc2: 3, ks1: 3, tc6: 3, tc1: 2, ot4: 2, tc5: 1, ot6: 1, tc3: 2, tc7: 1, ks6: 1, ks2: 2, ks4: 1, ks12: 1, ot9: 1, ks11: 1, tx3: 1, tx4: 1 });
+const R1 = { ot1: 1, ks1: 2, ks3: 1, ot2: 2, tc2: 2, ot3: 1, ks2: 1, tc6: 1, tc4: 1, ks5: 1, tx1: 1, tx2: 1 };
+const R2 = Object.assign({}, R1, { ks3: 3, ot2: 4, tc2: 3, ks1: 3, tc6: 3, ot4: 2, tc5: 1, ot6: 1, tc7: 1, ks6: 1, ks2: 2, ks4: 1, ks12: 1, ot9: 1, ks11: 1, tx3: 1, tx4: 1 });
 const R3 = Object.assign({}, R2, { ks3: 4, ot2: 5, tc2: 4, tc6: 4, ot6: 2, ot7: 2, ks6: 2, ks7: 1, tc8: 1, ks8: 1, ot3: 2, tc5: 2, ks5: 2, tc4: 3, ot5: 1, tc11: 1, ot11: 1, ot10: 1, ks11: 2, tx5: 1, tx6: 1 });
 const REF = [{}, R1, R2, R3];
 /* v63 ağaç satın alma politikası: tipik oyuncu her prestijde Pati'nin HEPSİNİ harcar. Öncelik: kökler (tc1, ks1; ot1 ilk prestij hediyesi) →
@@ -72,7 +72,7 @@ function polTree(G, bank, r, base) {
   const tr = Object.assign({}, base || {}); tr.ot1 = 1; let left = bank, spent = 0;
   const lv = id => tr[id] | 0, node = id => G.TREE.find(n => n.id === id), avail = n => !n.tx && lv(n.id) < n.c.length && (!n.q || lv(n.q) > 0);
   const buy = n => { const c = n.c[lv(n.id)]; if (c > left) return false; left -= c; spent += c; tr[n.id] = lv(n.id) + 1; return true };
-  for (const id of ['tc1', 'ks1']) { const n = node(id); if (avail(n)) buy(n) }
+  for (const id of ['tc2', 'ks1']) { const n = node(id); if (avail(n)) buy(n) }
   for (let guard = 0; guard < 500; guard++) {
     let done = false;
     for (const br of POLORD) {
