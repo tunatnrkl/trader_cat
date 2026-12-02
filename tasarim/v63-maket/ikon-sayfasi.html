@@ -1,0 +1,13 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>v63 ikonlar</title>
+<style>body{margin:0;background:#0F1745;color:#F5F7FF;font:600 13px Inter,system-ui;padding:20px;width:1560px}h1{font:800 24px Inter;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}.c{background:#1A2670;border-radius:5px 12px 7px 10px;padding:10px 6px;text-align:center}.c canvas{image-rendering:pixelated;display:block;margin:0 auto 6px}.c small{display:block;color:#B9C3F0;font-weight:500}
+.s{display:flex;gap:14px;margin-top:10px}</style></head><body><h1>42 Pati Ağacı ikonu · 16×16 · 3× (48 px) ve 1×, kilitli siluet dikişi</h1><div class="g" id="g"></div>
+<script src="ikonlar-v63.js"></script><script>
+
+const N={};
+const g=document.getElementById('g');
+Object.keys(IKON).forEach(id=>{const d=document.createElement('div');d.className='c';d.appendChild(ikonCanvas(id,3));const s=document.createElement('div');s.className='s';s.style.justifyContent='center';s.appendChild(ikonCanvas(id,1));s.appendChild(ikonSil(id,2));d.appendChild(s);const sm=document.createElement('small');sm.textContent=id+' · '+IKON[id].n;d.appendChild(sm);g.appendChild(d)});
+['kese','makara'].forEach(id=>{const d=document.createElement('div');d.className='c';d.appendChild(ikonCanvas(id,3));const sm=document.createElement('small');sm.textContent=id;d.appendChild(sm);g.appendChild(d)});
+// özgünlük denetimi
+const h=new Set(Object.values(IKON).map(i=>i.g.join('')));window.__ozgun=h.size+'/'+Object.keys(IKON).length;document.title+=' '+window.__ozgun;
+</script></body></html>

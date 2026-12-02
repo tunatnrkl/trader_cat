@@ -22,3 +22,67 @@
 | 11-18 | Adım 6 paleti: oda #080B1E, kobalt #3F6BD8, panel #0F1838, altın #F2B83C, nane #45D6A0 | Kullanıcı: soluk mor, canlı değil | gri-mor K3 paleti |
 | 11-18 | Adım 5 geri alındı (grafit) | Kullanıcı: cansız | — |
 | 11-18 | Denge paketi: Kat.1 fiyatları ÷4, VCM, UNLK 100/250/220/600, kaldıraç fiyatı = coin × hedef kaldıraç | Kat.1 74 dk → 47 dk | docs/denge-onerisi.md |
+
+## 2026-11-30 — v62 prestij tasarımı onaylandı (Yönetici)
+- Prestij tasarımcısı ajanın belgesi `docs/tasarim/prestij-v62.md` incelendi: Scritchy'nin yapısına sadık (koşu içinde jackpot/süper yıldızlardan
+  Pati, prestij anında alınan 24 düğümlü ağaç + solda 4 Tecrübe, Respec, Dükkân = Night Market). Kararlar belgenin 8. bölümünde.
+- Uygulama aynı ajana verildi (Yönetici denetler, commit Yönetici). Görsel yönetmen ajan kopyada (`tasarim/v62/`) bütün oyunu yeniden tasarlıyor;
+  birleştirme sonra yapılacak. Yedek: `yedek/index-v61-oncesi-v62.html`. Büyük denge değişikliği: bu paket (koşu 2–4 yeniden kalibrasyon).
+
+## 2026-12-01 — Master prompt (Yönetici)
+- İki ajan (prestij tasarımcısı, görsel yönetmen) 5 saatlik kullanım sınırına takılıp durdu; ana oyun dosyası değişmedi, `tasarim/v62/` yarım taslak.
+- Kullanıcının isteğiyle `docs/master-prompt.md` yazıldı: değişmez kurallar, geri bildirim geçmişi, sistem haritası, kanıtlı teşhis (H1–H9, D1–D8, V1–V6, T1–T5),
+  hedef deneyim, ikramlar (Su/Süt/Ton Balığı/Altın Mama; fiyat = sonraki kataloğun 1. coini; 4. koşu sanal $80Sx), boss adları (Meteor/Magnetar/Kara Delik/Big Bang),
+  Pati ana ekrandan kalkar, v62 ağacı, renk belirteçleri, bileşenler, hareket, ses, ekonomi hedefleri, test planı, onay noktaları.
+- v62 prestij belgesiyle çelişkide master prompt geçerli (Pati gizli, ikramlar, erişim).
+
+## 2026-12-01 — Uygulama başladı (kullanıcı: "evet başla, varsayılanlar olsun")
+- Varsayılanlar kesin: 3. ikram Ton Balığı, final ikramı Altın Mama, tekrar kataloglar hızlı (ilk kez 9–10 dk, tekrar 5–6 dk, ortalama 8).
+- S1 (Yönetici, P0): boss adları Meteor/Magnetar/Kara Delik/Big Bang; `#patib` kaldırıldı (ana ekranda Pati yok); masadaki nesne ilk prestijden sonra
+  "PRESTİJ MERKEZİ" (dükkan açıksa "PATİ DÜKKANI"); ikram satırında Pati önizlemesi yerine "Kediye ver, prestij yap"; liste ikram satırına kayar, yeni koşuda başa döner;
+  bant grafik başlığının altında; prestij başlarken spot/çuval katmanları kapanır, rehber prestij ekranında tetiklenmez; dükkan ve ağaçta devre dışı düğmeler
+  nedenini yazar; Bobby kartında ad kesilmez. H4 (ikramlar) ve H10 (dükkan fiyatları) S2/S3'te prestij ajanıyla.
+- Sanat yönetmeni ajan: ONAY 1 maketleri (`tasarim/v62-maket/`), oyun dosyasına dokunmuyor.
+
+## 2026-12-01 — ONAY 1 verildi
+- Kullanıcı: "onaylıyorum, uygulamaya başla" — `tasarim/v62-maket/` görsel yönü (6 ekran, masaüstü + telefon) onaylandı.
+- Karar: S5–S8 (belirteçler, sahne, hareket + ses, telefon) prestij ajanı (S2–S4) bitip kaydedildikten sonra başlar. Neden: iki ajan aynı
+  `index.html`'i aynı anda değiştirirse çakışır; görsel katman yeni prestij ekranlarını (ikram satırı, Koşu Özeti, ağaç) da biçimlendirmeli.
+- Bilinen zayıflıklar uygulamada giderilecek: oda çoğunlukla mavi (sıcak ikinci ışık), telefonda hayvanlar küçük, telefon panelleri kayıyor.
+
+## 2026-12-01 — Ağaç ≥ 40 düğüm
+- Kullanıcı isteği: en az 3 dal, en az 40 öge. Karar: Tüccar / Otomasyon / Kasa 8 → 12 düğüm (36 satın alınan) + Tecrübe 4–6 = 40–42.
+  Yeni düğümler çoğunlukla yan etkili (kullanım kolaylığı, bilgi, küçük adımlar); güç ×4 tavanında, D8 korunur.
+  Kapsama hedefi: tipik oyuncu son koşuda ağacın %55–70'i, iyi oyuncu %85–90. Kalibrasyon ağaç kesinleştikten sonra.
+  Master prompt EK G (24 düğüm) bu konuda geçersiz; prestij ajanına iletildi.
+
+## 2026-12-01 — v62 S2–S4 (prestij ajanı): ikramlar, yıldızlar, 42 düğümlü ağaç, tek büyük denge değişikliği
+- İkramlar Taze Su / Süt / Ton Balığı / Altın Mama, fiyat = sonraki kataloğun 1. coini (`itemP`); tekrar koşularında ara boss → "KATALOG k AÇILDI".
+- Yıldızlar (ham hareket, oyuncu + Bobby; robot yalnız Yıldız Avcısı), Pati yalnız prestijde (Koşu Özeti), ana ekranda Pati sayısı yok.
+- Ağaç 36 + 6 Tecrübe (kullanıcı isteği ≥ 40), 730 Pati; tipik oyuncu 4. koşu başında %64, yıldız avcısı üst sınırı ~%90.
+- D8 için Bobby'nin boss kaldıracı ≤ 2x (`BLEV`). Oyuncu payı %46 / 75 / 60 / 72.
+- UTH/UFD yeniden kalibre: ortalama 7,8 / 7,8 / 7,9 / 7,9 dk/coin; tekrar kataloglar 5,3 / 6,8 / 7,2, ilk kez ~9,8; ikram adımı 7,6–8,4.
+- Sağlanamayanlar: robotsuz yavaşlık +%6–8 (hedef +%25–35, D8 ile çelişiyor); iyi oyuncu koşu 1'de 3,4 (hedef ≥ 3,5).
+- Ayrıntı: `docs/prestij-ekonomi-v2.md` v62 bölümü.
+
+## 2026-12-01 — v62 S2–S4 incelemesi (Yönetici)
+- Prestij ajanı raporu incelendi: konsol testleri (6/6) yeniden çalıştırıldı, hepsi geçti; kayıt v51, ağaç 42 düğüm.
+- Düzeltme: masaüstünde ikram satırı alınabilir olunca AL düğmesi adı 10 px'e eziyordu ("T $ i.") → AL düğmesi satırın altına alındı (v62p). Liste kaydırma payı 8 → 18 px (uzayan satır tam görünsün).
+- Kabul edilen sapmalar: robotsuz yavaşlama +%6–8 (hedef +%25–35; D8 ile çelişiyor), iyi oyuncu koşu 1'de 3,4 dk (hedef ≥ 3,5).
+- Not: koşu 4'te Bobby payı %8 (v61: %52). Otomasyon toplamı %28–40. Görsel geçişten sonra gerçek oyunda izlenecek.
+
+## 2026-12-01 — v62 görsel (S5–S8) incelemesi (Yönetici)
+- Görsel ajan raporu incelendi: konsol testleri 6/6 yeniden geçti; `!important` 2362 → 2077; önce/sonra görüntüleri onaylı maketle uyumlu.
+- Düzeltmeler: telefonda OTO-TUR düğmesi yazısı okunmayacak kadar küçüktü (12 → 24 sahne px); ikram açılış kartı coin glifi gösteriyordu → ikramın kendi simgesi.
+- Yapılmayanlar (sonraki tur): EK I.1 alış çizgisi koreografisi, I.10 sabah ışığı, 7.7 koşuya göre oda, ayrı ses kaydırıcıları; gerçek iOS cihaz denemesi.
+
+## 2026-12-02 — v63 uygulandı (varsayılanlarla)
+- Kullanıcı "devam ediyor musun" dedi, ONAY sorularına cevap yok → önerilen varsayılanlarla uygulandı (monitör A, sel-out, 48/104, final Pati, otomasyon sonraki tur, 4.9 yok).
+- Tek büyük denge değişikliği: Pati ekonomisi (taban + katalog + yıldız tavanı), kayıt v52 göçü. Sim 7,5/8,1/8,0/8,0 dk/coin.
+- Ayrıntı: docs/tasarim/v63-tasarim.md.
+
+## 2026-12-02 — v64 uygulandı
+- Kullanıcı: kedi/Bobby mevcut çizim, kedi Bobby boyunda; "kalan promtu uygula". ONAY 1–7 varsayılan; ONAY 0 (main) sorulmadı → yapılmadı.
+- Tek büyük denge değişikliği: süre bütçesi (Hatıra + zaman bütçeli ikram + kalibre UTH), ağaç 1065, final Pati 385. Sim: toplam 6,5 → 4,6 sa.
+- v63 hatası bulundu ve düzeltildi: göç işaretleri yeni koşuda kayboluyordu (telafi tekrar veriliyordu).
+- Açık: otomasyon payı (koşu 2–3 %17–19), koşu 1 Bobby %41; Safari'de gerçek test yok.

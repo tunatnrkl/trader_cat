@@ -21,3 +21,22 @@
 | 11-19 | iPhone: mağaza kartları telefonda dikeyde sıkışık değil; katalog paneli Dynamic Island'a denk geliyor; tasarımı komple elden geçir, sonra yayınla; Testçi seviye fiyatlarını ayarlasın | Adım 8 (güvenli alan + genel geçiş) ve seviye fiyatı çalışması başladı; yayın = main |
 | 11-29 | "Hâlâ mobile entegre değil; tasarımı baştan kontrol et, uygun animasyonlar. Kat.3–4'te otomasyon sonrası para kolay, hızlanıyor; coin başına ort. 8 dk, otomasyon yine eğlenceli ve etkili. Her katalog sonunda prestij (boss'un altında kedi maması al-yedir → başa dön), 4. katalogda bitiş; prestij bonuslarını fiyatlarla telafi et, oynanış süresi korunsun; Scritchy Scratchy gibi prestij ağacı. Biraz daha gerçekçi (az oyunlaştırılmış) grafik/animasyon. Sol/sağ katalog ve mağaza %30 dar, yükseklikler aynı." | v60: prestij + Pati Ağacı, ekonomi v2 (fiyat merdiveni, Bobby/robot sınırı, tur başı işlem sınırı, eşikler sim ile 8 dk), sütunlar %30 dar, grafik gürültüsü, hareket dili, tam ekran/titreşim. Ayrıntı `docs/prestij-ekonomi-v2.md` |
 | 11-30 | "Hangi repoya yükledin? Tasarımda değişiklik yok; güzel değilse değiştir, insan psikolojisine uygun, ne çok çocuksu ne çok ciddi. Prestij ağacı bebek oyunu gibi, Scritchy Scratchy gibi ciddi olsun. Prestijde Pati ile dükkan: kedi/köpek kıyafeti, mama kabı, bilgisayar stickerı (her yere takılsın), arka plan ve tema rengi, her birinden ≥5, farklı fiyat; dükkan alınınca bilgisayarın altında çıksın. Oyunu ciddiye alamıyor, para önemsiz geliyor." | v61: dengeli olgun tasarım (biçim; renk aynı), Prestij Merkezi (ciddi ağaç + Pati Dükkanı), 36 kozmetik, sürüklenebilir sticker, boss başına +2 Pati. `docs/tasarim/v61-tasarim.md` |
+| 11-30 (2) | "Hiçbirini beğenmedim. Prestij maddeleri saçma, Scritchy Scratchy ile alakası yok. Diğer oyunlar gibi demiştin, alakası yok; çocuk/bebek oyunu grafikleri. Rengi soluk yapınca daha az mı çocuksu oldu? Prestij için ayrı bir yapay zekâ tasarımcısı ekle, sen denetle. Adam akıllı yap." | v61 REDDEDİLDİ. Kural: soluklaştırma = cansız (tekrar ihlal edildi). Prestij: Scritchy'nin gerçek yapısı araştırılıp (koşu içinde jackpot ile prestij parası, çekirdek döngüye bağlı somut yükseltmeler, katlanan maliyet) ayrı tasarımcı ajanla yeniden; görsel: ayrı sanat yönetmeni ajanı, kopyada, öz-eleştiri döngüsü, Yönetici denetimi. |
+
+## 2026-12-01 — kullanıcı
+- Görsel ve prestij tasarımı iyileşmeli; "prestij dükkanı çalışmıyor"; her katalog sonunda başa dönülsün, sonraki koşular daha fazla Pati versin;
+  Pati'nin oyun ekranında görünmesi saçma; her prestijde aynı mama; "1. katalogu bitirip başa dönünce 1. kataloğun altında yine mama çıkıyor, 2. katalog açılsın";
+  katalog sonları farklı: 1 su, 2 süt, 3 başka bir şey, 4 mama; prestij eşyası fiyatı = sonraki kataloğun ilk coini.
+- Renk kodlarına kadar, baştan sona düşünülmüş çok detaylı bir geliştirme promptu istedi (kendi genel "MASTER PROMPT" şablonunu da verdi).
+- Teşhis (Playwright): mantık doğru (2. koşuda Katalog 1 sonunda eşya yok) ama **her boss coinin adı "Kedi Maması"** → kullanıcı mama sanıyor.
+  Dükkan emülasyonda çalışıyor; gerçek cihazda yeniden üretilecek (olası: prestij sonrası rehber/çuval katmanı, sebepsiz devre dışı düğmeler).
+
+## 2026-12-01 (ONAY 1 sonrası)
+- "ayrıca prestij sistemi en az 3 dallı ve en az 40 ögeli olsun" → Pati Ağacı ≥ 3 dal, ≥ 40 düğüm.
+
+## 2026-12-01 (v63 maketleri sonrası)
+- Sarı-lacivert forma → sarı + belirgin koyu mavi. Yeni sarı-kırmızı forma: alırken "yanında hakem de gelir" uyarısı; giyilince kedinin sağından düdüklü, kediden biraz küçük bir hakem gelir (easter egg). → docs/v63-prompt.md EK 1 (U12–U15).
+
+## 2026-12-02 — kullanıcı
+- "prestij sisteminde bug var tıklanıp satın alınamıyor ayrıca pati dükkanı açılmıyor" → dalda gerçek tıklamayla üretilemedi (7 ekran, masa+tel, eski kayıt). Canlı site `main` eski sürüm (v50/v61 prestij); kullanıcı büyük olasılıkla oradan oynuyor. Smoke'a gerçek tıklama akışı eklendi (f251aba).
+- "prestij sistemini ve ... süt su ton balığı vs fiyatları ... kedi ve köpek tasarımı dahil her şeyi baştan düşün ... fiyatlandırma da dahil ... sadece promt yaz" → `docs/v64-prompt.md` (Hatıra/tekrar hızı, zaman bütçeli ikram fiyatı + hazırlık çubuğu, Pati/ağaç/dükkân yeniden fiyat, koşu içi ağaç alımı, dükkân ücretsiz açılış, kedi/Bobby doğal oran yönü, hata avı + sürüm etiketi). Uygulama yok; 8 ONAY sorusu.

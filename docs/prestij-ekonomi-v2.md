@@ -102,3 +102,43 @@ geçilmiş kataloglar için Pati, para yeni fiyat merdivenine (sınır coinin ye
 - İnsan modeli varsayım; gerçek oyuncu testi gerekir (özellikle boss turlarında Bobby payı ve Kat.2 ortasındaki nakit duvarı).
 - Toplam oyun ~6–7 saat (4 koşu, 50 coin açılışı + 4 mama). İstenirse replay koşularında hız için Piyasa Hafızası güçlendirilebilir.
 - Bobby gelirinin büyük kısmı boss turlarından (boss'ta kaldıraç yok, grafik çalkantılı: Bobby'nin işi). Normal coinlerde oyuncu baskın.
+
+---
+
+# v62 (2026-12-01): ikramlar, yıldızlar, 42 düğümlü ağaç, yeniden kalibrasyon
+
+Tek büyük denge değişikliği (önce yedek: `yedek/index-v62-oncesi-S2S4.html`, `yedek/sim-v62-oncesi.js`).
+
+## Ne değişti (saf bölüm)
+- İkram fiyatı `itemP(r)` = sonraki kataloğun 1. coini (Su $2.5M, Süt $800B, Ton Balığı $250Qa, Altın Mama $80Sx); `foodP` kalktı, `E.cf` ile büyütülmez.
+- `PATI=[10,20,40]` (ikram ödülü), `JPT` (sarı/mavi eşikler, ham hareket), `JPV=[2,4,8,16]`, `jpVal`.
+- `TREE`: 36 satın alınan düğüm (Tüccar / Otomasyon / Kasa × 12) + 6 Tecrübe = 42; toplam 730 Pati. `econ` yeni alanlar; `TMCAP=4` (ağaç kâr çarpanları ×4 tavan).
+- `BLEV`: Bobby'nin boss coindeki kaldıracı en çok 2x (D8: Bobby'nin boss turları oyuncunun işlemlerini önemsizleştiriyordu: koşu 2–3'te Bobby %75–88).
+- `needU`: Piyasa Hafızası seviye × −%15. `needF`: Sabır (ks11) seviye × −%10.
+- `UTH`, `UFD` yeniden kalibre (`--kalibre r 9 8`, 5 tohum × 9 tur, hedef: koşu 1 her adım 8 dk; sonraki koşularda ilk kez oynanan katalog 10 dk,
+  bitirilmiş kataloglar 5,5 / 6,5 / 6,9 dk, ikram 8 dk). Bu üç hedef (ilk kez 9–10, tekrar 5–6, ortalama 8) koşu 3–4'te aritmetik olarak birlikte
+  sağlanamaz (koşu 4: 15 tekrar + 5 yeni adım + ikram); öncelik koşu ortalaması (K11).
+
+## sim.js v3
+İşlem başına `{chg, dur, y, liq, caught}`; ağaç çarpanları (hızlı işlem / jackpot işlemi sınıfları, seri, Koleksiyoncu, ×4 tavan); yıldız ve Pati raporu
+(prestijdeki formülle); Tecrübe sayımı; ikram adımı açılış (`fuA`) ve nakit bekleme (`fuN`) ayrı; yeni REF (36+6 ağaca uyarlandı:
+koşu 2/3/4 başında 28 / 131 / 375 Pati); profiller `ilk, temkinli, riskci, hizli, bosta` (kaba modeller).
+
+## Sonuçlar (8 tohum, medyan dk/coin)
+| Koşu | Ortalama (önce → sonra) | Tekrar / ilk kez | İkram adımı | İyi (önce → sonra) | Gelir payı oyuncu / Bobby / robot (önce → sonra) | Yıldız sarı / mavi | Pati (ort.) |
+|---|---|---|---|---|---|---|---|
+| 1 | 8,1 → **7,8** | — / 7,7 | 8,2 → **8,4** | 4,0 → **3,4** | 39/61/0 → **46/54/0** | 4,5 / 3,9 (5) | 48 |
+| 2 | 8,0 → **7,8** | **5,3 / 9,7** | 8,4 → **7,6** | 4,1 → **3,8** | 9/86/5 → **75/20/5** | 8,3 / 7,4 (10) | 106 |
+| 3 | 7,7 → **7,9** | **6,8 / 9,9** | 7,7 → **7,8** | 4,1 → **4,2** | 8/64/28 → **60/16/24** | 12,6 / 12,6 (15) | 313 |
+| 4 | 7,9 → **7,9** | **7,2 / 9,9** | 8,2 → **7,6** | 4,5 → **4,0** | 2/52/45 → **72/8/20** | 16 / 16 (20) | 488 (yalnız dükkan) |
+- Toplam ortalama oyun ~404 dk (41,5 + 78,1 + 119,0 + 165,6).
+- Robotsuz (`ROBOTYOK=1`): koşu 3 8,5 (+%8), koşu 4 8,4 (+%6). Hedef +%25–35 sağlanmadı: v62'de oyuncunun kendi işlemleri baskın (%60–72).
+  Deneme (4 tohum): robot pozisyonu 0,4 → 0,8 robot payını %40–43'e çıkarıyor ama süreyi yalnız %3–9 kısaltıyor; +%25–35 robotsuz yavaşlık
+  ancak robotların gelirin yarısından fazlasını üretmesiyle mümkün, bu da D8 (robot ≤ %45) ile çelişiyor. Değiştirilmedi.
+- İyi oyuncu koşu 1'de 3,4 (hedef 3,5–4,5, v61 4,0): ikram adımı iyi oyuncuda 4,4 dk (v61 mamada 7,2). Ortalamayı 8'de tutan tek eşik iyi oyuncuyu yavaşlatamıyor.
+
+## Pati ve ağaç kapsamı
+- Tipik oyuncu (sim): koşu 1 → 48, koşu 2 → 106, koşu 3 → 313 Pati; 4. koşu başında birikim **467 + Sadık Dost hediyesi = ağacın %64'ü** (730).
+- Sim'in "iyi" oyuncusu daha hızlı bitirdiği için yıldız avlamaz (~436 Pati: 34 + 106 + 296). Yıldız avcısı üst sınırı (bütün yıldızlar + 3 başarım, REF Jackpot Gücü ile):
+  58 + 172 + 430 = **660 Pati ≈ %90**. Ağacın tamamı (730) Sıfırla olmadan kimseye yetmez.
+- Dükkan: 352 Pati (açma 6 + eşyalar, EK P); 4. koşu Pati'si (~490) dükkan içindir.

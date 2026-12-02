@@ -16,3 +16,5 @@
 - Kurtarma turu bilgisayar onarılmadan önce de açılıyordu (S.fix kontrolü yoktu); Testçinin "açılışta mama gerekmedi" notundan yakalandı → oyuna yeni kapı eklerken açılış (S.fix=0) durumunu da test et → kesin
 - v60'ta yalnız düzen + grafik çizgisi değişti, genel görünüm aynı kaldı → kullanıcı "tasarımı değiştirmemişsin" dedi → "en uygun tasarım" isteğinde biçim dilini (font, kenar, monitör, bildirim) de ele al, önce/sonra göster → kesin
 - Yeni durum sınıfı adı mevcut genel sınıfla çakıştı (`.mx` = MAKS rozeti) ve beklenmedik çerçeve verdi → yeni bileşende önekli sınıf adı kullan → kesin
+- v61'de 'renk aynı, biçim olgun' derken paneller koyu cam + gri yazı + koyu monitör oldu; kullanıcı bunu SOLUK buldu → ana yüzeylerde (çerçeve, monitör, kart, buton) doygun renk kalmalı; koyulaştırma da soluklaştırmadır → kesin
+- Prestij içeriği referans oyunu (Scritchy) araştırmadan uyduruldu → referans verilen oyunun yapısını önce somut kaynakla çıkar, sonra uyarla → kesin

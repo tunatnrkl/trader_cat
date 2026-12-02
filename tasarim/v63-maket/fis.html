@@ -1,0 +1,70 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Koşu Özeti fişi</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0F1745;color:#F5F7FF;font-family:Inter,system-ui,sans-serif}
+#oda{position:absolute;inset:0}.abs{position:absolute}canvas{image-rendering:pixelated}
+.fis{position:absolute;background:#F3E6C8;color:#1E1A2A;font:700 17px/1.25 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.fis .r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px solid #D9C59C;font-size:16px}.fis .r small{display:inline;margin-left:6px}
+.fis .r small{display:block;font-weight:500;font-size:13px;color:#4A4258}
+.fis .tp{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 0;border-top:3px double #1E1A2A;margin-top:10px;font-size:19px}
+.fis .tp b{font-size:40px;color:#4A1A8A}
+.fis h3{font-size:15px;text-align:center;margin:0 0 2px}.fis .alt{font-size:13px;text-align:center;color:#4A4258;margin-bottom:10px;font-weight:500}
+.zig{position:absolute;left:0;right:0;height:9px}
+.dmg{position:absolute;z-index:5;width:126px;height:126px;border-radius:50%;border:5px solid #6A3AAF;color:#6A3AAF;display:grid;place-items:center;text-align:center;font:800 18px/1.1 Inter;transform:rotate(4deg);background:rgba(243,230,200,.55)}
+.dmg::before{content:"";position:absolute;inset:6px;border:2px solid #6A3AAF;border-radius:50%}
+.git{position:absolute;padding:16px 28px;background:#FFB627;color:#1E1300;font:800 22px Inter;border-radius:4px 12px 6px 10px}
+.bas{font:700 19px Inter}
+.oz{position:absolute;background:#1A2670;border-left:4px solid #C08BFF;padding:20px 24px;display:grid;gap:14px}
+.oz div{font:600 16px/1.35 Inter;color:#C9D2F5}.oz b{display:block;font:800 26px/1.15 Inter;color:#F5F7FF}.oz b.p{color:#C08BFF;font-size:34px}
+</style></head><body><div id="oda"></div>
+<script src="eski-sprite.js"></script><script src="sprites-v63.js"></script><script src="agac-veri.js"></script><script src="ikonlar-v63.js"></script><script src="prestij-ortak.js"></script>
+<script>
+const TEL=innerWidth<1000,O=document.getElementById('oda'),s=TEL?2:3;O.style.background=KUMAS(s);
+/* örnek: 3. prestij (Ton Balığı), ONAY B formülüyle; 0 olan satırlar basılmaz (E2) */
+const SAT=[['İKRAM ÖDÜLÜ','Ton Balığı',330],['KATALOG BİTİRME','1 · 2 · 3',60],['SARI YILDIZ','7 coin',42],['MAVİ YILDIZ','2 coin',24],['TEMİZ KOŞU','başarım',30],['BOSS AVCISI','başarım',0],['JACKPOT GÜCÜ','düğüm',9]].filter(r=>r[2]>0);
+const TOP=SAT.reduce((a,r)=>a+r[2],0);
+/* yazıcı: monitörle aynı mavi kasa, üstte kâğıt çıkış yarığı, ön panelde LED ve düğme, havalandırma, ayaklar */
+function yazici(sx){const W=92,H=40,[c,x]=tuval(W,H,sx);
+ for(let j=4;j<H-3;j++)for(let i=0;i<W;i++){const r=(i<3&&j<7)||(i>W-4&&j<7);if(r&&(i+j<6||(W-1-i)+j<6))continue;const e=i===0||i===W-1||j===4||j===H-4;P(x,e?'#0A0F2E':j<7?'#8FB0FF':j>H-8?'#2F4DB4':i>W-7?'#3A5CCB':'#4A70E0',i,j)}
+ P(x,'#0A0F2E',8,2,76,3);P(x,'#142063',9,3,74,2);P(x,'#F3E6C8',12,0,68,3);  /* yarık + çıkan kâğıt */
+ P(x,'#2F4DB4',6,14,80,1);for(let k=0;k<6;k++)P(x,'#2F4DB4',10+k*4,20,2,8);   /* panel çizgisi, havalandırma */
+ P(x,'#0A0F2E',56,18,26,12);P(x,'#142063',57,19,24,10);P(x,'#1FCB8F',60,22,3,3);P(x,'#0E5E46',66,22,3,3);P(x,'#FFB627',73,21,5,5);P(x,'#B8861F',73,25,5,1);
+ for(const fx of [6,W-14]){P(x,'#0A0F2E',fx,H-3,8,3);P(x,'#22378F',fx+1,H-3,6,2)}return c}
+function zig(top){const z=el('div','');z.className='zig';z.style[top?'top':'bottom']='-9px';z.style.background=`linear-gradient(${top?'135deg':'45deg'},transparent 33%,#F3E6C8 33% 66%,transparent 66%) 0 0/18px 18px, linear-gradient(${top?'225deg':'-45deg'},transparent 33%,#F3E6C8 33% 66%,transparent 66%) 0 0/18px 18px`;return z}
+function masa(x0,y0,w,h){const d=el('div',`left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;background:${AHSAP(s)};box-shadow:inset 0 -6px 0 #5A3518,0 10px 0 rgba(3,6,22,.45)`);d.className='abs';O.appendChild(d)}
+const kagit=KAGIT(2);
+function serrat(f,top){const z=zig(top);z.style[top?'top':'bottom']='-9px';f.appendChild(z)}
+function not(x0,y0,w,html,rot){const n=el('div',`left:${x0}px;top:${y0}px;width:${w}px;background:#FFD98A;color:#2A1608;padding:18px 20px;transform:rotate(${rot}deg);box-shadow:3px 4px 0 rgba(3,6,22,.45);border-radius:2px 2px 14px 2px`,html);n.className='abs';O.appendChild(n);return n}
+function tus(x0,y0,t,fs){const b=el('div',`left:${x0}px;top:${y0}px;padding:10px 18px;background:#FFB627;color:#1E1300;font:800 ${fs}px Inter;border:3px solid #1A1420;border-radius:5px 9px 6px 8px`,t);b.className='abs';O.appendChild(b)}
+if(!TEL){
+ O.appendChild(el('div','position:absolute;left:40px;top:28px','<div class="bas">Prestij 2 · 3. katalog bitti</div>'));
+ /* duvarda koşu çizelgesi: hangi kataloglar bitti */
+ [['Katalog 1','Taze Su',1],['Katalog 2','Süt',1],['Katalog 3','Ton Balığı',1],['Katalog 4','Altın Mama',0]].forEach(([k,i,ok],n)=>{const c=el('div',`left:${40+n*128}px;top:74px;width:116px;padding:10px 10px 12px;background:${ok?'#F3E6C8':'#22318A'};color:${ok?'#1E1A2A':'#C9D2F5'};font:800 15px/1.2 Inter;transform:rotate(${[-2,1.5,-1,2][n]}deg);box-shadow:2px 3px 0 rgba(3,6,22,.45)`,`${k}<div style="font:600 13px Inter;margin-top:4px">${i}</div><div style="font:800 13px Inter;margin-top:6px;color:${ok?'#13895F':'#FFB627'}">${ok?'bitti':'sıradaki'}</div>`);c.className='abs';O.appendChild(c)});
+ /* masa: üst yüz + çekmeceli ön yüz (alt şeridi doldurur) */
+ const mu=el('div',`left:0;top:700px;width:1600px;height:26px;background:${AHSAP(s)};box-shadow:inset 0 -4px 0 #5A3518`);mu.className='abs';O.appendChild(mu);
+ const mo=el('div',`left:0;top:726px;width:1600px;height:174px;background:${AHSAP(s,'#7A4A26','#5A3518','#8E5A30')}`);mo.className='abs';O.appendChild(mo);
+ [260,1040].forEach(x0=>{const d=el('div',`left:${x0}px;top:752px;width:300px;height:110px;border:4px solid #3E2716;border-radius:3px 6px 4px 5px`);d.className='abs';O.appendChild(d);const t=el('div',`left:${x0+120}px;top:796px;width:60px;height:12px;background:#BAC5F2;border:3px solid #1A1420;border-radius:6px`);t.className='abs';O.appendChild(t)});
+ const y=yazici(4);y.className='abs';y.style.left='602px';y.style.top='540px';O.appendChild(y);
+ tus(640,604,'Ağaca geç →',20);
+ const f=el('div',`left:614px;top:36px;width:344px;height:490px;padding:22px 22px 0;background:${kagit}`);f.className='fis';serrat(f,1);serrat(f,0);
+ f.insertAdjacentHTML('beforeend','<h3>TRADE-OS 3000</h3><div class="alt">KOŞU 3 · 01.12</div>');
+ SAT.forEach(([a,b,v])=>f.insertAdjacentHTML('beforeend',`<div class="r"><span>${a}<small>${b.toLowerCase()}</small></span><span>+${v}</span></div>`));
+ f.insertAdjacentHTML('beforeend',`<div class="tp" style="justify-content:flex-end;text-align:right"><span>TOPLAM<br><b>+${TOP}</b> PATİ</span></div>`);O.appendChild(f);
+ const st=el('div',`left:614px;top:534px;width:344px;height:10px;background:${kagit}`);st.className='abs';serrat(st,1);O.appendChild(st);
+ const d=el('div','left:632px;top:426px;width:104px;height:104px;font-size:15px');d.className='dmg';d.innerHTML='<span>PATİ<br>ALINDI</span>';O.appendChild(d);
+ const cat=catCanvas3({tail:1},3);cat.className='abs';cat.style.left='330px';cat.style.top='510px';cat.style.width=cat.style.height='192px';O.appendChild(cat);
+ not(1080,300,330,`<div style="font:700 15px Inter">Birikim</div><div style="font:800 28px/1.1 Inter;color:#4A1A8A">180 + ${TOP} = ${180+TOP} Pati</div><div style="font:700 15px Inter;margin-top:14px">Ağaçta şimdi alınabilir</div><div style="font:800 26px Inter">23 düğüm</div><div style="font:700 15px Inter;margin-top:14px">Sonraki koşu</div><div style="font:800 20px/1.2 Inter">Koşu 4 · Katalog 1–4<br>ikram: Altın Mama</div>`,-2.5);
+}else{
+ O.appendChild(el('div','position:absolute;left:14px;top:8px','<div class="bas" style="font-size:15px">Prestij 2 · 3. katalog bitti</div>'));
+ const mu=el('div',`left:0;top:330px;width:844px;height:14px;background:${AHSAP(2)}`);mu.className='abs';O.appendChild(mu);
+ const mo=el('div',`left:0;top:344px;width:844px;height:46px;background:${AHSAP(2,'#7A4A26','#5A3518','#8E5A30')}`);mo.className='abs';O.appendChild(mo);
+ const y=yazici(3);y.className='abs';y.style.left='214px';y.style.top='210px';O.appendChild(y);
+ tus(236,254,'Ağaca geç →',14);
+ const f=el('div',`left:232px;top:12px;width:240px;height:186px;padding:8px 12px 0;font-size:11px;background:${kagit}`);f.className='fis';serrat(f,1);serrat(f,0);
+ f.insertAdjacentHTML('beforeend','<div class="alt" style="margin-bottom:4px;font-size:11px">TRADE-OS · KOŞU 3</div>');
+ SAT.forEach(([a,b,v])=>f.insertAdjacentHTML('beforeend',`<div class="r" style="padding:2px 0;font-size:11px;border-bottom-width:1px"><span>${a.replace(' BİTİRME','')}</span><span>+${v}</span></div>`));
+ f.insertAdjacentHTML('beforeend',`<div class="tp" style="justify-content:flex-end;text-align:right;font-size:11px;padding-top:3px;margin-top:4px"><span>TOPLAM <b style="font-size:22px">+${TOP}</b> PATİ</span></div>`);O.appendChild(f);
+ const d=el('div','left:238px;top:146px;width:54px;height:54px;font-size:9px;border-width:2px');d.className='dmg';d.innerHTML='<span>ALINDI</span>';O.appendChild(d);
+ const cat=catCanvas3({},2);cat.className='abs';cat.style.left='60px';cat.style.top='202px';cat.style.width=cat.style.height='128px';O.appendChild(cat);
+ not(520,46,290,`<div style="font:700 12px Inter">Birikim</div><div style="font:800 24px/1.1 Inter;color:#4A1A8A">${180+TOP} Pati</div><div style="font:700 12px Inter;margin-top:8px">Alınabilir</div><div style="font:800 18px Inter">23 düğüm</div><div style="font:700 12px Inter;margin-top:8px">Sonraki koşu</div><div style="font:800 15px/1.2 Inter">Koşu 4 · Altın Mama</div>`,-2).style.padding='12px 16px';
+}
+</script></body></html>
