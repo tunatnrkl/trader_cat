@@ -2586,6 +2586,15 @@ html.stkedit #stkband{display:block}
 #stage #list.sc63,#stage #shop.sc63{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 </style>
 <style id="v64">
+#stage #rsum.r63 .f-hat{display:inline-block;margin-top:6px;padding:1px 8px;background:#C08BFF;color:#1A0A33;font-weight:700}
+#stage #tabs>.hat64{position:relative}#stage #tabs>.hat64::after{content:"";position:absolute;right:3px;top:3px;width:7px;height:7px;background:#C08BFF;clip-path:polygon(0 0,100% 0,100% 100%)}
+#stage.tel #tabs>.hat64::after{width:16px;height:16px;right:6px;top:6px}
+#stage #sign .sg-hat{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:3px 8px 4px 6px;background:#C08BFF;color:#1A0A33;font:800 11px/1.4 var(--font);letter-spacing:.06em;font-style:normal}
+#stage.tel #sign .sg-hat{font-size:24px;padding:4px 14px}
+#endstats .e64{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:10px;font:600 15px/1.3 var(--font);color:#C9D2F5}#endstats .e64 b{color:#F5F7FF}#endstats .e64 small{flex-basis:100%;text-align:center;color:#C08BFF;font-weight:700}
+#stage.tel #endstats .e64{font-size:28px}
+#ptree .p2-when{display:block;margin:0 0 6px;font:700 12px/1.2 var(--font);color:#1FCB8F}#ptree .p2-when.nx{color:#FFB627}
+#stage.tel #ptree .p2-when{font-size:24px}
 /* v64: docs/v64-prompt.md */
 #mb .it.v64ver small{font:600 12px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#C9D2F5}
 #stage.tel #mb .it.v64ver small{font-size:24px}
@@ -2628,7 +2637,7 @@ html.stkedit #stkband{display:block}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v64 · e4ed30a+ · 2026-12-02';
+const BUILD='v64 · 4dc2229+ · 2026-12-02';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -2776,7 +2785,7 @@ const EB=[20,28,40,56,80,115,165,235,340,500],CB=[60,90,135,200,300,450,700,1100
 const BTM=l=>1+Math.floor(l*.6),RTM=a=>2+Math.floor(a*.6);
 /* v62 (D8): boss coinde Bobby'nin kaldıracı en çok 2x (oyuncuda boss kaldıracı yok; Bobby'nin boss turlarından gelen payı oyuncunun işlemlerini önemsizleştiriyordu) */
 const BLEV=(ci,lv)=>COINS[ci].boss?Math.min(2,lv):lv;
-const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[65,180,300,230];   /* v63: PATI = prestij tabanı (koşu 1..4; 4. = final, dükkan için). sim 2026-12-01: tipik 87/225/428/445 */
+const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[65,180,300,385];   /* v63: PATI = prestij tabanı (koşu 1..4; 4. = final, dükkan için). sim 2026-12-01: tipik 87/225/428/445 */
 /* v62 YILDIZLAR: tek işlemin HAM hareketi (satış/alış − 1, kaldıraçsız) eşiği geçerse coinin koşu başına sarı (jackpot) / mavi (süper) yıldızı.
    JPT[ci]=[sarı, mavi]: kataloğun 1. coini +%25/+%75, 2.–4. coin +%50/+%150, boss +%25/+%50. JPV[katalog] = sarı yıldızın Pati değeri (mavi 2×, boss 2×). */
 const JPT=COINS.map(c=>c.boss?[.25,.5]:c.k===0?[.25,.75]:[.5,1.5]),JPV=[3,6,12,24];   /* v63: ×1,5 */
@@ -2791,42 +2800,42 @@ const patiOf=(r,o)=>{const base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r),yr=(o.
 /* v62 PATİ AĞACI (Scritchy yapısı): br 0 Tüccar, 1 Otomasyon, 2 Kasa, 3 Tecrübe (satın alınmaz, sarsıntıyla açılır).
    c = seviye başına Pati; q = ebeveyn (alınmış olmalı); n/en ad, d/de açıklama. Bütün etkiler yeni koşu başında uygulanır (econ). */
 const TREE=[
- {id:'tc1',br:0,n:'Alet Çantası',en:'Tool Kit',c:[1,3,12],d:'Açılan her coin (boss hariç) bu kaldıraçla hazır gelir.',de:'Every coin you unlock (except bosses) starts with this leverage.'},
- {id:'tc2',br:0,n:'Kendi Emeğin',en:'Self-Made',c:[2,3,6,12],q:'tc1',d:'Elle açtığın işlemlerin kârı artar.',de:'Profit from trades you make yourself increases.'},
- {id:'tc3',br:0,n:'Sakin Grafik',en:'Steady Charts',c:[2,7],q:'tc1',d:'Her coin daha sakin grafikle (volatilite seviyesiyle) açılır.',de:'Every coin unlocks with calmer charts (volatility levels).'},
- {id:'tc4',br:0,n:'Hızlı Parmaklar',en:'Quick Fingers',c:[2,2,3,5,8],q:'tc2',d:'2 saniyeden kısa tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held under 2 seconds earn more.'},
- {id:'tc5',br:0,n:'Seri',en:'Hot Streak',c:[3,6,12],q:'tc2',d:'Kârla biten her tur sonrakine +%5 ekler; zararlı ya da boş tur seriyi bitirir.',de:'Each profitable round adds +5% to the next; a losing or empty round ends the streak.'},
- {id:'tc6',br:0,n:'Büyük Vurgun',en:'Big Score',c:[2,3,6,12],q:'tc3',d:'Jackpot çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the jackpot line earn more (you and Bobby).'},
- {id:'tc7',br:0,n:'Stop-Loss',en:'Stop-Loss',c:[10],q:'tc5',d:'Kaldıraçlı pozisyon −%50\'ye inince kendiliğinden satılır; likidasyon olmaz.',de:'Leveraged positions auto-sell at −50%; no liquidation.'},
- {id:'tc8',br:0,n:'Usta Kaldıraç',en:'Master Leverage',c:[36],q:'tc6',d:'Kaldıraç sınırı 8x\'ten 16x\'e çıkar (boss hariç).',de:'Leverage cap rises from 8x to 16x (except bosses).'},
- {id:'tc9',br:0,n:'Hedef Satış',en:'Take Profit',c:[6],q:'tc4',d:'Pozisyon sarı yıldız çizgisine değince kendiliğinden satılır. Mağazada AÇIK/KAPALI.',de:'Your position sells itself when it touches the gold star line. ON/OFF in the shop.'},
- {id:'tc10',br:0,n:'Çöküş Radarı',en:'Crash Radar',c:[5,10],q:'tc8',d:'Boss turunda çöküş gelecekse grafikte önceden kırmızı uyarı şeridi çıkar.',de:'If a boss round will crash, a red warning strip appears on the chart in advance.'},
- {id:'tc11',br:0,n:'Soğukkanlı',en:'Cool Head',c:[3,6,12],q:'tc7',d:'Zararla kapanan işlemlerinde kaybın azalır.',de:'Your losing trades lose less.'},
- {id:'tc12',br:0,n:'Kâr Kilidi',en:'Profit Lock',c:[8],q:'tc9',d:'Pozisyon +%30\'u gördükten sonra +%10\'a inerse kendiliğinden satılır. Hedef Satış ile aynı anahtar.',de:'If your position reached +30% and falls back to +10%, it sells itself. Same switch as Take Profit.'},
- {id:'ot1',br:1,n:'Sadık Dost',en:'Loyal Friend',c:[1],d:'Her koşuya Bobby ile başlarsın. İlk prestijde hediye.',de:'Start every run with Bobby. A gift on your first prestige.'},
- {id:'ot2',br:1,n:'Antrenman Kampı',en:'Training Camp',c:[2,2,3,5,8],q:'ot1',d:'Bobby her koşuya fazladan seviye, kemik ve kapasiteyle başlar.',de:'Bobby starts each run with extra level, bone and capacity.'},
- {id:'ot3',br:1,n:'Hazır Tur',en:'Ready Rounds',c:[2,7],q:'ot1',d:'Koşuya Oto-Tur açık başlar; 2. seviyede bekleme 3 sn.',de:'Start runs with Auto-Round on; at level 2 the wait is 3 s.'},
- {id:'ot4',br:1,n:'Dolu Kap',en:'Full Bowl',c:[2,3,6],q:'ot2',d:'Bobby\'nin enerjisi daha yavaş biter.',de:'Bobby\'s energy drains more slowly.'},
- {id:'ot5',br:1,n:'Asistan',en:'Assistant',c:[18],q:'ot3',d:'Tur aralarında açık coinlerin volatilite seviyesini kendisi alır. Mağazada AÇIK/KAPALI.',de:'Buys volatility levels for unlocked coins between rounds. ON/OFF in the shop.'},
- {id:'ot6',br:1,n:'Robot Atölyesi',en:'Robot Workshop',c:[10,28],q:'ot3',d:'Otomasyon Merkezi her koşuda hazır; 2. seviyede bir robotla başlarsın.',de:'Automation Center is ready every run; level 2 starts you with one robot.'},
- {id:'ot7',br:1,n:'Titiz Robotlar',en:'Picky Robots',c:[5,10,18],q:'ot6',d:'Yeni robotlar daha doğru gelir; robot ve doğruluk yükseltmesi ucuzlar.',de:'New robots arrive more accurate; robots and accuracy upgrades cost less.'},
- {id:'ot8',br:1,n:'Yıldız Avcısı',en:'Star Hunter',c:[48],q:'ot7',d:'Robotların işlemleri de yıldız toplar.',de:'Robot trades can earn stars too.'},
- {id:'ot9',br:1,n:'Akıllı Kemik',en:'Smart Bone',c:[2,3,6],q:'ot4',d:'Bobby\'nin enerjisi bitince kemiğini kendisi yer (koşu başına seviye × 3 kez).',de:'When Bobby runs out of energy he eats a bone himself (level × 3 times per run).'},
- {id:'ot10',br:1,n:'Bobby Koçu',en:'Bobby Coach',c:[6,12],q:'ot9',d:'Bobby daha az hata yapar (gizli hata payı düşer).',de:'Bobby makes fewer mistakes (his hidden error rate drops).'},
- {id:'ot11',br:1,n:'Oto-Tur Ritmi',en:'Auto Rhythm',c:[5,10],q:'ot5',d:'Oto-Tur turlar arasında daha az bekler.',de:'Auto-Round waits less between rounds.'},
- {id:'ot12',br:1,n:'Robot Bakımı',en:'Robot Care',c:[8,16],q:'ot7',d:'Robot kaldıraç yükseltmeleri ucuzlar.',de:'Robot leverage upgrades cost less.'},
- {id:'ks1',br:2,n:'Sermaye',en:'Seed Money',c:[1,2,7],d:'Koşuya daha çok nakitle başlarsın.',de:'Start each run with more cash.'},
- {id:'ks2',br:2,n:'Mama Ustası',en:'Food Pro',c:[2,2,4,6,9],q:'ks1',d:'Mama paketi işinin ödülü, seçili coin fiyatının bu kadarı olur (en az $2).',de:'The food packet pays this share of the selected coin\'s price (min $2).'},
- {id:'ks3',br:2,n:'Jackpot Gücü',en:'Jackpot Power',c:[2,3,6,12,24],q:'ks1',d:'Her yıldız prestijde daha çok Pati değerinde.',de:'Each star is worth more Paws at prestige.'},
- {id:'ks4',br:2,n:'Gurme Mama',en:'Fine Dining',c:[8],q:'ks2',d:'Mama paketinde nadir "mama jackpotu" (%10) ve süperi (%3), koşuda birer kez.',de:'Rare food jackpot (10%) and super (3%) on the food packet, once per run each.'},
- {id:'ks5',br:2,n:'Boğa Piyasası',en:'Bull Market',c:[3,6,12],q:'ks3',d:'Grafikte ani sıçramalar daha sık, sert düşüşler daha seyrek.',de:'Sudden spikes come more often, hard drops less often.'},
- {id:'ks6',br:2,n:'Koleksiyoncu',en:'Collector',c:[5,9,18],q:'ks3',d:'Bu koşuda topladığın her sarı yıldız, senin ve Bobby\'nin kârını artırır.',de:'Each gold star this run boosts your and Bobby\'s profit.'},
- {id:'ks7',br:2,n:'Piyasa Hafızası',en:'Market Memory',c:[12,36],q:'ks6',d:'Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır.',de:'Coins in catalogs you finished before unlock more easily.'},
- {id:'ks8',br:2,n:'Çöküş Sigortası',en:'Crash Insurance',c:[30],q:'ks5',d:'Boss çöküşünde senin ve Bobby\'nin zararı en fazla %25.',de:'In a boss crash your and Bobby\'s loss is capped at 25%.'},
- {id:'ks9',br:2,n:'Altın Göz',en:'Golden Eye',c:[6,12],q:'ks8',d:'Sarı yıldız eşiği düşer: yıldızı daha küçük harekette alırsın.',de:'The gold star threshold drops: you earn it on a smaller move.'},
- {id:'ks10',br:2,n:'Boss Ödülü',en:'Boss Bounty',c:[16],q:'ks7',d:'Boss coinlerde aldığın her yıldız prestijde +6 Pati daha değerli.',de:'Every star you earn on a boss coin is worth +6 more Paws at prestige.'},
- {id:'ks11',br:2,n:'Sabır',en:'Patience',c:[5,14],q:'ks12',d:'İkramın açılması için gereken aşama kârı azalır.',de:'The stage profit needed to unlock the treat drops.'},
- {id:'ks12',br:2,n:'Mama Sepeti',en:'Food Basket',c:[4],q:'ks4',d:'Mama paketi kaba iki kat hızlı dökülür (4 sn → 2 sn).',de:'The food packet pours twice as fast (4 s → 2 s).'},
+ {id:'tc1',br:0,n:'Alet Çantası',en:'Tool Kit',c:[5,6,16],d:'Açılan her coin (boss hariç) bu kaldıraçla hazır gelir.',de:'Every coin you unlock (except bosses) starts with this leverage.'},
+ {id:'tc2',br:0,n:'Kendi Emeğin',en:'Self-Made',c:[3,4,8,16],q:'tc1',d:'Elle açtığın işlemlerin kârı artar.',de:'Profit from trades you make yourself increases.'},
+ {id:'tc3',br:0,n:'Sakin Grafik',en:'Steady Charts',c:[3,9],q:'tc1',d:'Her coin daha sakin grafikle (volatilite seviyesiyle) açılır.',de:'Every coin unlocks with calmer charts (volatility levels).'},
+ {id:'tc4',br:0,n:'Hızlı Parmaklar',en:'Quick Fingers',c:[3,4,5,7,10],q:'tc2',d:'2 saniyeden kısa tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held under 2 seconds earn more.'},
+ {id:'tc5',br:0,n:'Seri',en:'Hot Streak',c:[4,8,16],q:'tc2',d:'Kârla biten her tur sonrakine +%5 ekler; zararlı ya da boş tur seriyi bitirir.',de:'Each profitable round adds +5% to the next; a losing or empty round ends the streak.'},
+ {id:'tc6',br:0,n:'Büyük Vurgun',en:'Big Score',c:[3,4,8,16],q:'tc3',d:'Jackpot çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the jackpot line earn more (you and Bobby).'},
+ {id:'tc7',br:0,n:'Stop-Loss',en:'Stop-Loss',c:[13],q:'tc5',d:'Kaldıraçlı pozisyon −%50\'ye inince kendiliğinden satılır; likidasyon olmaz.',de:'Leveraged positions auto-sell at −50%; no liquidation.'},
+ {id:'tc8',br:0,n:'Usta Kaldıraç',en:'Master Leverage',c:[47],q:'tc6',d:'Kaldıraç sınırı 8x\'ten 16x\'e çıkar (boss hariç).',de:'Leverage cap rises from 8x to 16x (except bosses).'},
+ {id:'tc9',br:0,n:'Hedef Satış',en:'Take Profit',c:[8],q:'tc4',d:'Pozisyon sarı yıldız çizgisine değince kendiliğinden satılır. Mağazada AÇIK/KAPALI.',de:'Your position sells itself when it touches the gold star line. ON/OFF in the shop.'},
+ {id:'tc10',br:0,n:'Çöküş Radarı',en:'Crash Radar',c:[7,13],q:'tc8',d:'Boss turunda çöküş gelecekse grafikte önceden kırmızı uyarı şeridi çıkar.',de:'If a boss round will crash, a red warning strip appears on the chart in advance.'},
+ {id:'tc11',br:0,n:'Soğukkanlı',en:'Cool Head',c:[4,8,16],q:'tc7',d:'Zararla kapanan işlemlerinde kaybın azalır.',de:'Your losing trades lose less.'},
+ {id:'tc12',br:0,n:'Kâr Kilidi',en:'Profit Lock',c:[10],q:'tc9',d:'Pozisyon +%30\'u gördükten sonra +%10\'a inerse kendiliğinden satılır. Hedef Satış ile aynı anahtar.',de:'If your position reached +30% and falls back to +10%, it sells itself. Same switch as Take Profit.'},
+ {id:'ot1',br:1,n:'Sadık Dost',en:'Loyal Friend',c:[5],d:'Her koşuya Bobby ile başlarsın. İlk prestijde hediye.',de:'Start every run with Bobby. A gift on your first prestige.'},
+ {id:'ot2',br:1,n:'Antrenman Kampı',en:'Training Camp',c:[3,4,5,7,10],q:'ot1',d:'Bobby her koşuya fazladan seviye, kemik ve kapasiteyle başlar.',de:'Bobby starts each run with extra level, bone and capacity.'},
+ {id:'ot3',br:1,n:'Hazır Tur',en:'Ready Rounds',c:[3,9],q:'ot1',d:'Koşuya Oto-Tur açık başlar; 2. seviyede bekleme 3 sn.',de:'Start runs with Auto-Round on; at level 2 the wait is 3 s.'},
+ {id:'ot4',br:1,n:'Dolu Kap',en:'Full Bowl',c:[3,4,8],q:'ot2',d:'Bobby\'nin enerjisi daha yavaş biter.',de:'Bobby\'s energy drains more slowly.'},
+ {id:'ot5',br:1,n:'Asistan',en:'Assistant',c:[23],q:'ot3',d:'Tur aralarında açık coinlerin volatilite seviyesini kendisi alır. Mağazada AÇIK/KAPALI.',de:'Buys volatility levels for unlocked coins between rounds. ON/OFF in the shop.'},
+ {id:'ot6',br:1,n:'Robot Atölyesi',en:'Robot Workshop',c:[13,36],q:'ot3',d:'Otomasyon Merkezi her koşuda hazır; 2. seviyede bir robotla başlarsın.',de:'Automation Center is ready every run; level 2 starts you with one robot.'},
+ {id:'ot7',br:1,n:'Titiz Robotlar',en:'Picky Robots',c:[7,13,23],q:'ot6',d:'Yeni robotlar daha doğru gelir; robot ve doğruluk yükseltmesi ucuzlar.',de:'New robots arrive more accurate; robots and accuracy upgrades cost less.'},
+ {id:'ot8',br:1,n:'Yıldız Avcısı',en:'Star Hunter',c:[62],q:'ot7',d:'Robotların işlemleri de yıldız toplar.',de:'Robot trades can earn stars too.'},
+ {id:'ot9',br:1,n:'Akıllı Kemik',en:'Smart Bone',c:[3,4,8],q:'ot4',d:'Bobby\'nin enerjisi bitince kemiğini kendisi yer (koşu başına seviye × 3 kez).',de:'When Bobby runs out of energy he eats a bone himself (level × 3 times per run).'},
+ {id:'ot10',br:1,n:'Bobby Koçu',en:'Bobby Coach',c:[8,16],q:'ot9',d:'Bobby daha az hata yapar (gizli hata payı düşer).',de:'Bobby makes fewer mistakes (his hidden error rate drops).'},
+ {id:'ot11',br:1,n:'Oto-Tur Ritmi',en:'Auto Rhythm',c:[7,13],q:'ot5',d:'Oto-Tur turlar arasında daha az bekler.',de:'Auto-Round waits less between rounds.'},
+ {id:'ot12',br:1,n:'Robot Bakımı',en:'Robot Care',c:[10,21],q:'ot7',d:'Robot kaldıraç yükseltmeleri ucuzlar.',de:'Robot leverage upgrades cost less.'},
+ {id:'ks1',br:2,n:'Sermaye',en:'Seed Money',c:[5,6,9],d:'Koşuya daha çok nakitle başlarsın.',de:'Start each run with more cash.'},
+ {id:'ks2',br:2,n:'Mama Ustası',en:'Food Pro',c:[3,4,5,8,12],q:'ks1',d:'Mama paketi işinin ödülü, seçili coin fiyatının bu kadarı olur (en az $2).',de:'The food packet pays this share of the selected coin\'s price (min $2).'},
+ {id:'ks3',br:2,n:'Jackpot Gücü',en:'Jackpot Power',c:[3,4,8,16,31],q:'ks1',d:'Her yıldız prestijde daha çok Pati değerinde.',de:'Each star is worth more Paws at prestige.'},
+ {id:'ks4',br:2,n:'Gurme Mama',en:'Fine Dining',c:[10],q:'ks2',d:'Mama paketinde nadir "mama jackpotu" (%10) ve süperi (%3), koşuda birer kez.',de:'Rare food jackpot (10%) and super (3%) on the food packet, once per run each.'},
+ {id:'ks5',br:2,n:'Boğa Piyasası',en:'Bull Market',c:[4,8,16],q:'ks3',d:'Grafikte ani sıçramalar daha sık, sert düşüşler daha seyrek.',de:'Sudden spikes come more often, hard drops less often.'},
+ {id:'ks6',br:2,n:'Koleksiyoncu',en:'Collector',c:[7,12,23],q:'ks3',d:'Bu koşuda topladığın her sarı yıldız, senin ve Bobby\'nin kârını artırır.',de:'Each gold star this run boosts your and Bobby\'s profit.'},
+ {id:'ks7',br:2,n:'Piyasa Hafızası',en:'Market Memory',c:[16,47],q:'ks6',d:'Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır.',de:'Coins in catalogs you finished before unlock more easily.'},
+ {id:'ks8',br:2,n:'Çöküş Sigortası',en:'Crash Insurance',c:[39],q:'ks5',d:'Boss çöküşünde senin ve Bobby\'nin zararı en fazla %25.',de:'In a boss crash your and Bobby\'s loss is capped at 25%.'},
+ {id:'ks9',br:2,n:'Altın Göz',en:'Golden Eye',c:[8,16],q:'ks8',d:'Sarı yıldız eşiği düşer: yıldızı daha küçük harekette alırsın.',de:'The gold star threshold drops: you earn it on a smaller move.'},
+ {id:'ks10',br:2,n:'Kestirme',en:'Shortcut',c:[96],q:'ks7',d:'3. koşudan itibaren Katalog 1 bitmiş başlar: coinleri açık, en az $600K nakit.',de:'From run 3 on, Catalog 1 starts finished: its coins are open, at least $600K cash.'},
+ {id:'ks11',br:2,n:'Eski Defter',en:'Old Ledger',c:[10,22],q:'ks12',d:'Önceki koşularda bitirdiğin kataloglarda volatilite ve kaldıraç yükseltmeleri seviye başına %20 ucuz.',de:'In catalogs you finished in earlier runs, volatility and leverage upgrades are 20% cheaper per level.'},
+ {id:'ks12',br:2,n:'Mama Sepeti',en:'Food Basket',c:[5],q:'ks4',d:'Mama paketi kaba iki kat hızlı dökülür (4 sn → 2 sn).',de:'The food packet pours twice as fast (4 s → 2 s).'},
  {id:'tx1',br:3,tx:1,n:'Kas Hafızası',en:'Muscle Memory',c:[0],d:'Senin, Bobby\'nin ve robotların kârı artar (+%10).',de:'Profit for you, Bobby and robots increases (+10%).'},
  {id:'tx2',br:3,tx:2,n:'Harçlık',en:'Allowance',c:[0],d:'Her koşuya fazladan nakit (+$50).',de:'Extra cash every run (+$50).'},
  {id:'tx3',br:3,tx:3,n:'Süper Şans',en:'Super Lucky',c:[0],d:'Mavi yıldızlar daha kolay (eşik %20 düşük).',de:'Blue stars come easier (threshold 20% lower).'},
@@ -2841,20 +2850,24 @@ function econ(pr,tr){const lv=id=>(tr&&tr[id])|0;pr=pr|0;
   bob0:lv('ot1')>0,bob1:lv('ot2'),auto0:lv('ot3')>0,al0:lv('ot3')>=2?2:1,dr:1-.25*lv('ot4'),asi:lv('ot5')>0,
   spc0:lv('ot6')>0,rb0:lv('ot6')>=2,ra0:1+lv('ot7'),rdisc:1-.15*lv('ot7'),jr:lv('ot8')>0,bone:3*lv('ot9'),coach:1-.15*lv('ot10'),rlev:1-.2*lv('ot12'),
   cash0:[2,25,250,2500][lv('ks1')]+(lv('tx2')?50:0),mama:.04*lv('ks2'),jpp:Math.round(1.5*lv('ks3')),gm:lv('ks4')>0,mq:1+.25*lv('ks5'),cq:Math.max(0,1-.25*lv('ks5')),mem:lv('ks7'),ins:lv('ks8')>0,
-  jg:1-.1*lv('ks9'),bb:lv('ks10')?6:0,fd:lv('ks11'),bask:lv('ks12')>0,sup:lv('tx3')?.8:1,otd:(lv('tx4')?.5:1)*(1-.15*lv('ot11'))}}
+  jg:1-.1*lv('ks9'),bb:0,kst:lv('ks10')>0,fd:0,hd:1-.2*lv('ks11'),bask:lv('ks12')>0,sup:lv('tx3')?.8:1,otd:(lv('tx4')?.5:1)*(1-.15*lv('ot11'))}}
 const TMCAP=4;
 /* Açılma eşiği (aşama kârı, coin fiyatının %'si): UTH[koşu][coin]. araclar/denge/sim.js --kalibre ile ayarlandı (2026-11-29: ortalama oyuncu, örnek ağaç,
    hedef coin başına 8 dk; 5 seed × 9 tur). 100'ün altı: o coinde darboğaz aşama kârı değil, yeni coine girecek nakit. */
-const UTH=[
- [0,147,87.7,378,715,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
- [0,1690,3620,3280,3240,522,2710,5490,6680,8380,300,300,300,300,300,300,300,300,300,300],
- [0,4990,11500,10500,9540,991,4820,9210,9680,11200,1540,7470,17900,19200,22300,300,300,300,300,300],
- [0,8410,18600,16500,16200,1390,7820,14300,16300,20700,1500,8260,21000,18700,24100,2350,10900,27400,30400,33900]];
-const UFD=[129,449,1480,2710];   /* kedi maması açılma eşiği: mama fiyatının %'si (aşama kârı) */
+const UTH=[   /* v64 (2026-12-02): yeni coin 8 dk, Hatıra (tekrar) coin 2,5 dk, ikram 9 dk / final 11 dk — sim --kalibre r 9 H 8 2.5 */
+ [0,353,328,830,1310,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
+ [0,514,1610,1330,1150,391,2320,5360,6010,6030,300,300,300,300,300,300,300,300,300,300],
+ [0,1950,3800,4070,3070,315,1320,3110,2920,4120,1060,5920,15000,13900,16700,300,300,300,300,300],
+ [0,2770,5370,7510,6470,470,2540,5250,6300,4920,607,2180,5560,6250,7420,1940,9060,23300,22000,27000]];
+const UFD=[0,0,0,0];   /* v64: ikram boss açılınca hemen görünür (aşama eşiği yok); süre ITEMP fiyatıyla ayarlı. Eski: [129,449,1480,2710] */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
 const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*100))/10000n;
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
-const itemP=r=>r<3?COINS[5*(r+1)].p:P('80Sx');
+/* v64 İKRAM fiyatı: zaman bütçeli (ortalama oyuncu boss açılışından ikrama 9 dk, final 11 dk; sim --kalibre ile). İkram boss açılınca hemen görünür (UFD 0). */
+const ITEMP=[P('5M'),P('8T'),P('8Qi'),P('4Sp')];   /* sim: 5.30M / 8.82T / 7.53Qi / 4.23Sp → yuvarlandı */
+const itemP=r=>ITEMP[Math.max(0,Math.min(3,r|0))];
+/* v64 HATIRA: önceki koşuda bitirilen kataloglarda yükseltmeler ×HATC ve koşu maliyet çarpanı (cf) yok; eşikler UTH'de ayrı kalibre */
+const HATC=.5;
 /* ks11 Sabır: ikram eşiği seviye başına −%10 */
 const needF=(r,e)=>itemP(r)*BigInt(Math.round(UFD[r]*(e&&e.fd?1-.1*e.fd:1)*100))/10000n;
 const BONEC=["7.5K", "2M", "600M", "200B", "500T", "1Qi", "5Sx", "50Sp", "500Oc"].map(P).map(RMP),CAPC=["6K", "1.6M", "480M", "160B", "400T", "800Qa", "4Sx", "40Sp", "400Oc"].map(P).map(RMP),LVM=[10,30,90];
@@ -3177,7 +3190,7 @@ function sirenGrid2(fr){const g=new Grid(26,15),cx=13;g.rect(7,0,12,2,'S2');g.re
  return g}
 
 /* ---------- kayıt ---------- */
-const defS=()=>({v:52,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map((c,i)=>i===0?2:1),ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
+const defS=()=>({v:53,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map((c,i)=>i===0?2:1),ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
 const KEY='trading-idle-save';let S=defS();
 /* v62: göç için yüklemeden önceki ham kayıt */
 const RAW0=(()=>{try{return localStorage.getItem('trading-idle-save')}catch(e){return null}})();
@@ -4300,10 +4313,11 @@ S.tree=S.tree||{};S.rs=S.rs||{};S.runs=S.runs||[];S.pati=S.pati||0;S.patiT=S.pat
 let CFK=1000n;
 const CB0={RC:RC.map(r=>r.slice()),RSLOT:RSLOT.slice(),RACCC:RACCC.slice(),RLEVC:RLEVC.slice(),TCC:Object.assign({},TCC),OTC:OTC.slice(),BONEC:BONEC.slice(),CAPC:CAPC.slice(),SPCP,ROBP,AUTOP};
 function applyCost(){CFK=BigInt(Math.round(E.cf*1000));const m=v=>sig2(v*CFK/1000n),d=BigInt(Math.round(E.rdisc*1000)),md=v=>sig2(v*CFK*d/1000000n);
- COINS.forEach(c=>{c.costs=c.c0.map(m)});CB0.RC.forEach((r,k)=>r.forEach((v,i)=>{RC[k][i]=m(v)}));CB0.RSLOT.forEach((v,i)=>{RSLOT[i]=md(v)});CB0.RACCC.forEach((v,i)=>{RACCC[i]=m(v)});CB0.RLEVC.forEach((v,i)=>{RLEVC[i]=m(v)});
+ const HK=BigInt(Math.round(HATC*(E.hd||1)*1000)),hm=v=>sig2(v*HK/1000n);   /* v64 Hatıra: bitmiş katalogda cf yok, yarı fiyat */
+ COINS.forEach(c=>{c.costs=c.c0.map(c.cat<(S.pr|0)?hm:m)});CB0.RC.forEach((r,k)=>r.forEach((v,i)=>{RC[k][i]=m(v)}));CB0.RSLOT.forEach((v,i)=>{RSLOT[i]=md(v)});CB0.RACCC.forEach((v,i)=>{RACCC[i]=m(v)});CB0.RLEVC.forEach((v,i)=>{RLEVC[i]=m(v)});
  for(const k in CB0.TCC)TCC[k]=m(CB0.TCC[k]);CB0.OTC.forEach((v,i)=>{OTC[i]=m(v)});CB0.BONEC.forEach((v,i)=>{BONEC[i]=m(v)});CB0.CAPC.forEach((v,i)=>{CAPC[i]=m(v)});
  SPCP=md(CB0.SPCP);ROBP=m(CB0.ROBP);AUTOP=m(CB0.AUTOP);FOOD=itemP(S.pr)}
-const levC=(c,ll)=>sig2(c.p*BigInt(Math.pow(2,ll))*CFK/1000n);   /* v60: tüm kataloglarda coin fiyatı × hedef kaldıraç (Kat.1 ×2 kalktı; eşikler sim ile ayarlı) */
+const levC=(c,ll)=>sig2(c.p*BigInt(Math.pow(2,ll))*(c.cat<(S.pr|0)?BigInt(Math.round(HATC*(E.hd||1)*1000)):CFK)/1000n);   /* v60: tüm kataloglarda coin fiyatı × hedef kaldıraç (Kat.1 ×2 kalktı; eşikler sim ile ayarlı) */
 function econSync(){E=econ(S.pr,S.tree);PMOD.mq=E.mq;PMOD.cq=E.cq;applyCost();SH='';SD='';LH=''}
 econSync();
 /* prestij/ağaç işlem düzeltmesi: kazanç ×, zarar ×; Çöküş Sigortası boss çöküşünden sonra kapanan oyuncu/Bobby işleminde zararı %25 ile sınırlar */
@@ -4412,7 +4426,7 @@ setTimeout(()=>{if(S.pz)openTree(true);else if(S.newPr){S.newPr=0;save();if(!NOM
    Kozmetik yalnız görünüştür; prestijde ve yeni koşuda korunur (S.cos). Boss coin açılınca +2 Pati (dükkan için ek gelir).
    ===================================================================== */
 S.cos=Object.assign({shop:0,own:{},eq:{},stk:[]},S.cos||{});S.cos.own=S.cos.own||{};S.cos.stk=Array.isArray(S.cos.stk)?S.cos.stk:[];S.cos.eq=Object.assign({cat:'',dog:'',bowl:'',bg:'',th:''},S.cos.eq||{});
-const SHOPP=15;   /* v63: 4.7.5 (6 → 15) */
+const SHOPP=0;   /* v64: dükkân ücretsiz, ilk prestijde kendiliğinden açılır (ONAY 4). Eski: 15 */
 const COSC=[['cat','Kedi kıyafeti'],['dog','Bobby kıyafeti'],['bowl','Mama kabı'],['stk','Bilgisayar stickerı'],['bg','Oda rengi'],['th','Tema rengi']];
 const COS=[
  {id:'kfular',c:'cat',n:'Kırmızı Fular',p:2},{id:'kpapyon',c:'cat',n:'Mavi Papyon',p:3},{id:'kbere',c:'cat',n:'Yün Bere',p:4},{id:'kgozluk',c:'cat',n:'Yuvarlak Gözlük',p:5},{id:'kkaptan',c:'cat',n:'Kaptan Şapkası',p:6},{id:'ktac',c:'cat',n:'Kraliyet Tacı',p:9},
@@ -4911,7 +4925,7 @@ function eff2(id,l){const yok=L('yok'),pct=v=>'+%'+v;switch(id){
  case 'ks6':return l?pct(l)+' / ★'+(S.pz?'':' ('+L('şimdi')+': +%'+l*jCount()+')'):yok;case 'ks7':return l?'−%'+15*l:yok;case 'ks8':return l?'%25':yok;
  case 'tc9':return l?L('Açık')+' · ★ +%'+Math.round(100*(JPT[G.ci]?JPT[G.ci][0]:.5)*(E.jg||1)):L('Kapalı');case 'tc10':return l?L('çöküşten')+' '+l+' '+L('sn önce'):yok;case 'tc11':return l?L('zarar')+' −%'+5*l:yok;case 'tc12':return l?'+%30 → +%10':L('Kapalı');
  case 'ot9':return l?3*l+' '+L('kemik / koşu'):yok;case 'ot10':return l?L('hata')+' −%'+15*l:yok;case 'ot11':return l?L('bekleme')+' −%'+15*l:yok;case 'ot12':return l?'−%'+20*l:yok;
- case 'ks9':return l?'★ −%'+10*l:yok;case 'ks10':return l?'+6 '+L('Pati / boss yıldızı'):yok;case 'ks11':return l?L('eşik')+' −%'+10*l:yok;case 'ks12':return l?'2 sn':'4 sn'}return ''}
+ case 'ks9':return l?'★ −%'+10*l:yok;case 'ks10':return l?L('Katalog 1 hazır başladı'):yok;case 'ks11':return l?L('Hatıra yükseltmeleri')+' −%'+20*l:yok;case 'ks12':return l?'2 sn':'4 sn'}return ''}
 function txTxt(n){return n+'. '+L('sarsıntıda açılır')}
 function nodeState(n){const lv=tlv(n.id);if(n.tx)return txOn(n.tx)?'pn2-txon':'pn2-txlk';if(lv>=n.c.length)return 'pn2-mx';if(lv>0)return 'pn2-own';if(!tReq(n))return 'pn2-hid';return S.pati>=tCost(n)?'pn2-av':'pn2-nm'}
 function nodeHTML(n,x,y){const st=nodeState(n),lv=tlv(n.id),bc=BR62[n.br],hid=st==='pn2-hid',cs=tCost(n),txl=st==='pn2-txlk';
@@ -4934,19 +4948,22 @@ function mapHTML(){let h='',ln='';const tel=TEL;
   else TREE.filter(n=>n.tx).forEach(n=>{const p=TPT[n.id];h+=nodeHTML(n,p[0],ROWT[0]+p[1]*19)})}
  return `<div class="p2-map"><div class="p2-mi"><svg class="p2-ln" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${ln}</svg>${h}</div></div>`}
 function txColHTML(){return `<div class="p2-tx"><small class="p2-txh">${L('TECRÜBE')}</small>${TREE.filter(n=>n.tx).map(n=>{const on=txOn(n.tx),sel=TRSEL2===n.id;return `<button class="tx2 ${on?'on':''} ${sel?'sel':''}" data-tn2="${n.id}" aria-label="${L(n.n)}"><span class="tx2-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${on?TIC2[n.id]:LOCKI}</svg></span><b>${on?L(n.n):txTxt(n.tx)}</b>${on&&!txAct(n.tx)?`<em>${L('SONRAKİ KOŞU')}</em>`:''}</button>`}).join('')}<div class="p2-txf"><small>${L('SARSINTI')}</small><b>${S.dth|0}/${TXMAX}</b><small>${L('bu koşu')} ${S.dthr|0}/2</small></div></div>`}
+/* v64: koşu başında uygulanan düğümler (koşu içinde alınırsa sonraki koşuda etkili); diğerleri hemen */
+const SONRAKI=['ks1','ot1','ot2','ot3','ot6','ks10'];
 function detHTML(){const n=tnode2(TRSEL2)||tnode2('tc1'),lv=tlv(n.id),bc=BR62[n.br],mx=n.c.length,hid=!n.tx&&!tReq(n),cs=tCost(n),fin=!S.pz&&S.pr>=3;
  let act;if(n.tx)act=`<div class="p2-act tx">${txOn(n.tx)?(txAct(n.tx)?L('Açık'):L('Sonraki koşudan')):txTxt(n.tx)}</div>`;
  else if(lv>=mx)act=`<div class="p2-act mx">${L('TAMAM')}</div>`;
  else if(hid)act=`<button class="p2-act dis" disabled>${L('Önce')}: ${L(tnode2(n.q).n)}</button>`;
- else if(!S.pz)act=`<button class="p2-act sec" data-tbuy2="${n.id}">${fin?L('Son koşu: ağaç değişmez'):L('Prestijde alınır')}</button>`;
+ else if(S.over)act=`<div class="p2-act mx">${L('Oyun bitti')}</div>`;   /* v64: ağaçtan koşu içinde de alınır (ONAY 3) */
  else if(S.pati<cs)act=`<button class="p2-act nm" data-tbuy2="${n.id}">${L('Pati yetmez')} · ${S.pati}/${cs}</button>`;
  else act=`<button class="p2-act buy" data-tbuy2="${n.id}">${L('AL')} · ${PAWSVG} ${cs}</button>`;
+ if(!n.tx&&lv<mx&&!hid)act=`<small class="p2-when ${SONRAKI.includes(n.id)?'nx':''}">${SONRAKI.includes(n.id)?L('Sonraki koşuda uygulanır'):L('Hemen uygulanır')}</small>`+act;
  const now=n.tx?(txOn(n.tx)?L(n.de&&LANG==='en'?n.de:n.d):'—'):eff2(n.id,lv),nx=!n.tx&&lv<mx?eff2(n.id,lv+1):'';
  const desc=hid?'':LANG==='en'&&n.de?n.de:n.d;
  return `<div class="p2-det" style="--bc:${bc[1]};--bd:${bc[2]}"><div class="p2-dh"><em class="p2-pill">${L(bc[0])}</em><span>${n.tx?(txOn(n.tx)?'1/1':'0/1'):L('Sv')+' '+lv+'/'+mx}</span></div>
  <b class="p2-dn">${hid?L('Gizli'):L(n.n)}</b>${n.tx?'':`<div class="p2-dl">${n.c.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div>`}<p class="p2-dd">${hid?L('Önce')+': '+L(tnode2(n.q).n):desc}</p>
  ${n.tx||hid?'':`<dl class="p2-nn"><dt>${L('ŞİMDİ')}</dt><dd>${lv?now:L('yok')}</dd>${nx?`<dt>${L('SONRAKİ')}</dt><dd class="nx">${nx}</dd>`:''}</dl>`}
- ${act}<small class="p2-ft">${n.tx?L('Sarsıntı: boss çöküşüne açık pozisyonla yakalanmak ya da likidasyon. Koşu başına en çok 2.'):L('Yeni koşu başında uygulanır')}</small>${n.q?`<small class="p2-req ${tReq(n)?'ok':''}">${L('Önce')}: ${L(tnode2(n.q).n)}${tReq(n)?' ✓':''}</small>`:''}</div>`}
+ ${act}<small class="p2-ft">${n.tx?L('Sarsıntı: boss çöküşüne açık pozisyonla yakalanmak ya da likidasyon. Koşu başına en çok 2.'):L('Pati yalnız prestijde kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.')}</small>${n.q?`<small class="p2-req ${tReq(n)?'ok':''}">${L('Önce')}: ${L(tnode2(n.q).n)}${tReq(n)?' ✓':''}</small>`:''}</div>`}
 function sumChips(pz){const it=itemOf(pz.r);return `<span><i class="cj">★</i> ${pz.stars.j}/${pz.stars.max} <b>+${pz.stars.pj}</b></span><span><i class="cs">★</i> ${pz.stars.s}/${pz.stars.max} <b>+${pz.stars.ps}</b></span><span>${L('Jackpot Gücü')} <b>+${pz.jp}</b></span><span>${L(it.n)} <b>+${pz.base}</b></span><span>${L('Başarım')} <b>+${pz.ach.length*pz.achP}</b></span>${pz.gm?`<span>${L('Gurme Mama')} <b>+${pz.gm}</b></span>`:''}`}
 treeHTML=function(){const pz=S.pz,lvP=pz?pz.r+1:S.pr;
  const sub=pz?`${L('PRESTİJ')} ${lvP} · ${L('KATALOG')} ${pz.r+1} ${L('TAMAMLANDI')}`:`${L('PRESTİJ')} ${lvP} · ${L('KOŞU')} ${S.pr+1}`;
@@ -4968,7 +4985,7 @@ treeClick=function(e){const t=e.target;
  const bt=t.closest('[data-btab]');if(bt){BTAB=+bt.dataset.btab;const f=TREE.find(n=>n.br===BTAB);if(f)TRSEL2=f.id;openTree(true);return}
  const nd=t.closest('[data-tn2]');if(nd){TRSEL2=nd.dataset.tn2;openTree(true);return}
  const b=t.closest('[data-tbuy2]');if(b){const n=tnode2(b.dataset.tbuy2),cs=tCost(n);
-  if(!S.pz){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}   /* E18: koşu içinde alım yok */
+  if(S.over){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}   /* v64: koşu içinde alım serbest; E18 kalktı (eski: koşu içinde alım yok */
   if(tMax(n)||!tReq(n)||S.pati<cs){b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');return}
   S.pati-=cs;S.tree[n.id]=tlv(n.id)+1;econSync();save();sfx3('tik');try{sfx2('unlock')}catch(e){}G.fillLn=n.id;openTree(true);const el=$('#ptree [data-tn2="'+n.id+'"]');if(el){el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),300)}return}
  if(t.closest('[data-rspc]')){RSPC=1;openTree(true);return}if(t.closest('[data-rspn]')){RSPC=0;openTree(true);return}
@@ -4988,8 +5005,8 @@ document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest
 $('#mb').addEventListener('click',e=>{if(e.target.closest('[data-pcen]')){e.stopPropagation();G.mod='';renderMod();openTree(true,'tree')}},true);
 /* ---------- yeni koşu: Tecrübe aktarılır, koşu alanları sıfırlanır ---------- */
 {const nr62=newRun;newRun=function(){const dth=S.dth|0,asi=S.asi===undefined?1:S.asi;for(let n=1;n<=Math.min(TXMAX,dth);n++)S.tree['tx'+n]=1;closeSum();RSPC=0;
- const tpo=S.tpo===undefined?1:S.tpo;const r=nr62.apply(this,arguments);Object.assign(S,{dth,asi,tpo,js:0,ss:0,rj:0,mj:0,dthr:0,sbn:0,v:52});G.sk=0;G.fdN=0;G.sbK=null;BOWLK='';SD='';save();try{ui()}catch(e){}return r}}
-{const ra62=resetAll;resetAll=function(){const r=ra62.apply(this,arguments);Object.assign(S,{js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,v:52});save();return r}}
+ const tpo=S.tpo===undefined?1:S.tpo;const r=nr62.apply(this,arguments);Object.assign(S,{dth,asi,tpo,js:0,ss:0,rj:0,mj:0,dthr:0,sbn:0,v:53});G.sk=0;G.fdN=0;G.sbK=null;BOWLK='';SD='';save();try{ui()}catch(e){}return r}}
+{const ra62=resetAll;resetAll=function(){const r=ra62.apply(this,arguments);Object.assign(S,{js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,v:53});save();return r}}
 /* ---------- Pati Dükkanı fiyatları (EK P: ×3, her kategoride hepsi farklı ve artan) ---------- */
 {/* v63 (4.7.5): toplam 644 + açma 15 = 659 Pati. Forma (f*) ve rozet sticker (z*) kimlikleri öneridir; uygulamada COS.a eklenir (forma bir kez alınır, iki hayvana giydirilir). */
  const PP={kfular:5,kpapyon:8,kbere:12,kgozluk:18,kkaptan:26,ktac:38,dfular:5,dgozluk:8,dparti:11,dkovboy:16,dmadalya:24,dpelerin:34,bgece:4,bnane:7,bmercan:10,bmermer:16,baltin:28,
@@ -5042,8 +5059,8 @@ function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  _v62rs(k);out.ok=Object.values(out).every(v=>v===true);console.table(out);return out}
 function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;
-  ok('İkram fiyatı = sonraki kataloğun 1. coini',itemP(0)===COINS[5].p&&itemP(1)===COINS[10].p&&itemP(2)===COINS[15].p&&cp(itemP(0))==='2.5M'&&cp(itemP(1))==='800B'&&cp(itemP(2))==='250Qa');
-  ok('4. koşu ikramı $80Sx',itemP(3)===P('80Sx')&&cp(itemP(3))==='80Sx');
+  ok('İkram fiyatı zaman bütçeli tablo (v64: 5M / 8T / 8Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='5M'&&cp(itemP(1))==='8T'&&cp(itemP(2))==='8Qi'&&UFD.every(v=>v===0));
+  ok('4. koşu ikramı $4Sp (v64)',itemP(3)===P('4Sp')&&cp(itemP(3))==='4Sp');
   ok('Ağaç: en az 3 dal, en az 40 düğüm, her düğümün TR/EN adı ve açıklaması, ebeveynler geçerli',new Set(TREE.filter(n=>!n.tx).map(n=>n.br)).size>=3&&TREE.length>=40&&TREE.every(n=>n.n&&n.en&&n.d&&n.de&&(!n.q||TREE.some(x=>x.id===n.q)))&&TREE.filter(n=>!n.tx).every(n=>TIC2[n.id]&&TP62[n.id]));
   ok('İkramlar: Su, Süt, Ton Balığı, Altın Mama',ITEMS.map(x=>x.n).join()==='Taze Su,Süt,Ton Balığı,Altın Mama');
   /* koşu 2: Katalog 1 boss'u açılınca ikram yok, Katalog 2 açılır */
@@ -5051,11 +5068,11 @@ function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v}
   ok('Koşu 2: Meteor açılınca Katalog 2 açılır (KATALOG 2 AÇILDI)',S.co[1]===1&&nextLocked()===5&&$('#catcel')&&$('#catcel').classList.contains('on'));
   G.cat=0;SD='';renderSide();ok('Koşu 2: Katalog 1 sonunda ikram satırı yok',!$('#list [data-food]'));
   /* koşu 2: Magnetar açılınca Süt $800B */
-  S.open=COINS.map((_,i)=>i<10?1:0);S.co=[1,1,0,0];S.fu=1;G.cat=1;FOOD=itemP(S.pr);SD='';renderSide();const fr=$('#list [data-food]');ok('Koşu 2: Süt satırı, fiyat $800B',!!fr&&/Süt|Fresh Milk/.test(fr.textContent)&&cp(FOOD)==='800B');
+  S.open=COINS.map((_,i)=>i<10?1:0);S.co=[1,1,0,0];S.fu=1;G.cat=1;FOOD=itemP(S.pr);SD='';renderSide();const fr=$('#list [data-food]');ok('Koşu 2: Süt satırı, fiyat $8T (v64)',!!fr&&/Süt|Fresh Milk/.test(fr.textContent)&&cp(FOOD)==='8T');
   /* ana ekranda Pati sayısı yok */
   ui();const txt=['#left','#right','#scene'].map(q=>$(q)?$(q).innerText:'').join(' ');ok('Ana ekranda Pati sayacı (#patib) yok',!$('#patib'));ok('Ana ekranda Pati sayısı yok',!/\d\s*(Pati|Paw)|(Pati|Paw)s?\s*\d/i.test(txt));
   /* ağaç koşu içinde alınamaz */
-  S.pz=0;S.pati=50;S.tree={};TRSEL2='tc1';PTAB='tree';openTree(true);const bb=$('#ptree [data-tbuy2]');bb&&bb.click();ok('Ağaç koşu içinde alınamaz (Prestijde alınır)',!S.tree.tc1&&S.pati===50&&!!bb&&/Prestijde|prestige/.test(bb.textContent));closeTree();
+  S.pz=0;S.pati=50;S.tree={};TRSEL2='tc1';PTAB='tree';openTree(true);const bb=$('#ptree [data-tbuy2]');bb&&bb.click();ok('Ağaç koşu içinde de alınır (v64)',S.tree.tc1===1&&S.pati<50);closeTree();
   /* Sıfırla iadesi, Tecrübe ve hediye korunur */
   S.pz={r:0,stars:{j:0,s:0,max:5,pj:0,ps:0},jp:0,gm:0,base:10,ach:[],achP:4,tot:10,ms:0,coins:5};S.tree={ot1:1,g1:1,tc1:2,ks1:1,tx1:1,tx2:1};S.pati=0;const back=respec();
   {const ex=tnode2('tc1').c[0]+tnode2('tc1').c[1]+tnode2('ks1').c[0];ok('Sıfırla: iade doğru (hediye hariç)',back===ex&&S.pati===ex&&!S.tree.tc1&&!S.tree.ks1)}ok('Sıfırla: Tecrübe ve hediye korunur',S.tree.tx1===1&&S.tree.tx2===1&&S.tree.ot1===1);
@@ -5070,7 +5087,7 @@ function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v}
   pourSkip();ok('Koşu Özeti açılır',!!$('#rsum.on'));closeSum();
   /* kozmetik yeni koşuda korunur */
   S.cos.eq.cat='kfular';S.cos.own.kfular=1;S.dth=3;newRun();ok('Yeni koşuda kozmetik korunur',S.cos.eq.cat==='kfular'&&S.cos.own.kfular===1);ok('Yeni koşu: Tecrübe aktarılır, yıldızlar sıfır',S.dth===3&&S.tree.tx3===1&&!S.tree.tx4&&S.js===0&&S.pr===1);
-  ok('Dükkan fiyatları: açma 15, kategoride hepsi farklı',SHOPP===15&&COSC.every(([c])=>{const a=COS.filter(x=>x.c===c).map(x=>x.p);return new Set(a).size===a.length&&a.every((v,i)=>!i||v>a[i-1])}));
+  ok('Dükkan fiyatları: açma ücretsiz, kategoride hepsi farklı',SHOPP===0&&COSC.every(([c])=>{const a=COS.filter(x=>x.c===c).map(x=>x.p);return new Set(a).size===a.length&&a.every((v,i)=>!i||v>a[i-1])}));
  }catch(e){out['HATA']=e.message+' '+(e.stack||'').split('\n')[1]}
  _v62rs(k);out.ok=Object.values(out).every(v=>v===true);console.table(out);return out}
 try{SD='';SH='';ui();applyCos()}catch(e){}
@@ -5745,7 +5762,7 @@ setInterval(refTick,90);
 {const OLDP=[10,20,40];
  if(S.v===51&&!S.pmig52){let n=0;const rs=new Set((S.runs||[]).map(x=>x.r|0).filter(r=>r>=0&&r<=2));for(let r=0;r<Math.min(3,S.pr|0);r++)rs.add(r); /* runs boş kalmış eski kayıtlar da biten her prestij için telafi alır */rs.forEach(r=>{n+=PATI[r]-OLDP[r]+CATB(r)});
   if(S.over)n+=PATI[3]+CATB(3);if(n>0){S.pati=(S.pati|0)+n;S.patiT=(S.patiT|0)+n;setTimeout(()=>notify62(L('Pati ödülleri artırıldı'),'+'+n+' '+L('Pati'),'i'),2600)}S.pmig52=1}
- if(S.v===51)S.v=52;save()}
+ if(S.v===51)S.v=52;save()}   /* v64 bloğu 52 → 53'ü yapar */
 I18N.en['Pati ödülleri artırıldı']='Paw rewards increased';I18N.en['Final Pati\'si']='Final Paws';
 /* son koşu (Altın Mama): Pati verir — ağaç doluysa dükkan için */
 {const eg=endGame;endGame=function(){if(S.over)return eg.apply(this,arguments);let z=null;try{z=pzCalc(S.pr|0)}catch(e){}const r=eg.apply(this,arguments);
@@ -6125,12 +6142,12 @@ runSummary=function(){const pz=S.pz;if(!pz)return;layersOff();let o=$('#rsum');i
  let cat='';try{cat=catCanvas3({},3).toDataURL()}catch(e){}
  o.innerHTML=`<div class="f63"><div class="f-top"><b>${L('Prestij')} ${r+1} · ${r+1}. ${L('katalog bitti')}</b><div class="f-kat">${cats}</div></div>
  <img class="f-cat" src="${cat}" alt="">
- <div class="f-mid"><div class="f-fis"><div class="f-h">TRADE-OS 3000<small>${L('KOŞU')} ${r+1} · ${dt}</small></div>
+ <div class="f-mid"><div class="f-fis"><div class="f-h">TRADE-OS 3000<small>${L('KOŞU')} ${r+1} · ${dt}</small>${r>=1?`<small class="f-hat">${L('HATIRA')} · ${L('Katalog')} 1–${r}</small>`:''}</div>
  <div class="rs-rows">${rows.map((x,i)=>`<div class="rs-r f-r" style="--d:${i*120}ms"><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span><b data-v="${x[2]}" data-neg="${x[2]<0?1:''}">${sg(0)}</b></div>`).join('')}</div>
  <div class="f-tot rs-tot"><span class="f-st">${L('PATİ ALINDI')}</span><small>${L('TOPLAM')}</small><b data-v="${pz.tot}">+0</b><em>${L('PATİ')}</em></div></div>
  <div class="f-yaz"><button class="rs-go" data-rsgo="1">${L('Ağaca geç')} <i>→</i></button><span class="f-led"><i></i><i></i><i></i></span></div></div>
  <div class="f-not"><small>${L('Birikim')}</small><b>${(S.pati-pz.tot)>0?(S.pati-pz.tot)+' + '+pz.tot+' = ':''}${S.pati} ${L('Pati')}</b><small>${L('Ağaçta şimdi alınabilir')}</small><b class="n2">${av} ${L('düğüm')}</b>
- <small>${L('Sonraki koşu')}</small><b class="n3">${L('Koşu')} ${nr+1} · ${L('Katalog')} 1–${nr+1}<br>${L('ikram')}: ${L(nit.n)}</b>${pz.gift?`<small>${L('İlk prestij hediyesi')}</small><b class="n3">${L('Sadık Dost')}</b>`:''}</div>
+ ${pz.shopNew?`<small>${L('Yeni')}</small><b class="n3">${L('Pati Dükkânı açıldı')}</b>`:''}<small>${L('Sonraki koşu')}</small><b class="n3">${L('Koşu')} ${nr+1} · ${L('Katalog')} 1–${nr+1}<br>${L('ikram')}: ${L(nit.n)}</b>${pz.gift?`<small>${L('İlk prestij hediyesi')}</small><b class="n3">${L('Sadık Dost')}</b>`:''}</div>
  <div class="f-masa"><i></i><i></i></div></div>`;
  o.classList.add('on');o.onclick=e=>{if(e.target.closest('[data-rsgo]')){closeSum();PTAB='tree';openTree(true);return}rsFinish()};
  const els=[...o.querySelectorAll('[data-v]')],t0=performance.now(),rm=!!S.set.rm;sfx('C');
@@ -6158,4 +6175,36 @@ if(/[?&]debug\b/.test(location.search)){const tag=document.createElement('div');
  addEventListener('pointerdown',e=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(!t)return;const r=t.getBoundingClientRect();
   tag.style.cssText=`display:block;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;tag.dataset.n=(t.id?'#'+t.id:'')+(t.className&&typeof t.className==='string'?'.'+t.className.trim().split(/\s+/).join('.'):'')+' <'+t.tagName.toLowerCase()+'>';
   clearTimeout(tag._t);tag._t=setTimeout(()=>tag.style.display='none',1000)},true)}
+Object.assign(I18N.en,{'Oyun bitti':'Game over','Hemen uygulanır':'Applies right away','Sonraki koşuda uygulanır':'Applies from the next run','Pati yalnız prestijde kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.':'Paws are earned only at prestige; the tree can be bought any time, Respec only at prestige.'});
+/* ---- v64 5.7: Pati Dükkânı ilk prestijde kendiliğinden açılır ---- */
+Object.assign(I18N.en,{'Yeni':'New','Pati Dükkânı açıldı':'Paw Shop is open','İlk prestijde açılır':'Opens at your first prestige'});
+{const pf=prestigeFeed;prestigeFeed=function(){const r=pf.apply(this,arguments);try{if(S.pz&&S.cos&&!S.cos.shop){S.cos.shop=1;S.pz.shopNew=1;applyCos();save()}}catch(e){}return r}}
+/* ---- v64 9.3: kayıt v52 → v53 (bir kez). Ağaç yeniden fiyatlandı: harcanan Pati ESKİ maliyetlerle iade, ağaç boşaltılır (hediye ve Tecrübe kalır);
+   ilk prestiji geçmiş kayıtta dükkân açılır; oyunu bitirmiş kayda final Pati farkı (230 → PATI[3]). ---- */
+{const OLDC={tc1:[1,3,12],tc2:[2,3,6,12],tc3:[2,7],tc4:[2,2,3,5,8],tc5:[3,6,12],tc6:[2,3,6,12],tc7:[10],tc8:[36],tc9:[6],tc10:[5,10],tc11:[3,6,12],tc12:[8],
+  ot1:[1],ot2:[2,2,3,5,8],ot3:[2,7],ot4:[2,3,6],ot5:[18],ot6:[10,28],ot7:[5,10,18],ot8:[48],ot9:[2,3,6],ot10:[6,12],ot11:[5,10],ot12:[8,16],
+  ks1:[1,2,7],ks2:[2,2,4,6,9],ks3:[2,3,6,12,24],ks4:[8],ks5:[3,6,12],ks6:[5,9,18],ks7:[12,36],ks8:[30],ks9:[6,12],ks10:[16],ks11:[5,14],ks12:[4]};
+ if(S.v===52&&!S.pmig53){let back=0;const tr=S.tree||{},keep={};
+  for(const id in tr){const l=tr[id]|0;if(id==='g1'||/^tx/.test(id)){keep[id]=tr[id];continue}if(id==='ot1'&&tr.g1){keep.ot1=1;continue}const c=OLDC[id];if(c)for(let k=0;k<Math.min(l,c.length);k++)back+=c[k]}
+  S.tree=keep;S.pati=(S.pati|0)+back;if((S.pr|0)>=1&&S.cos&&!S.cos.shop)S.cos.shop=1;
+  let fin=0;if(S.over){fin=Math.max(0,PATI[3]-230);S.pati+=fin;S.patiT=(S.patiT|0)+fin}
+  S.pmig53=1;S.v=53;try{econSync()}catch(e){}save();
+  if(back||fin)setTimeout(()=>notify62(L('Pati Ağacı yeniden fiyatlandı'),'+'+(back+fin)+' '+L('Pati')+' '+L('iade edildi, yeniden seç.'),'i'),3200)}
+ else if(S.v===52){S.v=53;save()}}
+Object.assign(I18N.en,{'Pati Ağacı yeniden fiyatlandı':'Paw Tree was repriced','iade edildi, yeniden seç.':'refunded, choose again.','Kestirme':'Shortcut','Katalog 1 hazır başladı':'Catalog 1 starts finished'});
+/* ---- v64 5.6: Kestirme (ks10) — 3. koşudan itibaren Katalog 1 bitmiş başlar ---- */
+{const nr=newRun;newRun=function(){const r=nr.apply(this,arguments);S.pmig52=1;S.pmig53=1;save();   /* göç işaretleri yeni koşuda kaybolmasın (v63 hatası: her yenilemede telafi tekrar veriliyordu) */
+ try{if(E.kst&&S.pr>=2){for(let i=1;i<5;i++)S.open[i]=1;S.co[0]=1;S.stp=0n;S.cash=S.cash>COINS[4].p*3n?S.cash:COINS[4].p*3n;
+  save();SD='';SH='';ui();setTimeout(()=>notify62(L('Kestirme'),L('Katalog 1 hazır başladı'),'i'),1800)}}catch(e){}return r}}
+/* ---- v64 5.8: final ekranı istatistikleri; "Yeniden Oyna" kozmetikleri ve Pati Dükkânı'nı korur ---- */
+Object.assign(I18N.en,{'Toplam Pati':'Total Paws','En hızlı koşu':'Fastest run','Prestij':'Prestige','Kozmetikler ve Pati Dükkânı korunur':'Cosmetics and the Paw Shop are kept','Emin misin? İlerleme sıfırlanır':'Are you sure? Progress resets'});
+{const ft=finalText;finalText=function(){const r=ft.apply(this,arguments);try{const st=$('#endstats');if(st&&!st.querySelector('.e64')){const runs=(S.runs||[]).filter(x=>x&&x.ms>0),best=runs.length?runs.reduce((a,b)=>b.ms<a.ms?b:a):null,fm=ms=>{const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+' sa '+(m%60)+' dk':m+' dk'};
+  st.insertAdjacentHTML('beforeend',`<div class="e64"><span>${L('Toplam Pati')} <b>${S.patiT|0}</b></span><span>${L('Prestij')} <b>${Math.min(4,(S.pr|0)+1)}</b></span>${best?`<span>${L('En hızlı koşu')} <b>${L('Koşu')} ${(best.r|0)+1} · ${fm(best.ms)}</b></span>`:''}<small>${L('Kozmetikler ve Pati Dükkânı korunur')}</small></div>`)}}catch(e){}return r}}
+{const ra=resetAll;resetAll=function(){const cos=G.keepCos&&S.cos?JSON.parse(JSON.stringify(S.cos)):null;G.keepCos=0;const r=ra.apply(this,arguments);S.pmig52=1;S.pmig53=1;save();if(cos){S.cos=cos;save();try{applyCos()}catch(e){}}return r}}
+$('#again').onclick=()=>{const b=$('#again');if(!AGN){b.textContent=L('Emin misin? İlerleme sıfırlanır');AGN=setTimeout(()=>{AGN=0;b.textContent=L('Yeniden Oyna')},3000);return}clearTimeout(AGN);AGN=0;b.textContent=L('Yeniden Oyna');G.keepCos=1;resetAll()};
+Object.assign(I18N.en,{'Hatıra yükseltmeleri':'Memory upgrades','Kestirme':'Shortcut','Eski Defter':'Old Ledger',"3. koşudan itibaren Katalog 1 bitmiş başlar: coinleri açık, en az $600K nakit.":'From run 3 on, Catalog 1 starts finished: its coins are open, at least $600K cash.','Önceki koşularda bitirdiğin kataloglarda volatilite ve kaldıraç yükseltmeleri seviye başına %20 ucuz.':'In catalogs you finished in earlier runs, volatility and leverage upgrades are 20% cheaper per level.'});
+/* ---- v64 5.2: HATIRA görünürlüğü — bitmiş katalogların sekmesinde işaret, katalog başlığında açıklama ---- */
+Object.assign(I18N.en,{'HATIRA':'MEMORY','Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.':'You finished this catalog before: coins open easier, upgrades are half price.'});
+{const rs=renderSide;renderSide=function(){const r=rs.apply(this,arguments);try{const pr=S.pr|0,tb=$('#tabs');if(tb)[...tb.children].forEach((b,i)=>b.classList.toggle('hat64',i<pr));
+  const sn=$('#sign'),k=G.cat|0;if(sn&&k<pr&&!sn.querySelector('.sg-hat'))sn.insertAdjacentHTML('beforeend',`<em class="sg-hat" title="${L('Bu kataloğu daha önce bitirdin: coinler daha kolay açılır, yükseltmeler yarı fiyat.')}">${L('HATIRA')}</em>`)}catch(e){}return r}}
 </script></body></html>

@@ -20,7 +20,7 @@ function loadGame(file, seed) {
   const a = L.findIndex(l => l.includes('/*PURE-START*/')), b = L.findIndex(l => l.startsWith('const BONEC'));
   const pick = p => { const l = L.find(x => x.startsWith(p)); if (!l) throw new Error('yok: ' + p); return l };
   const code = 'let S={};\n' + L.slice(a, b + 1).join('\n') + '\n' + pick('const VSEQ') + '\n' +
-    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null};';
+    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null};';
   const ctx = vm.createContext({ console });
   vm.runInContext(`(function(){let s=${seed >>> 0};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`, ctx);
   vm.runInContext(code, ctx);
@@ -178,7 +178,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   const levCap = () => T.lev10 && st.t < 600 ? T.lev10 : T.levCap || 1e9;
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };
   const Lr = s => 15 / spd() + Math.min(T.ovh, s.auto ? G.OTD[s.al - 1] * e.otd / spd() : 1e9);
-  const vcost = (i, lv) => G.vcost0[i][lv] * cf, lcost = (i, ll) => G.price[i] * 2 ** ll * cf;   // oyundaki levC ile aynı
+  const hk = i => G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : cf;   // v64 Hatıra: bitmiş katalogda cf yok, ×HATC (×Eski Defter)
+  const vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.price[i] * 2 ** ll * hk(i);   // oyundaki levC ile aynı
   // ağaç kâr çarpanı (prestij hariç, ×4 tavan); aktör 'p' oyuncu, 'b' Bobby, 'r' robot
   const tm = (who, q, j) => { let m = e.gX; if (who !== 'r') m *= 1 + e.col * st.nj; if (who === 'p') m *= e.gP * (1 + Math.min(e.skc, .05 * st.sk)) * (q ? 1 + e.gQ : 1); if (who !== 'r' && j) m *= 1 + e.gJ; return Math.min(G.TMCAP, m) };
   const stk = who => who === 'p' ? G.STK.player : who === 'b' ? G.STK.bobby : G.STK.robot;
@@ -317,16 +318,17 @@ if (require.main === module) {
   if (a[2] === '--kalibre') {
     /* koşu r için UTH[r][1..] ve UFD[r]'yi ortalama oyuncunun adım süresi hedefe (dk) yaklaşacak şekilde çarparak ayarlar */
     const r = +a[3], iters = +(a[4] || 6), H = +(a[5] || 8), Y = +(a[6] || 10), TT = +(a[7] || TEKRAR[r]);
-    const G0 = loadGame(file, 1); let U = G0.UTH[r].slice(), UF = G0.UFD[r];
+    const G0 = loadGame(file, 1); let U = G0.UTH[r].slice(), UF = G0.UFD[r], IP = G0.ITEMP ? Number(G0.ITEMP[r]) : 0;
     for (let it = 0; it < iters; it++) {
-      const res = runMany(file, seeds, process.env.KTIP || 'ortalama', r, treeFor(G0, r), 8, G => { for (let i = 0; i < 20; i++) G.UTH[r][i] = U[i]; G.UFD[r] = UF });
+      const res = runMany(file, seeds, process.env.KTIP || 'ortalama', r, treeFor(G0, r), 8, G => { for (let i = 0; i < 20; i++) G.UTH[r][i] = U[i]; G.UFD[r] = UF; if (G.ITEMP && IP) G.ITEMP[r] = BigInt(Math.round(+IP.toPrecision(3))) });
       const rp = report(res, r, G0), damp = it < 2 ? .9 : .6;
       const k = (key) => { const m = rp.med[key], tg = target(G0, r, key, H, Y, TT); return m === undefined ? 1.6 : Math.min(2.5, Math.max(.4, Math.pow(tg / Math.max(.3, m), damp))) };
       for (let i = 1; i <= 5 * r + 4; i++) U[i] = Math.max(.5, +(U[i] * k(i)).toPrecision(3));
-      UF = Math.max(.5, +(UF * k('food')).toPrecision(3));
+      if (G0.ITEMP && !G0.UFD[r]) { IP = IP * k('food') } else UF = Math.max(.5, +(UF * k('food')).toPrecision(3));
       console.log(`[kalibre r${r} tur ${it + 1}] bitiren ${rp.done}/${seeds} · toplam ${f1(rp.tot)} dk · ort ${f1(rp.avg)} (tekrar ${f1(rp.tekrar)} / yeni ${f1(rp.yeni)}) · ${Object.entries(rp.med).map(([k, v]) => k + ':' + f1(v)).join(' ')} · pay ${JSON.stringify(rp.share)}`);
     }
     console.log('UTH[' + r + ']=' + JSON.stringify(U.map(v => +(+v).toPrecision(3))) + '\nUFD[' + r + ']=' + (+UF).toPrecision(3));
+    if (IP) console.log('ITEMP[' + r + '] $=' + (IP / 1e4).toPrecision(3));
   } else {
     const tag = a[2] || 'v3', runs = (a[3] || '0,1,2,3').split(',').map(Number), types = (a[4] || 'ortalama,iyi').split(',');
     const out = { file, seeds, tag, sonuc: {} }, G0 = loadGame(file, 1);

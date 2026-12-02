@@ -34,25 +34,25 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    buyFood(document.querySelector('#list .fbuy'));const bought=S.food===1;giveTreat();
    let saved=null;try{saved=JSON.parse(localStorage.getItem('trading-idle-save'))}catch(e){}
    return {fu:S.fu,vis,name:name.slice(0,30),price,bought,pz:!!S.pz,pati:S.pati,savedPz:!!(saved&&saved.pz),gift:S.tree.ot1}});
-  add('Prestij: Taze Su satırı görünür alanda, fiyat $2.5M (H5, L4)',r1.vis&&/Taze Su|Fresh Water/.test(r1.name)&&r1.price==='2.5M',JSON.stringify(r1));
+  add('Prestij: Taze Su satırı görünür alanda, fiyat $5M (v64; H5, L4)',r1.vis&&/Taze Su|Fresh Water/.test(r1.name)&&r1.price==='5M',JSON.stringify(r1));
   add('Prestij: ikram alınır, masaya iner, kaba verilir; Pati ve pz dökmeden önce kaydedilir; Sadık Dost hediye',r1.bought&&r1.pz&&r1.savedPz&&r1.pati>=10&&r1.gift===1,JSON.stringify(r1));
   await q.waitForTimeout(4600);
   const r2=await q.evaluate(()=>{const sum=!!document.querySelector('#rsum.on');rsFinish();document.querySelector('#rsum [data-rsgo]').click();const tree=!!document.querySelector('#ptree.on [data-tn2="tc1"]')&&document.querySelectorAll('#ptree [data-tn2]').length>=40;
-   const p0=S.pati;TRSEL2='tc1';openTree(true);document.querySelector('#ptree [data-tbuy2]').click();const bought=S.tree.tc1===1&&S.pati===p0-1;
+   const p0=S.pati;TRSEL2='tc1';openTree(true);document.querySelector('#ptree [data-tbuy2]').click();const bought=S.tree.tc1===1&&S.pati===p0-tnode2('tc1').c[0];
    document.querySelector('#ptree [data-rspc]').click();document.querySelector('#ptree [data-rspy]').click();const resp=!S.tree.tc1&&S.pati===p0&&S.tree.ot1===1;
    TRSEL2='tc1';openTree(true);document.querySelector('#ptree [data-tbuy2]').click();document.querySelector('#ptree [data-tgo]').click();
    return {sum,tree,bought,resp,pr:S.pr,open:S.open.filter(Boolean).length,ll:S.ll[1],g:E.g,v:S.v,need:String(stageNeed())}});
-  add('Prestij: Koşu Özeti → ağaç (≥ 40 düğüm) → düğüm alınır → Sıfırla iade eder → yeni koşu',r2.sum&&r2.tree&&r2.bought&&r2.resp&&r2.pr===1&&r2.open===1&&r2.ll===2&&r2.g>1.14&&r2.v===52&&r2.need!=='null',JSON.stringify(r2));
+  add('Prestij: Koşu Özeti → ağaç (≥ 40 düğüm) → düğüm alınır → Sıfırla iade eder → yeni koşu',r2.sum&&r2.tree&&r2.bought&&r2.resp&&r2.pr===1&&r2.open===1&&r2.ll===2&&r2.g>1.14&&r2.v===53&&r2.need!=='null',JSON.stringify(r2));
   await q.waitForTimeout(300);
   const ov=await q.evaluate(()=>{let y=0;['#hT','#hP','#hN'].forEach(s=>{const e=document.querySelector(s);if(e&&e.offsetParent)y=Math.max(y,e.getBoundingClientRect().bottom)});const bs=[...document.querySelectorAll('#bn .bn')].map(e=>e.getBoundingClientRect().top);return {y,bs}});
   add('Bant grafik başlığıyla çakışmaz (H6)',ov.bs.length>0&&ov.bs.every(t=>t>=ov.y-1),JSON.stringify(ov));
   await q.reload();await q.waitForTimeout(1000);
-  const r3=await q.evaluate(()=>({pr:S.pr,tc1:S.tree.tc1,ot1:S.tree.ot1,v:S.v,patib:!!document.querySelector('#patib')}));add('Prestij kayıtta korunuyor (v52)',r3.pr===1&&r3.tc1===1&&r3.ot1===1&&r3.v===52&&!r3.patib,JSON.stringify(r3));
+  const r3=await q.evaluate(()=>({pr:S.pr,tc1:S.tree.tc1,ot1:S.tree.ot1,v:S.v,patib:!!document.querySelector('#patib')}));add('Prestij kayıtta korunuyor (v53)',r3.pr===1&&r3.tc1===1&&r3.ot1===1&&r3.v===53&&!r3.patib,JSON.stringify(r3));
   add('Prestij akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  {const old=JSON.stringify({v:49,cash:'5600000000000n',lc:'5600000000000n',tot:'9000000000000n',stp:'0n',fix:1,shopOn:1,open:[1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],co:[1,1,0,0],cl:Array(20).fill(1),ll:Array(20).fill(1),rob:1,rlv:[10,3,1,1],rl:[5,2,1,1],rb:[],hist:[],set:{mk:1,lb:1,snd:0,mus:0},rev:{}});
   const q=await open(b,{q:'?nomenu',save:old});
   const r=await q.evaluate(()=>({pr:S.pr,pati:S.pati,v:S.v,ot1:S.tree.ot1,cash:String(S.cash),rl:S.rl.join(','),zen:String(COINS[6].p)}));
-  add('Eski kayıt (v49): PRMIG + v51 göçü + v52 telafisi (koşu 2, 43+65 Pati, Sadık Dost), para ölçeklenir',r.pr===1&&r.pati===108&&r.v===52&&r.ot1===1&&BigInt(r.cash)<5600000000000n&&r.rl==='3,2,1,1',JSON.stringify(r));
+  add('Eski kayıt (v49): PRMIG + v51 göçü + v52 telafisi (koşu 2, 43+65 Pati, Sadık Dost), para ölçeklenir',r.pr===1&&r.pati===108&&r.v===53&&r.ot1===1&&BigInt(r.cash)<5600000000000n&&r.rl==='3,2,1,1',JSON.stringify(r));
   add('Eski kayıt dönüşümünde konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 3b2) v50 → v51 göçü (L29): koşu 2, eski ağaçta harcanmış Pati, dükkan açık, 3 eşya + sticker
  {const q=await open(b,{q:'?nomenu'});
@@ -60,7 +60,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const j=JSON.parse(JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v));j.v=50;['js','ss','dth','dthr','rj','mj','asi','tpo','sbn'].forEach(k=>delete j[k]);localStorage.setItem('trading-idle-save',JSON.stringify(j))});
   await q.reload();await q.waitForTimeout(2800);
   const r=await q.evaluate(()=>({v:S.v,pati:S.pati,patiT:S.patiT,tree:JSON.stringify(S.tree),eq:S.cos.eq.cat+','+S.cos.eq.dog+','+S.cos.eq.bowl,own:Object.keys(S.cos.own).length,stk:S.cos.stk.length,dth:S.dth,asi:S.asi,band:[...document.querySelectorAll('#bn .bn')].some(e=>/yenilendi|updated/.test(e.textContent)),mig:S.migB===undefined}));
-  add('Kayıt göçü v50 → v51: 43 Pati + Sadık Dost, eski ağaç silinir, kozmetik aynen, bant bir kez',r.v===52&&r.pati===43&&r.patiT===43&&r.tree.includes('"ot1":1')&&!/"(t1|a1|m1)"/.test(r.tree)&&r.eq==='kfular,dfular,bgece'&&r.own===4&&r.stk===1&&r.dth===0&&r.asi===1&&r.band&&r.mig,JSON.stringify(r));
+  add('Kayıt göçü v50 → v51: 43 Pati + Sadık Dost, eski ağaç silinir, kozmetik aynen, bant bir kez',r.v===53&&r.pati===43&&r.patiT===43&&r.tree.includes('"ot1":1')&&!/"(t1|a1|m1)"/.test(r.tree)&&r.eq==='kfular,dfular,bgece'&&r.own===4&&r.stk===1&&r.dth===0&&r.asi===1&&r.band&&r.mig,JSON.stringify(r));
   await q.reload();await q.waitForTimeout(2800);const r2=await q.evaluate(()=>({pati:S.pati,band:[...document.querySelectorAll('#bn .bn')].some(e=>/yenilendi|updated/.test(e.textContent))}));
   add('Göç ikinci yüklemede tekrarlanmaz',r2.pati===43&&!r2.band,JSON.stringify(r2));
   add('Göçte konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
@@ -69,7 +69,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const r1=await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.pr=1;S.patiT=130;S.pati=130;econSync();openTree(true,'shop');document.querySelector('#ptree [data-shopopen]').click();const open=S.cos.shop===1&&!!document.querySelector('#pdukkan');
    const buy=id=>{CTAB=cosOf(id).c;openTree(true);const x=document.querySelector('#ptree [data-cbuy="'+id+'"]');x&&x.click()};buy('ktac');buy('dfular');buy('baltin');buy('tnane');buy('rorman');buy('sroket');
    return {open,pati:S.pati,eq:JSON.stringify(S.cos.eq),stk:S.cos.stk.length,th:document.documentElement.dataset.th,bg:document.documentElement.dataset.bg,sticker:!!document.querySelector('#stkl .stk'),edit:document.documentElement.classList.contains('stkedit')}});
-  add('Dükkan: açılır (15 Pati), eşya alınır ve giyilir, sticker yerleşir, tema/oda uygulanır',r1.open&&r1.pati===130-15-38-5-28-8-10-5&&r1.eq.includes('ktac')&&r1.eq.includes('dfular')&&r1.eq.includes('baltin')&&r1.stk===1&&r1.th==='tnane'&&r1.bg==='rorman'&&r1.sticker&&r1.edit,JSON.stringify(r1));
+  add('Dükkan: açılır (ücretsiz), eşya alınır ve giyilir, sticker yerleşir, tema/oda uygulanır',r1.open&&r1.pati===130-0-38-5-28-8-10-5&&r1.eq.includes('ktac')&&r1.eq.includes('dfular')&&r1.eq.includes('baltin')&&r1.stk===1&&r1.th==='tnane'&&r1.bg==='rorman'&&r1.sticker&&r1.edit,JSON.stringify(r1));
   await q.evaluate(()=>{stkEdit(false);save()});await q.reload();await q.waitForTimeout(1000);
   const r2=await q.evaluate(()=>({eq:S.cos.eq.cat,stk:S.cos.stk.length,th:document.documentElement.dataset.th,dk:!!document.querySelector('#pdukkan')}));
   add('Dükkan: yenilemede kozmetik korunur',r2.eq==='ktac'&&r2.stk===1&&r2.th==='tnane'&&r2.dk,JSON.stringify(r2));
@@ -114,6 +114,14 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   r.urun=await go('#ptree [data-cbuy]:not([disabled])');await q.waitForTimeout(300);r.sahip=await q.evaluate(()=>Object.keys(S.cos.own).length);
   add('Gerçek tıklama '+nm+': fiş → ağaç satın al → dükkân aç → ürün al',r.fis&&r.dugum&&r.al&&r.tc1===1&&r.sek&&r.ac&&r.urun&&r.sahip>=1,JSON.stringify(r));
   add('Gerçek tıklama akışında konsol hatası yok '+nm,q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}}
+ // 3h) v64 kayıt v52 → v53: ağaç Pati'si eski fiyatlarla bir kez iade, hediye/Tecrübe kalır, dükkân açılır; yenilemede tekrar etmez
+ {const q=await open(b,{q:'?nomenu'});
+  await q.evaluate(()=>{S.v=52;delete S.pmig53;S.pmig52=1;S.pr=2;S.pati=40;S.patiT=300;S.tree={ot1:1,g1:1,tc1:2,ks3:3,tx1:1};S.cos.shop=0;localStorage.setItem('trading-idle-save',JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v))});
+  await q.reload();await q.waitForTimeout(1500);
+  const a=await q.evaluate(()=>({v:S.v,pati:S.pati,tree:JSON.stringify(S.tree),shop:S.cos.shop}));
+  await q.reload();await q.waitForTimeout(1200);const b2=await q.evaluate(()=>S.pati);
+  add('v64 göç v52→v53: ağaç iadesi eski fiyatla (1+3 + 2+3+6 = 15), bir kez',a.v===53&&a.pati===55&&(()=>{const o=JSON.parse(a.tree);return Object.keys(o).sort().join()==='g1,ot1,tx1'})()&&a.shop===1&&b2===55,JSON.stringify(a)+' sonra '+b2);
+  add('v64 göç akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
