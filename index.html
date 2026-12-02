@@ -2582,6 +2582,8 @@ html.stkedit #stkband{display:block}
 #stage#stage#stage #ptree.p63 .ps-b.use{background:#FFB627;color:#1E1300;box-shadow:none;border-radius:3px 9px 5px 8px}
 #stage#stage#stage #ptree.p63 .ps-b.on{color:#1FCB8F;box-shadow:inset 0 0 0 2px #1FCB8F;border-radius:3px 9px 5px 8px}
 #stage#stage#stage #ptree.p63 .ps-it.kit63 .kitb .ps-b:not(.use){background:#22318A;color:#F5F7FF;box-shadow:inset 0 0 0 2px #7A8AD8}
+/* E4: aşağıda devamı var */
+#stage #list.sc63,#stage #shop.sc63{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}
 </style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
@@ -4202,6 +4204,10 @@ function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
 /* K3: tok grafik — iç kart paneli, koyu konturlu kalın çizgi (glow yok), yuvarlak işaretler, hap etiketler.
    Renk: pozisyon açıkken oyuncunun ALIŞ fiyatına göre (üstü nane ▲, altı kehribar ▼); pozisyon yokken nötr gök mavisi.
    Tur 2/Adım 3: kırmızı-yeşil yok, nabız/nefes yok, ızgara sade. */
+/* v63 E1: y ekseni etiketleri birbirinden farklı olana kadar ondalık artar (düz fiyatta beşi de "2.5M" olmasın) */
+function axLab(vs){let l=vs.map(v=>fa(Math.max(0,v)));if(new Set(l).size===l.length)return l;const a=Math.max(...vs.map(v=>Math.abs(v)));
+ const U=[[1e33,'Dc'],[1e30,'No'],[1e27,'Oc'],[1e24,'Sp'],[1e21,'Sx'],[1e18,'Qi'],[1e15,'Qa'],[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K'],[1,'']],[u,sf]=U.find(([t])=>a>=t)||[1,''];
+ for(let d=1;d<=6;d++){l=vs.map(v=>(Math.max(0,v)/u).toFixed(d)+sf);if(new Set(l).size===l.length)return l}return l}
 function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.setTransform(CVS,0,0,CVS,0,0);x.shadowBlur=0;x.setLineDash([]);
  const L=26,R=SW-(TEL?136:84),T=TEL?178:128,B=SH2-(TEL?222:148),PW=R-L,PH=B-T,sp=c.pf,AF=TEL?30:17,act=(G.st==='active'||G.st==='done')&&G.K&&G.K.length,tn=act?G.tn:0,OLC='#060A20';
  x.fillStyle=c.boss?'#160A16':'#070A1A';x.fillRect(0,0,SW,SH2);
@@ -4216,7 +4222,7 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  x.lineWidth=2;x.strokeStyle=c.boss?'#3A1A30':'#141C45';x.beginPath();for(let i=0;i<=4;i++){const y=Math.round(T+PH*i/4);x.moveTo(L,y);x.lineTo(R,y)}x.stroke();
  x.lineWidth=1;x.strokeStyle=c.boss?'#2E1428':'#10173A';x.beginPath();for(let s=3;s<15;s+=3){const xx=Math.round(X(s))+.5;x.moveTo(xx,T);x.lineTo(xx,B)}x.stroke();
  x.textBaseline='middle';x.fillStyle='#9FB0E0';x.textAlign='left';
- const tagY=Math.min(B-12,Math.max(T+12,act?Y(G.cur):Y(sp)));for(let i=0;i<=4;i++){const v=G.y0+(G.y1-G.y0)*(4-i)/4,tx=fa(Math.max(0,v));if(Math.abs(T+PH*i/4-tagY)<(TEL?40:24))continue;x.font=fitF(x,tx,SW-R-16,AF);x.fillText(tx,R+10,T+PH*i/4)}
+ const tagY=Math.min(B-12,Math.max(T+12,act?Y(G.cur):Y(sp)));const AXL=axLab([0,1,2,3,4].map(i=>G.y0+(G.y1-G.y0)*(4-i)/4));for(let i=0;i<=4;i++){const tx=AXL[i];if(Math.abs(T+PH*i/4-tagY)<(TEL?40:24))continue;x.font=fitF(x,tx,SW-R-16,AF);x.fillText(tx,R+10,T+PH*i/4)}
  x.font='800 '+AF+'px '+KF;x.textAlign='center';for(let s=0;s<=15;s+=3)x.fillText(s+'s',X(s),B+(TEL?32:24));x.textAlign='left';
  /* başlangıç fiyatı */
  x.setLineDash([8,8]);x.lineWidth=2;x.strokeStyle='#1F2A5E';x.beginPath();x.moveTo(L,Y(sp));x.lineTo(R,Y(sp));x.stroke();x.setLineDash([]);
@@ -4819,7 +4825,8 @@ function closeSum(){const o=$('#rsum');if(o){cancelAnimationFrame(o._raf);o.clas
 finalGuide=function(){if(S.pz||G.treeOn||G.pour||S.finG||!S.fu||S.food||S.over||!afford(FOOD))return;S.finG=1;save();G.cat=S.pr;SD='';renderSide();const it=itemOf(S.pr);
  spot(()=>$('#list [data-food]'),true,L(it.n)+' · '+L('İkram hazır: al ve kediye ver.')+'<br><small>'+L('Devam etmek için herhangi bir yere tıkla')+'</small>',()=>{if(S.view!=='main')setView('main');SD='';ui()})};
 openFood=function(){S.fu=1;S.stp=0n;const it=itemOf(S.pr);S.hist.unshift({k:'u',x:L(it.n)+' '+L('açıldı'),cost:0n});G.cat=S.pr;SD='';SH='';save();
- reward('B',L(it.n)+' · '+L('İKRAM HAZIR'),L('İkram hazır: al ve kediye ver.'));if(G.revOK)spot(()=>$('#list [data-food]'),false)};
+ /* v63 E3: güçlü spot (finalGuide) hemen çıkacaksa tost basılmaz — aynı mesaj iki kutuda olmasın */
+ if(S.finG||!afford(FOOD))reward('B',L(it.n)+' · '+L('İKRAM HAZIR'),L('İkram hazır: al ve kediye ver.'));if(G.revOK)spot(()=>$('#list [data-food]'),false)};
 function patiPreview(){return 0}
 {const su62=stageUI;stageUI=function(){su62.apply(this,arguments);const t=$('#cnx');if(t&&S.fix&&S.fu&&!S.food&&!S.pz&&!S.over&&stageNeed()===null){const x=afford(FOOD)?L(itemOf(S.pr).n):cp(S.cash)+' / '+cp(FOOD);if(t.textContent!==x)t.textContent=x}}}
 /* ---------- katalog açılışı (tekrar koşularında son katalogdan önceki boss açılınca; ikram yok, K8) ---------- */
@@ -6089,7 +6096,7 @@ Object.assign(I18N.en,{'İKRAM ÖDÜLÜ':'TREAT REWARD','KATALOG BİTİRME':'CAT
 runSummary=function(){const pz=S.pz;if(!pz)return;layersOff();let o=$('#rsum');if(!o){o=document.createElement('div');o.id='rsum';$('#stage').appendChild(o)}o.classList.add('r63');
  const it=itemOf(pz.r),r=pz.r|0,cb=pz.cb|0,a1=pz.achP|0,coinN=n=>n+' '+L('coin');
  const rows=[[L('İKRAM ÖDÜLÜ'),L(it.n).toLocaleLowerCase(LANG==='en'?'en':'tr'),pz.base|0]];if(cb)rows.push([L('KATALOG BİTİRME'),Array.from({length:r+1},(_,i)=>i+1).join(' · '),cb]);
- rows.push([L('SARI YILDIZ'),coinN(pz.stars.j),pz.stars.pj|0],[L('MAVİ YILDIZ'),coinN(pz.stars.s),pz.stars.ps|0]);if(pz.jp)rows.push([L('JACKPOT GÜCÜ'),'',pz.jp|0]);if(pz.gm)rows.push([L('GURME MAMA'),'',pz.gm|0]);
+ if(pz.stars.pj)rows.push([L('SARI YILDIZ'),coinN(pz.stars.j),pz.stars.pj|0]);if(pz.stars.ps)rows.push([L('MAVİ YILDIZ'),coinN(pz.stars.s),pz.stars.ps|0]); /* E2: 0 satır basılmaz */if(pz.jp)rows.push([L('JACKPOT GÜCÜ'),'',pz.jp|0]);if(pz.gm)rows.push([L('GURME MAMA'),'',pz.gm|0]);
  [['liq','TEMİZ KOŞU'],['boss','BOSS AVCISI'],['col','TAM KOLEKSİYON']].forEach(([k,n])=>{if((pz.ach||[]).includes(k))rows.push([L(n),L('başarım'),a1])});
  if(pz.mig)rows.push([L('YENİ ÖLÇEK'),'',pz.mig-(pz.base|0)]);
  {const d=(pz.tot|0)-rows.reduce((s,x)=>s+x[2],0);if(d)rows.push([L(d<0?'YILDIZ TAVANI':'DİĞER'),'',d])}
@@ -6110,5 +6117,7 @@ runSummary=function(){const pz=S.pz;if(!pz)return;layersOff();let o=$('#rsum');i
  const els=[...o.querySelectorAll('[data-v]')],t0=performance.now(),rm=!!S.set.rm;sfx('C');
  const step=()=>{if(!o.classList.contains('on'))return;let busy=false;els.forEach((e,i)=>{const v=+e.dataset.v,dl=(e.closest('.f-tot')?rows.length*120+300:i*120),k=rm?1:Math.max(0,Math.min(1,(performance.now()-t0-dl)/400));if(k<1)busy=true;e.textContent=sg(Math.round(v*k))});if(busy)o._raf=requestAnimationFrame(step)};step()};
 rsFinish=function(){const o=$('#rsum');if(!o)return;cancelAnimationFrame(o._raf);o.querySelectorAll('[data-v]').forEach(e=>{const v=+e.dataset.v;e.textContent=(v<0?'−':'+')+Math.abs(v)});o.classList.add('done')};
+/* ---- v63 E4: kaydırılabilir mağaza paneli ve coin listesi alt kenarda yumuşak geçişle belli olur ---- */
+setInterval(()=>{for(const q of ['#list','#shop']){const e=$(q);if(!e)continue;const more=e.scrollHeight>e.clientHeight+2&&e.scrollTop+e.clientHeight<e.scrollHeight-4;e.classList.toggle('sc63',more)}},400);
 /* v63 SON */
 </script></body></html>

@@ -97,6 +97,14 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const inter=!(er.right<=scr.left||er.left>=scr.right||er.bottom<=scr.top||er.top>=scr.bottom);return {z:s.z,inter,svg:!!el.querySelector('svg')}});
   add('v63 sticker: ekrandaki sticker çerçeveye taşınır, ekranla kesişmez',!r4.inter&&!!r4.z&&r4.svg,JSON.stringify(r4));
   add('v63 forma/sticker akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3f) v63 monitör–duvar kontrastı (6 oda, ≥ 2:1) ve kedi/Bobby aynı piksel ölçeği
+ {const q=await open(b,{q:'?nomenu'});
+  const r=await q.evaluate(async()=>{const lum=h=>{const c=h.trim().replace('#','');const v=[0,2,4].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+   const out={};for(const bg of ['','rbordo','rorman','rkomur','rokyanus','rgunbatimi']){document.documentElement.dataset.bg=bg;const cs=getComputedStyle(document.documentElement),f=lum(cs.getPropertyValue('--mon-face-1')),w=lum(cs.getPropertyValue('--room-1'));out[bg||'gece']=+((Math.max(f,w)+.05)/(Math.min(f,w)+.05)).toFixed(2)}
+   document.documentElement.dataset.bg='';S.rob=1;ui();await new Promise(r=>setTimeout(r,600));artFit();return {k:out,cat:$('#catc').style.width,dog:$('#dogc').style.width}});
+  add('v63 monitör kasası her odada duvardan ayrışır (≥ 2:1)',Object.values(r.k).every(v=>v>=2),JSON.stringify(r.k));
+  add('v63 kedi ve Bobby aynı piksel ölçeğinde (64 ızgara)',!!r.cat&&r.cat===r.dog,r.cat+' / '+r.dog);
+  await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
