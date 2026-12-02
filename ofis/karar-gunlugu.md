@@ -75,3 +75,8 @@
 - Görsel ajan raporu incelendi: konsol testleri 6/6 yeniden geçti; `!important` 2362 → 2077; önce/sonra görüntüleri onaylı maketle uyumlu.
 - Düzeltmeler: telefonda OTO-TUR düğmesi yazısı okunmayacak kadar küçüktü (12 → 24 sahne px); ikram açılış kartı coin glifi gösteriyordu → ikramın kendi simgesi.
 - Yapılmayanlar (sonraki tur): EK I.1 alış çizgisi koreografisi, I.10 sabah ışığı, 7.7 koşuya göre oda, ayrı ses kaydırıcıları; gerçek iOS cihaz denemesi.
+
+## 2026-12-02 — v63 uygulandı (varsayılanlarla)
+- Kullanıcı "devam ediyor musun" dedi, ONAY sorularına cevap yok → önerilen varsayılanlarla uygulandı (monitör A, sel-out, 48/104, final Pati, otomasyon sonraki tur, 4.9 yok).
+- Tek büyük denge değişikliği: Pati ekonomisi (taban + katalog + yıldız tavanı), kayıt v52 göçü. Sim 7,5/8,1/8,0/8,0 dk/coin.
+- Ayrıntı: docs/tasarim/v63-tasarim.md.

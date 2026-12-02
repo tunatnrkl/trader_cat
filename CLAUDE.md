@@ -19,6 +19,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **Tasarım (v62, ONAY 1 kullanıcı 12-01):** onaylı maket `tasarim/v62-maket/`, uygulama `<style id="v62">` + "v62 GÖRSEL" JS bloğu, belge `docs/tasarim/v62-tasarim.md`.
   Belirteçler master prompt 7.2 (oda #0F1745, altın #FFB627, yeşil #1FCB8F, kırmızı #FF5A6A, Pati #C08BFF), Inter gömülü, oda sahnesi + kedi masada.
   "Dengeli olgun": ne çocuksu ne aşırı ciddi; **soluk renk yasak**, glow/neon/emoji yok, kalın kontur/oyuncak buton yok. Yeni CSS'te `!important` artırma.
+- **v63 (2026-12-02, varsayılanlarla):** `<style id="v63">` + "v63 BAŞLA … v63 SON" JS bloğu; şartname `docs/v63-prompt.md`, maket `tasarim/v63-maket/`, belge `docs/tasarim/v63-tasarim.md`.
+  Monitör açık mavi kasa (`--mon-face-*` belirteçleri, oda kontrastı ≥ 2:1), çerçeve `--frs/--frc/--frh` (masa 30/76, telefon 48/104). Kedi + Bobby 64×64 (`catGrid3/dogGrid3`, `apx3/dev3`).
+  Formalar `c:'kit'` (fsb, fsl sarı-mavi, fbm, fkb, fsk sarı-kırmızı → hakem uyarısı + hakem `refTick`), yuvalar `S.cos.eq.catKit/dogKit`; rozet stickerlar r*; sticker yalnız monitör çerçevesinde (`stkZones/stkSnap`, en fazla 16).
+  Prestij Merkezi K1 Tırmalama Ağacı (`K1` modülü: ikonlar + çizim), Koşu Özeti yazıcı fişi, raf dükkân. Pati: `PATI=[65,180,300,230]`, `CATB`, `YCAP`, `patiOf`, final koşusu da Pati verir.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
