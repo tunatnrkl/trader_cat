@@ -40,3 +40,6 @@
 ## 2026-12-02 — kullanıcı
 - "prestij sisteminde bug var tıklanıp satın alınamıyor ayrıca pati dükkanı açılmıyor" → dalda gerçek tıklamayla üretilemedi (7 ekran, masa+tel, eski kayıt). Canlı site `main` eski sürüm (v50/v61 prestij); kullanıcı büyük olasılıkla oradan oynuyor. Smoke'a gerçek tıklama akışı eklendi (f251aba).
 - "prestij sistemini ve ... süt su ton balığı vs fiyatları ... kedi ve köpek tasarımı dahil her şeyi baştan düşün ... fiyatlandırma da dahil ... sadece promt yaz" → `docs/v64-prompt.md` (Hatıra/tekrar hızı, zaman bütçeli ikram fiyatı + hazırlık çubuğu, Pati/ağaç/dükkân yeniden fiyat, koşu içi ağaç alımı, dükkân ücretsiz açılış, kedi/Bobby doğal oran yönü, hata avı + sürüm etiketi). Uygulama yok; 8 ONAY sorusu.
+
+## 2026-12-02 (v64 sonrası)
+- Tema rengi düğmeler + katalog kutuları + bilgisayar rengini etkilesin (oda ayrı); grafik eskisi gibi düzgün (tırtıksız); prestij "yapay zekâ gibi" → yenile; kedi gözleri çok açık; robot grafikleri; mama paketi yeni ve masanın tam üstünde; kalemlik/kupa kalksın; ağaçtan seviyeli grafik sakinleştirme ve kaldıraç artırma kalksın; prestij+dükkân için ayrı detaylı prompt yaz ve **sormadan uygula** → v65 (`docs/v65-prompt.md`, `docs/tasarim/v65-tasarim.md`).

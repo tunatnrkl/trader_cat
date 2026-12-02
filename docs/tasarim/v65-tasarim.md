@@ -26,3 +26,11 @@
 
 ## Testler
 Smoke: v65 Prestij Merkezi kalıp kontrolü, Ayna gerçek tıklama, v53 göçü, gerçek tıklama akışı.
+
+## Yeniden kalibrasyon (düzgün grafik + tc1/tc3 kaldırıldıktan sonra)
+`UTH[2]`, `UTH[3]` sim ile yeniden; Altın Mama $4Sp → **$3Sp**. Doğrulama (8 tohum):
+| | Koşu 1 | Koşu 2 | Koşu 3 | Koşu 4 | Toplam |
+|---|---|---|---|---|---|
+| Ortalama | 40,5 | 53,4 | 77,1 | 88,5 dk | **4,3 sa** |
+| İyi | 18,1 | 27,3 | 36,3 | 40,5 dk | 2,0 sa |
+Tekrar coin 2,3–2,5 dk, yeni coin 7,3–9,1 dk. Açık: koşu 1'de Bobby payı %62 (hedef ≤ %35); otomasyon koşu 2–3 %18–20.

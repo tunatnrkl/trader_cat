@@ -9,11 +9,11 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - Bobby (köpek) ve en fazla 4 robot (Otomasyon Merkezi) otomatik işlem yapar.
 - **Prestij (v62):** 4 koşu (`S.pr` 0..3). Koşu r'de yalnız Katalog 1..r+1 açılır. Boss coinleri: Meteor / Magnetar / Kara Delik / Big Bang.
   Son kataloğun boss'u açılınca boss'un altında o kataloğun **ikramı** açılır: Taze Su / Süt / Ton Balığı / Altın Mama (`itemOf(r)`);
-  fiyat zaman bütçeli (`ITEMP`, v64: $5M, $8T, $8Qi, $4Sp; boss açılınca görünür). Alınınca masaya iner, "Kediye ver" → dökme → Koşu Özeti →
+  fiyat zaman bütçeli (`ITEMP`, v65: $5M, $8T, $8Qi, $3Sp; boss açılınca görünür). Alınınca masaya iner, "Kediye ver" → dökme → Koşu Özeti →
   Prestij Merkezi → yeni koşu. 4. koşuda Altın Mama = final (`endGame`). Prestij başına kazanç +%15, zarar −%15; telafi: fiyatlar + kalibre eşikler.
 - **Yıldızlar:** her coinde sarı/mavi eşik (`JPT`, `JPV`), oyuncu + Bobby sayar (robotlar yalnız Yıldız Avcısı ile). Pati = `PATI[r]` + yıldız + başarım.
-- Ekonomi v2 ve prestij ayrıntısı: `docs/prestij-ekonomi-v2.md`. Hedef (v64): yeni coin ~8 dk, Hatıra (tekrar) coin ~2,5 dk, ikram ~9 dk (final 11); toplam ~4,6 sa.
-- **Prestij Merkezi:** **Pati Ağacı** 42 düğüm (Tüccar 12, Otomasyon 12, Kasa 12 + Tecrübe 6; kullanıcı 12-01: en az 3 dal, en az 40 öge),
+- Ekonomi v2 ve prestij ayrıntısı: `docs/prestij-ekonomi-v2.md`. Hedef (v64): yeni coin ~8 dk, Hatıra (tekrar) coin ~2,5 dk, ikram ~9 dk (final 11); toplam ~4,3 sa (v65 sim).
+- **Prestij Merkezi:** **Pati Ağacı** 40 düğüm (v65: Tüccar 10 — Alet Çantası ve Sakin Grafik kullanıcı isteğiyle kalktı, kök Kendi Emeğin; Otomasyon 12, Kasa 12 + Tecrübe 6; kullanıcı 12-01: en az 3 dal, en az 40 öge),
   `TREE` saf bölümde, ağaç çarpanı tavanı ×4 (`TMCAP`), satın alma her zaman (v64), Sıfırla (respec) yalnız prestij ekranında. Tecrübe: açık pozisyonla çöküş/likidasyon (koşu başı en fazla 2).
   **Pati Dükkanı** (v64: ücretsiz, ilk prestijde açılır): kıyafet, kap, sticker, oda/tema rengi — yalnız görünüş, `S.cos`, prestijde korunur. Pati ana ekranda gösterilmez.
 - **Tasarım (v62, ONAY 1 kullanıcı 12-01):** onaylı maket `tasarim/v62-maket/`, uygulama `<style id="v62">` + "v62 GÖRSEL" JS bloğu, belge `docs/tasarim/v62-tasarim.md`.
@@ -24,8 +24,11 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   Formalar `c:'kit'` (fsb, fsl sarı-mavi, fbm, fkb, fsk sarı-kırmızı → hakem uyarısı + hakem `refTick`), yuvalar `S.cos.eq.catKit/dogKit`; rozet stickerlar r*; sticker yalnız monitör çerçevesinde (`stkZones/stkSnap`, en fazla 16).
   Prestij Merkezi K1 Tırmalama Ağacı (`K1` modülü: ikonlar + çizim), Koşu Özeti yazıcı fişi, raf dükkân. Pati: `PATI=[65,180,300,230]`, `CATB`, `YCAP`, `patiOf`, final koşusu da Pati verir.
 - **v64 (2026-12-02):** "v64 BAŞLA" JS bloğu + `<style id="v64">`; şartname `docs/v64-prompt.md`, belge `docs/tasarim/v64-tasarim.md`. **Hatıra:** önceki koşuda bitirilen kataloglarda yükseltmeler ×`HATC`(0,5), `cf` yok, eşikler ~2,5 dk.
-  İkram fiyatı zaman bütçeli `ITEMP` (5M / 8T / 8Qi / 4Sp), `UFD=0` (boss açılınca görünür). Ağaç 1065 Pati, `ks10` Kestirme, `ks11` Eski Defter; ağaç **koşu içinde de** alınır (`SONRAKI` listesi).
+  İkram fiyatı zaman bütçeli `ITEMP` (5M / 8T / 8Qi / 3Sp), `UFD=0` (boss açılınca görünür). Ağaç 1065 Pati, `ks10` Kestirme, `ks11` Eski Defter; ağaç **koşu içinde de** alınır (`SONRAKI` listesi).
   Dükkân ücretsiz, ilk prestijde açılır (`SHOPP=0`). `PATI[3]=385`. Kedi Bobby boyunda (`CATK=53/60`). `BUILD` sürüm etiketi, hata kaydı anahtarı `trading-idle-hata`, `?debug`.
+- **v65 (2026-12-02):** `<style id="v65">` + v65 JS; şartname `docs/v65-prompt.md`, belge `docs/tasarim/v65-tasarim.md`. Tema rengi düğmeler + katalog/mağaza kartları (`--card-bg`) + bilgisayar kasası (`--mon-face-*`); oda ayrı.
+  Grafik v60 öncesi düzgün geçiş (`ratioAt0` smoothstep, gürültü yok; tam doğrusal sim'de süreyi 2×+ uzattı). Kedi gözleri yakın; robotlar 32×32; mama paketi `bagGrid64` masa çizgisinde; kalemlik/kupa yok.
+  Prestij Merkezi "kedi atölyesi": ahşap tabela, kavanoz (`jarGrid65`), kraft etiket + damga, kara tahta; dükkân Ayna (`G.try65`, kayıt değişmez).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -45,7 +48,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (106 kontrol; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (109 kontrol; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

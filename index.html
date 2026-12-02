@@ -2713,7 +2713,7 @@ html[data-th="tgul"]{--mon-face-0:#CF7891;--mon-face-1:#BA627C;--mon-face-2:#A45
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v64 · 64c745c+ · 2026-12-02';
+const BUILD='v64 · 16d0d76+ · 2026-12-02';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -2931,14 +2931,14 @@ const TMCAP=4;
 const UTH=[   /* v64 (2026-12-02): yeni coin 8 dk, Hatıra (tekrar) coin 2,5 dk, ikram 9 dk / final 11 dk — sim --kalibre r 9 H 8 2.5 */
  [0,353,328,830,1310,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
  [0,514,1610,1330,1150,391,2320,5360,6010,6030,300,300,300,300,300,300,300,300,300,300],
- [0,1950,3800,4070,3070,315,1320,3110,2920,4120,1060,5920,15000,13900,16700,300,300,300,300,300],
- [0,2770,5370,7510,6470,470,2540,5250,6300,4920,607,2180,5560,6250,7420,1940,9060,23300,22000,27000]];
+ [0,1470,5320,488,2920,424,1210,3730,531,2910,1420,5720,16400,6020,17000,300,300,300,300,300],
+ [0,2330,4590,3750,6190,523,2370,4530,4750,5950,623,2600,5000,1100,4970,2190,9090,12900,7980,21000]];
 const UFD=[0,0,0,0];   /* v64: ikram boss açılınca hemen görünür (aşama eşiği yok); süre ITEMP fiyatıyla ayarlı. Eski: [129,449,1480,2710] */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
 const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*100))/10000n;
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
 /* v64 İKRAM fiyatı: zaman bütçeli (ortalama oyuncu boss açılışından ikrama 9 dk, final 11 dk; sim --kalibre ile). İkram boss açılınca hemen görünür (UFD 0). */
-const ITEMP=[P('5M'),P('8T'),P('8Qi'),P('4Sp')];   /* sim: 5.30M / 8.82T / 7.53Qi / 4.23Sp → yuvarlandı */
+const ITEMP=[P('5M'),P('8T'),P('8Qi'),P('3Sp')];   /* sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
 const itemP=r=>ITEMP[Math.max(0,Math.min(3,r|0))];
 /* v64 HATIRA: önceki koşuda bitirilen kataloglarda yükseltmeler ×HATC ve koşu maliyet çarpanı (cf) yok; eşikler UTH'de ayrı kalibre */
 const HATC=.5;
@@ -5135,7 +5135,7 @@ function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
 function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;
   ok('İkram fiyatı zaman bütçeli tablo (v64: 5M / 8T / 8Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='5M'&&cp(itemP(1))==='8T'&&cp(itemP(2))==='8Qi'&&UFD.every(v=>v===0));
-  ok('4. koşu ikramı $4Sp (v64)',itemP(3)===P('4Sp')&&cp(itemP(3))==='4Sp');
+  ok('4. koşu ikramı $3Sp (v65)',itemP(3)===P('3Sp')&&cp(itemP(3))==='3Sp');
   ok('Ağaç: en az 3 dal, en az 40 düğüm, her düğümün TR/EN adı ve açıklaması, ebeveynler geçerli',new Set(TREE.filter(n=>!n.tx).map(n=>n.br)).size>=3&&TREE.length>=40&&TREE.every(n=>n.n&&n.en&&n.d&&n.de&&(!n.q||TREE.some(x=>x.id===n.q)))&&TREE.filter(n=>!n.tx).every(n=>TIC2[n.id]&&TP62[n.id]));
   ok('İkramlar: Su, Süt, Ton Balığı, Altın Mama',ITEMS.map(x=>x.n).join()==='Taze Su,Süt,Ton Balığı,Altın Mama');
   /* koşu 2: Katalog 1 boss'u açılınca ikram yok, Katalog 2 açılır */
