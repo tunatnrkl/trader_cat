@@ -28,13 +28,13 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
  await p.context().close();
  // 3b) v62 prestij: ikram satırı (görünür) → al → masaya iner → kaba ver → Pati dökmeden önce kaydedilir → Koşu Özeti → ağaç → düğüm al → Sıfırla → yeni koşu; bant başlıkla çakışmaz
  {const q=await open(b,{q:'?nomenu'});
-  const r1=await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.shopIntro=1;for(let i=0;i<5;i++)S.open[i]=1;S.cash=D(5e6);S.stp=needF(S.pr,E);S.rs={};G.cat=0;ui();layersOff();
+  const r1=await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.shopIntro=1;for(let i=0;i<5;i++)S.open[i]=1;S.cash=ITEMP[0]*2n;S.stp=needF(S.pr,E);S.rs={};G.cat=0;ui();layersOff();
    const row=document.querySelector('#list [data-food="1"]'),lr=document.querySelector('#list').getBoundingClientRect(),rr=row&&row.getBoundingClientRect();
    const vis=!!rr&&rr.top>=lr.top-1&&rr.bottom<=lr.bottom+1,name=row?row.textContent:'',price=cp(FOOD);
    buyFood(document.querySelector('#list .fbuy'));const bought=S.food===1;giveTreat();
    let saved=null;try{saved=JSON.parse(localStorage.getItem('trading-idle-save'))}catch(e){}
    return {fu:S.fu,vis,name:name.slice(0,30),price,bought,pz:!!S.pz,pati:S.pati,savedPz:!!(saved&&saved.pz),gift:S.tree.ot1}});
-  add('Prestij: Taze Su satırı görünür alanda, fiyat $5M (v64; H5, L4)',r1.vis&&/Taze Su|Fresh Water/.test(r1.name)&&r1.price==='5M',JSON.stringify(r1));
+  add('Prestij: Taze Su satırı görünür alanda, fiyat $7M (v66; H5, L4)',r1.vis&&/Taze Su|Fresh Water/.test(r1.name)&&r1.price==='7M',JSON.stringify(r1));
   add('Prestij: ikram alınır, masaya iner, kaba verilir; Pati ve pz dökmeden önce kaydedilir; Sadık Dost hediye',r1.bought&&r1.pz&&r1.savedPz&&r1.pati>=10&&r1.gift===1,JSON.stringify(r1));
   await q.waitForTimeout(4600);
   const r2=await q.evaluate(()=>{const sum=!!document.querySelector('#rsum.on');rsFinish();document.querySelector('#rsum [data-rsgo]').click();const tree=!!document.querySelector('#ptree.on [data-tn2="tc2"]')&&document.querySelectorAll('#ptree [data-tn2]').length>=40;
@@ -170,5 +170,8 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   if(lang==='en'&&n==='1440x900'){const txt=await q.evaluate(()=>document.body.innerText.split('\n').filter(s=>/[çğıöşüÇĞİÖŞÜ]/.test(s.replace('Türkçe',''))).slice(0,25));add('EN: Türkçe karakterli kalan metin (ayarlar açık)',txt.length===0,txt.join(' | '))}
   add('Konsol hatası '+tag,q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  await b.close();
+ // v66: para + prestij uçtan uca denetim (ayrı süreç)
+ {let out='';try{out=require('child_process').execFileSync('node',[require('path').join(__dirname,'para-prestij.js')],{encoding:'utf8',timeout:240000})}catch(e){out=String(e.stdout||e.message)}
+  const m=out.match(/ÖZET (\d+)\/(\d+)/);add('Para + prestij denetimi (para-prestij.js)',!!m&&m[1]===m[2],m?m[0]:out.slice(-300))}
  const f=R.filter(x=>!x[1]);console.log('\nÖZET: '+(R.length-f.length)+'/'+R.length+' geçti; kalan: '+f.length);f.forEach(x=>console.log(' - '+x[0]+' :: '+x[2]));
 })();

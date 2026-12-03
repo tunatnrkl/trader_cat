@@ -29,6 +29,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v65 (2026-12-02):** `<style id="v65">` + v65 JS; şartname `docs/v65-prompt.md`, belge `docs/tasarim/v65-tasarim.md`. Tema rengi düğmeler + katalog/mağaza kartları (`--card-bg`) + bilgisayar kasası (`--mon-face-*`); oda ayrı.
   Grafik v60 öncesi düzgün geçiş (`ratioAt0` smoothstep, gürültü yok; tam doğrusal sim'de süreyi 2×+ uzattı). Kedi gözleri yakın; robotlar 32×32; mama paketi `bagGrid64` masa çizgisinde; kalemlik/kupa yok.
   Prestij Merkezi "kedi atölyesi": ahşap tabela, kavanoz (`jarGrid65`), kraft etiket + damga, kara tahta; dükkân Ayna (`G.try65`, kayıt değişmez).
+- **v66 (2026-12-03):** şartname `docs/v66-prompt.md`, belge `docs/tasarim/v66-tasarim.md`. Tamir $4 (`FIXT`, ekrandaki `#fix66` düğmesi), $0'da kedi "Bu seferlik benden" + ücretsiz mama,
+  katalog ilk mamadan sonra kartla açılır (`S.cat66`), volatilite eğitimi (`S.vt66`), lamba aç/kapa (`S.set.lamp`). Ekonomi: piyasa yumuşaması `SOFT/softK` (10 dk sonra dakikada %8, en çok %65),
+  `gB/gN/gP`, koşu başı nakit `cash0`, UTH yeniden kalibre, `ITEMP` 7M/8T/9Qi/2.5Sp; ikram satırı ~X dk; Altın seri (`gold:1`, `cosVis`, yalnız final sonrası). Para denetimi `araclar/qa/para-prestij.js` (smoke çağırır).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

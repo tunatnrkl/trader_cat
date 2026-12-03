@@ -86,3 +86,8 @@
 - Tek büyük denge değişikliği: süre bütçesi (Hatıra + zaman bütçeli ikram + kalibre UTH), ağaç 1065, final Pati 385. Sim: toplam 6,5 → 4,6 sa.
 - v63 hatası bulundu ve düzeltildi: göç işaretleri yeni koşuda kayboluyordu (telafi tekrar veriliyordu).
 - Açık: otomasyon payı (koşu 2–3 %17–19), koşu 1 Bobby %41; Safari'de gerçek test yok.
+
+## 2026-12-03 — v66 uygulandı
+- Kullanıcı: "tamam bunları yap" (v66 + EK 1). EK 1 açılış akışı ve masa düzeltmeleri, D1–D10 tasarım, §4.4 ikram süresi, §4.5 Altın seri.
+- Tek büyük denge değişikliği: piyasa yumuşaması + Bobby/robot çarpanları + koşu başı nakit, UTH ve ITEMP yeniden kalibre.
+- Sim: ortalama 4,55 sa ✓, gerçekçi K4 oyuncu payı %36 ✓, K1 Bobby %8 ✓; temkinli 10,2 sa (hedef 7 sa ✗; önce 13 sa). İkinci denge değişikliği yapılmadı.

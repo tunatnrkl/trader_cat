@@ -2,6 +2,7 @@
 //   node araclar/qa/v62-ekran.js <çıkış-klasörü> [masa|tel|hepsi] [sahne-süzgeci-regex]
 // Masaüstü 1600×900, telefon 844×390 (isMobile, dokunmatik), deviceScaleFactor 2. TR; 24–26 EN.
 // Görüntüler 256 renge indirgenir (python3 + PIL varsa) ki teslim boyutu makul kalsın.
+// v66 D10: nakit ITEMP'e göre; sahnede exp öğesi yoksa "KALDI".
 // TI_URL ile başka kopya test edilebilir (ör. yedek dosya: "önce" görüntüleri).
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
@@ -54,9 +55,9 @@ sc('09-katalog-acilis', async (p) => {
 });
 const IK = () => { S.pr = 0; try { econSync() } catch (e) { } S.open = COINS.map((_, i) => i < 5 ? 1 : 0); S.co[1] = 0; G.cat = 0; G.ci = 3; S.js = 1 | 2 | 8; S.ss = 2; };
 sc('10-ikram-kilitli', async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = D(1e6); S.stp = needF(0, E) * 4n / 10n; SD = ''; ready(); ui(); }); await W(p, 700); await ev(p, CLEAN); });
-sc('11-ikram-hazir', async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = D(3e6); S.stp = needF(0, E); SD = ''; ready(); ui(); }); await W(p, 900); await ev(p, CLEAN); });
-const MASA = async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = D(3e6); S.stp = needF(0, E); SD = ''; ready(); ui(); }); await W(p, 700); await ev(p, CLEAN); await ev(p, () => buyFood(document.querySelector('#list .fbuy'))); await W(p, 1300); };
-sc('12-ikram-masada', MASA);
+sc('11-ikram-hazir', async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = ITEMP[0] * 2n; S.stp = needF(0, E); SD = ''; ready(); ui(); }); await W(p, 900); await ev(p, CLEAN); }, { exp: '#list .fbuy' });
+const MASA = async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = ITEMP[0] * 2n; S.stp = needF(0, E); SD = ''; ready(); ui(); }); await W(p, 700); await ev(p, CLEAN); await ev(p, () => buyFood(document.querySelector('#list .fbuy'))); await W(p, 1300); };
+sc('12-ikram-masada', MASA, { exp: '#list [data-give]' });
 sc('13-dokme', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 650); });
 sc('14-kosu-ozeti', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 3600); await ev(p, () => rsFinish()); await W(p, 400); });
 sc('15-agac-prestij', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 3600); await ev(p, () => { runSummary(); rsFinish() }); await W(p, 400); await ev(p, () => { closeSum(); PTAB = 'tree'; openTree(true) }); await W(p, 600); });
@@ -68,7 +69,7 @@ const TREE = () => {
 sc('16-agac-kosu-ici', async (p) => { await ev(p, BASE); await ev(p, TREE); await W(p, 600); });
 sc('17-agac-telefon-dal-sekmesi', async (p) => { await ev(p, BASE); await ev(p, TREE); await ev(p, () => { BTAB = 0; TRSEL2 = 'tc2'; openTree(true) }); await W(p, 600); }, { only: 'tel' });
 const SHOP = () => { S.pati = 12; S.cos.shop = 1; S.cos.own = Object.assign(S.cos.own || {}, { kfular: 1, kpapyon: 1, dfular: 1, bnane: 1, spati: 1, skalp: 1 }); PTAB = 'shop'; CTAB = 'cat'; openTree(true, 'shop'); };
-sc('18-dukkan', async (p) => { await ev(p, BASE); await ev(p, SHOP); await W(p, 600); });
+sc('18-dukkan', async (p) => { await ev(p, BASE); await ev(p, SHOP); await W(p, 600); }, { exp: '#ptree .ps' });
 sc('19-sticker-duzenle', async (p) => {
   await ev(p, BASE); await ev(p, () => { S.cos.shop = 1; S.cos.own = Object.assign(S.cos.own || {}, { spati: 1, skalp: 1, sroket: 1 }); S.cos.stk = [{ id: 'spati', x: .08, y: .9, r: -8 }, { id: 'skalp', x: .93, y: .93, r: 6 }, { id: 'sroket', x: .5, y: .97, r: 0 }]; save(); applyCos(); stkEdit(true) }); await W(p, 600);
 });
@@ -100,6 +101,7 @@ function shrink(f) { try { execFileSync('python3', ['-c', 'import sys;from PIL i
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); p.on('console', x => { if (['error', 'warning'].includes(x.type()) && !/AudioContext/.test(x.text())) errs.push(x.text()) });
     await p.goto(URL + '?nomenu&lang=' + lang); await W(p, 1300);
     try { await s.fn(p) } catch (e) { errs.push('SAHNE ' + e.message.split('\n')[0]) }
+    if (s.exp) { const ok = await p.evaluate(q => !!document.querySelector(q), s.exp).catch(() => false); if (!ok) errs.push('KALDI: beklenen öğe yok ' + s.exp) }
     const f = path.join(OUT, (m === 'tel' ? 'tel-' : '') + s.id + '.png');
     await p.screenshot({ path: f }); shrink(f);
     log.push(`${m} ${s.id} ${errs.length ? 'HATA: ' + errs.join(' | ') : 'temiz'}`); console.log(log[log.length - 1]);
