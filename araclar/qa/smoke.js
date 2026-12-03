@@ -137,6 +137,21 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const r=await q.evaluate(()=>{const o={};try{S.cos.own.ktac=1;S.cos.eq.cat='ktac';G.keepCos=1;resetAll();o.keep=S.cos.eq.cat;G.keepCos=0;resetAll();o.clear=S.cos.eq.cat;o.pr=S.pr;o.cash=String(S.cash)}catch(e){o.err=e.message}return o});
   add('Sıfırlama çökmez; Yeniden Oyna kozmetiği korur, tam sıfırlama temizler',!r.err&&r.keep==='ktac'&&r.clear===''&&r.pr===0&&r.cash==='20000',JSON.stringify(r));
   add('Sıfırlama akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3k) v66 açılış: bozuk ekranda tamir düğmesi ($4), ilk mama → katalog kartı → sol katalog, tamir ödenir; para $0 → kedi balonu; volatilite eğitimi; lamba aç/kapa
+ {const q=await open(b,{q:'?nomenu'});
+  await q.evaluate(()=>{localStorage.removeItem('trading-idle-save');G.keepCos=0;resetAll()});await q.waitForTimeout(900);
+  const a=await q.evaluate(()=>({fix:S.fix,hidden:document.body.classList.contains('nocat66'),btn:getComputedStyle($('#fix66')).display,dis:$('#fix66 button').disabled}));
+  await q.evaluate(()=>{startDrink({pointerType:'mouse'});finishDrink()});await q.waitForTimeout(900);
+  const card=await q.evaluate(()=>!!$('#catcard66'));await q.click('#catcard66');await q.waitForTimeout(400);
+  const b2=await q.evaluate(()=>({hidden:document.body.classList.contains('nocat66'),cat66:S.cat66}));await q.click('#fix66 button');await q.waitForTimeout(600);
+  const c=await q.evaluate(()=>({fix:S.fix,cash:String(S.cash)}));await q.evaluate(()=>{S.cash=0n;ui()});await q.waitForTimeout(700);
+  const z=await q.evaluate(()=>({say:$('#catsay66')&&$('#catsay66').classList.contains('on'),free:$('#foodw').classList.contains('free66')}));
+  add('v66 açılış: tamir düğmesi, ilk mamadan sonra katalog kartı, kart → katalog, tamir $4 ödenir',a.fix===0&&a.hidden&&a.btn==='flex'&&a.dis&&card&&!b2.hidden&&b2.cat66===1&&c.fix===1&&c.cash==='0',JSON.stringify([a,card,b2,c]));
+  add('v66 para $0: kedi "Bu seferlik benden", paket Ücretsiz',z.say&&z.free,JSON.stringify(z));
+  await q.evaluate(()=>{vtShow()});await q.click('[data-vtnext]');await q.click('[data-vtnext]');await q.click('[data-vtnext]');
+  const v=await q.evaluate(()=>({open:$('#vt66').classList.contains('on'),done:S.vt66}));add('v66 volatilite eğitimi üç adımda kapanır',!v.open&&v.done===1,JSON.stringify(v));
+  await q.click('.lamp66',{force:true});const l=await q.evaluate(()=>[document.documentElement.classList.contains('lampoff'),S.set.lamp]);add('v66 lamba dokununca kapanır',l[0]&&l[1]===0,JSON.stringify(l));
+  add('v66 açılış akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
