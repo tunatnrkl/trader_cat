@@ -204,6 +204,66 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {paw,lab:[...lab].join(),blue:[...pal].some(c=>{const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return b>r+40&&g>r+20&&b>120})}});
   add('v68 çanta: etikette krem pati izi (24 piksel), balık/mavi yok',g.paw===24&&!g.blue,JSON.stringify(g));
   add('v68 ferah düzen sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3n) v69 masa fiziği (1920×1080): paket düşer ve uyur, kaba bırakınca dökme, kediye çarpma, lamba, askı, katalog süzülmesi, Bornoz yalanması, Koşu Yeleği getirme, RM ve fizik kapalı
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
+  const raf=(fn,ms)=>w.evaluate(([f,ms])=>new Promise(res=>{const t0=performance.now(),g=new Function('t0','return ('+f+')(t0)');const s=()=>{let v;try{v=g(t0)}catch(e){v={err:e.message}}if(v||performance.now()-t0>ms){res(v||{t:-1});return}requestAnimationFrame(s)};s()}),[fn.toString(),ms]);
+  await w.evaluate(()=>{S.fix=1;S.bottles=1;ph69.seed(7);ph69.bag(800,340,0,0)});
+  const a=await raf(t0=>{const b=ph69.BAG69.b;return b&&b.zz?{t:Math.round(performance.now()-t0)}:null},4000);await w.waitForTimeout(450);
+  Object.assign(a,await w.evaluate(()=>{const b=ph69.BAG69.b,m=sm69(),r=b.el.getBoundingClientRect(),d=((b.a*180/Math.PI)%90+90)%90;return {bot:+((r.bottom-m.r.top)/m.k-ph69.PH69.g.F).toFixed(1),deg:+Math.min(d,90-d).toFixed(1)}}));
+  add('v69 paket: ortada doğar, 2,5 sn içinde masada uyur, alt kenar masada ±2 px, açı 0°/90° ±3°',a.t>0&&a.t<=2500&&Math.abs(a.bot)<=2&&a.deg<=3,JSON.stringify(a));
+  {const bx=await w.evaluate(()=>{const r=ph69.BAG69.b.el.getBoundingClientRect(),o=$('#bowl').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2,o.left+o.width/2,o.top+o.height/2]});
+   await w.mouse.move(bx[0],bx[1]);await w.mouse.down();for(let i=1;i<=10;i++){await w.mouse.move(bx[0]+(bx[2]-bx[0])*i/10,bx[1]+(bx[3]-bx[1])*i/10);await w.waitForTimeout(16)}await w.mouse.up();await w.waitForTimeout(200);
+   const d=await w.evaluate(()=>({drink:!!G.drink,body:!!ph69.BAG69.b,bot:S.bottles}));await w.waitForTimeout(4400);const d2=await w.evaluate(()=>({drink:!!G.drink,bowl:+BOWL.fill.toFixed(2)}));
+   add('v69 paket kabın üstüne bırakılınca dökme başlar, cisim kalkar',d.drink&&!d.body&&d.bot===0&&!d2.drink&&d2.bowl>.5,JSON.stringify([d,d2]))}
+  {await w.evaluate(()=>{CAT.eatUntil=0;BOWL.fill=0;ph69.CA69.cd=0;ph69.CA69.ad='';S.bottles=1;const g=ph69.geo();ph69.bag(g.cat.l-220,g.cat.t+20,1900,-150)});
+   const c=await raf(()=>ph69.anim69.cat.ad?{ad:ph69.anim69.cat.ad,lvl:ph69.CA69.lvl,cd:Math.round(ph69.CA69.cd-performance.now())}:null,2500);
+   add('v69 paket kediye çarpınca kedi tepki verir (carp), 1,5 sn bekleme',c.ad==='carp'&&c.lvl>=1&&c.cd>1300&&c.cd<=1500,JSON.stringify(c));await w.waitForTimeout(2200)}
+  {await w.evaluate(()=>{S.bottles=1;ph69.PH69.lamp.a=0;ph69.PH69.lamp.w=0;ph69.bag(620,800,-1700,-150)});
+   const l=await raf(t0=>{const L=ph69.PH69.lamp;window.__lm=Math.max(window.__lm||0,Math.abs(L.a));if(window.__lm>0&&L.a===0&&L.w===0)return {mx:+(window.__lm*180/Math.PI).toFixed(2),t:Math.round(performance.now()-t0)};return null},5000);
+   add('v69 lamba: çarpmada en çok 7°, 3 sn içinde durur',l.mx>.3&&l.mx<=7&&l.t>0&&l.t<=3000,JSON.stringify(l))}
+  {const paths=[],sl=[];for(let k=0;k<2;k++){await w.evaluate(k=>ph69.seed(1000+k*777),k);const hb=await w.evaluate(()=>{const r=$('#rh69').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.6]});
+    await w.mouse.click(hb[0],hb[1]);const pa=[];for(let i=0;i<10;i++){await w.waitForTimeout(100);pa.push(await w.evaluate(()=>{const r=ph69.PH69.rope,q=r.p[r.n-1];return [q[0],q[1]]}))}paths.push(pa);
+    sl.push((await raf(t0=>ph69.PH69.rope.zz?{t:Math.round(performance.now()-t0)+1000}:null,7000)).t)}
+   let d=0;for(let i=0;i<10;i++)d+=Math.hypot(paths[0][i][0]-paths[1][i][0],paths[0][i][1]-paths[1][i][1]);d/=10;
+   const l0=await w.evaluate(()=>S.set.lamp===0?0:1),bd=await w.evaluate(()=>{const r=ph69.PH69.rope,q=r.p[r.n-1],m=sm69();return [m.r.left+q[0]*m.k,m.r.top+q[1]*m.k]});
+   await w.mouse.move(bd[0],bd[1]);await w.mouse.down();for(let i=1;i<=8;i++){await w.mouse.move(bd[0],bd[1]+i*5);await w.waitForTimeout(16)}await w.mouse.up();await w.waitForTimeout(300);
+   const l1=await w.evaluate(()=>({lamp:S.set.lamp===0?0:1,off:document.documentElement.classList.contains('lampoff')}));
+   add('v69 askı: iki tıklama farklı yol (>12 px), 6 sn içinde uyur, 18 px+ çekince lamba aç/kapa',d>12&&sl.every(t=>t>0&&t<=6000)&&l1.lamp!==l0&&l1.off===(l1.lamp===0),JSON.stringify({d:+d.toFixed(1),sl,l0,l1}));
+   await w.evaluate(()=>{S.set.lamp=1;applyRm&&applyRm();document.documentElement.classList.remove('lampoff')})}
+  {await w.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66()});
+   const c=await raf(()=>{const d=$('#dw68');return d&&d.classList.contains('land69')?{ok:1}:null},6000);await w.waitForTimeout(300);
+   const s=await w.evaluate(()=>{const m=sm69(),wm=$('#dw68 .wg68.m').getBoundingClientRect(),r=$('#catcard66').getBoundingClientRect();return {land:!!$('#dw68.land69'),mh:+(wm.height/m.k).toFixed(1),bot:+((r.bottom-m.r.top)/m.k-ph69.PH69.g.F).toFixed(1)}});
+   await w.click('#catcard66');await w.waitForTimeout(1400);const o=await w.evaluate(()=>({gone:!$('#dw68'),h:!!$('#list .kh68[data-kh="0"]'),cat66:S.cat66}));
+   add('v69 katalog: düşer, masada durur, ≤%70 boy (orta kanat ≤147 px), tıklanınca açılır ve başlık görünür',c.ok&&s.land&&s.mh<=147&&s.bot<=4&&o.gone&&o.h&&o.cat66===1,JSON.stringify([s,o]))}
+  {await w.evaluate(()=>{S.cos.own.kbornoz=1;S.cos.eq.cat='kbornoz';applyCos();CAT.eatUntil=0;BOWL.fill=0;ph69.CA69.ad='';ph69.CA69.gcd=0});await w.waitForTimeout(300);
+   const c0=await w.evaluate(()=>String(S.cash)),n0=await w.evaluate(()=>ac68().c.groom69|0),cr=await w.evaluate(()=>{const r=$('#catc').getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height*.6]});
+   await w.mouse.click(cr[0],cr[1]);
+   const g=await raf(()=>{const C=ph69.CA69;if(C.ad==='groom'){window.__gt=C.t0;return null}return window.__gt?{ms:Math.round(performance.now()-window.__gt)}:null},4000);
+   Object.assign(g,await w.evaluate(([c0,n0])=>({same:String(S.cash)===c0,cnt:(ac68().c.groom69|0)-n0}),[c0,n0]));
+   add('v69 Bornoz: kediye tıklama → yalanma 2,4 sn ±0,1, para değişmez, sayaç artar',g.ms>=2300&&g.ms<=2500&&g.same&&g.cnt===1,JSON.stringify(g))}
+  {await w.evaluate(()=>{S.rob=1;S.robOn=1;S.en=CB[S.bc-1];S.cos.own.dyelek=1;S.cos.eq.dog='dyelek';applyCos();ui()});
+   const m=await raf(()=>{const b=ph69.FE69.bone;return b&&!ph69.FE69.merging?{one:document.querySelectorAll('#ph69 .bone69').length,parts:document.querySelectorAll('#ph69 .bp69').length,bowl:!!G.bone69}:null},5000);
+   await w.evaluate(()=>{ph69.FE69.log.length=0;const b=ph69.FE69.bone;b.zz=0;b.x=520;b.y=640;b.vx=900;b.vy=-500;b.w=8;ph69.thrown(b)});
+   const f=await raf(t0=>{const F=ph69.FE69;return F.st==='bekle'&&F.log.includes('dön')&&performance.now()-t0>1500?{t:Math.round(performance.now()-t0)}:null},12000);
+   Object.assign(f,await w.evaluate(()=>{const F=ph69.FE69,b=F.bone,g=ph69.PH69.g;return {log:F.log.join('>'),dx:Math.round(b.x-g.mc),zz:b.zz,back:!$('#dogc').classList.contains('away69')}}));
+   const seq=['koş','al','getir','bırak','dön'];let ix=-1;const inOrder=seq.every(s=>{const j=f.log.split('>').indexOf(s,ix+1);if(j<0)return false;ix=j;return true});
+   add('v69 Koşu Yeleği: 9 parça → tek kemik; fırlatınca koş → al → getir → bırak → dön, kemik ortada ±40 px, Bobby yerine döner',m.one===1&&m.parts===0&&inOrder&&Math.abs(f.dx)<=40&&f.back,JSON.stringify([m,f]))}
+  {await w.evaluate(()=>{S.set.rm=1;applyRm();S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66()});await w.waitForTimeout(500);
+   const r=await w.evaluate(()=>({land:!!$('#dw68.land69'),bodies:ph69.PH69.b.filter(b=>b.kind==='cat').length}));await w.click('#catcard66');await w.waitForTimeout(900);
+   await w.evaluate(()=>{const g=ph69.geo();ph69.CA69.cd=0;ph69.CA69.ad='';hit69('cat',1600,0,-1,{x:g.cat.l})});r.ad=await w.evaluate(()=>ph69.CA69.ad);
+   await w.evaluate(()=>{S.set.rm=0;S.set.phys=0;applyRm();S.bottles=1;sync69()});await w.waitForTimeout(800);
+   Object.assign(r,await w.evaluate(()=>({off:!phOn69(),bag:!!ph69.BAG69.b})));
+   await w.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66()});await w.waitForTimeout(500);r.offLand=await w.evaluate(()=>!!$('#dw68.land69'));await w.click('#catcard66');await w.waitForTimeout(900);r.gone=await w.evaluate(()=>!$('#dw68'));
+   add('v69 RM ve "Masa fiziği" kapalı: katalog doğrudan masada, kedi tek kare, paket cismi yok',r.land&&r.bodies===0&&r.ad==='rm'&&r.off&&!r.bag&&r.offLand&&r.gone,JSON.stringify(r))}
+  add('v69 masa fiziği sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3o) v69 telefon yatay: askı var, katalog dokunma alanı ≥ 44 ekran px, paket masada uyur, v68 ölçüleri (monitör aynı) korunur
+ {const {devices}=require('playwright');const w=await open(b,{q:'?nomenu',ctx:{...devices['iPhone 13 landscape']}});
+  await w.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66()});await w.waitForTimeout(3600);
+  const v=await w.evaluate(()=>{const r=$('#catcard66').getBoundingClientRect();return {tel:$('#stage').classList.contains('tel'),rope:!!ph69.PH69.rope,cw:Math.round(r.width),ch:Math.round(r.height),land:!!$('#dw68.land69')}});
+  await w.click('#catcard66');await w.waitForTimeout(1400);v.gone=await w.evaluate(()=>!$('#dw68'));
+  await w.evaluate(()=>{S.bottles=1;ph69.seed(7);ph69.bag(800,340,0,0)});v.bag=(await w.evaluate(()=>new Promise(res=>{const t0=performance.now(),f=()=>{const b=ph69.BAG69.b;if(b&&b.zz)return res(Math.round(performance.now()-t0));if(performance.now()-t0>4000)return res(-1);requestAnimationFrame(f)};f()})));
+  add('v69 telefon yatay: askı var, katalog masada, ≥ 44 ekran px, dokununca açılır; paket 2,5 sn içinde uyur',v.tel&&v.rope&&v.land&&v.gone&&v.cw>=44&&v.ch>=44&&v.bag>0&&v.bag<=2500,JSON.stringify(v));
+  add('v69 telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){

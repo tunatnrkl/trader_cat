@@ -104,3 +104,10 @@
 - Analiz (`ANM`, `an` 0–3): Sv0 turda 3 kötü haber (−%8), Sv1 2 (−%5, 0,6 sn uyarı), Sv2 1 (−%3, 1,2 sn), Sv3 yok. Volatilite Analiz Sv2 ister. Haber `genK` içinde (`K.news`, `newsF`), oyun ve sim aynı yolu görür.
 - Sim (8 tohum, ortalama): koşu 1 48,2 dk · koşu 2 57,9 · koşu 3 81,8 · koşu 4 102,5 → toplam ~4,8 sa (hedef 4,3–4,8). Yeni coin 8–10 dk, Hatıra 2,4–2,7 dk.
 - Analiz'siz oyuncu (`ANALIZYOK=1`): koşu 1'i 8 tohumda da bitiremedi (Ember 25 dk+) → en az %40 yavaşlık şartı fazlasıyla sağlandı. UTH kalibrasyonu gerekmedi.
+
+## 2026-12-04 — v69 uygulandı (yalnız görsel, denge değişikliği yok)
+- Kullanıcı "yap hepsini promtta": `docs/v69-prompt.md` varsayılan ONAY'larla uygulandı (başlıklar aynı, katalog masaya düşer, özel kıyafet 60 puan, §4.10 açık, kedi balonları açık).
+- Fizik katmanı `#ph69` (DOM, z 3): paket, ikram, katalog, kemik, mama taneleri; lamba + Verlet askı; kedi/Bobby tepkileri; Bornoz yalanma; Koşu Yeleği getirme. Ayar "Masa fiziği" (varsayılan açık), RM'de kapalı.
+- Şartnameden sapmalar belgede (`docs/tasarim/v69-tasarim.md` → Sapmalar): ip ~42 px (lamba kısa), çekme işaretçi mesafesiyle, kıyafetler aksesuar yuvasında, paket dağıtıcıdan doğar, Bobby göz izleme yok.
+- Ölçümde bulunan ve düzeltilen: ip 6 sn'yi aşabiliyordu (yavaşken sürtünme), telefonda ağır çekim (2 → 4 alt adım), nesne kedinin omzunda/duvar arasında kalıyordu (`shrug69`), sol basamak kenarında titreme (yerleşme + `snapDX`), taşınan kemik beyaz ağızda görünmüyordu (kontur).
+- Monitör 1048×778 ve masa değişmedi; kayıt sürümü 53. Smoke 144/144.

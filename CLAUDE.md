@@ -37,6 +37,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v68 (2026-12-04):** şartname `docs/v68-prompt.md`, belge `docs/tasarim/v68-tasarim.md`, "v68 BAŞLA" JS + `<style id="v68">`. **Monitör küçülmez, masa büyümez** (kullanıcı).
   Analiz yükseltmesi (`S.an`, `NWS/newsGen`, kötü haber), Volatilite Analiz Sv 2 ister; sağda yalnız 3 kart (`#up68`), solda Coinler/Mağaza (`#tabs68`, sayfa `pg68`), üst üste renkli kataloglar (`.kh68`),
   3B katalog düşüşü (`drop68`, `katDrop68`), başarımlar (`ACH68`, puan `S.bp` yalnız Pati Dükkânı), bildirim sırası `bq68`, `fit68` (1920×1080 dolu). Sim ~4,8 sa. Yeni alanlar: `an,bp,bpT,ach68,vt68,auto68,kat68,pmig68,nr68`.
+- **v69 (2026-12-04):** şartname `docs/v69-prompt.md`, belge `docs/tasarim/v69-tasarim.md`, "v69 BAŞLA … v69 SON" JS + `<style id="v69">`, ekran `docs/tasarim/v69-ekran/`. Yalnız görsel fizik (`#ph69`, `PH69`, 1/120 sn):
+  mama paketi (dağıtıcıdan sürükle, kap dışında bırak → masaya düşer), ikram ortadan düşer, piksel kâğıt katalog %65 boy masaya süzülür (`dropNext69`, `paper69`); lamba sallanır, Verlet askı (`ropeClick69`, çek → lamba aç/kapa);
+  kedi/Bobby çarpma tepkileri (`catO69/dogO69`, üstte kalan nesneyi silker `shrug69`); Bornoz (kedi, 60 puan) tıklayınca 2,4 sn yalanma; Koşu Yeleği (Bobby, 60 puan) kemik birleşir, fırlatınca getirir.
+  Ayar "Masa fiziği" `S.set.phys` (tanımsız = açık), RM'de kapalı; başarımlar `groom69`, `fetch69`; test arayüzü `window.ph69` (`seed`, `bag`, `thrown`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -56,7 +60,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (132 kontrol, QUICK=1 ile 91; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (144 kontrol, QUICK=1 ile 103; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

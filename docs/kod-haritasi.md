@@ -260,3 +260,59 @@ Satır numarası yerine `grep -n` ile ara:
 - **Katalog listesi:** `renderSide` sarmalayıcısı (`renderSide.k68` anahtarı), `kav68`, `kOpen68`, `khead68`, `svOf68`, `post68`, `fitx68`, `fixK68`.
 - **Düşüş:** `drop68`, `dropNext68`, `autoDrop68`, `katDrop68`, `watch68`; `revealCard67` yönlendirmesi.
 - **Eğitim:** `vt68Show`, `vtWatch68`. **Başarım:** `ACH68`, `ac68`, `check68`, `mig68`, `openAch68`/`achRender68`. **Bildirim:** `bq68`, `bp68`. **Ayarlar:** `set68`.
+
+## v69 (2026-12-04): masa fiziği, lamba askısı, piksel katalog, Bornoz ve Koşu Yeleği
+
+`grep -n` ile ara. Kodun çoğu son `<script>` sonundaki "v69 BAŞLA … v69 SON" bloğunda, CSS'i `</head>` önündeki `<style id="v69">`'de. Belge: `docs/tasarim/v69-tasarim.md`.
+
+### Bloğun dışındaki kancalar
+- `charTick` içinde `catO69(o,now,eating)`, `bobTick` içinde `dogO69(...)`.
+- Kap çiziminde `!G.bone69`: kemik birleşince parçalar çizilmez.
+- `catOutfit3` 'kbornoz', `dogOutfitBody3` 'dyelek'.
+- Taşınan kemik: `dogGrid3` `o.carry`, koyu kontur.
+
+### Dünya ve döngü
+- Durum: `PH69` (cisimler `b`, lamba, ip `rope`, geometri `g`).
+- Temel: `rnd69`, `phOn69`, `sm69`/`rS69`/`c2s69`, `geo69`/`regeo69`, `floor69`.
+- Döngü: `loop69` (1/120 sn, ≤ 4 alt adım), `step69`.
+- Çarpışma:
+  - `coll69`, `cpt69` (kedi/Bobby temasında `b.pet`).
+  - `boxHit69`: lamba dönmesiyle birlikte.
+  - `pairs69` / `pair69`.
+- Uyuma ve oturma: `sleep69` (`stab` oturma, basamak kenarı `snapDX`), `seat69`, `shrug69`, `bodyA69`.
+- Görünüm ve etkiler:
+  - `render69`.
+  - Etkiler: `impact69`, `dust69`, `shake69`, `spill69`.
+- Tutma: `relV69`, `grab69`.
+
+### Nesneler
+- **Paket:** `BAG69`, `bagSpawn69`, `bagRest69`, `startDrag`/`cancelDrink` sarmalayıcıları, yakalama aşamalı `pointerup`.
+- **İkram:** `TR69`, `trBody69`, `trRest69`.
+  - Sarmalayıcılar: `sackIntro`, `treatRest`, `giveTreat`, `pourSeq`.
+  - Temizlik: `clear69` (`newRun`/`endGame`/`resetAll`).
+- **Lamba:** `lampStep69`, `lampRender69`, `lampKick69`, `lampToggle69`.
+- **Askı:** `anchor69`, `ropeInit69`, `ropeStep69`, `kick69`, `ropeClick69`, `ropeRm69`, `ropeUI69` (`#rh69`), `ropeRender69` (`#rope69`).
+
+### Tepkiler ve kıyafetler
+- **Tepkiler:** `CA69`/`DA69`, `anim69`, `hit69`.
+  - Kedi: `catReact69`, `catO69`, `look69`.
+  - Bobby: `dogReact69`, `dogO69`.
+  - Her karede: `animTick69`.
+- **Bornoz:** `groomOn69`, `groomStart69`, `groomPose69`; `#catw` için yakalama aşamalı tıklama.
+- **Koşu Yeleği:** `FE69`, `yelekOn69`.
+  - Kemik: `boneCanvas69`, `bonePart69`, `boneBody69`, `boneThrown69`, `boneMerge69`, `boneSplit69`, `bowlRedraw69`.
+  - Getirme: `actor69` (`#dog69`), `fetchGo69`, `fetchTick69`, `fetchAbort69`.
+
+### Katalog ve ayar
+- **Katalog:** `dropNext69` (`dropNext68` yerine), `paper69`, `mix69`, `catSize69`, `CW69`.
+- **Ayar ve eşitleme:** `set68` sarmalayıcısı (`data-set="phys"`), `treeHTML` sarmalayıcısı (`.sp69` notu), `sync69`, `physDef69`.
+- **Başarım ve dükkân:**
+  - Başarımlar: `groom69`, `fetch69` (`ACH68`'e eklenir).
+  - Sayaç: `acc69`.
+  - Dükkân ürünleri: COS `kbornoz`, `dyelek` (60 puan).
+
+### Test
+- Test arayüzü: `window.ph69`.
+  - Alanlar: `PH69`, `FE69`, `CA69`, `DA69`, `BAG69`, `TR69`, `anim69`.
+  - İşlevler: `seed`, `bag`, `geo`, `kick`, `thrown`, `go`.
+- Smoke: "3n) v69" (1920×1080) ve "3o) v69 telefon".
