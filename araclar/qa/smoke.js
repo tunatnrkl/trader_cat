@@ -165,6 +165,12 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const m3=await mg(()=>{S.cl[0]=3;save()});
    add('v67b göç: v67 öncesi kayıt dört 1. coinde +1, 5cb80f5 kaydı yalnız Pebble +1, ikinci yüklemede değişmez',m1.cl.join()==='3,2,3,2'&&m2.cl.join()==='2,2,3,2'&&m3.cl[0]===3&&m3.vm.join()==='1,1',JSON.stringify([m1,m2,m3]))}
   {await q.evaluate(()=>{G.mod='s';renderMod()});const v=await q.evaluate(()=>({h:!!$('#mb .dev67'),tm:!!$('#mb [data-tm]'),t:!!$('#mb [data-set="test"]')}));add('v67 ayarlarda geliştirici hile düğmeleri var',v.h&&v.tm&&v.t,JSON.stringify(v));await q.evaluate(()=>{G.mod='';renderMod()})}
+  {const p0=await q.evaluate(()=>{G.mod='';renderMod();S.cash=D(1e6);ui();const p=S.pati|0;dev67('item');dev67('finish');return p});await q.waitForTimeout(1500);
+   const v=await q.evaluate(p0=>{const pz=S.pz;if(!pz)return {err:'pz yok'};const rows=pzRows67(pz),rt=rows.reduce((x,y)=>x+y[2],0),ch=sumChips(pz),m=ch.match(/tot67[^>]*>[^<]*<b>\+(\d+)/);return {rt,chip:m?+m[1]:-1,tot:pz.tot,add:(S.pati|0)-p0}},p0);
+   add('v67 §4.5: alt çubuk toplamı = fiş TOPLAM = eklenen Pati (geliştirici: ikramı al + koşuyu bitir)',v.rt===v.tot&&v.chip===v.tot&&v.add===v.tot,JSON.stringify(v))}
+  {await q.evaluate(()=>{layersOff&&layersOff();dev67('run',4);dev67('item');dev67('finish')});await q.waitForTimeout(13000);
+   const v=await q.evaluate(()=>({over:S.over,r4:(S.runs||[]).some(x=>x&&x.r===3),again:(()=>{const a=$('#again').getBoundingClientRect();return a.bottom<=innerHeight&&a.top>=0&&a.height>=40})()}));
+   add('v67 §4.6: final — 4. koşu fişte, Yeniden oyna ekranda',v.over===1&&v.r4&&v.again,JSON.stringify(v))}
   add('v66 açılış akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
