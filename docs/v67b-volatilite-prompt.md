@@ -54,3 +54,28 @@ Not: Pebble'da yeni seviye ($4), sonraki seviyeden ($3,70) pahalı. Kullanıcın
   - Diğer 16 coinin `costs` dizisi d6b0adc ile bire bir aynı.
   - Göç iki durum için: v67 öncesi kayıt ve 5cb80f5 kaydı.
 - Eski kayıt açılır, konsol temiz, TR/EN taşma yok.
+
+## Ek: açılış kartları (kullanıcı 2026-12-04: "en başta kataloğa tıklayınca coin kataloğu açılmıyor, mağaza kendi kendine açılıyor")
+Gözlem:
+- 5cb80f5 ile katalog kartı bu 4 akışta çalıştı: masaüstü ve telefon boyutu, temiz kayıt, "Yeniden oyna" sonrası.
+  - Gerçek tıklamayla mama sürüklendi → kart çıktı → karta dokunuldu → sol katalog açıldı.
+- d6b0adc'de bu hata vardı: bilgisayar bozukken katalog gizli kalıyordu. Oyuncu eski sürümü görüyor olabilir.
+- Canlı site (`main`) v64'tür (`BUILD 'v64 · 2527b0a+'`); orada katalog kartı hiç yok.
+- Mağaza kartı henüz yok. Mağaza tamirden sonra kendiliğinden açılıyor.
+
+Yapılacak:
+1. **Sürüm etiketi:**
+   - `BUILD`, kayıt sırasında `surum.sh` tarafından gerçek commit kısaltmasıyla güncellensin (bugün "v64 · d6b0adc+" diye eskimiş).
+   - Etiket ana menüde küçük yazıyla görünsün. Oyuncu hangi sürümü oynadığını görsün.
+2. **Katalog kartı sağlamlaştırma:**
+   - Kart `#sil` odak katmanının üstünde kalsın ya da odak katmanı açıkken kart beklesin.
+   - Karta dokunmak her durumda kataloğu açsın: dokunma, tıklama, ve pointerup ile click gelmezse yedek olarak pointerup.
+   - Kart 10 saniye içinde açılmazsa üstünde nabız olsun.
+   - Kart çıktıktan sonra sol panele dokunmak da kataloğu açsın.
+3. **Mağaza kartı (v67-prompt §3):**
+   - Tamirden sonra mağaza kendiliğinden açılmaz. Sağ panelin yerinde "Yeni: Mağaza" kartı çıkar; dokununca açılır.
+   - Volatilite eğitimi ondan sonra gelir.
+   - Kayıt: `S.shop67`; eski kayıtta `shopOn=1` ise 1 sayılır.
+4. **Smoke:** gerçek fare ve dokunma ile iki akış:
+   - mama → katalog kartı → katalog görünür;
+   - tamir → mağaza kartı → mağaza görünür.
