@@ -3038,7 +3038,7 @@ html,body{background:#0F1745}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v68 · 85e704a+ · 2026-12-04';
+const BUILD='v68 · 5ab9f19+ · 2026-12-04';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -7045,7 +7045,9 @@ function mon68(){document.querySelectorAll('.osbar .os,.chin span').forEach(e=>i
   if(G.st==='ready')help=!rs&&S.cash>=c.p;else if(G.st==='active')help=G.pt?!(G.pt.lv>1):!G.msg&&!rs&&S.cash>=stakeOf('player',G.ci)}
  imp68(n,{visibility:help?'hidden':null})}
 /* ---- v68 §4.6: masa nesneleri arasında ≥ 24 px; kedi kabı monitöre binmez ---- */
-function desk68(){imp68($('#foodw'),{translate:'16px 0'});const b=$('#bowl'),m=$('#mon');if(b&&m){b.style.removeProperty('translate');const br=b.getBoundingClientRect(),mr=m.getBoundingClientRect(),k=G.sk68||1,d=Math.ceil((mr.right-br.left)/k+6);if(d>0){imp68(b,{translate:d+'px 0'});const c=$('#catw');if(c)imp68(c,{translate:Math.round(d*.6)+'px 0'})}}}
+function desk68(){imp68($('#foodw'),{translate:'16px 0'});const b=$('#bowl'),m=$('#mon');if(b&&m){b.style.removeProperty('translate');const br=b.getBoundingClientRect(),mr=m.getBoundingClientRect(),k=G.sk68||1,d=Math.ceil((mr.right-br.left)/k+6);if(d>0){imp68(b,{translate:d+'px 0'});const c=$('#catw');if(c)imp68(c,{translate:Math.round(d*.6)+'px 0'})}}
+ /* v69: kedi havada kalmasın — kedi paneli masa yüzeyine (lamba / mama paketi alt kenarı) oturur */
+ const cp=$('#catp'),dk=$('.lamp66')||$('#foodw'),cc=$('#catc');if(cp&&dk&&cc){cp.style.removeProperty('translate');const k=G.sk68||1,dy=Math.round((dk.getBoundingClientRect().bottom-cc.getBoundingClientRect().bottom)/k);if(Math.abs(dy)>1)imp68(cp,{translate:'0 '+dy+'px'})}}
 {const u=ui;ui=function(){const r=u.apply(this,arguments);try{mon68()}catch(e){}return r}}
 setTimeout(()=>{try{desk68()}catch(e){}},300);addEventListener('resize',()=>setTimeout(()=>{try{desk68()}catch(e){}},200));
 /* ---- v68 §5: 3B katlanmış katalog ekranın ortasına düşer (açılış kartlarının yerine); arkası katalog renginde huzme ---- */
