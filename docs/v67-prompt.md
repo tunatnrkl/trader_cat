@@ -6,7 +6,7 @@ Kurallar `CLAUDE.md`'de: kayıt anahtarı/formatı bozulmaz, para BigInt, soluk 
 ## 0. Bu turda doğrudan yapıldı (5cb80f5; tekrar yapılmaz, yalnız korunur)
 - Ayarlarda **Geliştirici (hile)** başlığı altında test parası ve sınırsız para geri geldi (`.dev67`).
 - Katalog kartına dokununca bilgisayar bozukken de sol katalog görünür (`body.cat66on`).
-- Volatilite: her kataloğun 1. coini yeni 1. seviyeden başlar (2× dönüm). Pebble 32→16→8, Kat.2–4 1. coini 64→32→16→8. 1→2 yükseltmesi coin fiyatının 2/5'i ($4, $1M, $320B, $100Qa). Diğer seviyelerin fiyat ve etkisi aynı (`genK` Kat.2–4'te seviyeyi bir kaydırır). Eski kayıt göçü `vm67`.
+- Volatilite seviyesi değişikliği YANLIŞ uygulandı; düzeltme `docs/v67b-volatilite-prompt.md`.
 - Volatilite eğitimi oyunun panel diliyle yeniden çizildi (lacivert panel, seviye düğmeleri, AL/SAT etiketleri, altın birincil düğme).
 - Sim (8 deneme): ortalama koşu 1 49 dk (önce 45), koşu 2 54 dk.
 
