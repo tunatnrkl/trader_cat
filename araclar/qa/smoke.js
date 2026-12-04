@@ -85,7 +85,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
  {const q=await open(b,{q:'?nomenu'});
   await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.pr=1;S.patiT=300;S.pati=300;S.cos.shop=1;S.pz={r:1,stars:{j:0,s:0,max:10,pj:0,ps:0},jp:0,gm:0,base:20,ach:[],achP:8,tot:20,ms:0,coins:10};econSync();CTAB='kit';openTree(true,'shop');document.querySelector('#ptree [data-cbuy="fsk"]').click()});
   const r1=await q.evaluate(()=>{const ask=!!document.querySelector('#kitask [data-kaok]'),pre=S.pati;document.querySelector('[data-kaok]').click();document.querySelector('#ptree [data-kw="dog"][data-kid="fsk"]').click();return {ask,paid:pre-S.pati,cat:S.cos.eq.catKit,dog:S.cos.eq.dogKit}});
-  add('v63 forma: Sarı-Kırmızı alınırken hakem uyarısı, alınınca kediye giyer, Bobby\'ye de giyilir',r1.ask&&r1.paid===46&&r1.cat==='fsk'&&r1.dog==='fsk',JSON.stringify(r1));
+  add('v63 forma: Sarı-Kırmızı alınırken hakem uyarısı, alınınca kediye giyer, Bobby\'ye de giyilir',r1.ask&&r1.paid===30&&r1.cat==='fsk'&&r1.dog==='fsk',JSON.stringify(r1));
   await q.evaluate(()=>closeTree());await q.waitForTimeout(3600);
   const r2=await q.evaluate(()=>{const c=$('#refc'),cr=c&&c.getBoundingClientRect(),ct=$('#catc').getBoundingClientRect();return {on:REF.on,ph:REF.ph,vis:!!c&&c.style.display==='block',right:cr&&cr.right>ct.left+ct.width*.5}});
   await q.evaluate(()=>{S.cos.eq.catKit='';});await q.waitForTimeout(2600);
@@ -148,15 +148,14 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const z=await q.evaluate(()=>({say:$('#catsay66')&&$('#catsay66').classList.contains('on'),free:$('#foodw').classList.contains('free66')}));
   add('v66 açılış: tamir düğmesi, ilk mamadan sonra katalog kartı, kart → katalog, tamir $4 ödenir',a.fix===0&&a.hidden&&a.btn==='flex'&&a.dis&&card&&!b2.hidden&&b2.cat66===1&&c.fix===1&&c.cash==='0',JSON.stringify([a,card,b2,c]));
   add('v66 para $0: kedi "Bu seferlik benden", paket Ücretsiz',z.say&&z.free,JSON.stringify(z));
-  await q.evaluate(()=>{vtShow()});await q.click('[data-vtnext]');await q.click('[data-vtnext]');await q.click('[data-vtnext]');
-  const v=await q.evaluate(()=>({open:$('#vt66').classList.contains('on'),done:S.vt66}));add('v66 volatilite eğitimi üç adımda kapanır',!v.open&&v.done===1,JSON.stringify(v));
+  {const c0=await q.evaluate(()=>{S.vt68=0;vt68Show();return String(S.cash)});const nb=await q.evaluate(()=>document.querySelectorAll('#vt68 button').length);await q.click('#vt68 .vb68');await q.waitForTimeout(2900);
+   const v=await q.evaluate(()=>({open:!!$('#vt68'),done:S.vt68,cash:String(S.cash)}));add('v68 volatilite eğitimi: tek düğme, basınca kendiliğinden kapanır, para değişmez',nb===1&&!v.open&&v.done===1&&v.cash===c0,JSON.stringify([nb,v,c0]))}
   await q.click('.lamp66',{force:true});const l=await q.evaluate(()=>[document.documentElement.classList.contains('lampoff'),S.set.lamp]);add('v66 lamba dokununca kapanır',l[0]&&l[1]===0,JSON.stringify(l));
   {const k=await q.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66();return 1});await q.waitForTimeout(700);await q.click('#catcard66');await q.waitForTimeout(500);
    const v=await q.evaluate(()=>({cat:S.cat66,vis:getComputedStyle($('#list')).visibility}));add('v67 katalog kartı: bilgisayar bozukken de sol katalog görünür',v.cat===1&&v.vis==='visible',JSON.stringify(v))}
-  {await q.evaluate(()=>{S.fix=1;S.shopOn=0;S.shopIntro=0;S.vt66=1;ui();shopCard67()});await q.waitForTimeout(700);const bx=await q.locator('#shopcard67').boundingBox();
-   const r0=await q.evaluate(()=>{const c=$('#shopcard67').getBoundingClientRect(),m=$('#mon').getBoundingClientRect();return {hid:document.body.classList.contains('noshop'),over:!(c.right<=m.left+2||c.left>=m.right-2)}});
-   await q.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2);await q.waitForTimeout(800);const r1=await q.evaluate(()=>({card:!!$('#shopcard67'),on:S.shopOn,s67:S.shop67,vis:getComputedStyle($('#shop')).visibility}));
-   add('v67 mağaza kartı: mağaza gizliyken sağda kart, monitörü kapatmaz, dokununca mağaza açılır',r0.hid&&!r0.over&&!r1.card&&r1.on===1&&r1.s67===1&&r1.vis==='visible',JSON.stringify([r0,r1]))}
+  {await q.evaluate(()=>{S.fix=1;S.shopOn=0;S.shopIntro=0;S.shop67=0;S.vt66=1;G.tab68='coins';ui();shopCard67()});await q.waitForTimeout(900);const r0=await q.evaluate(()=>({drop:!!$('#dw68 #shopcard67'),wings:document.querySelectorAll('#dw68 .wg68').length,ray:!!$('#dw68 .ray68')}));
+   await q.click('#shopcard67');await q.waitForTimeout(1300);const r1=await q.evaluate(()=>({gone:!$('#dw68'),s67:S.shop67,tab:G.tab68,vis:getComputedStyle($('#shop')).visibility,tabs:document.querySelectorAll('#tabs68 button').length}));
+   add('v68 3B katalog: Mağaza düşer (3 kanat + huzme) → tıkla → Mağaza sekmesi açılır',r0.drop&&r0.wings===3&&r0.ray&&r1.gone&&r1.s67===1&&r1.tab==='shop'&&r1.vis==='visible'&&r1.tabs===2,JSON.stringify([r0,r1]))}
   {const v=await q.evaluate(()=>({sq:[0,5,10,15].map(i=>VSEQ(i).join(',')),mx:[0,5,10,15].map(i=>COINS[i].max),pb:COINS[0].costs.map(cp),q:COINS[5].costs.map(cp),oth:VSEQ(1).join(','),ob:VSEQ(4).join(','),e:COINS[1].costs.map(cp),d:defS().cl[0],inc:COINS.every(c=>[c.costs,c.ac].every(z=>z.every((x,i)=>!i||x*2n>=z[i-1]*3n)))}));
    add('v67b/v68 volatilite: 1. coinlere 64 dönümlü seviye; v68 merdiveni artan (Pebble 1.5/3.7/9.3)',v.sq.every(x=>x==='64,32,16,8')&&v.mx.every(m=>m===4)&&v.pb.join('|')==='1.5|3.7|9.3'&&v.q.join('|')==='1M|2.5M|6.3M'&&v.e.join('|')==='15|37|93'&&v.inc&&v.oth==='64,32,16,8'&&v.ob==='64'&&v.d===1,JSON.stringify(v))}
   {const mg=async(prep)=>{await q.evaluate(prep);await q.reload();await q.waitForTimeout(900);return q.evaluate(()=>({cl:[0,5,10,15].map(i=>S.cl[i]),vm:[S.vm67,S.vm68]}))};
