@@ -151,6 +151,10 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await q.evaluate(()=>{vtShow()});await q.click('[data-vtnext]');await q.click('[data-vtnext]');await q.click('[data-vtnext]');
   const v=await q.evaluate(()=>({open:$('#vt66').classList.contains('on'),done:S.vt66}));add('v66 volatilite eğitimi üç adımda kapanır',!v.open&&v.done===1,JSON.stringify(v));
   await q.click('.lamp66',{force:true});const l=await q.evaluate(()=>[document.documentElement.classList.contains('lampoff'),S.set.lamp]);add('v66 lamba dokununca kapanır',l[0]&&l[1]===0,JSON.stringify(l));
+  {const k=await q.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66();return 1});await q.waitForTimeout(700);await q.click('#catcard66');await q.waitForTimeout(500);
+   const v=await q.evaluate(()=>({cat:S.cat66,vis:getComputedStyle($('#list')).visibility}));add('v67 katalog kartı: bilgisayar bozukken de sol katalog görünür',v.cat===1&&v.vis==='visible',JSON.stringify(v))}
+  {const v=await q.evaluate(()=>({pb:VSEQ(0).join(','),c5:VSEQ(5).join(','),cost:cp(COINS[0].costs[0]),c5c:cp(COINS[5].costs[0]),d:defS().cl[0]}));add('v67 volatilite: Pebble 32→16→8 seviye 1\'den, 1→2 = $4; Kat.2 1. coini 64 başlar, 1→2 = fiyatın 2/5',v.pb==='32,16,8'&&v.c5==='64,32,16,8'&&v.cost==='4'&&v.c5c==='1M'&&v.d===1,JSON.stringify(v))}
+  {await q.evaluate(()=>{G.mod='s';renderMod()});const v=await q.evaluate(()=>({h:!!$('#mb .dev67'),tm:!!$('#mb [data-tm]'),t:!!$('#mb [data-set="test"]')}));add('v67 ayarlarda geliştirici hile düğmeleri var',v.h&&v.tm&&v.t,JSON.stringify(v));await q.evaluate(()=>{G.mod='';renderMod()})}
   add('v66 açılış akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];

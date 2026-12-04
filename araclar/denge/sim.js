@@ -168,7 +168,7 @@ function play(G, typeName, r, tree, maxH = 6) {
   const bLev = (ci, k, s) => G.bossLev(ci, 2 ** (s.rl[k] - 1));
   const BB = (ci, cl, lv, lev) => mc(`b${ci}|${cl}|${lv}|${lev}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl), [d, f, er] = bobbyParams(G, ci, lv, e.coach); return botRound(G, K, d, f, er, lev, false, G.BTM(lv), e.ins) }, ci);
   const RR = (ci, cl, a, v) => mc(`r${ci}|${cl}|${a}|${v}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl); return botRound(G, K, G.rD(a), G.rF(a), G.raErr(a) / 100, 2 ** (v - 1), false, G.RTM(a)) }, ci);
-  const st = { t: r === 0 ? INTRO : 5, cash: r === 0 ? 7 : e.cash0, stp: 0, open: G.COINS.map((_, i) => i === 0 ? 1 : 0), cl: G.COINS.map((c, i) => Math.min(c.max, (i === 0 ? 2 : 1) + e.cl0)), ll: G.COINS.map(() => 1),
+  const st = { t: r === 0 ? INTRO : 5, cash: r === 0 ? 7 : e.cash0, stp: 0, open: G.COINS.map((_, i) => i === 0 ? 1 : 0), cl: G.COINS.map((c, i) => Math.min(c.max, 1 + e.cl0)), ll: G.COINS.map(() => 1),
     rob: e.bob0 ? 1 : 0, rlv: [1, 1, 1, 1].map(v => Math.min(10, v + e.bob1)), rl: [1, 1, 1, 1], auto: e.auto0 ? 1 : 0, al: e.auto0 ? e.al0 : 1, tc: 1, spc: e.spc0 && !process.env.ROBOTYOK ? 1 : 0, rb: e.rb0 && !process.env.ROBOTYOK ? [{ a: e.ra0, v: 1 }] : [], rclock: 0, tot: 0, fu: 0,
     sk: 0, js: 0, ss: 0, nj: 0, bossW: 0, liqP: 0, dth: 0, lastShop: -1e9 };
   const ll1 = i => G.COINS[i].boss ? 1 : Math.min(e.lmax, 1 + e.ll0); st.ll[0] = ll1(0);
