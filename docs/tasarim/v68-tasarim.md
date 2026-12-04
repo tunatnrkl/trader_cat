@@ -40,3 +40,4 @@ Kullanıcı kısıtı: **monitör küçülmez, masa büyümez** (ölçü testi: 
 
 ## Test
 smoke 132 kontrol (v68: merdiven, Analiz, göç, eğitim, 3B düşüş, başarım, ferah ölçüleri, Otomasyon oku, katalog düşüşü, çanta pikselleri).
+- Ekran görüntüleri: `docs/tasarim/v68-ekran/` (1920×1080 ana ekran, telefon yatay).
