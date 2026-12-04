@@ -91,3 +91,10 @@
 - Kullanıcı: "tamam bunları yap" (v66 + EK 1). EK 1 açılış akışı ve masa düzeltmeleri, D1–D10 tasarım, §4.4 ikram süresi, §4.5 Altın seri.
 - Tek büyük denge değişikliği: piyasa yumuşaması + Bobby/robot çarpanları + koşu başı nakit, UTH ve ITEMP yeniden kalibre.
 - Sim: ortalama 4,55 sa ✓, gerçekçi K4 oyuncu payı %36 ✓, K1 Bobby %8 ✓; temkinli 10,2 sa (hedef 7 sa ✗; önce 13 sa). İkinci denge değişikliği yapılmadı.
+
+## 2026-12-04 — v67 + v67b uygulandı
+- Kullanıcı: 5cb80f5'teki volatilite yanlıştı ("diğer level fiyatları DEĞİŞMEYECEK"). v67b: yalnız 4 adet 1. coine 64 dönümlü yeni seviye (fiyatın 2/5'i), eski fiyatlar aynen; kayıt göçü `vm67/vm68`.
+- Kullanıcı: "kataloğa tıklayınca coin kataloğu açılmıyor, mağaza kendi açılıyor" → katalog ve mağaza açılış kartları (`S.shop67`), BUILD etiketi ana menüde.
+- v67 §1 ahşap kaldırıldı (menü, ayarlar, Merkez, fiş masası, final). §4 Prestij Merkezi lacivert: 3 sütun ağaç + Tecrübe, detayda "Al · N Pati"/"N Pati eksik"/"Tamamlandı", dükkân "12 Pati", fiş sayacı ve sayı tutarlılığı, final telefonda sığar. §5 geliştirici düğmeleri.
+- Tek denge değişikliği v67b (sim 8 koşu: 46/61/79/99 dk, toplam ~4,7 sa). Başka denge değişikliği yok.
+- Smoke 124/124. `main` güncellenmedi (izin gerekli).
