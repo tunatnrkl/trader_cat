@@ -80,7 +80,7 @@ const { chromium } = require('playwright');
     /* gerçek resetAll sonrası kayıt yapısı */
     try { G.keepCos = 0; resetAll(); bad('resetAll sonrası S.cos var ve yeni koşu çalışır', !!S.cos && !!S.cos.eq, JSON.stringify(S.cos || null).slice(0, 80)); S.pz = { r: 0, stars: { j: 0, s: 0, max: 5, pj: 0, ps: 0 }, jp: 0, gm: 0, base: 65, cb: 10, ach: [], achP: 10, tot: 75, ms: 0, coins: 5 }; newRun(); bad('resetAll → prestij → newRun hata vermez', S.pr === 1) } catch (e) { bad('resetAll → newRun', false, e.message) }
     /* konsol testleri */
-    const T = {}; for (const f of ['runTradeTests', 'runBobbyTests', 'runJackpotTests', 'runPrestigeTests']) { try { const r = window[f](); T[f] = r === true || (r && r.ok !== false) } catch (e) { T[f] = 'HATA ' + e.message } }
+    const T = {}; for (const f of ['runTradeTests', 'runBobbyTests', 'runJackpotTests', 'runPrestigeTests']) { try { const r = window[f](); T[f] = r === true || (r && r.ok !== false); if (T[f] !== true && r && typeof r === 'object') T[f] = Object.keys(r).filter(x => r[x] === false).join('|') || false } catch (e) { T[f] = 'HATA ' + e.message } }
     bad('Konsol testleri', Object.values(T).every(v => v === true), JSON.stringify(T));
     return out;
   });
