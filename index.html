@@ -2886,6 +2886,8 @@ html.lampoff #room2 .lamp66{filter:brightness(.7) saturate(.8)}
 
 
 <style id="v68">
+#list .kh68{scroll-snap-align:start}
+#list .tk.on::before{width:4px;top:8px;bottom:8px;background:var(--kc,var(--cc,var(--gold-500)))}
 #news .nb68{position:absolute;left:0;right:0;bottom:0;height:5px;background:#FFB627;transform-origin:left center;animation:nb68 linear forwards;border-radius:0 0 10px 10px}
 @keyframes nb68{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .sc.pl68{animation:pl68 .8s ease-in-out 3}@keyframes pl68{50%{box-shadow:0 0 0 4px #FFB627}}
@@ -2998,7 +3000,7 @@ html,body{background:#0F1745}
 #stage.tel .af68 button{height:72px;font-size:28px;padding:0 26px;border-radius:16px}#stage.tel .ac68{grid-template-columns:72px 1fr;padding:18px;column-gap:16px}
 #stage.tel .ai68{width:72px;height:72px}#stage.tel .ai68 svg{width:42px;height:42px}#stage.tel .ac68 b{font-size:30px;padding-right:70px}#stage.tel .ac68 small,#stage.tel .ab68 em,#stage.tel .ap68{font-size:25px}#stage.tel .ab68 i{height:10px}
 .st68{display:flex;gap:8px;margin:0 0 12px}.st68 button{flex:1;height:40px;border:0;border-radius:10px;background:#1E2A6B;color:#C9D2F5;font:800 15px var(--k-fr);cursor:pointer}.st68 button.on{background:#FFB627;color:#1E1300}
-#stage.tel .st68 button{height:80px;font-size:28px;border-radius:16px}
+#stage.tel .st68 button{height:80px;font-size:28px;border-radius:16px}#stage.tel .st68{margin-right:96px}
 .v64ver small{font:700 14px var(--k-fr);color:#8C9BE0}
 #stage.tel #pgh68{height:88px}#stage.tel #pgh68 b{font-size:34px}#stage.tel .pa68{width:88px;height:88px;border-radius:18px}#stage.tel .pa68 svg{width:40px;height:40px}
 </style>
@@ -3036,7 +3038,7 @@ html,body{background:#0F1745}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v68 · 303526e+ · 2026-12-04';
+const BUILD='v68 · 85e704a+ · 2026-12-04';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4072,7 +4074,7 @@ const SPQ=[];let SPON=0;
 function spot(get,strong,msg,pre){if(S.over)return;SPQ.push({get,strong,msg,pre});setTimeout(()=>{if(!SPON)spotNext()},60)}
 function spotClear(){const sp=$('#spot');sp.className='';sp.innerHTML=''}
 function spotNext(){const it=SPQ.shift();if(!it){SPON=0;spotClear();return}SPON=1;const tok=G.spt=(G.spt||0)+1;if(it.pre)it.pre();const el=it.get&&it.get();if(!el||!el.offsetParent){SPON=0;spotNext();return}
- const box=el.closest('#shop,#list');if(box){const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=((r.top+r.height/2)-(b.top+b.height/2))*box.offsetHeight/b.height}
+ const box=el.closest('#shop,#list');if(box){const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=((r.top+r.height/2)-(b.top+b.height/2))*box.offsetHeight/b.height;try{window.fixK68&&fixK68(box,el)}catch(e){}}
  setTimeout(()=>{if(tok!==G.spt)return;const r=el.getBoundingClientRect(),sp=$('#spot');let m='';if(it.msg){const mx=r.left>460?r.left-440:r.right+16;m=`<div class="msg" style="left:${Math.max(8,mx)}px;top:${Math.max(8,r.top)}px">${it.msg}</div>`}
   sp.innerHTML=`<div class="hole" style="left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px"></div>`+m;sp.className='on'+(it.strong?'':' light');
   if(!it.strong)setTimeout(()=>{if(tok!==G.spt)return;spotClear();setTimeout(()=>{if(tok!==G.spt)return;SPON=0;spotNext()},250)},1700)},90)}
@@ -6967,7 +6969,7 @@ function up68(){const box=$('#upc68');if(!box)return;const ci=G.ci,c=COINS[ci],o
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-cup">${SVG68.wave}</span><span class="um68"><b>${L('Boss: volatilite yok')}</b></span></div>`:card('cup',SVG68.wave,'Volatilite',cl-1,c.max-1,vC,an<2,'Volatilite = grafikteki tepe + dip sayısı. Her seviye yarıya indirir.');
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-lup">${SVG68.bolt}</span><span class="um68"><b>${L('Kaldıraç')}</b><small class="ul68">${L('Sabit')} · 1x</small></span></div>`:card('lup',SVG68.bolt,'Kaldıraç',ll-1,lm-1,lC,false,'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür.')}
  box.innerHTML=h;fitx68(box)}
-function fitx68(root){const tel=TEL;requestAnimationFrame(()=>{root.querySelectorAll('.um68 b,.ul68,.lv68 small,.kt68 b,.kt68 small,.sv68 small,.more68,#tabs68 button,#pgh68 b').forEach(el=>{if(!el.clientWidth)return;fit62(el,tel?20:11);if(el.scrollWidth>el.clientWidth+1){el.style.whiteSpace='normal';el.style.lineHeight='1.1'}})})}
+function fitx68(root){const tel=TEL;requestAnimationFrame(()=>{root.querySelectorAll('.um68 b,.ul68,.lv68 small,.kt68 b,.kt68 small,.sv68 small,.more68,#tabs68 button,#pgh68 b').forEach(el=>{if(!el.clientWidth)return;fit62(el,tel?20:11);if(el.scrollWidth>el.clientWidth+1&&el.tagName!=='SMALL'){el.style.whiteSpace='normal';el.style.lineHeight='1.1'}})})}
 Object.assign(I18N.en,{'Analiz: kötü haberleri azaltır. Sv 2 Volatilite\'yi açar, Sv 3\'te kötü haber kalmaz.':'Analysis: fewer bad news. Lv 2 unlocks Volatility, Lv 3 removes bad news.','Volatilite = grafikteki tepe + dip sayısı. Her seviye yarıya indirir.':'Volatility = peaks + dips on the chart. Each level halves it.','Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür.':'Leverage: profit and loss grow by the leverage factor.'});
 
 /* ---- v68 §4.2: sol sekmeler (Coinler | Mağaza), mağaza sayfaları (Mağaza ‹ › Otomasyon) ---- */
@@ -7028,10 +7030,10 @@ function khead68(k){const C=CATC[k],av=kav68(k),op=kOpen68(k),js=S.js|0,ss=S.ss|
   if(key===renderSide.k68&&$('#list .kh68'))return;renderSide.k68=key;
   const li0=$('#list'),y0=li0.querySelector('.kh68')?li0.scrollTop:0,parts=[];let r;for(let k=0;k<4;k++){if(!kOpen68(k)){parts[k]='';continue}G.cat=k;SD='';r=rs.apply(this,arguments);parts[k]=$('#list').innerHTML}
   G.cat=sel;let h='';for(let k=0;k<4;k++){h+=khead68(k);if(parts[k])h+=`<div class="kb68" data-kb="${k}">${parts[k]}</div>`}
-  const li=$('#list');if(li._h68!==h){li.innerHTML=h;li._h68=h;post68(li);fitx68(li)}li.scrollTop=y0;
+  const li=$('#list');if(li._h68!==h||!li.querySelector(':scope>.kh68')){li.innerHTML=h;li._h68=h;post68(li);fitx68(li)}li.scrollTop=y0;
   const f=li.querySelector('[data-food]'),fk=f?f.dataset.food+'|'+S.pr:'';if(f&&fk!==li._fk68){const fr=f.getBoundingClientRect(),br=li.getBoundingClientRect(),sc=br.height/li.offsetHeight||1;if(fr.bottom>br.bottom||fr.top<br.top)li.scrollTop+=(fr.bottom-br.bottom)/sc+18}li._fk68=fk;SD='';return r}}
 function post68(li){li.querySelectorAll('.kb68').forEach(b=>{const lk=[...b.querySelectorAll('.tk.lk:not(.nx)')];if(lk.length){lk.forEach(x=>x.remove());const m=document.createElement('div');m.className='more68';m.textContent=`+${lk.length} ${L('kilitli')}`;const f=b.querySelector('[data-food]');if(f)f.before(m);else b.appendChild(m)}});
- li.querySelectorAll('.tk[data-i]').forEach(t=>{const i=+t.dataset.i,s=svOf68(i);if(!s)return;const k=COINS[i].cat;t.style.setProperty('--kc',CATC[k][0]);const tn=t.querySelector('.tn');if(!tn)return;tn.querySelectorAll('.sg').forEach(x=>x.remove());
+ li.querySelectorAll('.tk[data-i]').forEach(t=>{const i=+t.dataset.i,s=svOf68(i),k=COINS[i].cat;t.style.setProperty('--kc',CATC[k][0]);if(!s)return;const tn=t.querySelector('.tn');if(!tn)return;tn.querySelectorAll('.sg').forEach(x=>x.remove());
   tn.insertAdjacentHTML('beforeend',`<span class="sv68"><small>${L('Sv')} ${s[0]}/${s[1]}</small><i><u style="width:${Math.round(s[0]/s[1]*100)}%"></u></i></span>`)})}
 fit68();setTimeout(fit68,200);
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#list [data-kh]');if(!h)return;e.stopPropagation();const k=+h.dataset.kh;if(!kav68(k))return;G.kc68[k]=kOpen68(k)?1:0;renderSide()},true);
@@ -7069,6 +7071,11 @@ revealCard67=function(o){if(o.id==='catcard66')drop68({id:o.id,c:CATC[0],title:L
  else drop68(Object.assign({c:DC68.shop,title:o.title||'',open:o.open||(()=>{})},o))};
 function autoDrop68(){drop68({id:'autocard68',c:DC68.auto,title:L('Otomasyon'),sub:L('Oto-tur · Robotlar'),l:[`<img src="${ICN.loop}" alt="">`,`<img src="${ICN.clock}" alt="">`],r:[`<img src="${ICN.bolt}" alt="">`,`<img src="${ICN.cap}" alt="">`],
  open:()=>{S.auto68=1;save();G.tab68='shop';G.pg68=1;try{tag68();pgh68()}catch(e){}},target:()=>$('#tabs68 [data-t68="shop"]')})}
+/* v68: ortalama sonrası katalog başlığı sığıyorsa görünür kalsın */
+function fixK68(box,el){if(box.id!=='list')return;const hs=[...box.querySelectorAll('.kh68')].filter(h=>h.compareDocumentPosition(el)&4),h=hs[hs.length-1];if(!h)return;
+ const b=box.getBoundingClientRect(),sc=box.offsetHeight/(b.height||1),hT=(h.getBoundingClientRect().top-b.top)*sc+box.scrollTop,eB=(el.getBoundingClientRect().bottom-b.top)*sc+box.scrollTop;
+ if(eB-hT<=box.clientHeight-8)box.scrollTop=Math.min(box.scrollTop,Math.max(0,hT-8))}
+setInterval(()=>{for(const id of ['#upc68','#list']){const r=$(id);if(r&&[...r.querySelectorAll('.um68 b,.kt68 b,.kt68 small')].some(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1))fitx68(r)}},1000);
 function katDrop68(k){drop68({id:'katcard68_'+k,c:CATC[k],title:L('Katalog')+' '+(k+1),sub:L(itemOf(k).n),l:[5*k,5*k+1].map(coinIc68),r:[5*k+2,5*k+3].map(coinIc68),
  open:()=>{S.kat68=S.kat68||[0,0,0,0];S.kat68[k]=1;save();G.tab68='coins';G.kc68[k]=0;renderSide.k68='';renderSide()},target:()=>{const h=$(`#list [data-kh="${k}"]`);if(h){const li=$('#list'),hr=h.getBoundingClientRect(),lr=li.getBoundingClientRect(),sc=lr.height/li.offsetHeight||1;li.scrollTop+=(hr.top-lr.top)/sc-8}return h}})}
 /* göç: eski kayıtta zaten açık olanlar düşmez */

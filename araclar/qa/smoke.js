@@ -184,6 +184,26 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const v=await q.evaluate(()=>({over:S.over,r4:(S.runs||[]).some(x=>x&&x.r===3),again:(()=>{const a=$('#again').getBoundingClientRect();return a.bottom<=innerHeight&&a.top>=0&&a.height>=40})()}));
    add('v67 §4.6: final — 4. koşu fişte, Yeniden oyna ekranda',v.over===1&&v.r4&&v.again,JSON.stringify(v))}
   add('v66 açılış akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
+ // 3m) v68 ferah düzen (1920×1080): sahne dolu, monitör aynı boy, az metin, masa çakışmaz, sağda 3 kart, solda 2 sekme, Otomasyon oku, katalog düşüşü, çanta deseni
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
+  const v=await w.evaluate(()=>{const R=e=>e.getBoundingClientRect(),vis=e=>{const s=getComputedStyle(e),x=R(e);return s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0&&x.width>0&&x.height>0};
+   const st=R($('#stage')),fill=Math.max(Math.abs(st.left),Math.abs(st.top),Math.abs(st.right-innerWidth),Math.abs(st.bottom-innerHeight)),m=$('#mon');
+   const tx=[...m.querySelectorAll('*')].filter(e=>vis(e)&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())).length;
+   const ob=['.lamp66','#foodw','#catw'].map(s=>$(s)).filter(e=>e&&vis(e)).map(R),scr=R($('#screen')),hit=(a,c)=>a.left<c.right-2&&c.left<a.right-2&&a.top<c.bottom-2&&c.top<a.bottom-2;let ov=0;
+   ob.forEach((a,i)=>{ob.forEach((c,j)=>{if(j>i&&hit(a,c))ov++});if(hit(a,scr))ov++});
+   return {fill:+fill.toFixed(1),mw:+(m.offsetWidth/1048).toFixed(3),mh:+(m.offsetHeight/778).toFixed(3),tx,ob:ob.length,ov,up:document.querySelectorAll('#up68 .uc68').length,tabs:document.querySelectorAll('#tabs68 button').length,
+    kh:$('#list .kh68').getBoundingClientRect().top>=$('#list').getBoundingClientRect().top-1}});
+  add('v68 ferah: 1920×1080 sahne dolu (≤2 px), monitör 1048×778 (±%2), monitörde ≤ 8 metin, masa nesneleri çakışmaz, sağda 3 kart, solda 2 sekme, Katalog 1 başlığı görünür',v.fill<=2&&Math.abs(v.mw-1)<=.02&&Math.abs(v.mh-1)<=.02&&v.tx<=8&&v.ob>=3&&v.ov===0&&v.up===3&&v.tabs===2&&v.kh,JSON.stringify(v));
+  await w.evaluate(()=>{S.fix=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.auto68=1;S.rev=S.rev||{};S.rev.au=1;S.cash=D(1e9);G.tab68='shop';G.pg68=0;ui()});await w.waitForTimeout(400);
+  await w.click('.pa68[data-pg="1"]');await w.waitForTimeout(400);const p1=await w.evaluate(()=>({pg:G.pg68|0,h:($('#pgh68')||{}).textContent||'',n:[...document.querySelectorAll('#shopc [data-pg68="1"]')].filter(e=>getComputedStyle(e).display!=='none'&&e.offsetHeight>0).length}));
+  add('v68 Mağaza: ok → Otomasyon sayfası',p1.pg===1&&/Otomasyon|Automation/.test(p1.h)&&p1.n>0,JSON.stringify(p1));
+  await w.evaluate(()=>{G.tab68='coins';S.pr=1;econSync();S.kat68=[1,0,0,0];S.co[1]=1;ui();katDrop68(1)});await w.waitForTimeout(1200);await w.click('#katcard68_1');await w.waitForTimeout(1500);
+  const k=await w.evaluate(()=>({k:S.kat68[1],gone:!$('#dw68'),h:!!$('#list .kh68.op[data-kh="1"]'),c:getComputedStyle($('#list [data-kh="1"]')).getPropertyValue('--kc').trim()}));
+  add('v68 katalog düşüşü: Katalog 2 düşer → tıkla → solda kendi renginde açık başlık',k.k===1&&k.gone&&k.h&&k.c==='#2EC5E8',JSON.stringify(k));
+  const g=await w.evaluate(()=>{const a=bagGrid64().a,lab=new Set(),pal=new Set();let paw=0;a.forEach((r,y)=>r.forEach((c,x)=>{if(!c)return;pal.add(c.toUpperCase());if(x>=4&&x<18&&y>=11&&y<19){lab.add(c.toUpperCase());if(c.toUpperCase()==='#F3E6C8')paw++}}));
+   return {paw,lab:[...lab].join(),blue:[...pal].some(c=>{const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return b>r+40&&g>r+20&&b>120})}});
+  add('v68 çanta: etikette krem pati izi (24 piksel), balık/mavi yok',g.paw===24&&!g.blue,JSON.stringify(g));
+  add('v68 ferah düzen sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
