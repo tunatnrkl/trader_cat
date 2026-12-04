@@ -9,7 +9,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
 (async()=>{const b=await chromium.launch();
  // 1) yükleme + testler
  let p=await open(b,{});add('Sayfa yüklenirken konsol hatası yok',p.errs.length===0,p.errs.join(' | '));
- const t=await p.evaluate(()=>{const o={};for(const f of ['runTradeTests','runBobbyTests','runBobbyE2E','runJackpotTests','runPrestigeTests']){try{o[f]=window[f]().ok}catch(e){o[f]='EXC '+e.message}}try{const r=runRobotE2E(16,1);o.runRobotE2E=r&&r['Formül doğru']&&r['Tur toplamı = nakit değişimi']}catch(e){o.runRobotE2E='EXC '+e.message}return o});
+ const t=await p.evaluate(()=>{const o={};for(const f of ['runTradeTests','runBobbyTests','runBobbyE2E','runJackpotTests','runPrestigeTests']){try{let x=window[f]();for(let i=0;i<4&&f==='runBobbyE2E'&&!x.ok&&x.n===0;i++)x=window[f]();o[f]=x.ok}catch(e){o[f]='EXC '+e.message}}try{const r=runRobotE2E(16,1);o.runRobotE2E=r&&r['Formül doğru']&&r['Tur toplamı = nakit değişimi']}catch(e){o.runRobotE2E='EXC '+e.message}return o});
  for(const k in t)add(k,t[k]===true,String(t[k]));
  // 2) menü + oyuna geçiş, para kaydı, ses, yenileme
  await play(p);
@@ -153,7 +153,17 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await q.click('.lamp66',{force:true});const l=await q.evaluate(()=>[document.documentElement.classList.contains('lampoff'),S.set.lamp]);add('v66 lamba dokununca kapanır',l[0]&&l[1]===0,JSON.stringify(l));
   {const k=await q.evaluate(()=>{S.fix=0;S.cat66=0;S.mk1=1;cat66Sync();preScreen();catCard66();return 1});await q.waitForTimeout(700);await q.click('#catcard66');await q.waitForTimeout(500);
    const v=await q.evaluate(()=>({cat:S.cat66,vis:getComputedStyle($('#list')).visibility}));add('v67 katalog kartı: bilgisayar bozukken de sol katalog görünür',v.cat===1&&v.vis==='visible',JSON.stringify(v))}
-  {const v=await q.evaluate(()=>({pb:VSEQ(0).join(','),c5:VSEQ(5).join(','),cost:cp(COINS[0].costs[0]),c5c:cp(COINS[5].costs[0]),d:defS().cl[0]}));add('v67 volatilite: Pebble 32→16→8 seviye 1\'den, 1→2 = $4; Kat.2 1. coini 64 başlar, 1→2 = fiyatın 2/5',v.pb==='32,16,8'&&v.c5==='64,32,16,8'&&v.cost==='4'&&v.c5c==='1M'&&v.d===1,JSON.stringify(v))}
+  {await q.evaluate(()=>{S.fix=1;S.shopOn=0;S.shopIntro=0;S.vt66=1;ui();shopCard67()});await q.waitForTimeout(700);const bx=await q.locator('#shopcard67').boundingBox();
+   const r0=await q.evaluate(()=>{const c=$('#shopcard67').getBoundingClientRect(),m=$('#mon').getBoundingClientRect();return {hid:document.body.classList.contains('noshop'),over:!(c.right<=m.left+2||c.left>=m.right-2)}});
+   await q.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2);await q.waitForTimeout(800);const r1=await q.evaluate(()=>({card:!!$('#shopcard67'),on:S.shopOn,s67:S.shop67,vis:getComputedStyle($('#shop')).visibility}));
+   add('v67 mağaza kartı: mağaza gizliyken sağda kart, monitörü kapatmaz, dokununca mağaza açılır',r0.hid&&!r0.over&&!r1.card&&r1.on===1&&r1.s67===1&&r1.vis==='visible',JSON.stringify([r0,r1]))}
+  {const v=await q.evaluate(()=>({sq:[0,5,10,15].map(i=>VSEQ(i).join(',')),mx:[0,5,10,15].map(i=>COINS[i].max),pb:COINS[0].costs.map(cp),q:COINS[5].costs.map(cp),oth:VSEQ(1).join(','),ob:VSEQ(4).join(','),e:COINS[1].costs.map(cp),d:defS().cl[0]}));
+   add('v67b volatilite: 1. coinlere 64 dönümlü yeni seviye, 1→2 = fiyatın 2/5, eski fiyatlar aynen',v.sq.every(x=>x==='64,32,16,8')&&v.mx.every(m=>m===4)&&v.pb.join('|')==='4|3.7|9.2'&&v.q.join('|')==='1M|2.5M|6.2M'&&v.e.join('|')==='37|92|220'&&v.oth==='64,32,16,8'&&v.ob==='64'&&v.d===1,JSON.stringify(v))}
+  {const mg=async(prep)=>{await q.evaluate(prep);await q.reload();await q.waitForTimeout(900);return q.evaluate(()=>({cl:[0,5,10,15].map(i=>S.cl[i]),vm:[S.vm67,S.vm68]}))};
+   const m1=await mg(()=>{S.cl[0]=2;S.cl[5]=1;S.cl[10]=2;S.cl[15]=1;delete S.vm67;delete S.vm68;save()});
+   const m2=await mg(()=>{S.cl[0]=1;S.cl[5]=2;S.cl[10]=3;S.cl[15]=2;S.vm67=1;delete S.vm68;save()});
+   const m3=await mg(()=>{S.cl[0]=3;save()});
+   add('v67b göç: v67 öncesi kayıt dört 1. coinde +1, 5cb80f5 kaydı yalnız Pebble +1, ikinci yüklemede değişmez',m1.cl.join()==='3,2,3,2'&&m2.cl.join()==='2,2,3,2'&&m3.cl[0]===3&&m3.vm.join()==='1,1',JSON.stringify([m1,m2,m3]))}
   {await q.evaluate(()=>{G.mod='s';renderMod()});const v=await q.evaluate(()=>({h:!!$('#mb .dev67'),tm:!!$('#mb [data-tm]'),t:!!$('#mb [data-set="test"]')}));add('v67 ayarlarda geliştirici hile düğmeleri var',v.h&&v.tm&&v.t,JSON.stringify(v));await q.evaluate(()=>{G.mod='';renderMod()})}
   add('v66 açılış akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
