@@ -39,7 +39,8 @@ Bu şartname v67'nin üstüne gelir. v67'de yapılanlar (ahşabın kalkması, Pr
 | Sağ başlık sekmesi | 222×60 | 184×48 | yalnız "Mağaza" yazısı |
 | Yükseltme kartı | 270×92 | 226×78 | 218×97 |
 | Ayar düğmesi | 70×66, sağ üst köşe | 56×56 | 32×32, monitörün içinde |
-| Orta alan | masa 1255×900; odak nesnesi (bilet) yalnız 493×270 | — | monitör 1048×778, ortayı tamamen dolduruyor |
+| Oyunun oynandığı alan | masa 1255×900 | 1046×750 | monitör 1048×778. Referanstaki masanın karşılığı bizim monitör; ölçü zaten tutuyor. **Monitör küçülmez.** |
+| Oyun alanının içi | masada tek odak (bilet 493×270), çevresi boş | — | monitörün içinde 14 yazı, grafik etiketlerle dolu |
 | Ortadaki metin öğesi | 3 | — | 14 (TRADE-OS ×2, Zaman ×1, Hazır, 5 fiyat etiketi, 6 saniye etiketi, açıklama) |
 | Kenarlıklı öge | ~5 | ≤ 8 | 25 |
 | Aynı anda bildirim | 1 | 1 | 5 kart üst üste ("Yeni coin" yığını) |
@@ -49,7 +50,7 @@ Bu şartname v67'nin üstüne gelir. v67'de yapılanlar (ahşabın kalkması, Pr
 | # | Referansta | Bizde | Yapılacak |
 |---|---|---|---|
 | A1 | Oyun bütün ekranı kaplıyor | Kutunun içinde kutu (siyah çerçeve) | F1: sahne ekranı doldurur |
-| A2 | Ortada geniş, boş, sakin bir masa yüzeyi | Monitör ortayı tamamen kaplıyor, masa 30 px'lik bir şerit | Monitör küçülür, masa yüzeyi görünür (§4.5–4.6) |
+| A2 | Oyunun oynandığı alan (masa) büyük, içi sakin: tek odak nesnesi, çevresi boş | Oyun alanı (monitör) aynı büyüklükte, ama içi kalabalık | Monitör aynı boyda kalır, **içi** sadeleşir (§4.5) |
 | A3 | Üç katman net ayrılıyor: koyu arka plan, orta tonda masa, doygun paneller | Lacivert üstüne lacivert; panel, oda ve monitör iç içe geçiyor | F4: katman kontrastı |
 | A4 | Sağda yalnız 3 yükseltme | Sağda 7 kart ve 4 bölüm | §4.3: sağda yalnız seçili coinin 3 yükseltmesi |
 | A5 | Solda iki sekme: "ürünler" ve "eşyalar" | 4 katalog sekmesi ve uzun mağaza | §4.2: Coinler / Mağaza sekmeleri |
@@ -80,7 +81,7 @@ Referansın zayıf yanı (almayacağız): açık durum bilgisi azdır, sonraki h
   - Smoke, masa nesnelerinin kutularının çakışmadığını denetler.
 - **F4 Katman kontrastı:**
   - Oda en koyu ve az doygun (`#0F1745`).
-  - Masa orta tonda, odadan açık (`#3A4290` üst yüzey, `#2A2F6E` ön yüz).
+  - Monitörün altındaki masa şeridi odadan açık tonda (`#3A4290`). Masa büyümez.
   - Paneller ve kartlar doygun ve en açık katmandır.
   - Panel ile oda arasındaki parlaklık oranı ≥ 1,6:1 olur. Monitör kasası ≥ 2:1 (v63 kuralı) kalır.
 - **F5 Kenarlık yerine dolgu:** kartlarda 1 px kenarlık kalkar. Kart = dolgu + 3 px düz alt gölge. Kenarlıklı öge ≤ 8.
@@ -249,9 +250,11 @@ Yukarıdan aşağı:
 - Monitörün içindeki dişli ve masadaki "PRESTİJ MERKEZİ" hapı kalkar.
 - Yeni başarım ya da alınabilir ağaç düğümü varsa ikonun köşesinde 10 px'lik bir nokta olur. Sayı yazılmaz, yanıp sönmez.
 
-### 4.5 Monitör sadeleşmesi
-- Dış ölçü ≈ 980×640, çerçeve 16 px (bugün 1048×778, çerçeve 30).
-- Monitör orta alanın üst kısmında ortalanır; altında masa yüzeyi görünür.
+### 4.5 Monitör: boyut aynı, içi sadeleşir
+- **Monitör küçülmez, yeri ve çerçevesi değişmez.** Bugünkü dış ölçü (≈1048×778 sahne px) ve v63 çerçeve belirteçleri (`--frs/--frc/--frh`) kalır.
+  - Referanstaki masa (1046×750 sahne px) ile aynı büyüklükte; oyun burada oynanır.
+  - F1 ile sahne ekranı doldurunca monitör ekranla birlikte büyür: 1920×1080'de ekranda ≈1258×934 px.
+- Ferahlık monitörün **içinden** gelir. Referanstaki masada tek bir odak nesnesi ve çevresinde boşluk var; monitörde de odak grafiktir, çevresindeki yazılar azalır.
 - Ekranda kalanlar:
   - Geri sayım, coin adı, kâr yüzdesi, grafik.
   - Fiyat ekseninde 3 etiket (bugün 5). Zaman ekseninde 4 etiket (0, 5, 10, 15).
@@ -264,7 +267,8 @@ Yukarıdan aşağı:
 - Toplam en çok 8 metin öğesi (F2).
 
 ### 4.6 Masa ve nesneler
-- Masa yüzeyi en az 150 sahne px görünür (F4 tonları). Nesneler masa çizgisinde durur, aralarında en az 24 px boşluk olur.
+- Masa bugünkü gibi monitörün altında şerit olarak kalır, **büyümez**.
+- Nesneler masa çizgisinde durur, birbirine ve monitör ayağına binmez; aralarında en az 24 px boşluk olur.
 - Soldan sağa: Bobby (yatağı tam görünür), lamba, mama paketi, monitör ayağı, ikram yeri, kedi kabı, kedi.
 - Kedi sağ panelin altında sıkışmaz; panel kısaldığı için önünde boş alan olur.
 - Bobby'nin enerji durumu, sol paneldeki satır yerine Bobby'nin üstünde küçük bir çubukla gösterilir (60×6, yalnız dolarken).
@@ -427,7 +431,7 @@ v67'deki `revealCard67` panel üstü kartları kalkar. Yerine, eskisi gibi ekran
 2. **Analiz** oyun içi: haber şeridi, uyarı çubuğu, kilit, göç, ilk karşılaşma ipucu.
 3. **Sahne doldurma** (F1) ve **sağ üst ikon sırası** (§4.4).
 4. **Sol panel:** sekmeler, alt alta kataloglar, Mağaza sayfaları. **Sağ panel:** 3 yükseltme.
-5. **Monitör ve masa** sadeleşmesi (§4.5–4.6), ferahlık kuralları F2–F14.
+5. **Monitörün içi** sadeleşir (boyut aynı) ve masa nesneleri çakışmaz (§4.5–4.6). Ferahlık kuralları F2–F14 uygulanır.
 6. **3B katalog** (§5) ve **volatilite eğitimi** (§6).
 7. **Mama paketi** (§7) ve **forma fiyatları** (§9).
 8. **Başarımlar** (§8) ve dükkânın puana geçişi.
@@ -449,6 +453,7 @@ v67'deki `revealCard67` panel üstü kartları kalkar. Yerine, eskisi gibi ekran
     - 1920×1080'de sahne ekranı doldurur (çerçeve ≤ 2 px).
     - Sağ panelde 3 kart.
     - Sol panelde 2 sekme.
+    - Monitör dış ölçüsü bugünküyle aynı (±%2).
     - Monitörde ≤ 8 metin.
     - Kenarlıklı öge ≤ 8.
     - Masa nesneleri çakışmaz.
