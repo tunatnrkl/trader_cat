@@ -109,7 +109,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
  {for(const [nm,ctx] of [['masa',{viewport:{width:1600,height:900}}],['tel',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}]]){
   const q=await open(b,{ctx,q:'?nomenu'});const go=async s=>{try{await (ctx.hasTouch?q.tap(s,{timeout:2500}):q.click(s,{timeout:2500}));return true}catch(e){return false}};
   await q.evaluate(()=>{S.fix=1;S.introDone=1;S.hintOff=1;S.shopOn=1;S.pr=1;S.runs=[{r:0,ms:1,pts:15}];S.tree={ot1:1,g1:1};S.pati=60;S.patiT=60;S.cos.shop=0;S.pz={r:1,stars:{j:0,s:0,max:10,pj:0,ps:0},jp:0,gm:0,base:180,cb:25,ach:[],achP:20,tot:205,ms:0,coins:10};econSync();ready();ui();runSummary()});await q.waitForTimeout(1200);
-  const r={};r.fis=await go('[data-rsgo]');await q.waitForTimeout(500);r.dugum=await go('#ptree .k1n[data-tn2="tc2"]');await q.waitForTimeout(200);r.al=await go('#ptree [data-tbuy2]');await q.waitForTimeout(200);
+  const r={};r.fis=await go('[data-rsgo]');await q.waitForTimeout(500);r.dugum=await go('#ptree [data-tn2="tc2"]');await q.waitForTimeout(200);r.al=await go('#ptree [data-tbuy2]');await q.waitForTimeout(200);
   r.tc2=await q.evaluate(()=>S.tree.tc2|0);r.sek=await go('#ptree [data-ptab="shop"]');await q.waitForTimeout(200);r.ac=await go('#ptree [data-shopopen]');await q.waitForTimeout(300);
   r.urun=await go('#ptree [data-cbuy]:not([disabled])');await q.waitForTimeout(300);r.sahip=await q.evaluate(()=>Object.keys(S.cos.own).length);
   add('Gerçek tıklama '+nm+': fiş → ağaç satın al → dükkân aç → ürün al',r.fis&&r.dugum&&r.al&&r.tc2===1&&r.sek&&r.ac&&r.urun&&r.sahip>=1,JSON.stringify(r));

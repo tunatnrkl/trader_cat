@@ -59,7 +59,7 @@ sc('11-ikram-hazir', async (p) => { await ev(p, BASE); await ev(p, IK); await ev
 const MASA = async (p) => { await ev(p, BASE); await ev(p, IK); await ev(p, () => { S.cash = ITEMP[0] * 2n; S.stp = needF(0, E); SD = ''; ready(); ui(); }); await W(p, 700); await ev(p, CLEAN); await ev(p, () => buyFood(document.querySelector('#list .fbuy'))); await W(p, 1300); };
 sc('12-ikram-masada', MASA, { exp: '#list [data-give]' });
 sc('13-dokme', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 650); });
-sc('14-kosu-ozeti', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 3600); await ev(p, () => rsFinish()); await W(p, 400); });
+sc('14-kosu-ozeti', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 6000); await ev(p, () => rsFinish()); await W(p, 1200); });
 sc('15-agac-prestij', async (p) => { await MASA(p); await ev(p, () => giveTreat()); await W(p, 3600); await ev(p, () => { runSummary(); rsFinish() }); await W(p, 400); await ev(p, () => { closeSum(); PTAB = 'tree'; openTree(true) }); await W(p, 600); });
 const TREE = () => {
   S.pr = 2; S.pati = 180; S.patiT = 300; S.dth = 5; S.dthr = 1;
