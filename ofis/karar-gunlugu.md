@@ -98,3 +98,9 @@
 - v67 §1 ahşap kaldırıldı (menü, ayarlar, Merkez, fiş masası, final). §4 Prestij Merkezi lacivert: 3 sütun ağaç + Tecrübe, detayda "Al · N Pati"/"N Pati eksik"/"Tamamlandı", dükkân "12 Pati", fiş sayacı ve sayı tutarlılığı, final telefonda sığar. §5 geliştirici düğmeleri.
 - Tek denge değişikliği v67b (sim 8 koşu: 46/61/79/99 dk, toplam ~4,7 sa). Başka denge değişikliği yok.
 - Smoke 124/124. `main` güncellenmedi (izin gerekli).
+
+## 2026-12-04 — v68 ekonomi (tek denge değişikliği): fiyat merdiveni + Analiz
+- Fiyat merdiveni `ladd68`: her basamak bir öncekinin en az 1,5 katı, iki anlamlı basamağa yuvarlı; Katalog 1'de 10/27 indirim. Pebble Volatilite $1.5 / $3.7 / $9.3 (eski $4 / $3.6 sorunu kalktı).
+- Analiz (`ANM`, `an` 0–3): Sv0 turda 3 kötü haber (−%8), Sv1 2 (−%5, 0,6 sn uyarı), Sv2 1 (−%3, 1,2 sn), Sv3 yok. Volatilite Analiz Sv2 ister. Haber `genK` içinde (`K.news`, `newsF`), oyun ve sim aynı yolu görür.
+- Sim (8 tohum, ortalama): koşu 1 48,2 dk · koşu 2 57,9 · koşu 3 81,8 · koşu 4 102,5 → toplam ~4,8 sa (hedef 4,3–4,8). Yeni coin 8–10 dk, Hatıra 2,4–2,7 dk.
+- Analiz'siz oyuncu (`ANALIZYOK=1`): koşu 1'i 8 tohumda da bitiremedi (Ember 25 dk+) → en az %40 yavaşlık şartı fazlasıyla sağlandı. UTH kalibrasyonu gerekmedi.

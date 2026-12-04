@@ -157,13 +157,21 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const r0=await q.evaluate(()=>{const c=$('#shopcard67').getBoundingClientRect(),m=$('#mon').getBoundingClientRect();return {hid:document.body.classList.contains('noshop'),over:!(c.right<=m.left+2||c.left>=m.right-2)}});
    await q.mouse.click(bx.x+bx.width/2,bx.y+bx.height/2);await q.waitForTimeout(800);const r1=await q.evaluate(()=>({card:!!$('#shopcard67'),on:S.shopOn,s67:S.shop67,vis:getComputedStyle($('#shop')).visibility}));
    add('v67 mağaza kartı: mağaza gizliyken sağda kart, monitörü kapatmaz, dokununca mağaza açılır',r0.hid&&!r0.over&&!r1.card&&r1.on===1&&r1.s67===1&&r1.vis==='visible',JSON.stringify([r0,r1]))}
-  {const v=await q.evaluate(()=>({sq:[0,5,10,15].map(i=>VSEQ(i).join(',')),mx:[0,5,10,15].map(i=>COINS[i].max),pb:COINS[0].costs.map(cp),q:COINS[5].costs.map(cp),oth:VSEQ(1).join(','),ob:VSEQ(4).join(','),e:COINS[1].costs.map(cp),d:defS().cl[0]}));
-   add('v67b volatilite: 1. coinlere 64 dönümlü yeni seviye, 1→2 = fiyatın 2/5, eski fiyatlar aynen',v.sq.every(x=>x==='64,32,16,8')&&v.mx.every(m=>m===4)&&v.pb.join('|')==='4|3.7|9.2'&&v.q.join('|')==='1M|2.5M|6.2M'&&v.e.join('|')==='37|92|220'&&v.oth==='64,32,16,8'&&v.ob==='64'&&v.d===1,JSON.stringify(v))}
+  {const v=await q.evaluate(()=>({sq:[0,5,10,15].map(i=>VSEQ(i).join(',')),mx:[0,5,10,15].map(i=>COINS[i].max),pb:COINS[0].costs.map(cp),q:COINS[5].costs.map(cp),oth:VSEQ(1).join(','),ob:VSEQ(4).join(','),e:COINS[1].costs.map(cp),d:defS().cl[0],inc:COINS.every(c=>[c.costs,c.ac].every(z=>z.every((x,i)=>!i||x*2n>=z[i-1]*3n)))}));
+   add('v67b/v68 volatilite: 1. coinlere 64 dönümlü seviye; v68 merdiveni artan (Pebble 1.5/3.7/9.3)',v.sq.every(x=>x==='64,32,16,8')&&v.mx.every(m=>m===4)&&v.pb.join('|')==='1.5|3.7|9.3'&&v.q.join('|')==='1M|2.5M|6.3M'&&v.e.join('|')==='15|37|93'&&v.inc&&v.oth==='64,32,16,8'&&v.ob==='64'&&v.d===1,JSON.stringify(v))}
   {const mg=async(prep)=>{await q.evaluate(prep);await q.reload();await q.waitForTimeout(900);return q.evaluate(()=>({cl:[0,5,10,15].map(i=>S.cl[i]),vm:[S.vm67,S.vm68]}))};
    const m1=await mg(()=>{S.cl[0]=2;S.cl[5]=1;S.cl[10]=2;S.cl[15]=1;delete S.vm67;delete S.vm68;save()});
    const m2=await mg(()=>{S.cl[0]=1;S.cl[5]=2;S.cl[10]=3;S.cl[15]=2;S.vm67=1;delete S.vm68;save()});
    const m3=await mg(()=>{S.cl[0]=3;save()});
    add('v67b göç: v67 öncesi kayıt dört 1. coinde +1, 5cb80f5 kaydı yalnız Pebble +1, ikinci yüklemede değişmez',m1.cl.join()==='3,2,3,2'&&m2.cl.join()==='2,2,3,2'&&m3.cl[0]===3&&m3.vm.join()==='1,1',JSON.stringify([m1,m2,m3]))}
+  {const v=await q.evaluate(()=>{const n0=[0,1,2,3].map(()=>genK(0,64,1,0).news.length),n3=genK(0,64,1,3).news.length,K=genK(1,64,1,0),x=K.news[0],K0=Object.assign({},K,{news:[]}),r=(k,t)=>ratioAt(k,t);
+     const hold=r(K,x.t+.6)/r(K,x.t-.05),hold0=r(K0,x.t+.6)/r(K0,x.t-.05),t1=x.t+.6,t2=Math.min(14.9,t1+.3),late=K.news.filter(y=>y.t>t1&&y.t<=t2).length?null:Math.abs(r(K,t2)/r(K,t1)-r(K0,t2)/r(K0,t1));
+     S.cash=D(1e6);S.an[0]=0;S.cl[0]=1;S.open[0]=1;G.ci=0;G.st='ready';SH='';ui();const b=document.querySelector('#shop [data-a="cup"]');if(b)b.click();const cl0=S.cl[0];
+     S.an[0]=2;SH='';ui();document.querySelector('#shop [data-a="cup"]').click();return {n0,n3,drop:+(1-hold/hold0).toFixed(3),late,lock:!b&&cl0===1,buy:S.cl[0]}});
+   add('v68 Analiz: Sv0 turda 3 haber, Sv3 0; haber açık pozisyonu ~%8 düşürür, sonra alanı etkilemez; Volatilite Sv2 ister',v.n0.every(n=>n===3)&&v.n3===0&&Math.abs(v.drop-.08)<.01&&(v.late===null||v.late<1e-9)&&v.lock&&v.buy===2,JSON.stringify(v))}
+  {const mg=async(prep)=>{await q.evaluate(prep);await q.reload();await q.waitForTimeout(900);return q.evaluate(()=>({an:S.an.slice(0,6).join(),o:S.open.slice(0,6).join()}))};
+   const m1=await mg(()=>{S.open=COINS.map((c,i)=>i<3?1:0);delete S.an;save()});const m2=await mg(()=>{S.an[3]=1;save()});
+   add('v68 göç: eski kayıtta açık coinler an=3, ikinci yüklemede değişmez',m1.an==='3,3,3,0,0,0'&&m2.an==='3,3,3,1,0,0',JSON.stringify([m1,m2]))}
   {await q.evaluate(()=>{G.mod='s';renderMod()});const v=await q.evaluate(()=>({h:!!$('#mb .dev67'),tm:!!$('#mb [data-tm]'),t:!!$('#mb [data-set="test"]')}));add('v67 ayarlarda geliştirici hile düğmeleri var',v.h&&v.tm&&v.t,JSON.stringify(v));await q.evaluate(()=>{G.mod='';renderMod()})}
   {const p0=await q.evaluate(()=>{G.mod='';renderMod();S.cash=D(1e6);ui();const p=S.pati|0;dev67('item');dev67('finish');return p});await q.waitForTimeout(1500);
    const v=await q.evaluate(p0=>{const pz=S.pz;if(!pz)return {err:'pz yok'};const rows=pzRows67(pz),rt=rows.reduce((x,y)=>x+y[2],0),ch=sumChips(pz),m=ch.match(/tot67[^>]*>[^<]*<b>\+(\d+)/);return {rt,chip:m?+m[1]:-1,tot:pz.tot,add:(S.pati|0)-p0}},p0);
