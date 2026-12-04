@@ -250,3 +250,13 @@ Satır numarası yerine `grep -n` ile ara:
   `--cw0`, `--pk` hayvan ölçeği), dar sütun sıkıştırma, hareket dili (`--e-out`, `--e-spr`, `#pstamp`).
 - **fit():** `cw0` eski sütun genişliği, `cw=cw0×0,7`, `sw=W-2cw-40`; masaüstü de artık `--cw/--sw` ile çizilir.
 - **Test:** smoke.js'e prestij akışı ve v49 kayıt dönüşümü eklendi.
+
+## v68 (2026-12-04): Analiz, ferah düzen, 3B katalog, başarımlar
+
+`grep -n` ile ara; hepsi son `<script>` sonundaki "v68 BAŞLA" bloğunda ve `</head>` önündeki `<style id="v68">`'de:
+- **Saf bölüm:** `AMAX`, `NWS`, `newsGen(an)`, `c.a0` (Analiz fiyatı), `genK(..., an)` dördüncü argüman.
+- **Analiz:** `news68` (oyun döngüsünde `setPrice` sonrası), `NH68`, `nshow68`, `pulse68`; `renderShop` içinde `aup68` kartı ve Volatilite kilidi.
+- **Düzen:** `fit68`, `rc68`/`icons68` (sağ üst ikonlar), `up68`/`upBuy68` (3 kart), `tabs68`, `pg68`/`pgh68`/`tag68` (Mağaza sayfaları), `lay68`, `bobE68`, `mon68`, `desk68`.
+- **Katalog listesi:** `renderSide` sarmalayıcısı (`renderSide.k68` anahtarı), `kav68`, `kOpen68`, `khead68`, `svOf68`, `post68`, `fitx68`, `fixK68`.
+- **Düşüş:** `drop68`, `dropNext68`, `autoDrop68`, `katDrop68`, `watch68`; `revealCard67` yönlendirmesi.
+- **Eğitim:** `vt68Show`, `vtWatch68`. **Başarım:** `ACH68`, `ac68`, `check68`, `mig68`, `openAch68`/`achRender68`. **Bildirim:** `bq68`, `bp68`. **Ayarlar:** `set68`.

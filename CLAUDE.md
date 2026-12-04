@@ -34,6 +34,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   `gB/gN/gP`, koşu başı nakit `cash0`, UTH yeniden kalibre, `ITEMP` 7M/8T/9Qi/2.5Sp; ikram satırı ~X dk; Altın seri (`gold:1`, `cosVis`, yalnız final sonrası). Para denetimi `araclar/qa/para-prestij.js` (smoke çağırır).
 - **v67 + v67b (2026-12-04):** şartname `docs/v67-prompt.md` + `docs/v67b-volatilite-prompt.md`, belge `docs/tasarim/v67-tasarim.md`. Volatilite: yalnız 1. coinlere 64 dönümlü yeni seviye (fiyatın 2/5'i, eski fiyatlar aynen), göç `vm67/vm68`.
   Açılış kartları `revealCard67` (katalog + mağaza, `S.shop67`); ahşap kalktı (lacivert); Prestij Merkezi sütun ağacı (`nd67/col67`, `S.pulse67`), fiş sayacı, `pzRows67` (şerit = fiş = Pati). Geliştirici: Ayarlar → Geliştirici düğmeleri, `?dev` çubuğu, `dev67(a,n)`.
+- **v68 (2026-12-04):** şartname `docs/v68-prompt.md`, belge `docs/tasarim/v68-tasarim.md`, "v68 BAŞLA" JS + `<style id="v68">`. **Monitör küçülmez, masa büyümez** (kullanıcı).
+  Analiz yükseltmesi (`S.an`, `NWS/newsGen`, kötü haber), Volatilite Analiz Sv 2 ister; sağda yalnız 3 kart (`#up68`), solda Coinler/Mağaza (`#tabs68`, sayfa `pg68`), üst üste renkli kataloglar (`.kh68`),
+  3B katalog düşüşü (`drop68`, `katDrop68`), başarımlar (`ACH68`, puan `S.bp` yalnız Pati Dükkânı), bildirim sırası `bq68`, `fit68` (1920×1080 dolu). Sim ~4,8 sa. Yeni alanlar: `an,bp,bpT,ach68,vt68,auto68,kat68,pmig68,nr68`.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -53,7 +56,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (124 kontrol, QUICK=1 ile 83; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (132 kontrol, QUICK=1 ile 91; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.
