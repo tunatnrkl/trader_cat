@@ -130,3 +130,6 @@
 
 ## 2026-12-06 — v71c: metal gerçekten metal
 - Kullanıcı "metalik olmuş ama metal olmamış": renkli/zayıf doku → gri tonlu belirgin fırça izi + yansıma bandı + çapraz parlama + kalın pah; paneller açık çelik (tema %30). Bakiye gömme ekran, sekmeler oyukta, başlık kazıma; kontrastlar smoke'ta.
+
+## 2026-12-06 — v72 şartnamesi yazıldı (uygulanmadı)
+- Kullanıcı: coin kataloğu görsel olarak kötü, akordeon açılıp kapanmasın, sağ panel küçülsün, her katalog ayrı renk. `docs/v72-prompt.md`: sekmeli katalog tepsisi, katalog başına elle seçilmiş renk teması, sol 340 / sağ 232, monitör ölçüsü aynı (54 px kayar). ONAY 6 soru.
