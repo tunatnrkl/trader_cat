@@ -111,3 +111,10 @@
 - Şartnameden sapmalar belgede (`docs/tasarim/v69-tasarim.md` → Sapmalar): ip ~42 px (lamba kısa), çekme işaretçi mesafesiyle, kıyafetler aksesuar yuvasında, paket dağıtıcıdan doğar, Bobby göz izleme yok.
 - Ölçümde bulunan ve düzeltilen: ip 6 sn'yi aşabiliyordu (yavaşken sürtünme), telefonda ağır çekim (2 → 4 alt adım), nesne kedinin omzunda/duvar arasında kalıyordu (`shrug69`), sol basamak kenarında titreme (yerleşme + `snapDX`), taşınan kemik beyaz ağızda görünmüyordu (kontur).
 - Monitör 1048×778 ve masa değişmedi; kayıt sürümü 53. Smoke 144/144.
+
+## 2026-12-06 — v70 uygulandı (görünüm + ses, denge değişikliği yok)
+- Kullanıcı "bu promtu uygula şimdi": `docs/v70-prompt.md` varsayılan ONAY'larla (katalog başlığı sol şerit, müzik araları açık, Bobby aynı, boss giriş sesi, bakiye 38 px).
+- Olgun görünüm: 800/900 ağırlıklar 700'e (tüm CSS/JS), aşımlı eğriler kalktı, yarıçaplar 10/8/6/12, sekme alt çizgisi, tek dolu birincil, tamir terminal dili, piksel ay.
+- Müzik yeni motor: set 2–4 dk + 40–90 sn ara, 4 ton, tohumlu akor/motif çeşitlemesi, lowpass 3,2 kHz + kompresör, boss'ta tempo aynı; "Müzik sesi" 4 kademe, "Müzik araları".
+- Siren 14×13 piksel, 8 kare dönen ışık; kedi 48'lik ızgara (otomatik örnekleme + kural temizliği; elle çizim yerine, belgede sapma).
+- Monitör, masa, kedi kutusu ve kayıt (v53) değişmedi.

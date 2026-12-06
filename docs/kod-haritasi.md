@@ -316,3 +316,27 @@ Satır numarası yerine `grep -n` ile ara:
   - Alanlar: `PH69`, `FE69`, `CA69`, `DA69`, `BAG69`, `TR69`, `anim69`.
   - İşlevler: `seed`, `bag`, `geo`, `kick`, `thrown`, `go`.
 - Smoke: "3n) v69" (1920×1080) ve "3o) v69 telefon".
+
+## v70 (2026-12-06): olgun görünüm, döngüsüz müzik, siren, 48'lik piksel kedi
+`grep -n` ile ara. JS son `<script>` sonundaki "v70 BAŞLA … v70 SON" bloğunda, CSS `</head>` önündeki `<style id="v70">`'de. Belge: `docs/tasarim/v70-tasarim.md`.
+
+### Görünüm
+- CSS belirteçleri `#stage`'de: `--r-card/--r-btn/--r-chip/--r-pan`, `--tx70a/b/c`, `--e70`.
+- Tek birincil düğme: `pri70()` (250 ms), sınıf `.pri70`.
+- Tamir etiketi `fix66Sync` içinde ("ONARIM GEREKLİ", "$4 · Onar"). Ay `.moon70` (`room62` içinde 8×8 SVG).
+- Haber şeridi boss'ta `--nt70` (`.screen.bossin`).
+
+### Müzik
+- Veri: `M70K` (tonlar), `M70C` (akor aralıkları), `M70P` (maj/min/boss diziler), `M70PEN`, `M70VOL`, `m70rng`, `m70wave`.
+- Motor: `m70make(c,dest,{seed,boss,gap,vol})` → `st.sched(ufuk)`, `st.sets` (`key,bpm,t0,t1,mh,secs`), `st.osc`.
+- Çalışma: `M70`, `mvol70`, `musStart`/`musSync` sarmalayıcısı, `mBoss70` (boss girişi + giriş sesi), visibilitychange sönme.
+- Eski motor `window.__musTick0` (yalnız test).
+
+### Siren ve kedi
+- Siren: `SIR70`, `sirenG70(fr|'rm')`, `sirenDraw`/`sirenSet` yeniden tanımlı (`SIREN.on/out/fr/t/ot`).
+- Kedi: `CAT70`, `cat48(g)`, `catCanvas3` sarmalayıcısı (`window.__cat64` eski çizim).
+
+### Ayarlar ve test
+- Ayar satırları `set68` sarmalayıcısında (`data-set="mvol"`, `data-set="mgap"`), yakalama aşamalı tıklama.
+- Test arayüzü `window.m70` (`make`, `M70`, `cat48`, `sirenG70`, `SIR70`).
+- Smoke "3p) v70". Müzik denetimi: `araclar/qa/muzik70.js`.

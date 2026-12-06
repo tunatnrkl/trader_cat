@@ -41,6 +41,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   mama paketi (dağıtıcıdan sürükle, kap dışında bırak → masaya düşer), ikram ortadan düşer, piksel kâğıt katalog %65 boy masaya süzülür (`dropNext69`, `paper69`); lamba sallanır, Verlet askı (`ropeClick69`, çek → lamba aç/kapa);
   kedi/Bobby çarpma tepkileri (`catO69/dogO69`, üstte kalan nesneyi silker `shrug69`); Bornoz (kedi, 60 puan) tıklayınca 2,4 sn yalanma; Koşu Yeleği (Bobby, 60 puan) kemik birleşir, fırlatınca getirir.
   Ayar "Masa fiziği" `S.set.phys` (tanımsız = açık), RM'de kapalı; başarımlar `groom69`, `fetch69`; test arayüzü `window.ph69` (`seed`, `bag`, `thrown`).
+- **v70 (2026-12-06):** şartname `docs/v70-prompt.md`, belge `docs/tasarim/v70-tasarim.md`, "v70 BAŞLA … v70 SON" JS + `<style id="v70">`, ekran `docs/tasarim/v70-ekran/`. **Olgun görünüm:** ağırlık ≤700 (800/900 yok),
+  yarıçap kart 10/düğme 8/çip 6/panel 12, tek dolu birincil `.pri70`, sekme altın alt çizgi, katalog başlığı sol şerit `--kc`, aşımlı eğri yok, bakiye 38 px, tamir "ONARIM GEREKLİ · $4 · Onar", piksel ay.
+  **Müzik** `m70make` (set 2–4 dk + 40–90 sn ara, 4 ton, lowpass 3,2 kHz, boss'ta tempo aynı, kare/testere yok), ayar `S.set.mvol` (0–3, vars. 1) + `S.set.mgap`; denetim `araclar/qa/muzik70.js`.
+  **Siren** `sirenG70` 14×13 × 4 (56×52), 8 kare dönen ışık, RM sabit. **Kedi** `cat48` 48×48 örnekleme, `KEDI_PALET`, kutu aynı (`__cat64` eski çizim).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -60,7 +64,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (144 kontrol, QUICK=1 ile 103; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (153 kontrol, QUICK=1 ile 111; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

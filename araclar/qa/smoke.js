@@ -264,6 +264,41 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.evaluate(()=>{S.bottles=1;ph69.seed(7);ph69.bag(800,340,0,0)});v.bag=(await w.evaluate(()=>new Promise(res=>{const t0=performance.now(),f=()=>{const b=ph69.BAG69.b;if(b&&b.zz)return res(Math.round(performance.now()-t0));if(performance.now()-t0>4000)return res(-1);requestAnimationFrame(f)};f()})));
   add('v69 telefon yatay: askı var, katalog masada, ≥ 44 ekran px, dokununca açılır; paket 2,5 sn içinde uyur',v.tel&&v.rope&&v.land&&v.gone&&v.cw>=44&&v.ch>=44&&v.bag>0&&v.bag<=2500,JSON.stringify(v));
   add('v69 telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3p) v70 olgun görünüm + siren + piksel kedi (+ müzik ayrı süreçte, QUICK'te atlanır)
+ {const w=await open(b,{q:'?nomenu'});
+  await w.evaluate(()=>{S.fix=1;S.cash=D(5000);for(let i=0;i<10;i++)S.open[i]=1;S.cat66=1;S.shop67=1;G.ci=0;ui()});await w.waitForTimeout(900);
+  const v=await w.evaluate(()=>{const vis=e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return s.visibility!=='hidden'&&s.display!=='none'&&+s.opacity>0&&r.width>0&&r.height>0};
+   const fw=[...document.querySelectorAll('body *')].filter(e=>vis(e)&&!e.closest('#mon')&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&+getComputedStyle(e).fontWeight>=800).map(e=>(e.id||e.className)+':'+e.textContent.trim().slice(0,12));
+   const br=[...document.querySelectorAll('button')].filter(e=>vis(e)&&!e.closest('#mon')).map(e=>[(e.id||e.className),parseFloat(getComputedStyle(e).borderRadius)||0]).filter(x=>x[1]>12&&x[1]<99);
+   const pri=document.querySelectorAll('.pri70').length;
+   const rgb=c=>{const m=c.match(/[\d.]+/g).map(Number);return m};const lum=c=>{const [r,g,b]=rgb(c).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+   const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(.*, 0\)$/.test(c)&&c!=='transparent')return c}return 'rgb(15,23,69)'};
+   const cr=e=>{if(!e)return 0;const a=lum(getComputedStyle(e).color),b2=lum(bg(e));return +((Math.max(a,b2)+.05)/(Math.min(a,b2)+.05)).toFixed(2)};
+   const pairs=['.kh68 .kt68 b','.kh68 .kt68 small','.um68 b','.lv68 small','#tabs68 button.on','#tabs68 button:not(.on)'].map(q=>[q,cr(document.querySelector(q))]);
+   return {fw,br,pri,pairs}});
+  add('v70 monitör dışında 800+ ağırlıklı görünür metin yok',v.fw.length===0,v.fw.slice(0,6).join(' ; '));
+  add('v70 görünür düğmelerde köşe yarıçapı ≤ 12 px (hap hariç)',v.br.length===0,JSON.stringify(v.br.slice(0,6)));
+  add('v70 aynı anda en çok 1 dolu birincil düğme (.pri70)',v.pri<=1,'pri70='+v.pri);
+  add('v70 6 metin/zemin çiftinde kontrast ≥ 4,5',v.pairs.every(x=>x[1]>=4.5),JSON.stringify(v.pairs));
+  /* siren: boss dışında gizli; boss'ta görünür, ekranın orta üstüne yapışık, ~8+ kare/sn; RM'de tek kare */
+  const off=await w.evaluate(()=>getComputedStyle($('#siren')).display);
+  await w.evaluate(()=>{G.ci=4;ui()});await w.waitForTimeout(600);
+  const s1=await w.evaluate(()=>new Promise(res=>{const c=$('#siren'),r=c.getBoundingClientRect(),q=$('#siren').parentElement.getBoundingClientRect();let n=0,last=SIREN.fr;const t0=performance.now();
+   const f=()=>{if(SIREN.fr!==last){n++;last=SIREN.fr}if(performance.now()-t0<1000)return requestAnimationFrame(f);res({disp:getComputedStyle(c).display,top:Math.round(r.top-q.top),cx:Math.round(r.left+r.width/2-(q.left+q.width/2)),w:Math.round(r.width),n})};f()}));
+  await w.evaluate(()=>{S.set.rm=1;applyRm()});await w.waitForTimeout(100);
+  const s2=await w.evaluate(()=>new Promise(res=>{const a=SIREN.fr;setTimeout(()=>res({same:SIREN.fr===a}),600)}));
+  await w.evaluate(()=>{S.set.rm=0;applyRm();G.ci=0;ui()});await w.waitForTimeout(400);const off2=await w.evaluate(()=>getComputedStyle($('#siren')).display);
+  add('v70 siren: boss dışında gizli, boss\'ta orta üstte yapışık, 1 sn\'de ≥ 8 kare, RM\'de sabit',off==='none'&&s1.disp==='block'&&Math.abs(s1.top)<=2&&Math.abs(s1.cx)<=2&&s1.n>=8&&s2.same&&off2==='none',JSON.stringify({off,s1,s2,off2}));
+  /* kedi: 48'lik ızgara, renkler KEDI_PALET içinde, ≥ 12 renk; kutu 64'lük çizime göre ±2 px */
+  const k=await w.evaluate(async()=>{const g=m70.cat48(catGrid3({}));const cs=new Set();g.a.forEach(r=>r.forEach(c=>c&&cs.add(c.toUpperCase())));const pal=KEDI_PALET.map(x=>x.toUpperCase());
+   const out=[...cs].filter(c=>!pal.includes(c));const box=()=>{const r=$('#catc').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]};const b48=box();
+   window.__cat64=1;CH.cat.key='';await new Promise(r=>setTimeout(r,500));const b64=box();window.__cat64=0;CH.cat.key='';await new Promise(r=>setTimeout(r,500));
+   return {n:g.w,colors:cs.size,out,b48,b64}});
+  add('v70 piksel kedi: 48×48, renkler KEDI_PALET içinde, ≥ 12 renk, kutu ±2 px',k.n===48&&k.out.length===0&&k.colors>=12&&Math.abs(k.b48[0]-k.b64[0])<=2&&Math.abs(k.b48[1]-k.b64[1])<=2,JSON.stringify(k));
+  await w.evaluate(()=>{G.mod='s';renderMod()});await w.waitForTimeout(300);
+  const st=await w.evaluate(()=>{const b=$('#mb [data-set="mvol"]');const a=b&&b.textContent;b&&b.click();return {a,b:b&&$('#mb [data-set="mvol"]').textContent,mgap:!!$('#mb [data-set="mgap"]'),v:S.set.mvol}});
+  add('v70 ayarlar: Müzik sesi kademesi döner, Müzik araları satırı var',st.a==='%50'&&st.b==='%75'&&st.mgap&&st.v===2,JSON.stringify(st));
+  add('v70 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
@@ -285,5 +320,8 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
  // v66: para + prestij uçtan uca denetim (ayrı süreç)
  {let out='';try{out=require('child_process').execFileSync('node',[require('path').join(__dirname,'para-prestij.js')],{encoding:'utf8',timeout:240000})}catch(e){out=String(e.stdout||e.message)}
   const m=out.match(/ÖZET (\d+)\/(\d+)/);add('Para + prestij denetimi (para-prestij.js)',!!m&&m[1]===m[2],m?m[0]:out.slice(-300))}
+ // v70: müzik çevrimdışı denetim (ayrı süreç, QUICK'te atlanır)
+ if(!process.env.QUICK){let out='',code=0;try{out=require('child_process').execFileSync('node',[require('path').join(__dirname,'muzik70.js')],{encoding:'utf8',timeout:600000})}catch(e){out=String(e.stdout||e.message);code=1}
+  add('v70 müzik denetimi (muzik70.js)',code===0&&!/✗/.test(out),out.split('\n').filter(x=>/✗/.test(x)).join(' ; ')||((out.match(/✓/g)||[]).length+' kontrol'))}
  const f=R.filter(x=>!x[1]);console.log('\nÖZET: '+(R.length-f.length)+'/'+R.length+' geçti; kalan: '+f.length);f.forEach(x=>console.log(' - '+x[0]+' :: '+x[2]));
 })();
