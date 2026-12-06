@@ -133,3 +133,4 @@
 
 ## 2026-12-06 — v72 şartnamesi yazıldı (uygulanmadı)
 - Kullanıcı: coin kataloğu görsel olarak kötü, akordeon açılıp kapanmasın, sağ panel küçülsün, her katalog ayrı renk. `docs/v72-prompt.md`: sekmeli katalog tepsisi, katalog başına elle seçilmiş renk teması, sol 340 / sağ 232, monitör ölçüsü aynı (54 px kayar). ONAY 6 soru.
+- v72 şartnamesi güncellendi (kullanıcı cevapları + referans görsel): ölçüler sabit, alt alta hep açık renkli katalog tepsileri, açılmamış katalog görünmez, oda penceresi dikeyde kısalır.

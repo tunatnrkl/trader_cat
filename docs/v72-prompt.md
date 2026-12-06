@@ -1,30 +1,40 @@
-# v72 şartnamesi: coin kataloğu baştan (sekmeli tepsi, katalog başına renk teması, geniş sol panel)
+# v72 şartnamesi: coin kataloğu baştan (sabit, alt alta katalog tepsileri, katalog başına renk teması) + oda penceresi
 
 > Kullanıcı (2026-12-06): "coin kataloğunun görüntüsü görsel olarak çok kötü olmuş. Coinler katalog hâlinde üstüne tıklandığı zaman liste hâlinde açılıp kapanamasın.
-> Sağdaki pencere küçülsün, soldaki coin kataloğu için. Ayrı uğraş ve prompt ver. Her kataloğun farklı renk teması olsun."
+> Sağdaki pencere küçülsün. Her kataloğun farklı renk teması olsun."
+>
+> **Cevaplanan sorular (kullanıcı, 2026-12-06), bu belge bunlara göre yazıldı:**
+> 1. "Sağdaki pencere" = **odadaki cam pencere** (şehir manzarası ve ay), Yükseltmeler paneli değil.
+> 2. **Hiçbir şey genişlemez:** sol panel, sağ panel ve monitör bugünkü boyutta ve yerde kalır.
+> 3. Katalog başlığı **tıklanmaz**, açılıp kapanmaz. **Açılmamış kataloglar hiç görünmez**; kilitli katalog kutusu yok.
+> 4. Birden çok katalog açıksa **alt alta, hepsi açık**, liste kaydırılır.
+> 5. İkram kartı tepsinin içinde, en altta.
+> 6. Katalog adı **boss adıyla**: Meteor / Magnetar / Kara Delik / Big Bang Kataloğu.
+> 7. Renkler: **pirinç / turkuaz / mor / kızıl pembe** (mor biraz açılır).
+> 8. Pencere **dikeyde kısalır**, yalnız üst kısmı görünür (gökyüzü ve ay; şehir siluetinin tepesi).
 
-Bu belge yalnız **sol coin kataloğunu** ve ona yer açmak için **sağ Yükseltmeler panelinin daralmasını** kapsar.
-Uygulama ayrı bir oturumda bu belgeye göre yapılır ("uygula" denince). Cevap gelmeyen ONAY soruları §12'deki varsayılanla uygulanır.
+> 9. **Referans görsel** (kullanıcı 12-06, başka bir idle oyunun ekranı): sol listede katalog **kendi renginde tek bir çerçeve**. Başlık çerçevenin üst kısmı, kartlar çerçevenin içinde alt alta. Kartta ikon solda, ad + yıldız, fiyat, seviye + çubuk. Bir sonraki katalog aşağıda kendi başlığıyla başlar (§1.1).
+
+Uygulama "uygula" denince bu belgeye göre yapılır.
 
 ---
 
 ## 0. Kapsam
 
 **Değişecek:**
-- Sol paneldeki coin listesinin yapısı: akordeon kalkar, yerine **sekmeli katalog tepsisi** gelir.
-- Coin kartının anatomisi: ikon, ad, fiyat, seviye, yıldız, boss ve kilit durumları.
-- Her katalog için ayrı renk teması (tepsi, kart, vurgu, seviye noktaları).
-- Sol ve sağ panelin genişliği: sol genişler, sağ daralır.
-- Sağ Yükseltmeler kartlarının iç düzeni (daralan genişliğe sığması için).
+- Sol coin listesi (`#list`): akordeon kalkar. Açık her katalog kendi renginde **sabit bir tepsi** olur, tepsiler alt alta dizilir.
+- Coin kartı anatomisi: ikon, ad, fiyat, seviye, yıldız, boss, kilit, Hatıra.
+- Katalog başına renk teması (tepsi, kart, vurgu, seviye, fiyat).
+- Odadaki cam pencere: dikeyde kısalır.
 
 **Değişmeyecek:**
-- Monitörün ölçüsü 1048×778 (kasa 1258×934); masa büyümez (kullanıcı kuralı, v68).
-- Kayıt: anahtar `trading-idle-save`, sürüm 53, yeni kayıt alanı **yok**. Seçili katalog `G.ci`'den türetilir, kaydedilmez.
-- Ekonomi, fiyatlar, eşikler, `calculateTradeResult`.
-- v71 metal dili (raf, bakiye ekranı, vidalar). Yeni tepsi bu rafın **içine oturur**.
-- Coinler/Mağaza sekmeleri (`#tabs68`) ve Mağaza sayfası.
-- v69 kâğıt katalog düşüşü (yeni katalog açılınca masaya düşen piksel kâğıt). Yalnız düştükten sonra hedefi yeni sekme olur.
-- Kedi, Bobby, robotlar, müzik, siren.
+- Bütün panel ve monitör ölçüleri ve yerleri: `#left` 286, `#right` 286, `#mon` 1258×934 kasa / 1048×778 ekran; masa ve telefon ölçüleri.
+- Kayıt (anahtar `trading-idle-save`, sürüm 53). Yeni kayıt alanı yok.
+- Ekonomi, fiyatlar, işlem formülü.
+- Sağ Yükseltmeler paneli (v71b metal), Coinler/Mağaza sekmeleri, Mağaza sayfası.
+- v71 metal raf, bakiye ekranı, vidalar. Tepsiler rafın içindeki oluğa oturur.
+- v69 kâğıt katalog düşüşü. Kâğıt tıklanınca yeni tepsinin başlığına süzülür.
+- Kedi, Bobby, lamba, mama dağıtıcısı, masa fiziği, sticker bölgeleri.
 
 ---
 
@@ -32,344 +42,367 @@ Uygulama ayrı bir oturumda bu belgeye göre yapılır ("uygula" denince). Cevap
 
 Kaynak: `docs/tasarim/v71-ekran/yakin-raf.png`, `masa-lamba-acik.png`, `telefon.png`.
 
-1. **Akordeon:**
-   - Katalog plakasına tıklanınca altındaki 5 coin açılır ya da kapanır (`G.kc68`, `kOpen68`, `#list [data-kh]` tıklaması).
-   - Oyuncu yanlışlıkla kataloğu kapatıyor, seçili coin gözden kayboluyor.
-   - Birden çok katalog açıkken liste kayıyor (masada 540 px'e 2 katalog sığmıyor), boss satırı alttan kesiliyor (`Meteor $200K` yarım görünüyor).
-2. **Plaka şişkin:** v71 katalog plakası (`.kh68`, 77 px) bir coin kartı kadar yer kaplıyor ama tek bir bilgi taşıyor (ikram adı + yıldız sayacı). Kilitli 3 plaka art arda 3 × 65 px boş metal demek.
-3. **Kartlar birbirinin aynısı:**
-   - Beş coin kartı da aynı koyu cep. Katalog rengi yalnız plakada; aşağı inince hangi katalogda olduğun anlaşılmıyor.
-   - Seçili kart katalog renginin %20'siyle "çamur kahve" oluyor (Ember kartı).
-4. **Metin üç katlı ve sıkışık:**
-   - Ad, fiyat ve "Lv 0/9" alt alta. 286 px genişlikte 92 px yazıya kalıyor.
-   - Seviye çubuğu 4 px, yıldızlar çerçevesiz 16 px boş anahat. Kazanılmış yıldızla kazanılmamış ayırt edilmiyor.
-5. **Kilitli kartlar:** "Kilitli" yazısı ve kilit. Hangi coinin geleceği, ne kadar kaldığı yalnız sıradaki kartta var. Gerisi aynı tekrar.
-6. **Boss kartı:** koyu kırmızı zemin + "BOSS" çipi. Tehlike hissi yok, sadece renk değişmiş.
-7. **Telefon:** sol panel 128 px (sahne birimi). Yalnız 1,5 kart görünüyor, plaka bir kartın yerini yiyor.
+1. **Akordeon:** plakaya tıklayınca 5 coin açılıp kapanıyor (`G.kc68`, `kOpen68`, `#list [data-kh]` yakalayıcısı). Oyuncu yanlışlıkla kapatıyor, seçili coin gözden kayboluyor.
+2. **Kilitli plakalar yer yiyor:** prestij gerektiren 3 katalog "Kilitli · Prestij gerekir" plakası olarak 3 × 65 px yer kaplıyor; bilgi değeri yok.
+3. **Plaka şişkin:** v71 katalog plakası (`.kh68`, 77 px) bir coin kartı kadar yüksek ama tek bilgi taşıyor. Üstelik plakada ikram adı yazıyor, kataloğun kendi adı yok.
+4. **Kartlar birbirinin aynısı:** beş kart da aynı koyu cep, katalog rengi yalnız plakada. Kaydırınca hangi katalogda olduğun anlaşılmıyor. Seçili kart katalog renginin %20'siyle "çamur kahve" oluyor.
+5. **Metin üç katlı:** ad, fiyat ve "Lv 0/9" alt alta. 4 px seviye çubuğu, boş anahat yıldızlar; kazanılmış yıldız ayırt edilmiyor.
+6. **Boss:** koyu kırmızı zemin + "BOSS" çipi. Tehlike hissi yok, liste sonunda yarım görünüyor.
+7. **Telefon:** plaka bir kartın yerini yiyor, ekranda 1,5 kart kalıyor.
+
+### 1.1 Referans görselden alınanlar ve alınmayanlar
+**Alınan düzen fikirleri:**
+- **Katalog = tek renkli çerçeve.** Kataloğun rengi bütün kartların çevresini saran 8–10 px'lik bir kenar. Kartlar bu çerçevenin içine gömülü, koyu dolgulu.
+- **Başlık çerçevenin parçası.** Ayrı bir düğme ya da plaka değil; çerçevenin üst kısmı genişler ve kataloğun adı orada **ortalı, iki satır** yazılır. Örnek: "Meteor" büyük, "Kataloğu" küçük.
+- **Kart ritmi:**
+  - Kartlar eşit yükseklikte, aralarında çerçeve renginde 6 px boşluk.
+  - Sol tarafta büyük ikon.
+  - Sağda üç kısa satır: ad + yıldız, fiyat, seviye + çubuk. Bilgi az, okuma hızlı.
+- **Sonraki katalog** aşağıda kendi renkli başlığıyla başlar. Kaydırınca başlık görünür, iki katalog arasında net bir sınır var.
+- **Seviye çubuğu** kalın ve renkli, "Lv 8" yazısının yanında. Ufak noktalar yerine okunur bir çubuk.
+
+**Alınmayanlar** (kopya yasağı ve kendi dilimiz):
+- O oyunun adı, kart çizimleri, ikonları, pikselli yazı tipi, ahşap masa ve renkleri.
+- Kendi dilimiz korunur:
+  - Inter yazı tipi.
+  - v71 metal raf ve vidalar.
+  - Bizim coin ikonları (`ICONS`).
+  - Bizim 4 katalog rengi.
+- Görsel kullanıcının sohbette paylaştığı bir ekran görüntüsü, repoda dosya olarak yok. Yalnız düzen referansıdır; oyuna hiçbir parçası girmez.
 
 ---
 
-## 2. Yön: "Katalog tepsisi" — klasör ayracı + renkli eloksal tepsi
+## 2. Yön: "Rafa dizilmiş renkli tepsiler"
 
 ### 2.1 Fikir
-Rafın içinde bir **dosya dolabı çekmecesi** düşün. Üstte dört **ayraç sekmesi** (1–4), her biri kendi kataloğunun renginde.
-Bir sekmeye basınca o kataloğun **renkli tepsisi** öne gelir. Tepside 5 coin kartı ve (varsa) ikram kartı **sabit** durur. Hiçbir şey açılıp kapanmaz, kaydırma gerekmez.
+Metal rafın içinde, her açık katalog için **bir eloksal tepsi** var. Tepsiler alt alta, aralarında 10 px metal raf görünür.
+Her tepsinin üst kenarında kataloğun adı kazınmış küçük bir **etiket şeridi** var. Etiket bir düğme değil, yalnız yazı.
+Tepside 5 coin kartı ve son katalogda ikram kartı **her zaman açık** durur. Liste uzarsa raf kaydırılır.
 
 ### 2.2 Tek akılda kalan şey
-**Kataloğun rengi tepsinin tamamına sinmiş olması.** Meteor kataloğu sıcak pirinç, Magnetar soğuk turkuaz, Kara Delik derin mor, Big Bang kızıl pembe.
-Oyuncu ekrana bakınca hangi katalogda olduğunu renkten bilir.
+**Rengin tepsinin tamamına sinmiş olması.** Meteor sıcak pirinç, Magnetar turkuaz, Kara Delik mor, Big Bang kızıl pembe.
+Kaydırırken bile hangi kataloğun içinde olduğun renkten bilinir.
 
 ### 2.3 Neyi yapmayacağız
-- Akordeon, açılır/kapanır başlık, "+/−" mandalı.
-- Katalog başına ayrı kaydırma, iç içe kaydırma.
-- Gökkuşağı: bir tepside yalnız **o kataloğun** rengi, diğer kataloglar yalnız sekmelerde.
-- Soluk renk, glow, neon, emoji, kalın kontur, oyuncak buton (CLAUDE.md).
-- Kart başına farklı arka plan resmi ya da desen. Doku tepside bir kez; kartlar sade.
+- Tıklanan başlık, "+/−" mandalı, açılır/kapanır animasyon.
+- Henüz açılmamış katalog için kutu, plaka, kilit ya da "Prestij gerekir" yazısı.
+  Bir katalog listede **yalnız açıldığında** belirir: koşuda erişilebilir (`k <= S.pr`) ve kâğıt katalog alınmış (`S.co[k]` / `kav68(k)`).
+- Bir tepside birden çok renk. Kataloglar arası renk geçişi yalnız tepsi kenarlarında.
+- Soluk renk, glow, neon, emoji, kalın kontur, oyuncak buton.
+- Kart başına desen ya da resim. Doku tepside bir kez, kartlar sade.
 
 ---
 
-## 3. Yerleşim ve ölçüler
+## 3. Ölçüler (değişmez çerçeve içinde)
 
-### 3.1 Masa (1920×1080 sahne)
+### 3.1 Masa (1920×1080)
+- `#list`: x 12, genişlik 286, yükseklik 540. Aynı.
+- **Tepsi:** liste genişliği − 2 × 6 = 274 px. İç dolgu 6 px, yani kart genişliği **262**.
 
-| Öğe | Bugün (x, genişlik) | v72 |
-|---|---|---|
-| `#left` (bakiye + sekmeler + liste + mama) | 12, 286 | 12, **340** |
-| Monitör `#mon` | 331, 1258 | **385**, 1258 (ölçü aynı, 54 px sağa) |
-| `#right` (`#ic68` + `#up68`) | 1622, 286 | **1676, 232** |
-| Sol/sağ panel – monitör aralığı | 33 / 33 | 33 / 33 |
+| Parça | Yükseklik |
+|---|---|
+| Etiket şeridi `.th72` (ortalı iki satır) | 52 |
+| Coin kartı `.cc72` | 5 × 82 + 4 × 6 aralık = 434 |
+| İkram kartı (son katalogda, boss açılınca) | 60 + 6 |
+| Tepsi alt dolgusu | 6 |
+| **Tek katalog** | 52 + 434 + 6 + 12 (iç dolgu) = **504**; ikramla **570** |
 
-- **Masa sahnesi (lamba, mama dağıtıcısı, kap, kedi, ay penceresi) monitörle birlikte kayar mı?**
-  - Varsayılan: **lamba ve mama dağıtıcısı monitöre bağlı olarak 54 px sağa kayar**, kedi ve kap yerinde kalır.
-  - Kedi 1730–1910 aralığında, sağ panelin altında durur. Sağ panel daraldığı için kedinin üstü açılır, çakışma yok.
-  - v69 fizik cisimleri konumları DOM'dan okur. Masa zemini çizgisi aynı y'de.
-  - Smoke'ta "paket masada uyur" ve "katalog masada" testleri aynen geçmeli.
-- **Neden 54?** Liste içi 316 px kart genişliği, 48 px ikon + 2 satır metin + sağda yıldız sütunu için en küçük rahat ölçü. 232 px sağ panel ise Yükseltmeler kartının sığabileceği en dar ölçü (§8).
-- `fit68` masa düzenini bu sayılarla hesaplar. 1920×1080'de boşluk kalmaz, taşma olmaz.
+- Tek katalog, ikram yokken **kaydırma yok** (504 < 540).
+- İkram göründüğünde iki seçenek var:
+  - Kartlar 76 px'e iner: 52 + 404 + 66 + 18 = 540, kaydırma yok.
+  - Kartlar 82 px kalır, liste ikram kadar kayar ve ikram görünür alana kaydırılır.
+  - Varsayılan: **76 px**.
+- İki ya da daha çok katalog varsa liste kayar. Tepsiler arası 10 px raf.
 
-### 3.2 Sol panel dikey bütçe (masa)
-- Bakiye paneli `#cashp`: 124 px, aynı. Coinler/Mağaza `#tabs68`: 41 px, aynı.
-- **Liste alanı:** bugün 540 px. v72'de içinde:
+### 3.2 Kaydırma kuralları
+- Açılışta ve coin seçildiğinde seçili kart görünür alana gelir (`scrollIntoView({block:'nearest', behavior: RM?'auto':'smooth'})`).
+- **Etiket şeridi yapışkan:** kaydırırken o an görünen tepsinin etiketi listenin tepesinde kalır (`position:sticky; top:0`). Oyuncu her an hangi katalogda olduğunu görür.
+- Bugünkü sıralama korunur: Katalog 1 en üstte. Yeni katalog açılınca liste o tepsiye bir kez yumuşak kayar (RM'de anında).
+- Kaydırma çubuğu ince (6 px), rengi o anki tepsinin koyu tonu; Firefox'ta `scrollbar-color`.
 
-  | Parça | Yükseklik |
-  |---|---|
-  | Katalog ayraç sekmeleri (`.kt72`) | 40 |
-  | Tepsi başlık şeridi (`.th72`) | 30 |
-  | 5 coin kartı (`.cc72`) | 5 × 76 + 4 × 6 boşluk = 404 |
-  | İkram kartı (yalnız son katalogda, boss açılınca) | 64 + 6 |
-  | **Toplam** | **544** |
-
-  - 544 > 540 olduğundan iki seçenek var.
-  - Varsayılan: ikram kartı görünürken coin kartları **72 px**'e iner. Toplam 524 olur, kaydırma yok.
-  - Diğer seçenek: ikram kartı tepsinin altında, mama panelinin üstünde ayrı bir şeritte durur.
-- **Kural:** masada **kaydırma yok**. Seçili kataloğun 5 coini ve ikramı her zaman tam görünür.
-
-### 3.3 Telefon yatay (iPhone 13 yatay, sahne birimi; v63 telefon ölçeği)
-- `#left`: 128 → **150**. `#right`: 128 → **106**. Monitör 22 birim sağa kayar.
-- Sekmeler 4 × (en az 44 ekran px dokunma alanı). Sekmede yalnız numara.
-- Tepside kartlar 2 satır (ad + fiyat), seviye noktaları adın yanında. **Kaydırma serbest**, ama seçili kart her zaman görünür alana kaydırılır (`scrollIntoView({block:'nearest'})`).
-- Tepsi başlık şeridi telefonda gizli; katalog adı sekmenin `aria-label`'ında.
+### 3.3 Telefon yatay (sahne birimi)
+- `#list` aynı yerde, aynı ölçüde (128 birim).
+- Kart 2 satır: üstte ad ve yıldızlar, altta fiyat ve seviye noktaları. İkon 56 birim.
+- Etiket şeridi telefonda da yapışkan, 40 birim.
+- Dokunma alanı: kart tam genişlik, en az 44 ekran px.
 
 ---
 
-## 4. Katalog ayraç sekmeleri (`.kt72`, akordeonun yerine)
+## 4. Tepsi (`.tr72`, her açık katalog için bir tane, `data-k="0..3"`)
 
-- **Yapı:** `role="tablist"`, her sekme `role="tab"`, `aria-selected`, `aria-controls="tray72"`. Klavyede ←/→ sekmeler arası, Enter/Boşluk seçer.
-- **Görünüm:**
-  - Dosya ayracı biçimi: 4 sekme yan yana, her biri `(liste genişliği − 3×4) / 4` geniş, 40 px yüksek.
-  - Üst köşeler 6 px yuvarlak, alt köşeler düz.
-  - Seçili sekme tepsiyle **birleşir**: aynı renk, alt kenarı yok, 3 px daha yüksek.
-- **Sekme içeriği:**
-  - Sol: büyük kazınmış numara (18 px, 600).
-  - Sağ: kataloğun boss'unun 16 px piksel simgesi (Meteor taşı, Magnetar yıldızı, Kara Delik halkası, Big Bang patlaması; 8×8 sanat pikseli × 2).
-  - Hatıra kataloğunda numaranın üstünde mor "H" pulu (v71 `.kk68`).
-- **Durumlar:**
+- **Malzeme:** kataloğun renginde eloksal. v71 dilinin devamı:
+  - Renkli zemin (`--kt-0` → `--kt-1` dikey geçiş).
+  - Gri fırça izi `--brush71` (overlay, %55).
+  - Üstte parlak kenar ve altta koyulaşma `--sheen71`.
+  - Köşe 8 px.
+  - Kenar: üst-sol 1 px açık, alt-sağ 1 px koyu.
+- **Vidalar:** tepsinin dört köşesinde v71 piksel vidaları, 12 px (telefon 20). Oluk açıları farklı (`--scr71a..d`).
+- **Çerçeve:** tepsinin kenarı 8 px katalog rengi (`--kt-0` → `--kt-1`). Kartlar bu çerçevenin içinde, aralarında 6 px çerçeve rengi görünür (referans görsel).
+- **Etiket şeridi `.th72` (masa 52 px; referanstaki gibi ortalı iki satır):**
+  - Üst satır: boss adı, 18 px, 600, ortalı. "Meteor", "Magnetar", "Kara Delik", "Big Bang".
+  - Alt satır: "Kataloğu" (EN "Catalog"), 12 px, 500, ortalı.
+  - İki yanda yıldız sayaçları ve boss simgesi (aşağıda).
+  - Telefonda tek satır, 40 birim.
+  - Sol kenar: kataloğun boss simgesi, 16 px (8×8 sanat pikseli × 2):
 
-  | Durum | Görünüm | Tıklanınca |
-  |---|---|---|
-  | Seçili | Katalog rengi (`--kt-acc`), yazı `--kt-ink`, tepsiyle birleşik | — |
-  | Açık, seçili değil | Katalog renginin koyu tonu (`--kt-1`), yazı `#EEF1FA`, 2 px aşağıda | O katalog seçilir |
-  | Koşuda açık ama henüz kâğıt katalog alınmamış (`S.cat66`/`S.co`) | Çelik + kilit, numara görünür | Toast: "Önce bu kataloğu aç" |
-  | Prestij gerekir (`k > S.pr`) | Çelik + kilit, numara yok | Toast: "Prestij N gerekir" |
+    | Katalog | Simge |
+    |---|---|
+    | Meteor | Kayalık taş |
+    | Magnetar | Dikenli yıldız |
+    | Kara Delik | Halka |
+    | Big Bang | Patlama |
 
-- **Seçim kuralı:**
-  - Seçili katalog = seçili coinin kataloğu (`COINS[G.ci].cat`).
-  - Sekmeye basmak, o kataloğun **son seçilen** (yoksa ilk açık) coinini seçer ve grafiği o coine geçirir.
-  - Tur sürerken (`G.st==='active'`) katalog değişmez; sekme hafifçe sallanır ve toast çıkar: "Tur bitince değiştirebilirsin". Bugünkü coin seçme kuralıyla aynı.
-- **Yeni katalog açılınca:** v69 kâğıt katalog masaya düşer. Tıklanınca kâğıt **yeni sekmenin konumuna** süzülür (`target:()=>$('.kt72[data-k="N"]')`), sekme bir kez 400 ms "basılır" (RM'de yok).
-- **Kalkan:** katalog plakası `.kh68`, akordeon (`G.kc68`, `kOpen68`, `#list [data-kh]` yakalayıcısı), `.kc68` mandal, `.kn71`. v70/v71 smoke testlerinden `.kh68`'e bakanlar `.kt72`/`.tray72`'ye taşınır (§10).
-
----
-
-## 5. Tepsi (`#tray72`)
-
-- **Malzeme:** kataloğun renginde **eloksal metal**. v71 dilinin devamı: renkli zemin + gri fırça izi (`--brush71`, overlay, %60) + üstte parlak kenar + altta koyulaşma (`--sheen71`). Köşe yarıçapı 8 (üst sol köşe, seçili sekme ilk sekmeyse 0).
-- **İç oluk:** kartlar tepsinin içine 2 px gömülü, oluk rengi `--kt-g`.
-- **Başlık şeridi `.th72` (30 px, masa):**
-  - Sol: katalog adı, boss adıyla. "Meteor Kataloğu" / "Meteor Catalog". 13 px, 600, büyük harf değil.
-  - Sağ: iki yıldız sayacı, sarı ★ 3/5 ve mavi ★ 1/5. Koyu küçük çiplerde, renkli yıldız + beyaz sayı.
-  - Orta nokta (" · ") ve "KATALOG N" göz etiketi **yok**.
-- **Katalog değişince:** tepsi 160 ms'de yeni renge geçer (`background-color` geçişi). Kartlar 120 ms soldan 8 px kayarak gelir, aralarında 20 ms gecikme. RM'de anında.
+  - Ad ortada (yukarıdaki iki satır), renk `--kt-ink-l`. Büyük harf ya da göz etiketi yok.
+  - Sağ kenar: sarı ★ 3/5 ve mavi ★ 1/5 sayacı, alt alta iki küçük koyu çip. Hatıra kataloğunda (`k < S.pr`) sayacın soluna mor "H" pulu.
+  - Şerit **tıklanmaz**: `pointer-events` yalnız ipucu için açık, `cursor:default`, `role` yok, `button` değil. Fare üstüne gelince değişmez.
+  - Yapışkan şerit zemini tepsiyle aynı renk ve dokuda, altında 1 px koyu çizgi.
+- **İç oluk:** kartlar tepsiye 1 px gömülü. Oluk rengi `--kt-g`, iç gölge `inset 0 2px 3px rgba(0,0,0,.45)`.
 
 ---
 
-## 6. Coin kartı (`.cc72`)
+## 5. Coin kartı (`.cc72`, masa 262 × 74)
 
-### 6.1 Anatomi (masa, 316 × 76)
+### 5.1 Anatomi (masa kartı 74 → **82** px, 3 satır; 5 × 82 + 4 × 6 = 434)
 ```
-┌──────────────────────────────────────────────┐
-│ (ikon 48)  Ember                 ★ ★        │  ← ad 16/600, sağda iki yıldız (16 px, dolu/boş)
-│  soket     $ 100     ▪▪▪▫▫▫▫▫▫  3/9          │  ← fiyat 15/600 tabular, 9 seviye noktası + sayı
-└──────────────────────────────────────────────┘
+┌─────────────────────────────────────────┐
+│ (ikon 48)  Ember ★★                     │  ← ad 15/600 + hemen yanında iki küçük yıldız (12 px)
+│  soket     $ 100                         │  ← fiyat 14/600 tabular
+│            Lv 3  ███████░░░░░░          │  ← "Lv 3" 12 px + 6 px seviye çubuğu (--kt-bar), referanstaki gibi
+└─────────────────────────────────────────┘
 ```
-- **İkon soketi:** coin ikonu (`ICONS[i]`, 48 px) içe gömülü yuvarlak bir yuvada. Yuvanın kenarı `--kt-acc` %55, iç gölge 2 px.
-- **Ad:** `#EEF1FA`, 16 px, 600, tek satır, taşarsa üç nokta.
-- **Fiyat:**
-  - `$` işareti ikincil renk (`#A9B3D1`), sayı `--kt-price`, 15 px, 600, `tabular-nums`.
-  - Fiyat rengi her katalogda kendi tonunda; K1'de altın `#FFB627`.
-- **Seviye:**
-  - 9 nokta, her biri 6×6, aralık 2 px, köşe 1 px. Dolu `--kt-bar`, boş `rgba(255,255,255,.10)`.
-  - Sağında "3/9" (12 px, ikincil). Tam seviyede (9/9) noktaların yerine altın şerit + "EN ÜST".
-  - Bugünkü 4 px çubuk ve "Lv 0/9" metni **kalkar**.
-- **Yıldızlar:**
-  - Sağ üstte, 16 px, iki tane. Sarı (`JPT` eşiği) `#FFD23F`, mavi (`JPV`) `#6FA8FF`.
-  - Kazanılmış: dolu + 1 px koyu kontur. Kazanılmamış: koyu dolgu `rgba(0,0,0,.28)` + `rgba(255,255,255,.22)` kontur.
-  - Boş anahat (bugünkü) **yok**.
-  - K1'de sarı yıldız pirinç zeminde kaybolmasın diye yıldızlar 22×22 koyu çipte durur. Dört katalogda da aynı çip, tutarlılık için.
-- **Tıklama alanı:** kartın tamamı. `role="button"`, `aria-pressed` seçiliyse, `aria-label` = "Ember, $100, seviye 3/9, sarı yıldız var, mavi yok".
 
-### 6.2 Durumlar
+**İkon soketi:**
+- Coin ikonu (`ICONS[i]`) 44 px.
+- Kenarı `--kt-acc` %50 olan içe gömülü yuvarlak yuvada, iç gölge 2 px.
+
+**Ad:**
+- Renk `#EEF1FA`, 15 px, 600.
+- Tek satır; taşarsa üç nokta.
+
+**Fiyat:**
+- `$` işareti `#A9B3D1`, sayı `--kt-price`.
+- 14 px, 600, `tabular-nums`.
+
+**Seviye** (referanstaki gibi kısa yazı + kalın çubuk):
+- "Lv 3" (12 px, `#A9B3D1`).
+- Yanında 6 px yüksek, 3 px yuvarlak çubuk; dolgusu `--kt-bar`, boş kısmı `rgba(0,0,0,.35)` + 1 px iç kenar.
+- Doluluk = `S.cl[i]/max`.
+- 9/9'da çubuk altın (`#FFB627`) ve "Lv" yerine "EN ÜST".
+- Bugünkü 4 px soluk çubuk ve "Lv 0/9" kesirli yazı kalkar.
+
+**Yıldızlar:**
+- Adın hemen sağında (referanstaki gibi), 12 px, iki tane: sarı `#FFD23F` (`JPT`) ve mavi `#6FA8FF` (`JPV`).
+- Kazanılmış: dolu ve 1 px koyu konturlu.
+- Kazanılmamış: koyu dolgu `rgba(0,0,0,.3)` ve `rgba(255,255,255,.22)` kontur.
+- Kart zemini koyu olduğu için çip gerekmez. Ad uzunsa yıldızlar adın sonunda kalır, ad üç noktayla kısalır.
+- Tam seviye yıldızı (bugün addaki `ICN.star`) ayrı çizilmez; "EN ÜST" şeridi bu bilgiyi taşır.
+
+**Tıklama:**
+- Kartın tamamı tıklanır (coin seçimi, bugünkü gibi).
+- `data-i` korunur.
+- `aria-label` örneği: "Ember, $100, seviye 3/9, sarı yıldız var, mavi yok".
+- Odak halkası 2 px `#FFB627`.
+
+### 5.2 Durumlar
 
 | Durum | Görünüm |
 |---|---|
-| **Normal** | Zemin `--kt-pocket` (koyu, kataloğun renk ailesinden), içe basık gölge (`inset 0 2px 3px`) |
-| **Fare üstünde** | Zemin 1 kademe açık (`--kt-pocket-hv`), imleç el |
-| **Seçili** | Zemin `--kt-on` (koyu ama doygun), solda 4 px `--kt-acc` dil (kartın içinde, `::after` değil gerçek öğe), kart 1 px kalkar, dış gölge. Bugünkü "çamur kahve" yok: `--kt-on` her katalog için elle seçilmiş (§7) |
-| **Paran yetmiyor** (seviye alınamaz, bugün `.poor`) | Fiyat `#FF8A95`; kart değişmez |
-| **Sıradaki kilitli** (`nx`) | İkon yerine kilit soketi; ad yerine "Sıradaki: ???" + ilerleme çubuğu (6 px, `--kt-bar`) + "%42" + "~3 dk" (v66 `eta66`) |
-| **Uzak kilitli** | Koyu kapak (`--kt-lock`, opak, soluk değil), ortada kilit 20 px + "Kilitli". Bilgi tekrarı yok, yükseklik aynı |
-| **Boss** | Solda 6 px uyarı şeridi (45° sarı-siyah değil, `#FF5A6A` / `--kt-pocket` çapraz çizgi, 4 px aralık). Adın yanında "BOSS" küçük çip (`#FF5A6A`, yazı `#2A0516`). Zemin aynı katalog cebi; kırmızı zemin **yok** |
-| **Boss + kilitli** | Uyarı şeridi kapağın üstünde de görünür (boss'un nerede olduğu baştan bilinir) |
-| **Hatıra** (`k < S.pr`) | Kart aynı; fiyatın yanında küçük mor "H" (v64 Hatıra ×0,5 bilgisi tooltip'te) |
+| **Normal** | Zemin `--kt-pocket`, içe basık (`inset 0 2px 3px rgba(0,0,0,.5)`, alt kenarda 1 px açık çizgi) |
+| **Fare üstünde** | Zemin `--kt-pocket-hv` |
+| **Seçili** | Zemin `--kt-on` (elle seçilmiş koyu doygun ton). Solda 3 px `--kt-acc` dil (kartın içinde, gerçek öğe). Kart 1 px kalkar, `0 2px 0 rgba(0,0,0,.5)` gölge. "Çamur" ton yok. Bugünkü ok imleci (`.ptr`) kalkar |
+| **Para yetmiyor** (`.poor`) | Fiyat `#FF8A95`, kart değişmez |
+| **Sıradaki kilitli** (`nx`) | İkon soketinde kilit; ad yerine "Sıradaki"; altında 5 px ilerleme çubuğu (`--kt-bar`) + "%42" + "~3 dk" (`eta66`) |
+| **Kilitli** (sıradakinden sonrakiler, açık katalogda) | Koyu kapak `--kt-lock` (opak), kilit 18 px + "Kilitli", yükseklik aynı |
+| **Boss** | Kartın sol kenarında 5 px uyarı şeridi (`#FF5A6A` ve `--kt-pocket` 45° çizgiler, 4 px aralık). Adın yanında "BOSS" çipi (`#FF5A6A`, yazı `#2A0516`, 10 px, 600). Kırmızı zemin yok |
+| **Boss + kilitli** | Uyarı şeridi kapakta da var |
+| **Hatıra** (`k < S.pr`) | Kart aynı; fiyatın sağında mor "H" (tooltip: "Hatıra: yükseltmeler yarı fiyat") |
 
-### 6.3 İkram kartı (`.ik72`)
-- Yalnız son açık katalogda, boss açıldıktan sonra. Tepsinin en altında, 64 px.
+### 5.3 İkram kartı (`.ik72`, son açık kataloğun tepsisinde, en altta)
+- **Ne zaman:** boss açıldıktan sonra (bugünkü koşul: `k===S.pr && S.open[lastCi()]`).
 - **Görünüm:**
-  - Krem kâğıt etiket (`#F4E6C8` zemin, `#3A2A10` yazı), tepsiye iki piksel vidayla tutturulmuş.
-  - Solda ikram simgesi (`FOODSVG` ya da v65 çizimleri), ortada ad ve fiyat.
-  - Sağda tek dolu birincil düğme "AL" (`.pri70` kuralına dahil).
-- **Durumlar** (bugünkü 3 durum korunur):
-  - İlerleme çubuğu ve "~X dk".
+  - Krem kâğıt etiket: zemin `#F4E6C8`, yazı `#3A2A10`, 60 px.
+  - İki üst köşede piksel vida.
+  - Solda ikram simgesi; ortada ad ve fiyat.
+  - Sağda tek dolu birincil "AL" düğmesi. `.pri70` kuralına dahil; "en çok 1 dolu birincil" testi.
+- **Durumlar** (bugünkü 3 durum aynen):
+  - İlerleme çubuğu, "~X dk" ve "%".
   - "AL".
   - "Çuvalı kedinin kabına sürükle".
+- **Veri:** `data-food` öznitelikleri korunur, bugünkü tıklayıcı çalışır.
 
 ---
 
-## 7. Katalog renk temaları (`--kt-*` belirteçleri)
+## 6. Katalog renk temaları (`--kt-*`)
 
-Her tema tepsiye `data-k="0..3"` ile bağlanır. Renkler elle seçildi; `color-mix` ile türetme yok (türetme "çamur kahve" sorununu yarattı).
-Kontrast şartı: kart metni (`#EEF1FA`) / `--kt-pocket` ≥ 7; ikincil (`#A9B3D1`) / `--kt-pocket` ≥ 4,5; sekme yazısı / sekme zemini ≥ 4,5; fiyat / cep ≥ 4,5.
+- Tepsiye `data-k` ile bağlanır. Renkler elle seçildi; `color-mix` türetmesi yok (türetme "çamur kahve" sorununu yarattı).
+- **Kontrast şartları:**
+
+  | Metin / zemin | En az |
+  |---|---|
+  | `#EEF1FA` / `--kt-pocket` | 7 |
+  | `#A9B3D1` / `--kt-pocket` | 4,5 |
+  | `--kt-price` / `--kt-pocket` | 4,5 |
+  | Etiket yazısı / `--kt-0` | 4,5 |
 
 | Belirteç | K1 **Meteor** (pirinç) | K2 **Magnetar** (turkuaz) | K3 **Kara Delik** (mor) | K4 **Big Bang** (kızıl pembe) |
 |---|---|---|---|---|
-| `--kt-acc` (vurgu, seçili sekme) | `#FFB627` | `#2EC5E8` | `#9B8CFF` | `#FF5FA2` |
-| `--kt-ink` (vurgu üstü yazı) | `#1E1300` | `#03202A` | `#120C33` | `#2A0516` |
+| `--kt-acc` (vurgu) | `#FFB627` | `#2EC5E8` | `#9B8CFF` | `#FF5FA2` |
 | `--kt-0` (tepsi üst) | `#8A6418` | `#16708A` | `#4B3CA8` | `#9A2E62` |
-| `--kt-1` (tepsi alt, pasif sekme) | `#5A400C` | `#0D4A5C` | `#2E2470` | `#651B40` |
+| `--kt-1` (tepsi alt) | `#5A400C` | `#0D4A5C` | `#2E2470` | `#651B40` |
+| `--kt-ink-l` (etiket yazısı) | `#FFF1D0` | `#E6FAFF` | `#F0EDFF` | `#FFE8F2` |
 | `--kt-g` (oluk) | `#2A1E08` | `#06242E` | `#171238` | `#300C1F` |
 | `--kt-pocket` (kart) | `#2B2010` | `#0B2630` | `#1B1640` | `#2E1020` |
 | `--kt-pocket-hv` | `#36290F` | `#0F3140` | `#241D52` | `#3A1529` |
 | `--kt-on` (seçili kart) | `#4A3612` | `#0F4052` | `#30276E` | `#521A38` |
 | `--kt-bar` (seviye, ilerleme) | `#FFB627` | `#2EC5E8` | `#9B8CFF` | `#FF5FA2` |
 | `--kt-price` (fiyat) | `#FFB627` | `#7FE0F5` | `#C3B9FF` | `#FF9CC6` |
-| `--kt-lock` (uzak kilit kapağı) | `#3A3222` | `#1F3540` | `#2A2648` | `#3A2230` |
-| Boss simgesi | Meteor taşı | Magnetar yıldızı | Kara delik halkası | Patlama |
+| `--kt-lock` (kilit kapağı) | `#3A3222` | `#1F3540` | `#2A2648` | `#3A2230` |
 
-- K3 vurgusu `#7B6CFF` yerine `#9B8CFF`: koyu mor tepside sekme yazısı ve seviye noktaları okunsun diye.
-- `CATC` dizisi (v68) **silinmez**. Prestij Merkezi ve kâğıt katalog onu kullanıyor. `CATC[k][0]` = `--kt-acc` olacak şekilde K3 değeri güncellenir; Prestij Merkezi ekran görüntüsünde fark kontrol edilir.
-- **Altın seri / kullanıcı tema rengi (`data-th`):** katalog temaları kullanıcı temasından **bağımsız**. Kullanıcı tema rengi raf ve monitörde kalır, tepsi kataloğun rengindedir. Tepsi raf içinde ayrı bir parça olduğu için çatışmaz. Her `data-th` için ekran görüntüsü alınır.
+- **K3 vurgusu** `#7B6CFF` → `#9B8CFF` (kullanıcı onayı: "mor biraz açılır"). `CATC[2][0]` de güncellenir, Prestij Merkezi ve kâğıt katalog aynı rengi kullanır. Prestij Merkezi ekran görüntüsüyle kontrol edilir.
+- **Kullanıcı tema rengi (`data-th`):** raf ve monitörde kalır, tepsiler kataloğun rengindedir. Her `data-th` için ekran görüntüsü alınır, kontrast hepsinde ölçülür.
 
 ---
 
-## 8. Sağ panel daralır (`#right` 286 → 232)
+## 7. Odadaki cam pencere (dikeyde kısalır)
 
-- **`#ic68`** (başarım, Pati Merkezi, ayar düğmeleri): düğmeler 64 → 56 px, sağa yaslı.
-- **`#up68`** (3 kart, v71b metal, 4 vida): genişlik 232. Kart iç düzeni:
-
-  ```
-  ┌──────────────────────────────┐
-  │ (ikon 36)  Analiz       $5,6 │   ← ad 15/600 tek satır, fiyat çipi sağda (en az 56 px)
-  │            Sv 0/3 ▪▫▫        │   ← seviye 3 nokta (Volatilite: Analiz Sv 2 ister → 2. satır sarı, 12 px, 2 satıra kırılabilir)
-  └──────────────────────────────┘
-  ```
-
-  - Kart yüksekliği 94 → 84. Başlık "YÜKSELTMELER" aynı (kazıma).
-  - **Ad kesilmez:** "Volatilite", "Kaldıraç", "Analysis", "Volatility", "Leverage" 15 px'te 232 − 2×10 − 36 − 10 − 56 = 110 px'e sığmalı. Sığmazsa fiyat çipi ikinci satıra iner (kart aynı yükseklik).
-  - smoke v71b "kart adı kesilmez" testi geçmeli.
-- **Telefon:** `#right` 106. Kartta ikon + fiyat görünür, ad 12 px tek satır.
-
----
-
-## 9. Teknik kurallar
-
-- **Kod yeri:** "v72 BAŞLA … v72 SON" JS bloğu (v71'den sonra) ve `<style id="v72">` (`</head>` önü).
-  - `renderSide` sarmalayıcısı yeniden yazılır: v68'in akordeon sarmalayıcısı devre dışı kalır, kodda silinmeden bırakılabilir.
-  - Tek bir `renderTray72()` sekmeleri, başlığı, 5 kartı ve ikramı **tek seferde** üretir.
-  - Önbellek anahtarı v68'deki gibi (değişmeyen durumda DOM'a dokunma).
-- **`!important`:** yeni CSS'te yok. Eski `#stage#stage#stage #list .tk…!important` kuralları yeni kartları etkilemesin diye kartlar **yeni sınıf** kullanır (`.cc72`, `.tk` değil). Eski `.tk` kuralları silinmez (Mağaza ve başka yerler kullanıyor olabilir; `grep -n "\.tk"` ile kontrol).
-- **Tıklama:**
-  - `#list` tıklayıcısı (`data-i`, `data-food`) aynı veri öznitelikleriyle çalışır. Yani `data-i` ve `data-food` yeni kartlarda da olmalı.
-  - Mevcut akış (coin seç, seviye al, ikram al) değişmeden çalışır.
-- **Panel genişlikleri:** tek yerde, CSS değişkenleriyle (`--lw72:340px; --rw72:232px`; telefon 150/106). `fit68` bunları okur. Sabit sayı dağıtılmaz.
-- **v69 fizik:** monitöre bağlı nesnelerin (lamba, dağıtıcı, askı) x'i DOM'dan okunuyorsa kendiliğinden kayar. Sabit x varsa `--mx72` ofsetiyle düzeltilir. Askının sabitlendiği nokta lambayla birlikte kayar.
-- **Sticker bölgeleri:** `stkZones()` monitör çerçevesinden hesaplanır, monitörle birlikte kayar. v63 "sticker yalnız çerçevede" testi geçmeli.
-- **Metinler:** Türkçe + `I18N.en`:
-  - "Meteor Kataloğu" → "Meteor Catalog" (4 tane).
-  - "Sıradaki" → "Next".
-  - "EN ÜST" → "MAX".
-  - "Önce bu kataloğu aç" → "Open this catalog first".
-  - "Tur bitince değiştirebilirsin" → "You can switch after the round".
-  - "Prestij N gerekir" zaten var.
-- **Erişilebilirlik:** sekmeler klavyeyle gezilir. Odak halkası 2 px `#FFB627`. Kartlar `button` ya da `role="button"` + `tabindex="0"`.
-- **RM:** tepsi rengi geçişi, kart kayması ve sekme basılması yok.
+- **Yer:** `#room` çizimindeki pencere. Bugün masa `{x:1360, y:236, w:234, h:548}`, telefon `{x:1612, y:236, w:318, h:548}` (oda birimi, 1600 genişlik; `grep -n "win=tel"`).
+- **Değişiklik:**
+  - Pencerenin **genişliği ve üst kenarı aynı** kalır.
+  - **Alt kenarı yukarı çekilir:** yükseklik 548 → **300**.
+  - Pencerede yalnız gökyüzü, ay ve şehir siluetinin tepesi (en yüksek 2–3 binanın üst kısmı) görünür.
+  - Pencerenin altı düz duvar; duvar dokusu ve renkleri oda temasıyla (`data-bg`) aynı.
+- **Neden "üst kısım":** kullanıcı "dikey olarak üst tarafı görünecek kadar" dedi. Kedinin arkası sakinleşir, gökyüzü ve ay kalır.
+- **Ay ve ışıklar:**
+  - v70 piksel ay yeni pencerenin içinde kalacak şekilde konumlanır (pencerenin üst yarısında).
+  - Şehir ışıkları (`#room .win i`) yalnız görünen binalarda; kesilen binaların ışıkları çizilmez.
+- **Pencere pervazı:** kısalan pencerenin altında 6 px pervaz (çerçeve rengi `--win-frame`, üstünde 1 px açık çizgi). Pervaz masadan ve kediden ayrı durur, çakışmaz.
+- **Çakışma kontrolü:**
+  - Pencere Yükseltmeler panelinin (`#up68`) arkasında kalabilir. Panel opak olduğu için sorun değil.
+  - Pencerenin görünen kısmı panelin altında kalıyorsa (panel 94–466 px, pencere 236–536 px, oda ölçeğine göre) en az 60 px gökyüzü görünmeli.
+  - Görünmüyorsa pencere aynı yükseklikle yukarı taşınmaz, olduğu gibi kalır; görünen şerit ölçülüp belgeye yazılır.
+- **Telefon:** aynı oran (548 → 300).
+- **RM:** değişiklik yok (statik çizim).
 
 ---
 
-## 10. Kabul ölçüleri (smoke'a eklenir, "3r) v72")
+## 8. Teknik kurallar
+
+- **Kod yeri:** "v72 BAŞLA … v72 SON" JS (v71'den sonra), `<style id="v72">` (`</head>` önü).
+- **Liste yazımı:**
+  - v68 `renderSide` sarmalayıcısının yerine tek `renderTrays72()`.
+  - Açık her katalog için tepsi, kartlar ve ikram tek seferde üretilir.
+  - Önbellek anahtarı v68'deki gibi; değişmeyen durumda DOM'a dokunulmaz, kaydırma konumu korunur.
+- **Kalkanlar:**
+  - `.kh68` plakası, `G.kc68`, `kOpen68`, `#list [data-kh]` yakalayıcısı (tıklama yok), `.kc68` mandal, `.kn71`.
+  - `.kh68`'e bakan v68/v70/v71 smoke testleri `.th72`/`.tr72`'ye taşınır.
+- **Görünürlük kuralı:** `kav68(k)` (ya da eşdeğeri) false olan katalog için **hiçbir öğe** üretilmez.
+- **`!important`:**
+  - Yeni CSS'te yok.
+  - Kartlar yeni sınıf kullanır (`.cc72`), eski `#stage#stage#stage #list .tk…!important` kuralları onlara dokunmaz.
+  - Eski `.tk` kuralları silinmez (`grep -n "\.tk"` ile başka kullanım kontrolü).
+- **Tıklama:** `#list` tıklayıcısı `data-i` / `data-food` ile aynen çalışır. Coin seçme, seviye alma, tur sürerken seçim kuralı değişmez.
+- **Pencere:** oda çizim fonksiyonundaki `win` nesnesinde yalnız `h` değişir; ay, ışık ve bina çizimleri `win.h`'ye göre kırpılır. Oda tema renkleri aynı.
+- **Metinler** (Türkçe + `I18N.en`):
+
+  | Türkçe | İngilizce |
+  |---|---|
+  | Meteor Kataloğu | Meteor Catalog |
+  | Magnetar Kataloğu | Magnetar Catalog |
+  | Kara Delik Kataloğu | Black Hole Catalog |
+  | Big Bang Kataloğu | Big Bang Catalog |
+  | Sıradaki | Next |
+  | EN ÜST | MAX |
+  | Hatıra: yükseltmeler yarı fiyat | Memory: upgrades at half price |
+
+- **RM:** kaydırma anında; kart kayma ve renk geçişi yok.
+
+---
+
+## 9. Kabul ölçüleri (smoke'a eklenir, "3r) v72")
 
 1. **Akordeon yok:**
-   - `.kh68` öğesi yok.
-   - Bir sekmeye iki kez basınca tepsi kapanmıyor (5 kart hâlâ görünür).
-   - `#list` içinde aynı anda yalnız bir kataloğun kartları var.
-2. **Sekme seçimi:**
-   - Sekme 2'ye basınca `COINS[G.ci].cat===1` ve tepsi `data-k="1"`.
-   - Tur sürerken sekme değişmiyor.
-   - Kilitli sekme toast verir, seçim değişmez.
-   - ←/→ klavye çalışır.
-3. **Kaydırma yok (masa):** 5 kart + ikram görünürken `#list.scrollHeight <= clientHeight + 1`. Telefonda seçili kart görünür alanda.
-4. **Ölçüler:**
-   - `#mon` 1048×778 iç ekran ve kasa 1258×934 aynı; monitörün x'i 385 (±1).
-   - `#left` 340, `#right` 232; telefonda 150/106.
-   - Hiçbir öğe sahne dışına taşmıyor (1920×1080, 1440×900, 1024×640, 844×390, 667×375).
-5. **Renk teması:** 4 katalogda tepsi `background-color` birbirinden farklı. `--kt-acc` değerleri §7 tablosuyla aynı.
-6. **Kontrast** (her katalog × her `data-th`):
-
-   | Metin / zemin | En az |
-   |---|---|
-   | Kart adı / cep | 7 |
-   | İkincil / cep | 4,5 |
-   | Fiyat / cep | 4,5 |
-   | Sekme yazısı / sekme | 4,5 |
-   | İkram yazısı / krem | 7 |
-
-7. **Kart içeriği:**
-   - Her açık kartta 9 seviye noktası, dolu sayısı `S.cl[i]`.
-   - Kazanılmış yıldız dolu (`JPT/JPV` bitleri `S.js/S.ss`).
-   - "Lv " metni yok.
-   - Kartta " · " yok.
-8. **Boss:** uyarı şeridi var. Zemin `--kt-pocket` (kırmızı zemin yok). "BOSS" çipi kontrastı ≥ 4,5.
-9. **Sağ panel:** 3 kartta ad kesilmiyor (TR ve EN). Fiyat çipi tıklanabilir alan ≥ 44 ekran px (telefon).
-10. **Uyumluluk:**
-    - v69 fizik testleri: paket masada uyur, katalog masada, askı.
+   - `.kh68` yok.
+   - `.th72`'ye tıklamak hiçbir şeyi değiştirmez (kart sayısı ve seçili coin aynı).
+   - `.th72` bir `button` değil.
+2. **Açılmamış katalog görünmez:**
+   - İlk koşuda (`S.pr=0`) yalnız 1 tepsi var; "Kilitli" ya da "Prestij gerekir" yazan katalog öğesi yok.
+   - `S.pr=2` ve 3 katalog açıkken 3 tepsi var.
+   - Kâğıt katalog alınmamış katalog için tepsi yok.
+3. **Hepsi açık:** her tepside tam 5 coin kartı (açık ya da kilitli) var, gizli olan yok.
+4. **Kaydırma:**
+   - Tek katalogda (ikram dahil) `#list.scrollHeight <= clientHeight + 1`.
+   - Çok katalogda seçili kart görünür alanda.
+   - Etiket şeridi yapışkan (kaydırınca `top` = liste tepesi).
+5. **Ölçüler değişmedi:** `#left`, `#right`, `#list`, `#mon` kutuları v71 ile ±0 px (masa ve telefon).
+6. **Renk:**
+   - 4 tepsinin `background-color` değerleri farklı.
+   - `--kt-acc` değerleri §6 tablosuyla aynı.
+   - `CATC[2][0] === '#9B8CFF'`.
+7. **Kontrast:** her katalog × her `data-th` için §6 şartları.
+8. **Kart içeriği:**
+   - Seviye çubuğu genişliği `S.cl[i]/max` ile orantılı (±2 px).
+   - Yıldız dolu/boş `S.js/S.ss` bitleriyle uyumlu.
+   - Kesirli "Lv 0/9" metni yok ("Lv 3" var).
+   - " · " yok.
+   - `.ptr` oku yok.
+9. **Boss:** uyarı şeridi var; zemin `--kt-pocket`; "BOSS" çipi kontrastı ≥ 4,5.
+10. **İkram:**
+    - Son tepsinin son öğesi.
+    - 3 durum çalışır.
+    - En çok 1 `.pri70`.
+11. **Pencere:**
+    - Pencere yüksekliği 300 (oda birimi).
+    - Üst kenar ve genişlik aynı.
+    - Ay pencerenin içinde.
+    - Pencere dışında şehir ışığı yok.
+12. **Uyumluluk:**
+    - v69 fizik testleri (paket, katalog masada, askı).
     - v63 sticker yalnız çerçevede.
-    - v70 ağırlık / yarıçap / `.pri70` (en çok 1 dolu birincil, ikram "AL" dahil).
-    - v71 vida, lamba ve yansıma testleri geçer.
-    - v68 `--kc` renk testi `.kt72`'ye taşınır.
-11. **Eski kayıt:** v53 kaydı açılır. Prestij 1–3 kayıtlarında Hatıra sekmeleri "H" pullu. Konsol temiz.
+    - v70 ağırlık / yarıçap.
+    - v71 vida / lamba / yansıma.
+    - v71b sağ panel.
+    - v68 `--kc` testi tepsiye taşınmış hâli.
+13. **Taşma ve konsol:**
+    - TR/EN, 5 ekran boyutu: taşma yok.
+    - Eski v53 kaydı açılır.
+    - Konsol temiz.
 
 ---
 
-## 11. Ekran seti ve belgeler
+## 10. Ekran seti ve belgeler
 
 - **`docs/tasarim/v72-ekran/`:**
-  - Masa: K1, K2, K3, K4 seçili (4 ayrı görüntü), lamba açık.
-  - Boss kartı yakın plan.
-  - İkram kartı 3 durumu.
-  - Kilitli sekme ve toast.
-  - Sağ panel TR ve EN.
-  - Her `data-th` teması için sol panel kırpması.
-  - Telefon: K1 ve K3.
+  - Masa: ilk koşu (1 tepsi), prestij 1 (2 tepsi, Hatıra + yeni), prestij 3 (4 tepsi, kaydırılmış, yapışkan etiket görünür).
+  - Her katalog seçiliyken 1 yakın plan (4 görüntü).
+  - Boss kartı.
+  - İkram 3 durumu.
+  - Pencere önce/sonra.
+  - Her `data-th` için sol panel.
+  - Telefon: 1 tepsi ve 3 tepsi.
   - `once-sonra.png`: v71 ve v72 sol panel yan yana, 2×.
 - **Belgeler:**
-  - `docs/tasarim/v72-tasarim.md`: kararlar, sapmalar, kontrast tablosu (ölçülen değerlerle).
-  - CLAUDE.md'ye v72 satırı.
+  - `docs/tasarim/v72-tasarim.md`: kararlar, sapmalar, ölçülen kontrast tablosu.
+  - CLAUDE.md v72 satırı.
   - `docs/kod-haritasi.md` v72 bölümü.
-  - `ofis/karar-gunlugu.md` girdisi.
+  - `ofis/karar-gunlugu.md`.
 
-### 11.1 Öz denetim (tasarımcı, ekran görüntüsüyle; "evet/hayır + gerekçe" belgeye)
-- Ekrana 1 saniye bakan biri hangi katalogda olduğunu **renkten** söyleyebiliyor mu?
-- Seçili kart, diğer dört karttan ilk bakışta ayrılıyor mu (renk + dil + kalkma)? "Çamur" ton kaldı mı?
+### 10.1 Öz denetim (ekran görüntüsüyle; "evet/hayır + gerekçe")
+- 1 saniye bakan biri hangi katalogda olduğunu renkten söyleyebiliyor mu (kaydırılmış hâlde de)?
+- Seçili kart diğerlerinden ilk bakışta ayrılıyor mu? "Çamur" ton kaldı mı?
 - Kazanılmış ve kazanılmamış yıldız siyah-beyaz görüntüde ayırt ediliyor mu?
-- Boss kartı "tehlike" diyor mu, yoksa yalnız "kırmızı" mı?
-- Tepsi, rafın metaliyle çatışıyor mu? İki farklı malzeme mi, yoksa bir dolabın parçaları mı görünüyor?
+- Boss kartı "tehlike" diyor mu?
+- Renkli tepsi metal rafla aynı dolabın parçası gibi mi duruyor?
+- Kısalan pencere odada "kesilmiş" değil, bilerek küçük yapılmış gibi mi duruyor (pervaz, ay konumu)?
 - **Eksiltme:** son ekran görüntüsünden bir süs çıkarıldı mı, hangisi?
 
 ---
 
-## 12. ONAY soruları (cevap gelmezse varsayılan)
+## 11. Çalışma sırası
 
-1. **"Sağdaki pencere"** Yükseltmeler paneli mi?
-   - **Varsayılan: evet**, `#up68` ve üstündeki düğmeler 286 → 232 daralır.
-   - Kastedilen odadaki **cam pencere** (şehir manzarası) ise o daraltılır, sağ panel aynı kalır. Sol panel yine 340 olur ve monitör yine 54 px kayar.
-2. **Monitörün kayması:**
-   - **Varsayılan:** monitör (ölçü aynı) ve monitöre bağlı lamba ile dağıtıcı 54 px sağa kayar.
-   - Alternatif: monitör yerinde kalır, sol panel yalnız 310'a genişler (aralıktaki 24 px). Bu durumda kart 286 px'te kalır, ikon 40 px olur.
-3. **Sekme seçimi grafiği değiştirsin mi?**
-   - **Varsayılan: evet**, sekmeye basmak o kataloğun son coinini seçer.
-   - Alternatif: sekme yalnız tepsiyi gösterir, grafik bir karta basılana kadar eski coinde kalır. Bu durumda tepsi rengi ile grafikteki coin farklı kataloglardan olabilir.
-4. **İkram kartı:** **varsayılan** tepsinin içinde en altta (coin kartları 72 px'e iner); alternatif ayrı şerit.
-5. **Katalog adı:** **varsayılan** boss adıyla ("Meteor Kataloğu"); alternatif ikram adıyla ("Taze Su kataloğu", bugünkü plaka gibi).
-6. **K3 vurgusu** `#7B6CFF` → `#9B8CFF`; Prestij Merkezi'nde de değişir. **Varsayılan: evet.**
-
----
-
-## 13. Çalışma sırası
-
-1. Yedek (`scratchpad/index.pre72.html`). Ekran görüntüsü: önce.
-2. Panel genişlikleri + monitör kayması + fizik/sticker kontrolü. Smoke QUICK.
-3. Tepsi + sekmeler + kart (K1), sonra 4 tema. Kontrast ölçümü.
-4. Durumlar: seçili, kilitli, sıradaki, boss, Hatıra, ikram. Telefon.
-5. Sağ panel kart düzeni (TR/EN).
-6. Akordeon ve plaka kalıntılarını temizle; v68/v70/v71 testlerini taşı. "3r) v72" testleri.
-7. Ekran seti, öz denetim, belgeler.
-8. `araclar/surum.sh` (tam smoke) ile kayıt.
+1. Yedek (`scratchpad/index.pre72.html`). Önce ekran görüntüsü.
+2. Pencere (oda çizimi). Ekran görüntüsü ve smoke QUICK.
+3. Tepsi, etiket ve kart (K1). Sonra 4 tema ve kontrast ölçümü.
+4. Durumlar: seçili, sıradaki, kilitli, boss, Hatıra, ikram. Yapışkan etiket ve kaydırma. Telefon.
+5. Akordeon ve plaka kalıntılarını temizle; eski testleri taşı. "3r) v72" testleri.
+6. Ekran seti, öz denetim, belgeler.
+7. `araclar/surum.sh` (tam smoke) ile kayıt.
