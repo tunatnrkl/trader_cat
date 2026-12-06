@@ -325,8 +325,11 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   add('v71 ilk prestijden sonra model plakası "TI-70 s/n 02"',/TI-70/.test(pl)&&/02/.test(pl),pl);
   const pm=await w.evaluate(async()=>{const bg=q=>getComputedStyle(document.querySelector(q)).backgroundImage;const up=bg('#up68');const n=(up.match(/data:image\/png/g)||[]).length;
    const sn=()=>[getComputedStyle($('#left'),'::before').backgroundImage,bg('#cashp'),bg('#up68')].map(x=>x.replace(/url\([^)]*\)/g,''));const a=sn();document.documentElement.dataset.th='tnane';await new Promise(r=>setTimeout(r,100));const b2=sn();delete document.documentElement.dataset.th;
-   const uc=document.querySelector('#up68 .uc68 .um68 b');const t=uc?{w:uc.scrollWidth,c:uc.clientWidth}:{w:0,c:0};return {n,ch:a.map((x,i)=>x!==b2[i]),t}});
-  add('v71b sağ panel metal: 4 vida; raf, bakiye ve sağ panel temayla değişir; kart adı kesilmez',pm.n>=4&&pm.ch.every(Boolean)&&pm.t.w<=pm.t.c+1,JSON.stringify(pm));
+   const uc=document.querySelector('#up68 .uc68 .um68 b');const t=uc?{w:uc.scrollWidth,c:uc.clientWidth}:{w:0,c:0};const rgb=c=>{const m=(c.match(/[\d.]+/g)||[0,0,0]).map(Number);return /^color\(srgb/.test(c)?m.map(x=>x*255):m},lum=c=>{const [r,g,b]=rgb(c).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b},cr=(a,b)=>+((Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)).toFixed(2);
+   const hc={};for(const th of ['','tnane','tmercan','tlavanta','tbuz','tgul']){th?document.documentElement.dataset.th=th:delete document.documentElement.dataset.th;hc[th||'vars']=cr(getComputedStyle($('.uh68')).color,getComputedStyle($('#up68')).backgroundColor)}delete document.documentElement.dataset.th;
+   const bk=cr(getComputedStyle($('#v62c .nx')||$('#v62c')).color,getComputedStyle($('#v62c')).backgroundColor);
+   return {n,ch:a.map((x,i)=>x!==b2[i]),t,hc,bk}});
+  add('v71b sağ panel metal: 4 vida; raf, bakiye ve sağ panel temayla değişir; kart adı kesilmez; kazınmış başlık ve bakiye ekranı kontrastı ≥ 4,5',pm.n>=4&&pm.ch.every(Boolean)&&pm.t.w<=pm.t.c+1&&Object.values(pm.hc).every(x=>x>=4.5)&&pm.bk>=4.5,JSON.stringify(pm));
   add('v71 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];

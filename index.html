@@ -2200,7 +2200,7 @@ html,body{background:var(--room-0)!important}
 #stage#stage#stage #stabs button.on{background:var(--sf-2)!important;color:var(--tx-1)!important;box-shadow:inset 0 0 0 1px var(--ln-2)!important}
 #stage#stage#stage.tel #stabs button{font-size:30px!important;min-height:88px}
 /* ---- monitör (7.7) ---- */
-#stage#stage#stage #mon{background:var(--grain71) 0 0/256px 256px,linear-gradient(180deg,var(--mon-face-0) 0%,var(--mon-face-1) 50%,var(--mon-face-2) 100%)!important;background-blend-mode:soft-light,normal;border:0;border-radius:18px!important;box-shadow:inset 1px 1px 0 rgba(255,217,160,var(--lw71)),inset 0 2px 0 rgba(255,255,255,.12),inset -1px -1px 0 var(--mon-edge-lo),inset -2px 0 0 rgba(191,212,255,.16),0 2px 0 rgba(4,8,30,.55),var(--mon-shadow)!important;transition:box-shadow .4s}
+#stage#stage#stage #mon{background:var(--sheen71),var(--diag71),var(--brush71) 0 0/1024px 256px,linear-gradient(180deg,var(--mon-face-0) 0%,var(--mon-face-1) 50%,var(--mon-face-2) 100%)!important;background-blend-mode:normal,normal,overlay,normal;border:0;border-radius:18px!important;box-shadow:inset 1px 1px 0 rgba(255,236,200,calc(var(--lw71) * 2)),inset 0 3px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.28),inset -1px -1px 0 var(--mon-edge-lo),inset -3px 0 0 rgba(191,212,255,.18),0 2px 0 rgba(4,8,30,.55),var(--mon-shadow)!important;transition:box-shadow .4s}
 #stage#stage#stage #mon .swrap{border-radius:10px!important;box-shadow:0 0 0 5px #0B0F24,0 0 0 6px #050817,0 0 0 9px var(--mon-face-2),-1px -1px 0 9px rgba(6,10,34,.55),1px 1px 0 9px rgba(255,255,255,.16),inset 0 2px 4px rgba(4,8,30,.6)!important}
 #stage#stage#stage #mon .screen{clip-path:inset(0 round 12px)!important;background:var(--ch-bg)!important}
 #stage#stage#stage #mon .screen .vig,#stage#stage#stage #mon .screen .scan{display:none!important}
@@ -3124,7 +3124,7 @@ body.rm #stage #mon .chin .pled,body.rm #stage .sp71.go{animation:none}
 body.rm #stage #mon::before,body.rm #stage #left,body.rm #stage #mon{transition:none}
 @media (prefers-reduced-motion:reduce){#stage #mon .chin .pled,#stage .sp71.go{animation:none}}
 /* ---- sol panel: çelik takım rafı ---- */
-#stage #left{--rk71bg:var(--grain71) 0 0/256px 256px,linear-gradient(180deg,var(--pm71a),var(--pm71b) 40%,var(--pm71c));--rk71bm:soft-light,normal;--rk71bd:0 solid transparent;--rk71r:12px;
+#stage #left{--rk71bg:var(--sheen71),var(--diag71),var(--brush71) 0 0/1024px 256px,linear-gradient(180deg,var(--pm71a),var(--pm71b) 45%,var(--pm71c));--rk71bm:normal,normal,overlay,normal;--rk71bd:0 solid transparent;--rk71r:12px;
  --rk71sh:inset 1px 1px 0 rgba(255,217,160,calc(var(--lw71) * 1.3)),inset 0 2px 0 rgba(255,255,255,.06),inset -1px -1px 0 #12162A,0 2px 0 rgba(4,8,30,.6),0 12px 32px rgba(2,5,24,.5)}
 #stage #tabs68{box-shadow:0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #12162A}
 #stage #tabs68 button{background:transparent;border-radius:0;color:#A9B3D1;font-weight:600;box-shadow:none;text-shadow:0 -1px 0 rgba(6,10,34,.75),0 1px 0 rgba(255,255,255,.08)}
@@ -3171,19 +3171,26 @@ body.rm #stage #mon::before,body.rm #stage #left,body.rm #stage #mon{transition:
  border-radius:6px;box-shadow:inset 1px 1px 0 rgba(255,236,200,.4),inset -1px -1px 0 #24398C,0 2px 0 rgba(4,8,30,.6),0 18px 40px rgba(2,5,24,.55)}
 #stage .rc67 .rc-tag{border-radius:3px;color:#D7DEEA;box-shadow:inset 0 0 0 1px rgba(215,222,234,.6);background:rgba(10,15,46,.25)}
 /* ---- v71b: raf ve sağ panel de temanın renginde metal (kullanıcı 12-06: "bilgisayar, sağ ve sol paneller metalik") ---- */
-:root{--pm71a:color-mix(in srgb,var(--mon-face-1) 46%,#262B40);--pm71b:color-mix(in srgb,var(--mon-face-2) 40%,#20253A);--pm71c:color-mix(in srgb,var(--mon-face-2) 34%,#1B2034);--pm71g:color-mix(in srgb,var(--mon-face-2) 16%,#161A2B)}
+:root{--pm71a:color-mix(in srgb,var(--mon-face-1) 30%,#9CA4B8);--pm71b:color-mix(in srgb,var(--mon-face-2) 30%,#737C93);--pm71c:color-mix(in srgb,var(--mon-face-2) 30%,#596178);--pm71g:color-mix(in srgb,var(--mon-face-2) 16%,#161A2B);
+ --brush71:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='256'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0078125 .9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.5 0 0 0 -.25 1.5 0 0 0 -.25 1.5 0 0 0 -.25 0 0 0 0 .6'/%3E%3C/filter%3E%3Crect width='1024' height='256' filter='url(%23b)'/%3E%3C/svg%3E");
+ --sheen71:linear-gradient(180deg,rgba(255,255,255,.30) 0,rgba(255,255,255,.06) 9%,rgba(255,255,255,0) 26%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.05) 47%,rgba(0,0,0,0) 60%,rgba(0,0,0,.14) 82%,rgba(0,0,0,.26) 100%);
+ --diag71:linear-gradient(112deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.11) 38%,rgba(255,255,255,.02) 46%,rgba(255,255,255,0) 52%,rgba(255,255,255,.07) 64%,rgba(255,255,255,0) 72%)}
 #stage #list{background:var(--pm71g)}
-#stage #up68{background-color:var(--pm71b);
- background-image:var(--scr71a),var(--scr71c),var(--scr71d),var(--scr71b),var(--grain71),linear-gradient(180deg,var(--pm71a),var(--pm71b) 40%,var(--pm71c));
- background-position:7px 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),0 0,0 0;background-size:12px 12px,12px 12px,12px 12px,12px 12px,256px 256px,100% 100%;
- background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat;background-blend-mode:normal,normal,normal,normal,soft-light,normal;border-radius:12px;
+#stage #up68{background-color:var(--pm71a);
+ background-image:var(--scr71a),var(--scr71c),var(--scr71d),var(--scr71b),var(--sheen71),var(--diag71),var(--brush71),linear-gradient(180deg,var(--pm71a),var(--pm71b) 45%,var(--pm71c));
+ background-position:7px 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),0 0,0 0,0 0,0 0;background-size:12px 12px,12px 12px,12px 12px,12px 12px,100% 100%,100% 100%,1024px 256px,100% 100%;
+ background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat;background-blend-mode:normal,normal,normal,normal,normal,normal,overlay,normal;border-radius:12px;
  box-shadow:inset 1px 1px 0 rgba(255,217,160,calc(var(--lw71) * 1.3)),inset 0 2px 0 rgba(255,255,255,.06),inset -1px -1px 0 #12162A,0 2px 0 rgba(4,8,30,.6),0 12px 32px rgba(2,5,24,.5);transition:box-shadow .4s}
-#stage .uh68{color:#A9B3D1;text-shadow:0 -1px 0 rgba(6,10,34,.75),0 1px 0 rgba(255,255,255,.08)}
+#stage .uh68{color:#151A2C;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.25)}
+/* metal üstünde okunaklılık: sekmeler ve bakiye koyu gömme yuvada */
+#stage #tabs68{margin-left:24px;margin-right:24px;background:#1A1F33;border-radius:8px;box-shadow:inset 0 2px 4px rgba(4,8,30,.65),inset 0 -1px 0 rgba(255,255,255,.18),0 1px 0 rgba(255,255,255,.22)}
+#stage.tel #tabs68{margin-left:34px;margin-right:34px}
+#stage #v62c{margin:-4px -6px;padding:4px 6px;border-radius:8px;background:#141A30;box-shadow:inset 0 2px 5px rgba(4,8,30,.75),inset 0 -1px 0 rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.3)}
 #stage #upc68{background:var(--pm71g);border-radius:8px;padding:4px 0;box-shadow:inset 0 2px 4px rgba(4,8,30,.65),inset 0 -1px 0 rgba(255,255,255,.07)}
 #stage .uc68{background:linear-gradient(180deg,#22283F,#2A3049);border-radius:6px;box-shadow:inset 0 2px 3px rgba(4,8,30,.55),inset 0 -1px 0 rgba(255,255,255,.08)}
 #stage .uc68:hover{background:linear-gradient(180deg,#272E48,#30375A)}
 #stage .uc68.lk68{background:var(--scr71a) 6px 6px/12px 12px no-repeat,var(--scr71d) calc(100% - 6px) 6px/12px 12px no-repeat,linear-gradient(180deg,#3B4363,#2F3652);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 #12162A,0 1px 0 rgba(4,8,30,.6)}
-#stage.tel #up68{background-size:20px 20px,20px 20px,20px 20px,20px 20px,256px 256px,100% 100%;background-position:12px 12px,calc(100% - 12px) 12px,12px calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),0 0,0 0;border-radius:16px}
+#stage.tel #up68{background-size:20px 20px,20px 20px,20px 20px,20px 20px,100% 100%,100% 100%,1024px 256px,100% 100%;background-position:12px 12px,calc(100% - 12px) 12px,12px calc(100% - 12px),calc(100% - 12px) calc(100% - 12px),0 0,0 0,0 0,0 0;border-radius:16px}
 #stage.tel .uc68{border-radius:10px}#stage.tel .uc68.lk68{background-size:20px 20px,20px 20px,100% 100%}
 body.rm #stage #up68{transition:none}
 </style>
@@ -3221,7 +3228,7 @@ body.rm #stage #up68{transition:none}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v71b · 0a5fb91+ · 2026-12-06';
+const BUILD='v71c · 5a21cb2+ · 2026-12-06';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}

@@ -127,3 +127,6 @@
 
 ## 2026-12-06 — v71b: sol ve sağ paneller tema renginde metal
 - Kullanıcı "bilgisayar, sağ ve sol kataloglar temaları metalik olsun": raf, bakiye paneli ve sağ Yükseltmeler paneli monitörle aynı fırça izli metal, renk temadan (`--pm71*`). Sağ panele 4 vida, içe basık kartlar. Yeni `!important` yok. Smoke 163.
+
+## 2026-12-06 — v71c: metal gerçekten metal
+- Kullanıcı "metalik olmuş ama metal olmamış": renkli/zayıf doku → gri tonlu belirgin fırça izi + yansıma bandı + çapraz parlama + kalın pah; paneller açık çelik (tema %30). Bakiye gömme ekran, sekmeler oyukta, başlık kazıma; kontrastlar smoke'ta.

@@ -100,3 +100,20 @@ Denge, kayıt (sürüm 53, anahtar aynı), monitör ölçüsü (1048×778) ve ma
   - Kartlar coin cebi gibi içe basık. Kilitli kart vidalı çelik kapak.
 - **Smoke:** sağ panelde 4 vida; raf, bakiye ve sağ panel temayla değişir; kart adı kesilmez.
 - Kart adı ilk denemede oluk iç boşluğu yüzünden kesiliyordu ("Analy…"). Yatay boşluk kaldırıldı.
+
+## v71c: "metalik olmuş ama metal olmamış" (kullanıcı 12-06)
+- **Teşhis:** yüzeyler metal değil, boyalı plastik okunuyordu. Sebepleri:
+  - Zemin koyu ve düzdü.
+  - Doku renkli gürültüydü ve `soft-light` ile neredeyse görünmüyordu.
+  - Yansıma yoktu.
+- **Fırça izi `--brush71`:** gri tonlu, ince ve uzun yatay çizgiler (1024×256, dikiş yok). `overlay` ile belirgin.
+- **Yansıma:**
+  - `--sheen71`: üstte parlak kenar, %40'ta yansıma bandı, altta koyulaşma.
+  - `--diag71`: çapraz iki ince parlama.
+- **Pah:** monitörde üstte 3 px açık, altta 3 px koyu iç kenar; sol üstteki sıcak çizgi lambaya bağlı.
+- **Panel zemini:** açık çelik (`#9CA4B8` → `#596178`), temanın renginden %30 alır. Monitör tema renginde anodize kaldı, ona da aynı fırça ve yansıma eklendi.
+- **Okunaklılık:**
+  - Bakiye koyu gömme bir ekranda (`#v62c`).
+  - Sekmeler koyu oyukta, vidalara çarpmasın diye 24 px içeride.
+  - "YÜKSELTMELER" başlığı koyu kazıma yazı. Kontrast her temada ≥ 5,3 (smoke ölçer).
+- **Smoke:** renk değeri `color(srgb …)` biçiminde gelirse kontrast hesabı artık doğru okuyor.
