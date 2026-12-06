@@ -90,3 +90,13 @@ Denge, kayıt (sürüm 53, anahtar aynı), monitör ölçüsü (1048×778) ve ma
 - `telefon.png`
 - yakın planlar: `yakin-monitor-kose.png`, `yakin-cene.png`, `yakin-raf.png`, `yakin-raf-hatira.png`
 - `once-sonra.png` (v70 / v71)
+
+## v71b: sol ve sağ paneller de tema renginde metal (kullanıcı 12-06)
+- Kullanıcı: "bilgisayar, sağ ve sol kataloglar temaları metalik olsun".
+- **Ortak metal:** raf (`#left::before`), bakiye paneli (`#cashp`) ve sağdaki Yükseltmeler paneli (`#up68`) aynı fırça izli metalden. Renk temaya bağlı: `--pm71a/b/c` = `--mon-face-*` ile koyu çeliğin `color-mix` karışımı (%34–46). Monitörle aynı renk ailesi, yazı kontrastı için daha koyu.
+- **Bakiye paneli:** eski `!important` kuralı yerinde `--rk71*` değişkenlerine bağlandı (yeni `!important` yok). Değerleri `#left`'ten miras alır.
+- **Sağ panel:**
+  - Köşelerde 4 piksel vida (arka plan katmanı), kazınmış "YÜKSELTMELER" başlığı, koyu oluk (`--pm71g`).
+  - Kartlar coin cebi gibi içe basık. Kilitli kart vidalı çelik kapak.
+- **Smoke:** sağ panelde 4 vida; raf, bakiye ve sağ panel temayla değişir; kart adı kesilmez.
+- Kart adı ilk denemede oluk iç boşluğu yüzünden kesiliyordu ("Analy…"). Yatay boşluk kaldırıldı.

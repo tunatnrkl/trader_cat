@@ -124,3 +124,6 @@
 - Monitör: fırça izi, lambaya bağlı sıcak pah + masa yansıması, freze ekran yuvası, çene ızgara/LED/model plakası, çelik ayak, onarımda tek yansıma. Sol panel: çelik raf, anodize katalog plakası, içe basık cep.
 - Yeni `!important` yok (eski kurallar değişkene bağlandı). Sapma: monitör vidaları sticker bölgesinde (stkZones değişmedi).
 - Monitör 1048×778, masa, kayıt (v53) değişmedi. Smoke 162 (QUICK 120).
+
+## 2026-12-06 — v71b: sol ve sağ paneller tema renginde metal
+- Kullanıcı "bilgisayar, sağ ve sol kataloglar temaları metalik olsun": raf, bakiye paneli ve sağ Yükseltmeler paneli monitörle aynı fırça izli metal, renk temadan (`--pm71*`). Sağ panele 4 vida, içe basık kartlar. Yeni `!important` yok. Smoke 163.

@@ -46,7 +46,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   **Müzik** `m70make` (set 2–4 dk + 40–90 sn ara, 4 ton, lowpass 3,2 kHz, boss'ta tempo aynı, kare/testere yok), ayar `S.set.mvol` (0–3, vars. 1) + `S.set.mgap`; denetim `araclar/qa/muzik70.js`.
   **Siren** `sirenG70` 14×13 × 4 (56×52), 8 kare dönen ışık, RM sabit. **Kedi** eski 64×64 çizimde (kullanıcı 12-06 geri aldı; `cat48` yalnız `__cat48=1` ile).
 - **v71 (2026-12-06):** şartname `docs/v71-prompt.md`, belge `docs/tasarim/v71-tasarim.md`, "v71 BAŞLA … v71 SON" JS + `<style id="v71">`, ekran `docs/tasarim/v71-ekran/`. **İşlenmiş metal:** monitör tema renginde anodize (fırça izi `--grain71`, pah `--lw71` lambaya bağlı, masa yansıması `#mon::before`),
-  piksel vidalar `scr71` (monitör 4, raf 4, plaka 2), çene ızgara + model plakası `.mp71` (ilk prestijden sonra "TI-70 s/n"), onarım yansıması `.sp71`; sol panel çelik raf, katalog plakası `--kc` anodize + büyük numara, coin cebi içe basık. Eski `!important` kurallar değişkene bağlandı (`--rk71*`, `--tk71*`).
+  piksel vidalar `scr71` (monitör 4, raf 4, plaka 2), çene ızgara + model plakası `.mp71` (ilk prestijden sonra "TI-70 s/n"), onarım yansıması `.sp71`; sol panel çelik raf, katalog plakası `--kc` anodize + büyük numara, coin cebi içe basık. Eski `!important` kurallar değişkene bağlandı (`--rk71*`, `--tk71*`). **v71b:** raf, bakiye paneli ve sağ Yükseltmeler paneli (`#up68`, 4 vida) de tema renginde metal (`--pm71a/b/c/g` = `--mon-face-*` karışımı).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -66,7 +66,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (162 kontrol, QUICK=1 ile 120; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (163 kontrol, QUICK=1 ile 121; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

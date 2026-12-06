@@ -349,3 +349,4 @@ Satır numarası yerine `grep -n` ile ara:
 - CSS değişkenleri: `--grain71/--grain71v`, `--lw71` (`html.lampoff` → .06), raf `--rk71bg/bm/bd/r/sh` (eski `#left::before` kuralı), cep `--tk71bg/sh/hv/lk/bs/bson/on/onsh` (eski `#list .tk` kuralları).
 - `khead68` işaretlemesi: `.kn71` numara, `.sj71/.ss71` yıldız sayaçları; "Katalog N" metni yok (yalnız `aria-label`).
 - Smoke "3q) v71".
+- v71b: `--pm71a/b/c/g` (tema metali), `#up68` vidalar arka plan katmanı, `#cashp` eski kuralı `--rk71*`'e bağlı; smoke "v71b sağ panel metal".
