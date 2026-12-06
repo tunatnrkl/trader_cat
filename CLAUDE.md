@@ -44,7 +44,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v70 (2026-12-06):** şartname `docs/v70-prompt.md`, belge `docs/tasarim/v70-tasarim.md`, "v70 BAŞLA … v70 SON" JS + `<style id="v70">`, ekran `docs/tasarim/v70-ekran/`. **Olgun görünüm:** ağırlık ≤700 (800/900 yok),
   yarıçap kart 10/düğme 8/çip 6/panel 12, tek dolu birincil `.pri70`, sekme altın alt çizgi, katalog başlığı sol şerit `--kc`, aşımlı eğri yok, bakiye 38 px, tamir "ONARIM GEREKLİ · $4 · Onar", piksel ay.
   **Müzik** `m70make` (set 2–4 dk + 40–90 sn ara, 4 ton, lowpass 3,2 kHz, boss'ta tempo aynı, kare/testere yok), ayar `S.set.mvol` (0–3, vars. 1) + `S.set.mgap`; denetim `araclar/qa/muzik70.js`.
-  **Siren** `sirenG70` 14×13 × 4 (56×52), 8 kare dönen ışık, RM sabit. **Kedi** `cat48` 48×48 örnekleme, `KEDI_PALET`, kutu aynı (`__cat64` eski çizim).
+  **Siren** `sirenG70` 14×13 × 4 (56×52), 8 kare dönen ışık, RM sabit. **Kedi** eski 64×64 çizimde (kullanıcı 12-06 geri aldı; `cat48` yalnız `__cat48=1` ile).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

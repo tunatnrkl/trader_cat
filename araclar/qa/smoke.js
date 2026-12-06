@@ -289,12 +289,9 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const s2=await w.evaluate(()=>new Promise(res=>{const a=SIREN.fr;setTimeout(()=>res({same:SIREN.fr===a}),600)}));
   await w.evaluate(()=>{S.set.rm=0;applyRm();G.ci=0;ui()});await w.waitForTimeout(400);const off2=await w.evaluate(()=>getComputedStyle($('#siren')).display);
   add('v70 siren: boss dışında gizli, boss\'ta orta üstte yapışık, 1 sn\'de ≥ 8 kare, RM\'de sabit',off==='none'&&s1.disp==='block'&&Math.abs(s1.top)<=2&&Math.abs(s1.cx)<=2&&s1.n>=8&&s2.same&&off2==='none',JSON.stringify({off,s1,s2,off2}));
-  /* kedi: 48'lik ızgara, renkler KEDI_PALET içinde, ≥ 12 renk; kutu 64'lük çizime göre ±2 px */
-  const k=await w.evaluate(async()=>{const g=m70.cat48(catGrid3({}));const cs=new Set();g.a.forEach(r=>r.forEach(c=>c&&cs.add(c.toUpperCase())));const pal=KEDI_PALET.map(x=>x.toUpperCase());
-   const out=[...cs].filter(c=>!pal.includes(c));const box=()=>{const r=$('#catc').getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]};const b48=box();
-   window.__cat64=1;CH.cat.key='';await new Promise(r=>setTimeout(r,500));const b64=box();window.__cat64=0;CH.cat.key='';await new Promise(r=>setTimeout(r,500));
-   return {n:g.w,colors:cs.size,out,b48,b64}});
-  add('v70 piksel kedi: 48×48, renkler KEDI_PALET içinde, ≥ 12 renk, kutu ±2 px',k.n===48&&k.out.length===0&&k.colors>=12&&Math.abs(k.b48[0]-k.b64[0])<=2&&Math.abs(k.b48[1]-k.b64[1])<=2,JSON.stringify(k));
+  /* kedi: kullanıcı isteğiyle eski 64'lük çizim (v70 48'lik ızgara kapalı) */
+  const k=await w.evaluate(()=>({def:!window.__cat48,same:catCanvas3({},3).toDataURL()===window.m70cc3({},3).toDataURL(),w:catCanvas3({},3).width}));
+  add('v70 kedi eski 64\'lük çizimde (kullanıcı 12-06)',k.def&&k.same&&k.w===192,JSON.stringify(k));
   await w.evaluate(()=>{G.mod='s';renderMod()});await w.waitForTimeout(300);
   const st=await w.evaluate(()=>{const b=$('#mb [data-set="mvol"]');const a=b&&b.textContent;b&&b.click();return {a,b:b&&$('#mb [data-set="mvol"]').textContent,mgap:!!$('#mb [data-set="mgap"]'),v:S.set.mvol}});
   add('v70 ayarlar: Müzik sesi kademesi döner, Müzik araları satırı var',st.a==='%50'&&st.b==='%75'&&st.mgap&&st.v===2,JSON.stringify(st));

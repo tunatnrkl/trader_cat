@@ -3140,7 +3140,7 @@ body.rm #siren.on,body.rm #siren.out70{animation:none}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v70 · f865e86+ · 2026-12-06';
+const BUILD='v70 · f194a54+ · 2026-12-06';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -7914,7 +7914,8 @@ function cat48(g){const N=CAT70.n,s=g.w/N,out=Array.from({length:N},()=>Array(N)
  const fin=out.map(r=>r.slice());for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=out[j][i];if(!c||CAT70.keep.has(c))continue;const up=!at(i,j-1),lf=!at(i-1,j),dn=!at(i,j+1),rt=!at(i+1,j);if(!(up||lf||dn||rt))continue;
   const m=matOf(c);fin[j][i]=(dn||rt)?CAT70.OL:m?CAT70[m][2]:c}
  return {w:N,h:N,a:fin}}
-{const cc3=catCanvas3;catCanvas3=function(o,sc){sc=sc||3;if(window.__cat64)return cc3(o,sc);const g=cat48(catGrid3(o)),s=Math.max(1,Math.round(sc*4/3));
+{const cc3=catCanvas3;window.m70cc3=cc3;catCanvas3=function(o,sc){sc=sc||3;if(!window.__cat48)return cc3(o,sc);   /* kullanıcı 12-06: kedi eski 64'lük çizime döndü; 48'lik yalnız __cat48 ile */
+  const g=cat48(catGrid3(o)),s=Math.max(1,Math.round(sc*4/3));
   return render(g,s,{ol:'rgba(0,0,0,0)',sh:[{x:23,y:47,rx:16,ry:1,c:'rgba(0,0,0,.35)'}]})};
  catCanvas2=function(o,sc){return catCanvas3(o,(!sc||sc===4)?dev3():Math.max(1,Math.round(sc*.75)))};
  try{CH.cat.key='';artFit()}catch(e){}}

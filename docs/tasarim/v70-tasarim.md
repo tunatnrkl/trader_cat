@@ -88,7 +88,7 @@ Ekran görüntüleri: `docs/tasarim/v70-ekran/` (önce/sonra, 1920×1080 ve iPho
 - **Ölçü ve palet:**
   - Tuval ölçeği `round(sc·4/3)`; CSS kutusu değişmez (smoke: 64'lük çizimle ±2 px).
   - Bütün renkler `KEDI_PALET` içinde; kıyafet, forma, sticker ve v69 pozları aynı yoldan geçer.
-- **Test:** `window.__cat64=1` eski çizimi geri getirir (yalnız karşılaştırma).
+- **Geri alındı (kullanıcı 12-06):** kedi yine eski 64×64 çizimle gösterilir. `cat48` kodda duruyor, yalnız `window.__cat48=1` ile açılır.
 
 ## Sapmalar (şartnameye göre)
 - **Kedi:** elle çizilmiş `CAT70_BASE` yerine otomatik 48'lik örnekleme + kural temizliği kullanıldı. Bütün pozlar ve kıyafetler tek yoldan geçer.
