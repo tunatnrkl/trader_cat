@@ -3194,6 +3194,96 @@ body.rm #stage #mon::before,body.rm #stage #left,body.rm #stage #mon{transition:
 #stage.tel .uc68{border-radius:10px}#stage.tel .uc68.lk68{background-size:20px 20px,20px 20px,100% 100%}
 body.rm #stage #up68{transition:none}
 </style>
+<style id="v72">
+/* ===== v72: coin kataloğu tepsileri (docs/v72-prompt.md) — kendi renginde eloksal çerçeve, içinde koyu kartlar ===== */
+#stage #list{scroll-snap-type:none;scrollbar-width:thin}
+.tr72[data-k="0"]{--kt-acc:#FFB627;--kt-0:#8A6418;--kt-1:#5A400C;--kt-ink-l:#FFF1D0;--kt-g:#2A1E08;--kt-pocket:#2B2010;--kt-pocket-hv:#36290F;--kt-on:#4A3612;--kt-bar:#FFB627;--kt-price:#FFB627;--kt-lock:#3A3222}
+.tr72[data-k="1"]{--kt-acc:#2EC5E8;--kt-0:#16708A;--kt-1:#0D4A5C;--kt-ink-l:#E6FAFF;--kt-g:#06242E;--kt-pocket:#0B2630;--kt-pocket-hv:#0F3140;--kt-on:#0F4052;--kt-bar:#2EC5E8;--kt-price:#7FE0F5;--kt-lock:#1F3540}
+.tr72[data-k="2"]{--kt-acc:#9B8CFF;--kt-0:#4B3CA8;--kt-1:#2E2470;--kt-ink-l:#F0EDFF;--kt-g:#171238;--kt-pocket:#1B1640;--kt-pocket-hv:#241D52;--kt-on:#30276E;--kt-bar:#9B8CFF;--kt-price:#C3B9FF;--kt-lock:#2A2648}
+.tr72[data-k="3"]{--kt-acc:#FF5FA2;--kt-0:#9A2E62;--kt-1:#651B40;--kt-ink-l:#FFE8F2;--kt-g:#300C1F;--kt-pocket:#2E1020;--kt-pocket-hv:#3A1529;--kt-on:#521A38;--kt-bar:#FF5FA2;--kt-price:#FF9CC6;--kt-lock:#3A2230}
+/* tepsi: eloksal çerçeve + fırça izi + parlak üst kenar + 4 vida */
+.tr72{position:relative;margin:0 0 8px;padding:0 6px 6px;border-radius:8px;background-color:var(--kt-1);
+ background-image:var(--scr71a),var(--scr71c),var(--scr71d),var(--scr71b),var(--sheen71),var(--grain71),linear-gradient(180deg,var(--kt-0),var(--kt-1));
+ background-position:4px 4px,calc(100% - 4px) 4px,4px calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),0 0,0 0,0 0;background-size:10px 10px,10px 10px,10px 10px,10px 10px,100% 100%,256px 256px,100% 100%;
+ background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat;background-blend-mode:normal,normal,normal,normal,normal,soft-light,normal;
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(0,0,0,.4),0 2px 0 rgba(4,8,30,.55)}
+.tr72:last-child{margin-bottom:0}
+/* başlık: ortalı iki satır, tıklanmaz, kaydırırken yapışık */
+.th72{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:6px;height:40px;margin:0 -6px;padding:0 8px 0 10px;border-radius:8px 8px 0 0;cursor:default;user-select:none;
+ background-color:var(--kt-0);background-image:var(--sheen71),var(--grain71),linear-gradient(180deg,var(--kt-0),color-mix(in srgb,var(--kt-0) 70%,var(--kt-1)));background-size:100% 100%,256px 256px,100% 100%;background-blend-mode:normal,soft-light,normal;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 rgba(0,0,0,.35)}
+.th72 .bi72{width:16px;height:16px;image-rendering:pixelated;justify-self:center}
+.th72 .tt72{display:flex;flex-direction:column;align-items:center;line-height:1.05;color:var(--kt-ink-l);text-shadow:0 1px 0 rgba(0,0,0,.45);min-width:0}
+.th72 .tt72 b{font:600 16px var(--font);letter-spacing:0;white-space:nowrap}
+.th72 .tt72 small{font:500 11px var(--font);opacity:1;color:var(--kt-ink-l)}
+.th72 .st72{display:flex;flex-direction:column;gap:2px;align-items:flex-end}
+.th72 .st72 em{font:600 10px/1 var(--font);font-style:normal;padding:2px 5px;border-radius:4px;background:rgba(8,6,20,.55);color:#EEF1FA;font-variant-numeric:tabular-nums;white-space:nowrap}
+.th72 .st72 em.sj{color:#FFD23F}.th72 .st72 em.ss{color:#8DBBFF}
+.th72 .st72 em.h72{position:absolute;right:52px;top:12px}
+.tb72{display:flex;flex-direction:column;gap:5px;padding:5px;margin-top:0;border-radius:6px;background:var(--kt-g);box-shadow:inset 0 2px 3px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.1)}
+/* coin kartı */
+.cc72{position:relative;display:flex;align-items:center;gap:8px;height:66px;padding:0 8px 0 7px;border-radius:6px;background:var(--kt-pocket);cursor:pointer;
+ box-shadow:inset 0 2px 3px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.08);transition:background-color .12s,transform .12s}
+.tr72.fd72 .cc72{height:60px}
+.cc72:hover{background:var(--kt-pocket-hv)}
+.cc72.on{background:var(--kt-on);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.4),0 2px 0 rgba(0,0,0,.55)}
+.cc72 .tg72{position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 2px 2px 0;background:var(--kt-acc)}
+.cc72:focus-visible{outline:2px solid #FFB627;outline-offset:1px}
+.cc72 .so72{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);box-shadow:inset 0 2px 3px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--kt-acc) 50%,transparent),0 1px 0 2px rgba(255,255,255,.06)}
+.cc72 .so72 .v-coin{width:40px;height:40px}
+.tr72.fd72 .cc72 .so72{width:42px;height:42px}.tr72.fd72 .cc72 .so72 .v-coin{width:36px;height:36px}
+.cc72 .cb72{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cc72 .r1{display:flex;align-items:center;gap:4px;min-width:0}
+.cc72 .r1 b{font:600 14px/1.15 var(--font);color:#EEF1FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cc72 .s72{flex:none;width:12px;height:12px;display:block}
+.cc72 .s72 svg{width:12px;height:12px;display:block;fill:rgba(0,0,0,.35);stroke:rgba(255,255,255,.3);stroke-width:1.2}
+.cc72 .s72.j.f svg{fill:#FFD23F;stroke:#5A4300}.cc72 .s72.v.f svg{fill:#6FA8FF;stroke:#0E2A5C}
+.cc72 .bs72{flex:none;margin-left:auto;font:600 10px/1 var(--font);font-style:normal;letter-spacing:.04em;padding:3px 5px;border-radius:4px;background:#FF5A6A;color:#2A0516}
+.cc72 .r2{display:flex;align-items:center;gap:6px}
+.cc72 .r2 .pr72{font:600 14px/1.1 var(--font);color:var(--kt-price);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cc72 .r2 .d72{color:#A9B3D1;font-weight:500}
+.cc72.poor .r2 .pr72{color:#FF8A95}
+.cc72 .h72,.th72 .h72{font:600 10px/1 var(--font);font-style:normal;padding:2px 4px;border-radius:3px;background:#C08BFF;color:#1E1300}
+.cc72 .r3{display:flex;align-items:center;gap:6px}
+.cc72 .r3 small{flex:none;font:500 11px/1 var(--font);color:#A9B3D1;font-variant-numeric:tabular-nums}
+.cc72 .lb72{flex:1;height:5px;border-radius:3px;background:rgba(0,0,0,.4);box-shadow:inset 0 1px 1px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.cc72 .lb72 u{display:block;height:100%;border-radius:3px;background:var(--kt-bar);text-decoration:none}
+.cc72 .r3.mx small{color:#FFB627}.cc72 .r3.mx .lb72 u{background:#FFB627}
+/* boss: sol kenarda uyarı şeridi */
+.cc72.boss::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:6px 0 0 6px;background:repeating-linear-gradient(45deg,#FF5A6A 0 3px,var(--kt-pocket) 3px 6px)}
+.cc72.boss.on .tg72{left:5px}
+/* kilitli */
+.cc72.lk{cursor:default;background:var(--kt-lock);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.4)}
+.cc72.lk .r1 b{color:#A9B3D1}
+.cc72.nx .r1 b{color:#EEF1FA}
+.cc72.nx .r3 small{color:#EEF1FA}
+/* ikram kartı: krem kâğıt etiket */
+#stage #list .tr72 .tk.food{--tk71bg:var(--scr71a) 6px 6px/12px 12px no-repeat,var(--scr71d) calc(100% - 6px) 6px/12px 12px no-repeat,linear-gradient(180deg,#F8ECD2,#EBD9B4);--tk71sh:inset 0 1px 0 #FFF8E8,inset 0 -1px 0 #B89A66,0 1px 0 rgba(0,0,0,.4);--tk71on:var(--tk71bg);--tk71onsh:var(--tk71sh);--tk71lk:var(--tk71bg);--tk71hv:var(--tk71bg);margin:0;color:#3A2A10}
+#stage #list .tr72 .tk.food{--tx-1:#2E2008;--gold-400:#8A4F00;--tx-2:#5A4520}
+#stage#stage#stage #list .tr72 .tk.food{display:flex;flex-wrap:wrap;align-items:center;min-height:0;height:auto}
+#stage#stage#stage #list .tr72 .tk.food .it-ic{flex:none;width:40px;height:40px}
+#stage#stage#stage #list .tr72 .tk.food .tn{flex:1 1 auto;min-width:0}
+#stage#stage#stage #list .tr72 .tk.food .tn>b{padding-right:0}
+#stage #list .tr72 .tk.food .it-sub66{display:none}
+#stage #list .tr72 .tk.food .fpt{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0B7A55}
+#stage #list .tr72 .tk.food.can .fpt{display:none}
+#stage#stage#stage #list .tr72 .tk.food .it-give{flex:none;height:34px;margin:0 0 0 auto;padding:0 10px}
+#stage#stage#stage #list .tr72.fd72 .cc72{height:51px}
+#stage #list .tr72.fd72 .tb72{gap:4px}
+#stage#stage#stage #list .tr72.fd72 .cc72 .r3 small{display:none}
+#stage #list .tr72 .tk.food .tn small,#stage #list .tr72 .tk.food .lkp small{color:#5A4520}
+/* telefon (sahne birimi büyük) */
+#stage.tel .tr72{padding:0 10px 10px;margin-bottom:12px}
+#stage.tel .th72{height:64px;margin:0 -10px;grid-template-columns:32px 1fr auto}
+#stage.tel .th72 .bi72{width:32px;height:32px}#stage.tel .th72 .tt72 b{font-size:28px}#stage.tel .th72 .tt72 small{font-size:18px}#stage.tel .th72 .st72 em{font-size:16px}#stage.tel .th72 .st72 em.h72{right:84px;top:20px}
+#stage.tel .tb72{gap:8px;padding:8px}
+#stage.tel .cc72{height:110px;gap:12px;padding:0 12px 0 10px;border-radius:10px}
+#stage.tel .tr72.fd72 .cc72{height:104px}
+#stage.tel .cc72 .so72,#stage.tel .tr72.fd72 .cc72 .so72{width:80px;height:80px}#stage.tel .cc72 .so72 .v-coin{width:72px;height:72px}
+#stage.tel .cc72 .r1 b{font-size:28px}#stage.tel .cc72 .r2 .pr72{font-size:26px}#stage.tel .cc72 .r3 small{font-size:20px}
+#stage.tel .cc72 .s72,#stage.tel .cc72 .s72 svg{width:22px;height:22px}#stage.tel .cc72 .lb72{height:10px}#stage.tel .cc72 .bs72{font-size:18px}
+body.rm .cc72{transition:none}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -3228,7 +3318,7 @@ body.rm #stage #up68{transition:none}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v71c · 5a21cb2+ · 2026-12-06';
+const BUILD='v72 · 20e3349+ · 2026-12-06';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -5762,7 +5852,7 @@ function artFit(){const a=V62.apx;for(const [s,sc] of ART62){const c=$(s);if(!c|
 function room62(force){const st=$('#stage');if(!st)return;const a=apx62(),tel=st.classList.contains('tel'),key=(tel?'t':'d')+a.toFixed(3)+'|'+(document.documentElement.dataset.bg||'');
  st.style.setProperty('--apx',a+'px');V62.apx=a;if(key===V62.key&&!force&&$('#room')){artFit();return}V62.key=key;
  let r=$('#room');if(!r){r=document.createElement('div');r.id='room';r.setAttribute('aria-hidden','true');st.insertBefore(r,st.firstChild)}
- const W=tel?1948:1600,H=900,D={x:tel?352:254,back:770,front:864,bot:888},P=tel?ppx62():a,lampX=tel?384:286,win=tel?{x:1612,y:236,w:318,h:548}:{x:1360,y:236,w:234,h:548};
+ const W=tel?1948:1600,H=900,D={x:tel?352:254,back:770,front:864,bot:888},P=tel?ppx62():a,lampX=tel?384:286,win=tel?{x:1612,y:236,w:318,h:300}:{x:1360,y:236,w:234,h:300};   /* v72: pencere dikeyde kısaldı (548 → 300), yalnız üst kısmı */
  const s=o=>Object.entries(o).map(([k,v])=>k+':'+(typeof v==='number'?v+'px':v)).join(';');
  let h=`<div class="a wall"></div>`;
  h+=`<div class="a lampg" style="inset:0;background:radial-gradient(ellipse ${tel?900:760}px 620px at ${tel?430:330}px ${D.back+30}px,rgba(255,184,107,.20),rgba(255,184,107,0) 70%),radial-gradient(ellipse 900px 700px at 0 0,var(--lamp),rgba(255,184,107,0) 70%),radial-gradient(ellipse 520px 620px at ${W-120}px 560px,rgba(127,209,255,.07),rgba(127,209,255,0) 70%)"></div>`;
@@ -5775,8 +5865,8 @@ function room62(force){const st=$('#stage');if(!st)return;const a=apx62(),tel=st
   for(let yy=8;yy<bh-10;yy+=12)for(let xx=5;xx<bw-6;xx+=9){const q=rnd();if(q<.3)city+=`<i class="${q<.18?'c1':'c2'}${q>.26?' off':''}" style="left:${xx}px;top:${yy}px"></i>`}city+='</div>';x+=bw+2}
  h+=`<div class="a win" style="${s({left:win.x,top:win.y,width:win.w,height:win.h,background:'var(--win-frame)','border-radius':8,'box-shadow':'inset 0 1px 0 rgba(255,255,255,.12),0 14px 30px rgba(2,5,24,.45)'})}">
   <div class="a" style="${s({left:f,top:f,width:gw,height:gh,overflow:'hidden','border-radius':3,background:'linear-gradient(180deg,var(--sky-1),var(--sky-2))'})}">${stars}
-   <div class="a moon70" style="${s({left:gw-88,top:gh-146,width:32,height:32})}"><svg viewBox="0 0 8 8" width="32" height="32" shape-rendering="crispEdges"><path fill="var(--moon)" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z"/><path fill="#C9C3B0" d="M6 1h1v1h1v4h-1v1h-1v1h-2v-1h2v-1h1v-4h-1z"/><path fill="#D6D0BE" d="M2 2h1v1h-1zM4 4h1v1h-1z"/></svg></div>
-   <div class="a" style="left:0;right:0;bottom:0;height:170px">${city}</div><div class="a" style="inset:0;background:linear-gradient(120deg,rgba(255,255,255,.05) 0 18%,transparent 18% 100%)"></div></div>
+   <div class="a moon70" style="${s({left:gw-88,top:gh-118,width:32,height:32})}"><svg viewBox="0 0 8 8" width="32" height="32" shape-rendering="crispEdges"><path fill="var(--moon)" d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z"/><path fill="#C9C3B0" d="M6 1h1v1h1v4h-1v1h-1v1h-2v-1h2v-1h1v-4h-1z"/><path fill="#D6D0BE" d="M2 2h1v1h-1zM4 4h1v1h-1z"/></svg></div>
+   <div class="a" style="left:0;right:0;bottom:-84px;height:170px">${city}</div><div class="a" style="inset:0;background:linear-gradient(120deg,rgba(255,255,255,.05) 0 18%,transparent 18% 100%)"></div></div>
   <div class="a" style="${s({left:win.w/2-5,top:f,width:10,height:gh,background:'var(--win-frame)'})}"></div><div class="a" style="${s({left:f,top:f+gh*.42,width:gw,height:10,background:'var(--win-frame)'})}"></div>
   <div class="a" style="${s({left:-10,top:win.h-16,width:win.w+20,height:16,background:'linear-gradient(180deg,#B97A45,#8F5A30)','border-radius':4})}"></div></div>`;
  /* zemin (masanın solu) + sıcak halı */
@@ -8044,4 +8134,59 @@ setInterval(tick71,300);tick71();
 {const u=ui;ui=function(){const r=u.apply(this,arguments);try{hw71()}catch(e){}return r}}
 window.v71={hw71,scr71,SW71};
 /* ===================== v71 SON ===================== */
+/* ===================== v72 BAŞLA: coin kataloğu tepsileri (docs/v72-prompt.md) ===================== */
+/* açılmış her katalog kendi renginde sabit bir tepsi; başlık tıklanmaz, açılıp kapanmaz; açılmamış katalog hiç görünmez */
+CATC[2][0]='#9B8CFF';
+const KT72=[{b:'Meteor',ik:'#FFF1D0'},{b:'Magnetar',ik:'#E6FAFF'},{b:'Kara Delik',ik:'#F0EDFF'},{b:'Big Bang',ik:'#FFE8F2'}];
+I18N.en['Meteor']='Meteor';I18N.en['Magnetar']='Magnetar';I18N.en['Kara Delik']='Black Hole';I18N.en['Big Bang']='Big Bang';
+I18N.en['Kataloğu']='Catalog';I18N.en['Sıradaki']='Next';I18N.en['EN ÜST']='MAX';I18N.en['Hatıra: yükseltmeler yarı fiyat']='Memory: upgrades at half price';
+I18N.en['sarı yıldız']='yellow star';I18N.en['mavi yıldız']='blue star';I18N.en['var']='yes';I18N.en['yok']='no';I18N.en['seviye']='level';
+/* boss simgeleri: 8×8 sanat pikseli × 2 = 16 px */
+const BI72=[['........','..####..','.##x###.','.######.','.###x##.','.######.','..####..','........'],
+ ['...#....','...#....','.#.#.#..','..###...','#######.','..###...','.#.#.#..','...#....'],
+ ['..####..','.#....#.','#..xx..#','#.xxxx.#','#.xxxx.#','#..xx..#','.#....#.','..####..'],
+ ['#..#..#.','.#.#.#..','..###...','###x###.','..###...','.#.#.#..','#..#..#.','........']];
+const BIC72=BI72.map((rows,k)=>{const g=new Grid(8,8);rows.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')g.px(x,y,KT72[k].ik);else if(ch==='x')g.px(x,y,'#14101F')}));return render(g,2,{ol:'rgba(0,0,0,0)'}).toDataURL()});
+kOpen68=k=>kav68(k);   /* akordeon yok: açılmış katalog hep açık */
+const vis72=k=>kav68(k)&&(k===0||!!(S.kat68||[])[k]||!!S.open[5*k]);
+function star72(on,c){return `<i class="s72 ${c}${on?' f':''}">${STARSVG}</i>`}
+function card72(i,nl){const c=COINS[i],k=c.cat,bo=c.boss?' boss':'';
+ if(!S.open[i]){if(i===nl&&S.fix){const nd=stageNeed()||1n,pr=Math.floor(Math.min(100,Number((S.stp||0n)*1000n/nd)/10));
+   return `<div class="cc72 lk nx${bo}"><span class="so72"><span class="v-coin lk">${SVG62(ICN62.lock)}</span></span><span class="cb72"><span class="r1"><b>${L('Sıradaki')}</b>${c.boss?'<em class="bs72">BOSS</em>':''}</span><span class="r3"><i class="lb72"><u style="width:${Math.max(4,pr)}%"></u></i><small>%${pr}</small></span></span></div>`}
+  return `<div class="cc72 lk${bo}"><span class="so72"><span class="v-coin lk">${SVG62(ICN62.lock)}</span></span><span class="cb72"><span class="r1"><b>${L('Kilitli')}</b>${c.boss?'<em class="bs72">BOSS</em>':''}</span></span></div>`}
+ const js=S.js|0,ss=S.ss|0,jj=!!(js&bit(i)),sv=!!(ss&bit(i)),s=svOf68(i)||[0,1],mx=s[0]>=s[1],on=i===G.ci,poor=c.p>S.cash,hat=k<(S.pr|0);
+ const al=`${L(c.n)}, $${cp(c.p)}, ${L('seviye')} ${s[0]}/${s[1]}, ${L('sarı yıldız')} ${jj?L('var'):L('yok')}, ${L('mavi yıldız')} ${sv?L('var'):L('yok')}`;
+ return `<div class="cc72${on?' on':''}${bo}${poor?' poor':''}" data-i="${i}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${al}">${on?'<i class="tg72" aria-hidden="true"></i>':''}<span class="so72">${coin62(i)}</span>
+<span class="cb72"><span class="r1"><b>${L(c.n)}</b>${i<=lastCi()?star72(jj,'j')+star72(sv,'v'):''}${c.boss?'<em class="bs72">BOSS</em>':''}</span>
+<span class="r2"><span class="pr72"><span class="d72">$</span> ${cp(c.p)}</span>${hat?`<em class="h72" title="${L('Hatıra: yükseltmeler yarı fiyat')}">${L('HATIRA').charAt(0)}</em>`:''}</span>
+<span class="r3${mx?' mx':''}"><small>${mx?L('EN ÜST'):'Lv '+s[0]}</small><i class="lb72"><u style="width:${Math.round(s[0]/s[1]*100)}%"></u></i></span></span></div>`}
+function tray72(k,nl){const js=S.js|0,ss=S.ss|0,nj=popc(js&(31<<5*k)),ns=popc(ss&(31<<5*k)),hat=k<(S.pr|0),fd=k===(S.pr|0)&&S.open[lastCi()]&&!S.over;
+ let h=`<section class="tr72${fd?' fd72':''}" data-k="${k}" aria-label="${L(KT72[k].b)} ${L('Kataloğu')}"><div class="th72" data-kh="${k}" style="--kc:${CATC[k][0]}"><img class="bi72" src="${BIC72[k]}" alt="">
+<span class="tt72"><b>${L(KT72[k].b)}</b><small>${L('Kataloğu')}</small></span><span class="st72">${hat?`<em class="h72" title="${L('HATIRA')}">${L('HATIRA').charAt(0)}</em>`:''}<em class="sj">★ ${nj}/5</em><em class="ss">★ ${ns}/5</em></span></div><div class="tb72">`;
+ for(let i=5*k;i<5*k+5;i++)h+=card72(i,nl);
+ if(fd)h+=itemRow();
+ return h+'</div></section>'}
+{const rs68=renderSide;renderSide=function(){
+  const nl=nextLocked(),nd=S.fix&&nl>=0?(stageNeed()||1n):1n,pr=nl>=0?Math.floor(Math.min(100,Number((S.stp||0n)*1000n/nd)/10)):0,pk=S.fu&&!S.food&&FOOD?Math.floor(Math.min(100,Number(S.cash*100n/(FOOD||1n)))):0;
+  let e66='';try{e66=eta66()}catch(e){}
+  const poor=COINS.map((c,i)=>S.open[i]&&c.p>S.cash?1:0).join(''),vk=[0,1,2,3].map(vis72).join('');
+  const key=[S.open.join(''),S.cl.join(''),(S.an||[]).join(''),S.ll.join(''),S.co.join(''),vk,G.ci,S.pr,S.js,S.ss,S.fu,S.food,S.over,S.fix,afford(FOOD),nl,pr,pk,e66,poor,LANG,S.pz?1:0].join('|');
+  const li=$('#list');if(!li)return;if(key===renderSide.k68&&li.querySelector(':scope>.tr72'))return;renderSide.k68=key;
+  let h='';for(let k=0;k<4;k++)if(vis72(k))h+=tray72(k,nl);
+  const y0=li.scrollTop,n0=li.querySelectorAll(':scope>.tr72').length;
+  if(li._h72!==h){li.innerHTML=h;li._h72=h;li.scrollTop=y0}
+  try{const tl=$('#stage').classList.contains('tel');li.querySelectorAll('.cc72 .r1 b').forEach(b=>fit62(b,tl?18:10))}catch(e){}
+  const n1=li.querySelectorAll(':scope>.tr72').length;
+  try{if(n1>n0&&n0>0)scroll72(li.querySelector(':scope>.tr72:last-child'),true);else if(li._ci72!==G.ci)scroll72(li.querySelector('.cc72.on'));li._ci72=G.ci;
+   const f=li.querySelector('[data-food]'),fk=f?f.dataset.food+'|'+S.pr:'';if(f&&fk!==li._fk72)scroll72(f);li._fk72=fk}catch(e){}
+  SD='';return}}
+function scroll72(el,top){const li=$('#list');if(!el||!li)return;const lr=li.getBoundingClientRect(),er=el.getBoundingClientRect(),sc=lr.height/li.offsetHeight||1,hd=top?0:(li.querySelector('.th72')||{offsetHeight:0}).offsetHeight;
+ const a=(er.top-lr.top)/sc,b=(er.bottom-lr.top)/sc;let y=li.scrollTop;if(top)y+=a-4;else if(a<hd+4)y+=a-hd-4;else if(b>li.clientHeight-4)y+=b-li.clientHeight+4;else return;
+ li.scrollTo({top:Math.max(0,y),behavior:S.set.rm?'auto':'smooth'})}
+$('#list').addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.cc72[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+/* katalog kâğıdı hedefi: tepsi henüz yoksa Coinler sekmesi */
+{const kd=katDrop68;katDrop68=function(k){const o=drop68;drop68=function(a){a.target=()=>{const h=$(`#list [data-kh="${k}"]`);if(h)scroll72(h.closest('.tr72'),true);return h||$('#tabs68 [data-t68="coins"]')};drop68=o;return o.call(this,a)};try{return kd(k)}finally{drop68=o}}}
+renderSide.k68='';try{renderSide()}catch(e){}
+window.v72={card72,tray72,vis72,scroll72,BIC72};
+/* ===================== v72 SON ===================== */
 </script></body></html>

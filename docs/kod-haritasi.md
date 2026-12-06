@@ -350,3 +350,9 @@ Satır numarası yerine `grep -n` ile ara:
 - `khead68` işaretlemesi: `.kn71` numara, `.sj71/.ss71` yıldız sayaçları; "Katalog N" metni yok (yalnız `aria-label`).
 - Smoke "3q) v71".
 - v71b: `--pm71a/b/c/g` (tema metali), `#up68` vidalar arka plan katmanı, `#cashp` eski kuralı `--rk71*`'e bağlı; smoke "v71b sağ panel metal".
+
+## v72 (2026-12-06): coin kataloğu tepsileri + kısa pencere
+- CSS `<style id="v72">`: `.tr72` tepsi (tema değişkenleri `--kt-acc/0/1/ink-l/g/pocket/pocket-hv/on/bar/price/lock`, `data-k` 0..3), `.th72` başlık (sticky, `data-kh`, `--kc`), `.tb72` oluk, `.cc72` kart (`.so72` yuva + `coin62`, `.cb72` → `.r1` ad/yıldız `.s72`/BOSS `.bs72`, `.r2` fiyat `.pr72` + H çipi `.h72`, `.r3` Lv + `.lb72`), `.boss::before` çizgi, `.lk/.nx` kilitli/sıradaki. İkram kartı `--tx-1/--gold-400` yerel değişkenlerle krem zeminde.
+- JS "v72 BAŞLA … v72 SON": `CATC[2][0]='#9B8CFF'`, `KT72`, `BIC72` 8×8 başlık ikonları, `vis72(k)`, `card72(i,nl)`, `tray72(k,nl)`, `renderSide` sarmalayıcı (v68 akordeonu çağırmaz; anahtar `renderSide.k68`), `scroll72(el)`, klavye Enter/Space, `katDrop68` hedefi tepsi başlığı. Test arayüzü `window.v72`.
+- Oda kurucusu (`grep -n "win=tel"`): pencere `h:300`, ay `top:gh-118`, şehir `bottom:-84px`.
+- Smoke "3r) v72" (6 kontrol).
