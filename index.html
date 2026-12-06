@@ -2023,7 +2023,7 @@ html,body{background:var(--room-0)!important}
 #stage#stage#stage .floor,#stage#stage#stage .wall,#stage#stage#stage .botp .shelf,#stage#stage#stage .botp .cap,#stage#stage#stage #kennel{display:none!important}
 #stage#stage#stage #scene .tedge,#stage#stage#stage #scene .drape{display:none!important}
 /* ---- sol ve sağ panel zemini (7.6): kasa kartı ayrı panel; katalog ve mağaza panelleri 646'da biter (EK C.2) ---- */
-#stage#stage#stage #left::before,#stage#stage#stage #right::before{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 120px),var(--sf-0)!important;border:1px solid var(--ln);border-radius:var(--r-panel)!important;box-shadow:var(--e2)!important;left:0;right:0}
+#stage#stage#stage #left::before,#stage#stage#stage #right::before{background:var(--rk71bg,linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 120px),var(--sf-0))!important;background-blend-mode:var(--rk71bm,normal);border:var(--rk71bd,1px solid var(--ln));border-radius:var(--rk71r,var(--r-panel))!important;box-shadow:var(--rk71sh,var(--e2))!important;left:0;right:0;transition:box-shadow .4s}
 #stage#stage#stage #left::before{top:132px;bottom:244px}
 #stage#stage#stage #right::before{top:0;bottom:244px}
 #stage#stage#stage.tel #left::before{top:188px;bottom:230px}
@@ -2080,15 +2080,15 @@ html,body{background:var(--room-0)!important}
 #stage#stage#stage #list{padding:0 8px 8px!important;display:flex;flex-direction:column;gap:8px;overflow-y:auto;scrollbar-width:none}
 #stage#stage#stage.tel #list{padding:0 10px 10px!important;gap:12px}
 #stage#stage#stage #list::-webkit-scrollbar{display:none}
-#stage#stage#stage #list .tk{position:relative;flex:none;height:72px!important;min-height:0;margin:0!important;padding:0 9px 0 9px!important;display:flex;align-items:center;gap:10px!important;background:var(--card-bg,var(--sf-1))!important;border:1px solid var(--card-ln,#2E43A8)!important;border-radius:12px!important;box-shadow:none!important;opacity:1!important}
-#stage#stage#stage.tel #list .tk{height:112px!important;border-radius:18px!important;padding:0 14px!important;gap:12px!important}
-#stage#stage#stage #list .tk.on{background:var(--sf-2)!important;border-color:var(--ln-2)!important;box-shadow:var(--e1)!important}
-#stage#stage#stage #list .tk.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--cc,var(--gold-500))}
+#stage#stage#stage #list .tk{position:relative;flex:none;height:72px!important;min-height:0;margin:0!important;padding:0 9px 0 9px!important;display:flex;align-items:center;gap:10px!important;background:var(--tk71bg)!important;border:0!important;border-radius:6px!important;box-shadow:var(--tk71sh)!important;opacity:1!important}
+#stage#stage#stage.tel #list .tk{height:112px!important;border-radius:10px!important;padding:0 14px!important;gap:12px!important}
+#stage#stage#stage #list .tk.on{background:var(--tk71on)!important;box-shadow:var(--tk71onsh)!important}
+#stage#stage#stage #list .tk.on::before{content:none}   /* v71: seçimi malzeme anlatır (yükselmiş ek parça) */
 #stage#stage#stage.tel #list .tk.on::before{width:6px;top:14px;bottom:14px}
-#stage#stage#stage #list .tk:not(.on):not(.lk):hover{background:#1E2B7C!important}
-#stage#stage#stage #list .tk.lk{background:var(--sf-in)!important;border:1px solid var(--ln)!important;border-style:solid!important}
-#stage#stage#stage #list .tk.boss{background:var(--boss-bg)!important;border-color:var(--boss-ln)!important}
-#stage#stage#stage #list .tk.boss.on{border-color:var(--boss-500)!important}
+#stage#stage#stage #list .tk:not(.on):not(.lk):hover{background:var(--tk71hv)!important}
+#stage#stage#stage #list .tk.lk{background:var(--tk71lk)!important;border:0!important}
+#stage#stage#stage #list .tk.boss{background:var(--tk71bs)!important}
+#stage#stage#stage #list .tk.boss.on{background:var(--tk71bson)!important}
 #stage#stage#stage #list .tk .ptr{display:none!important}
 #stage#stage#stage #list .tk>img.ci{display:none}
 .v-coin{position:relative;width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#0A0F2E}
@@ -2200,16 +2200,16 @@ html,body{background:var(--room-0)!important}
 #stage#stage#stage #stabs button.on{background:var(--sf-2)!important;color:var(--tx-1)!important;box-shadow:inset 0 0 0 1px var(--ln-2)!important}
 #stage#stage#stage.tel #stabs button{font-size:30px!important;min-height:88px}
 /* ---- monitör (7.7) ---- */
-#stage#stage#stage #mon{background:linear-gradient(180deg,var(--mon-face-0) 0%,var(--mon-face-1) 55%,var(--mon-face-2) 100%)!important;border:0;border-radius:26px!important;box-shadow:inset 0 2px 0 var(--mon-edge-hi),inset 0 -3px 0 var(--mon-edge-lo),6px 0 0 var(--mon-side),var(--mon-shadow)!important}
-#stage#stage#stage #mon .swrap{border-radius:12px!important;box-shadow:0 0 0 3px var(--mon-lip),0 0 0 4px rgba(4,8,30,.35),inset 0 2px 4px rgba(4,8,30,.6)!important}
+#stage#stage#stage #mon{background:var(--grain71) 0 0/256px 256px,linear-gradient(180deg,var(--mon-face-0) 0%,var(--mon-face-1) 50%,var(--mon-face-2) 100%)!important;background-blend-mode:soft-light,normal;border:0;border-radius:18px!important;box-shadow:inset 1px 1px 0 rgba(255,217,160,var(--lw71)),inset 0 2px 0 rgba(255,255,255,.12),inset -1px -1px 0 var(--mon-edge-lo),inset -2px 0 0 rgba(191,212,255,.16),0 2px 0 rgba(4,8,30,.55),var(--mon-shadow)!important;transition:box-shadow .4s}
+#stage#stage#stage #mon .swrap{border-radius:10px!important;box-shadow:0 0 0 5px #0B0F24,0 0 0 6px #050817,0 0 0 9px var(--mon-face-2),-1px -1px 0 9px rgba(6,10,34,.55),1px 1px 0 9px rgba(255,255,255,.16),inset 0 2px 4px rgba(4,8,30,.6)!important}
 #stage#stage#stage #mon .screen{clip-path:inset(0 round 12px)!important;background:var(--ch-bg)!important}
 #stage#stage#stage #mon .screen .vig,#stage#stage#stage #mon .screen .scan{display:none!important}
-#stage#stage#stage .chin span{font:700 12px/1 var(--font)!important;letter-spacing:.18em!important;color:var(--mon-txt)!important}
+#stage#stage#stage .chin span{font:600 12px/1 var(--font)!important;letter-spacing:.14em!important;color:#D7DEEA!important}   /* v71: kazıma, anodize altındaki çıplak alüminyum */
 #stage#stage#stage .chin .l2{display:none!important}
-#stage#stage#stage .chin .pled{width:6px!important;height:6px!important;box-shadow:none!important;background:#1FCB8F!important}
+#stage#stage#stage .chin .pled{width:8px!important;height:8px!important;border-radius:0!important;box-shadow:0 0 0 2px #0A0F24,0 0 0 3px rgba(255,255,255,.14)!important;background:#1FCB8F!important}
 #stage#stage#stage.tel .chin span{font-size:30px!important}
-#stage#stage#stage .stand.n,#stage#stage#stage #scene .stand.n{left:calc(50% - 60px)!important;width:120px;top:790px;height:40px!important;background:linear-gradient(90deg,var(--mon-side),var(--mon-neck) 40%,var(--mon-neck))!important;border-radius:0!important;box-shadow:none!important}
-#stage#stage#stage .stand.f,#stage#stage#stage #scene .stand.f{left:calc(50% - 180px)!important;width:360px;top:826px!important;height:16px!important;border-radius:8px!important;background:var(--mon-base)!important;box-shadow:inset 0 2px 0 var(--mon-base-hi),0 6px 8px rgba(0,0,0,.45)!important}
+#stage#stage#stage .stand.n,#stage#stage#stage #scene .stand.n{left:calc(50% - 60px)!important;width:120px;top:790px;height:40px!important;background:var(--grain71v) 0 0/256px 256px,linear-gradient(90deg,#20263C,#3B4363 35%,#2E3550 80%,#232840)!important;background-blend-mode:soft-light,normal;border-radius:0!important;box-shadow:inset 1px 0 0 rgba(255,217,160,calc(var(--lw71) * .8)),inset -1px 0 0 rgba(191,212,255,.18)!important}
+#stage#stage#stage .stand.f,#stage#stage#stage #scene .stand.f{left:calc(50% - 180px)!important;width:360px;top:826px!important;height:16px!important;border-radius:5px!important;background:var(--grain71) 0 0/256px 256px,linear-gradient(180deg,#3B4363,#2A3048)!important;background-blend-mode:soft-light,normal;box-shadow:inset 0 1px 0 rgba(255,217,160,var(--lw71)),inset 0 -1px 0 #161A2C,0 2px 0 rgba(0,0,0,.6)!important}
 #stage#stage#stage .osbar{background:transparent!important;border-bottom:1px solid rgba(255,255,255,.05)!important}
 #stage#stage#stage .osbar .os{font:700 12px/1 var(--font)!important;letter-spacing:.2em!important;color:var(--tx-3)!important}
 #stage#stage#stage .gearb{border:1px solid var(--ln)!important;border-radius:10px!important;background-color:var(--sf-in)!important}
@@ -3061,21 +3061,6 @@ html,body{background:#0F1745}
 /* üst düğmeler */
 #stage .ib68{border-radius:var(--r-btn);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(2,5,24,.35)}
 #stage.tel .ib68{border-radius:16px}
-/* sekmeler: seçili = altın 2 px alt çizgi + beyaz metin */
-#stage #tabs68 button{background:transparent;border-radius:0;color:var(--tx70b);font-weight:600;box-shadow:inset 0 -1px 0 #26336F}
-#stage #tabs68 button.on{background:transparent;color:var(--tx70a);box-shadow:inset 0 -2px 0 #FFB627}
-#stage #tabs68 button:disabled{color:var(--tx70c)}
-#stage.tel #tabs68 button{border-radius:0}
-#stage.tel #tabs68 button.on{box-shadow:inset 0 -4px 0 #FFB627}
-/* katalog başlıkları: lacivert yüzey + 3 px sol şerit (--kc) + nokta */
-#stage .kh68{background:#1A2462;color:var(--tx70a);border-radius:var(--r-card);box-shadow:inset 3px 0 0 var(--kc),inset 0 1px 0 rgba(255,255,255,.06)}
-#stage .kh68 .kt68 b{font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
-#stage .kh68 .kt68 small{font-weight:500;font-size:13px;color:var(--tx70b)}
-#stage .kh68 .kc68{font-size:18px;font-weight:600;color:var(--kc)}
-#stage .kh68 .ko68{font-weight:600}
-#stage .kh68.lk{background:#151D52;color:var(--tx70c);box-shadow:inset 3px 0 0 #2A3570}
-#stage.tel .kh68{border-radius:14px;box-shadow:inset 6px 0 0 var(--kc)}
-#stage.tel .kh68 .kt68 b{font-size:30px}
 #stage .kk68{border-radius:var(--r-chip)}
 /* coin kartları ve yarıçap */
 #stage #list .sc{border-radius:var(--r-card)}
@@ -3105,6 +3090,86 @@ html,body{background:#0F1745}
 @media (prefers-reduced-motion:reduce){#siren.on,#siren.out70{animation:none}}
 body.rm #siren.on,body.rm #siren.out70{animation:none}
 .screen.bossin{--nt70:58px}
+</style>
+<style id="v71">
+/* v71: işlenmiş metal — anodize alüminyum monitör, çelik takım rafı, anodize katalog plakaları, frezelenmiş coin cepleri.
+   Işık sahneden gelir: lamba sol alttan sıcak (--lw71, lamba kapalıyken düşer), pencere sağdan soğuk. */
+:root{--grain71:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E");
+ --grain71v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .012' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23f)'/%3E%3C/svg%3E");
+ --lw71:.35}
+html.lampoff{--lw71:.06}
+/* ---- monitör ---- */
+#stage #mon::before{content:'';position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 40% 48% at 3% 100%,rgba(255,217,160,.26),rgba(255,217,160,0) 70%),linear-gradient(90deg,rgba(255,217,160,0) 4%,rgba(255,217,160,.12) 14%,rgba(255,217,160,0) 34%) 0 100%/100% 8% no-repeat;transition:opacity .4s}
+html.lampoff #stage #mon::before{opacity:0}
+#stage #mon::after{content:'';position:absolute;top:16px;bottom:16px;right:-7px;width:9px;border-radius:0 12px 12px 0;z-index:-1;pointer-events:none;
+ background:var(--grain71v) 0 0/256px 256px,linear-gradient(90deg,var(--mon-side),var(--mon-edge-lo));background-blend-mode:soft-light,normal;box-shadow:inset 1px 0 0 rgba(191,212,255,.38),inset -1px 0 0 rgba(4,8,30,.5)}
+#stage .sw71{position:absolute;width:12px;height:12px;z-index:1;pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+#stage.tel .sw71{width:20px;height:20px}
+#stage #mon .chin{position:relative}
+#stage .gr71{position:absolute;left:30%;top:50%;transform:translateY(-50%);display:flex;gap:5px;pointer-events:none}
+#stage .gr71 i{display:block;width:3px;height:18px;border-radius:2px;background:#0B0F24;box-shadow:inset 0 1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16)}
+#stage.tel .gr71{gap:8px}#stage.tel .gr71 i{width:5px;height:30px}#stage.tel .gr71 i:nth-child(n+6){display:none}
+#stage .mp71{position:absolute;right:46px;top:50%;transform:translateY(-50%);min-width:96px;height:22px;padding:0 20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:3px;pointer-events:none;
+ background:var(--scr71a) 4px 50%/8px 8px no-repeat,var(--scr71c) calc(100% - 4px) 50%/8px 8px no-repeat,var(--grain71) 0 0/256px 256px,linear-gradient(180deg,#3B4363,#2F3652);background-blend-mode:normal,normal,soft-light,normal;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 #161A2C,0 1px 0 rgba(4,8,30,.6);font:600 11px/1 var(--font);letter-spacing:.08em;color:#D7DEEA;text-shadow:0 -1px 0 rgba(6,10,34,.7)}
+#stage .mp71 small{font:500 10px/1 var(--font);letter-spacing:.02em;color:#B9C3D8}
+#stage.tel .mp71{right:70px;height:36px;min-width:150px;font-size:18px;background-size:14px 14px,14px 14px,256px 256px,100% 100%;background-position:6px 50%,calc(100% - 6px) 50%,0 0,0 0;padding:0 30px}#stage.tel .mp71 small{font-size:16px}
+#stage #mon .chin .pled{animation:led71 2.4s ease-in-out infinite}
+@keyframes led71{50%{opacity:.85}}
+#stage .sp71{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(255,217,160,0) 38%,rgba(255,217,160,.26) 50%,rgba(255,217,160,0) 62%) 120% 0/260% 100% no-repeat}
+#stage .sp71.go{animation:sp71 .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sp71{0%{opacity:1;background-position:120% 0}85%{opacity:1}100%{opacity:0;background-position:-20% 0}}
+body.rm #stage #mon .chin .pled,body.rm #stage .sp71.go{animation:none}
+body.rm #stage #mon::before,body.rm #stage #left,body.rm #stage #mon{transition:none}
+@media (prefers-reduced-motion:reduce){#stage #mon .chin .pled,#stage .sp71.go{animation:none}}
+/* ---- sol panel: çelik takım rafı ---- */
+#stage #left{--rk71bg:var(--grain71) 0 0/256px 256px,linear-gradient(180deg,#2F3651,#272D47 40%,#21273E);--rk71bm:soft-light,normal;--rk71bd:0 solid transparent;--rk71r:12px;
+ --rk71sh:inset 1px 1px 0 rgba(255,217,160,calc(var(--lw71) * 1.3)),inset 0 2px 0 rgba(255,255,255,.06),inset -1px -1px 0 #12162A,0 2px 0 rgba(4,8,30,.6),0 12px 32px rgba(2,5,24,.5)}
+#stage #tabs68{box-shadow:0 1px 0 rgba(255,255,255,.06),inset 0 -1px 0 #12162A}
+#stage #tabs68 button{background:transparent;border-radius:0;color:#A9B3D1;font-weight:600;box-shadow:none;text-shadow:0 -1px 0 rgba(6,10,34,.75),0 1px 0 rgba(255,255,255,.08)}
+#stage #tabs68 button.on{color:#FFB627}
+#stage #tabs68 button:disabled{color:#7682A8}
+#stage #tabs68 button:focus-visible{outline:2px solid #FFB627;outline-offset:-2px}
+#stage.tel #tabs68 button{border-radius:0}
+#stage #list{background:#1A1F33;border-radius:8px;box-shadow:inset 0 2px 4px rgba(4,8,30,.65),inset 0 -1px 0 rgba(255,255,255,.07);scrollbar-color:#3B4363 transparent}
+#stage #list{--tk71bg:linear-gradient(180deg,#22283F,#2A3049);--tk71sh:inset 0 2px 3px rgba(4,8,30,.55),inset 0 -1px 0 rgba(255,255,255,.08);--tk71hv:linear-gradient(180deg,#272E48,#30375A);
+ --tk71lk:var(--scr71a) 6px 6px/12px 12px no-repeat,var(--scr71d) calc(100% - 6px) 6px/12px 12px no-repeat,var(--grain71) 0 0/256px 256px,linear-gradient(180deg,#3B4363,#2F3652);
+ --tk71bs:linear-gradient(180deg,#331B29,#3C2030);--tk71bson:linear-gradient(180deg,#8A2C3C,#6E2230)}
+#stage #list .tk{--tk71on:linear-gradient(180deg,color-mix(in srgb,var(--kc,#FFB627) 28%,#1A1F36),color-mix(in srgb,var(--kc,#FFB627) 20%,#141830));
+ --tk71onsh:inset 0 1px 0 rgba(255,217,160,calc(var(--lw71) * 1.4)),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 1px rgba(4,8,30,.6),0 2px 0 rgba(4,8,30,.75)}
+#stage #list .tk.on{transform:translateY(-1px)}
+#stage #list .tk.lk{background-blend-mode:normal,normal,soft-light,normal}
+#stage #list .tk .bb{border-radius:3px;background:#2A3048;color:#FF8A95;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 #12162A}
+#stage #list .tk:focus-visible,#stage .kh68:focus-visible{outline:2px solid #FFB627;outline-offset:1px}
+/* ---- katalog plakası: kendi renginde anodize, iki vida, kazınmış numara ---- */
+#stage .kh68{position:relative;gap:10px;padding:8px 14px 8px 12px;border-radius:3px;color:var(--ki);background-color:var(--kc);
+ background-image:var(--scr71b),var(--scr71d),var(--grain71),linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%,rgba(0,0,0,.14));
+ background-position:5px 5px,calc(100% - 5px) calc(100% - 5px),0 0,0 0;background-size:12px 12px,12px 12px,256px 256px,100% 100%;background-repeat:no-repeat,no-repeat,repeat,no-repeat;background-blend-mode:normal,normal,soft-light,normal;
+ box-shadow:inset 1px 1px 0 rgba(255,236,200,calc(var(--lw71) * 1.4)),inset -1px -1px 0 var(--kd),0 2px 0 rgba(4,8,30,.65)}
+#stage .kh68 .kn71{flex:none;width:28px;text-align:center;font:600 30px/1 var(--font);color:var(--ki);text-shadow:0 1px 0 rgba(255,255,255,.32),0 -1px 0 rgba(0,0,0,.28)}
+#stage .kh68 .kt68 b{font-weight:600;font-size:16px;color:var(--ki);text-transform:none;letter-spacing:0}
+#stage .kh68 .kt68 small{display:flex;gap:6px;font-weight:500;font-size:13px;color:var(--ki)}
+#stage .kh68 .kt68 small em{font-style:normal;padding:1px 6px;border-radius:3px;background:rgba(0,0,0,.12);box-shadow:inset 0 1px 0 rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.2)}
+#stage .kh68 .kc68{flex:none;width:14px;height:4px;font-size:0;color:transparent;border-radius:1px;background:var(--ki);opacity:.6;box-shadow:0 1px 0 rgba(255,255,255,.3);transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+#stage .kh68:not(.op) .kc68{transform:rotate(90deg)}
+#stage .kh68.lk{background-color:#2A3048;color:#A9B3D1;box-shadow:inset 1px 1px 0 rgba(255,236,200,calc(var(--lw71) * .9)),inset -1px -1px 0 #12162A,0 2px 0 rgba(4,8,30,.65)}
+#stage .kh68.lk .kt68 b,#stage .kh68.lk .kt68 small{color:#A9B3D1}
+#stage .kh68.lk .kc68{display:none}
+#stage .kh68 .ko68,#stage .kh68 .kk68{font-weight:600}
+/* Hatıra damgası: yazıyı sıkıştırmasın diye plakanın sağ üst köşesine çakılı küçük pul */
+#stage .kh68 .kt68{min-width:0}#stage .kh68 .kt68 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage .kh68 .kk68{position:absolute;top:6px;right:34px;width:18px;height:18px;border-radius:3px;font-size:11px;background:#C08BFF;color:#1E1300;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.3)}
+#stage .kh68 .ko68{position:absolute;top:5px;right:56px;font-size:13px;color:var(--ki)}
+#stage.tel .kh68 .kk68{top:8px;right:52px;width:30px;height:30px;font-size:18px}#stage.tel .kh68 .ko68{top:8px;right:88px;font-size:22px}
+#stage.tel .kh68{border-radius:5px;background-size:20px 20px,20px 20px,256px 256px,100% 100%;background-position:8px 8px,calc(100% - 8px) calc(100% - 8px),0 0,0 0}
+#stage.tel .kh68 .kn71{width:48px;font-size:50px}#stage.tel .kh68 .kt68 b{font-size:30px}#stage.tel .kh68 .kt68 small{font-size:24px}
+#stage.tel .kh68 .kc68{width:24px;height:6px}
+/* ---- açılış kartı: büyük anodize plaka ---- */
+#stage .rc67{background-color:#3A5CCB;background-image:var(--scr71a),var(--scr71b),var(--scr71c),var(--scr71d),var(--grain71),linear-gradient(180deg,#4A6AD6,#3452B8);
+ background-position:8px 8px,calc(100% - 8px) 8px,8px calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),0 0,0 0;background-size:12px 12px,12px 12px,12px 12px,12px 12px,256px 256px,100% 100%;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat;background-blend-mode:normal,normal,normal,normal,soft-light,normal;
+ border-radius:6px;box-shadow:inset 1px 1px 0 rgba(255,236,200,.4),inset -1px -1px 0 #24398C,0 2px 0 rgba(4,8,30,.6),0 18px 40px rgba(2,5,24,.55)}
+#stage .rc67 .rc-tag{border-radius:3px;color:#D7DEEA;box-shadow:inset 0 0 0 1px rgba(215,222,234,.6);background:rgba(10,15,46,.25)}
 </style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
@@ -3140,7 +3205,7 @@ body.rm #siren.on,body.rm #siren.out70{animation:none}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v70 · f194a54+ · 2026-12-06';
+const BUILD='v71 · 0e19030+ · 2026-12-06';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -7148,7 +7213,7 @@ const kav68=k=>!!(S.co[k]&&k<=(S.pr|0));
 function kOpen68(k){if(!kav68(k))return false;if(G.kc68[k]!==undefined)return !G.kc68[k];return k===(S.pr|0)||k===COINS[G.ci].cat}
 function svOf68(i){const c=COINS[i];if(!S.open[i])return null;const lm=LMAX(i),v=((S.an||[])[i]|0)+(c.boss?0:(S.cl[i]-1)+(S.ll[i]-1)),m=AMAX+(c.boss?0:(c.max-1)+(lm-1));return [v,m]}
 function khead68(k){const C=CATC[k],av=kav68(k),op=kOpen68(k),js=S.js|0,ss=S.ss|0,nj=popc(js&(31<<5*k)),ns=popc(ss&(31<<5*k)),done=k<(S.pr|0),it=itemOf(k);
- return `<button type="button" class="kh68 ${av?'':'lk'} ${op?'op':''}" data-kh="${k}" style="--kc:${C[0]};--kd:${C[1]};--ki:${C[2]}" ${av?'':'disabled'}><span class="kt68"><b>${L('Katalog')} ${k+1}</b><small>${av?`${L(it.n)} · ★${nj}/5 <i>★</i>${ns}/5`:L('Kilitli')}</small></span>${!av?`<span class="kx68">${SVG68.lock}</span>`:done?`<em class="kk68" title="${L('HATIRA')}">${L('HATIRA').charAt(0)}</em><em class="ko68">✓</em>`:''}<span class="kc68">${av?(op?'−':'+'):''}</span></button>`}
+ return `<button type="button" class="kh68 ${av?'':'lk'} ${op?'op':''}" data-kh="${k}" aria-label="${L('Katalog')} ${k+1}" style="--kc:${C[0]};--kd:${C[1]};--ki:${C[2]}" ${av?'':'disabled'}><span class="kn71" aria-hidden="true">${av?k+1:''}</span><span class="kt68"><b>${av?L(it.n):L('Kilitli')}</b><small>${av?`<em class="sj71">★ ${nj}/5</em><em class="ss71">★ ${ns}/5</em>`:L('Prestij gerekir')}</small></span>${!av?`<span class="kx68">${SVG68.lock}</span>`:done?`<em class="kk68" title="${L('HATIRA')}">${L('HATIRA').charAt(0)}</em><em class="ko68">✓</em>`:''}<span class="kc68">${av?(op?'−':'+'):''}</span></button>`}
 {const rs=renderSide;renderSide=function(){const sel=COINS[G.ci].cat;
   const nl=nextLocked(),nd=S.fix&&nl>=0?(stageNeed()||1n):1n,pr=nl>=0?Math.floor(Math.min(100,Number((S.stp||0n)*1000n/nd)/10)):0,pk=S.fu&&!S.food&&FOOD?Math.floor(Math.min(100,Number(S.cash*100n/(FOOD||1n)))):0;
   let e66='';try{e66=eta66()}catch(e){}
@@ -7932,4 +7997,28 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(k==='mus'||k==='mgap')setTimeout(()=>{try{if(S.set.mus)musStart();musSync()}catch(e){}},0)},true);
 window.m70={make:m70make,M70,cat48,sirenG70,SIR70};
 /* ===================== v70 SON ===================== */
+/* ===================== v71 BAŞLA: işlenmiş metal monitör + katalog yüzeyleri (docs/v71-prompt.md) ===================== */
+/* vida sprite'ları: 4×4 sanat pikseli, oluk açısı 0/45/90/135; 3 px/sanat pikseli → 12×12 tuval (pikselli kalır, CSS'te yumuşatma yok) */
+const SCR71={r:'#12162A',b:'#5A6385',h:'#8E98BA',s:'#12162A'};
+const SCR71P={a:['.rr.','rhbr','rssr','.rr.'],b:['.rr.','rhsr','rsbr','.rr.'],c:['.rr.','rshr','rsbr','.rr.'],d:['.rr.','rshr','rbsr','.rr.']};   /* a 0°, b 45°, c 90°, d 135° */
+function scr71(k){const g=new Grid(4,4);SCR71P[k].forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')g.px(x,y,SCR71[ch])}));return render(g,3,{ol:'rgba(0,0,0,0)'}).toDataURL()}
+{const st=document.documentElement.style;for(const k of 'abcd')st.setProperty('--scr71'+k,`url(${scr71(k)})`)}
+const SW71=[['a','l','t'],['c','r','t'],['d','l','b'],['b','r','b']];   /* köşe başına farklı oluk: gerçek cihazda vidalar aynı hizada durmaz */
+function hw71(){const m=$('#mon');if(m&&!m.querySelector('.sw71')){
+  const tel=$('#stage').classList.contains('tel'),o=tel?14:9;
+  SW71.forEach(([k,h,v])=>{const i=document.createElement('i');i.className='sw71';i.setAttribute('aria-hidden','true');i.style.backgroundImage=`var(--scr71${k})`;i.style[h==='l'?'left':'right']=o+'px';i.style[v==='t'?'top':'bottom']=o+'px';i.dataset.k=k;m.appendChild(i)});
+  const sp=document.createElement('i');sp.className='sp71';sp.setAttribute('aria-hidden','true');m.insertBefore(sp,m.firstChild)}
+ const c=m&&m.querySelector('.chin');if(c&&!c.querySelector('.gr71')){const g=document.createElement('b');g.className='gr71';g.setAttribute('aria-hidden','true');g.innerHTML='<i></i>'.repeat(7);c.insertBefore(g,c.firstChild);   /* span değil: v68 çene yazılarını gizler, sticker dışlaması span'leri sayar */
+  const p=document.createElement('b');p.className='mp71';p.setAttribute('aria-hidden','true');c.insertBefore(p,c.firstChild)}
+ const p=c&&c.querySelector('.mp71');if(p){const t=(S.pr|0)>=1?`TI-70<small>s/n ${String((S.pr|0)+1).padStart(2,'0')}</small>`:'';if(p.dataset.t!==t){p.dataset.t=t;p.innerHTML=t}}
+ const L0=$('#left');if(L0&&!L0.querySelector('.sw71')){[['b','l','t'],['a','r','t'],['c','l','b'],['d','r','b']].forEach(([k,h,v])=>{const i=document.createElement('i');i.className='sw71 rk71';i.setAttribute('aria-hidden','true');i.style.backgroundImage=`var(--scr71${k})`;i.dataset.k=k;i.dataset.h=h;i.dataset.v=v;L0.appendChild(i)})}
+ if(L0){const tel=$('#stage').classList.contains('tel'),cs=getComputedStyle(L0,'::before'),top=parseFloat(cs.top)||0,hgt=parseFloat(cs.height)||0,o=tel?10:6,sz=tel?20:12;
+  L0.querySelectorAll('.rk71').forEach(i=>{i.style.left=i.dataset.h==='l'?o+'px':'';i.style.right=i.dataset.h==='r'?o+'px':'';i.style.top=(i.dataset.v==='t'?top+o:top+hgt-o-sz)+'px'})}}
+/* onarım: S.fix 0→1 olunca kasanın üzerinden tek bir yansıma geçer (RM'de yok) */
+let fix71=S.fix;
+function tick71(){try{hw71()}catch(e){}if(fix71===0&&S.fix&&!S.set.rm){const sp=$('#mon .sp71');if(sp){sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')}}fix71=S.fix}
+setInterval(tick71,300);tick71();
+{const u=ui;ui=function(){const r=u.apply(this,arguments);try{hw71()}catch(e){}return r}}
+window.v71={hw71,scr71,SW71};
+/* ===================== v71 SON ===================== */
 </script></body></html>

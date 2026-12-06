@@ -118,3 +118,9 @@
 - Müzik yeni motor: set 2–4 dk + 40–90 sn ara, 4 ton, tohumlu akor/motif çeşitlemesi, lowpass 3,2 kHz + kompresör, boss'ta tempo aynı; "Müzik sesi" 4 kademe, "Müzik araları".
 - Siren 14×13 piksel, 8 kare dönen ışık; kedi 48'lik ızgara (otomatik örnekleme + kural temizliği; elle çizim yerine, belgede sapma).
 - Monitör, masa, kedi kutusu ve kayıt (v53) değişmedi.
+
+## 2026-12-06 — v71 uygulandı (yalnız görsel, denge değişikliği yok)
+- Kullanıcı "uygula": `docs/v71-prompt.md` varsayılan ONAY'larla (tema renginde anodize monitör, vidalar 4/4/2, kâğıt katalog aynı, model plakası ilk prestijden sonra, sağ panel dokunulmadı).
+- Monitör: fırça izi, lambaya bağlı sıcak pah + masa yansıması, freze ekran yuvası, çene ızgara/LED/model plakası, çelik ayak, onarımda tek yansıma. Sol panel: çelik raf, anodize katalog plakası, içe basık cep.
+- Yeni `!important` yok (eski kurallar değişkene bağlandı). Sapma: monitör vidaları sticker bölgesinde (stkZones değişmedi).
+- Monitör 1048×778, masa, kayıt (v53) değişmedi. Smoke 162 (QUICK 120).

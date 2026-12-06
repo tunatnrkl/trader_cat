@@ -340,3 +340,12 @@ Satır numarası yerine `grep -n` ile ara:
 - Ayar satırları `set68` sarmalayıcısında (`data-set="mvol"`, `data-set="mgap"`), yakalama aşamalı tıklama.
 - Test arayüzü `window.m70` (`make`, `M70`, `cat48`, `sirenG70`, `SIR70`).
 - Smoke "3p) v70". Müzik denetimi: `araclar/qa/muzik70.js`.
+
+## v71 (2026-12-06): işlenmiş metal monitör ve sol panel
+`grep -n` ile ara. JS "v71 BAŞLA … v71 SON" (v70 bloğundan sonra), CSS `</head>` önündeki `<style id="v71">`. Belge: `docs/tasarim/v71-tasarim.md`.
+- `SCR71`, `SCR71P`, `scr71(k)`: 4×4 vida sprite'ları → `--scr71a..d` (documentElement).
+- `SW71`: monitör köşe → oluk eşlemesi. `hw71()`: `.sw71` vidalar (monitör + `#left` rafı), `.sp71` yansıma, çenede `.gr71` ızgara ve `.mp71` model plakası (`S.pr>=1` iken yazılı).
+- `tick71()` 300 ms: `hw71` + `S.fix` 0→1 yansıması (RM'de yok). `ui` sarmalı `hw71` çağırır. Test: `window.v71`.
+- CSS değişkenleri: `--grain71/--grain71v`, `--lw71` (`html.lampoff` → .06), raf `--rk71bg/bm/bd/r/sh` (eski `#left::before` kuralı), cep `--tk71bg/sh/hv/lk/bs/bson/on/onsh` (eski `#list .tk` kuralları).
+- `khead68` işaretlemesi: `.kn71` numara, `.sj71/.ss71` yıldız sayaçları; "Katalog N" metni yok (yalnız `aria-label`).
+- Smoke "3q) v71".

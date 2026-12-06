@@ -296,6 +296,34 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const st=await w.evaluate(()=>{const b=$('#mb [data-set="mvol"]');const a=b&&b.textContent;b&&b.click();return {a,b:b&&$('#mb [data-set="mvol"]').textContent,mgap:!!$('#mb [data-set="mgap"]'),v:S.set.mvol}});
   add('v70 ayarlar: Müzik sesi kademesi döner, Müzik araları satırı var',st.a==='%50'&&st.b==='%75'&&st.mgap&&st.v===2,JSON.stringify(st));
   add('v70 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3q) v71 işlenmiş metal: ölçüler aynı, vidalar, kontrast, lamba, onarım yansıması, sade plaka metni
+ {const w=await open(b,{q:'?nomenu'});
+  await w.evaluate(()=>{S.fix=1;S.cash=D(5000);for(let i=0;i<5;i++)S.open[i]=1;S.cat66=1;S.shop67=1;G.ci=0;G.tab68='coins';ui()});await w.waitForTimeout(900);
+  const v=await w.evaluate(()=>{const m=$('#mon'),sw=$('.swrap');
+   const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0]).map(Number);const lum=c=>{const [r,g,b]=rgb(c).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+   const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(.*, 0\)$/.test(c)&&c!=='transparent')return c}return 'rgb(15,23,69)'};
+   const crc=(a,b2)=>+((Math.max(lum(a),lum(b2))+.05)/(Math.min(lum(a),lum(b2))+.05)).toFixed(2);const cr=e=>e?crc(getComputedStyle(e).color,bg(e)):0;
+   const kh=[...document.querySelectorAll('.kh68.op')];const khImg=kh.map(e=>(getComputedStyle(e).backgroundImage.match(/data:image\/png/g)||[]).length);
+   const ks=new Set([...document.querySelectorAll('#mon .sw71,#left .sw71')].map(e=>e.dataset.k));
+   const txt=[...document.querySelectorAll('.kh68')].map(e=>e.textContent);
+   const tk=document.querySelector('#list .tk');
+   const pairs=[['.kh68.op .kt68 b',cr(document.querySelector('.kh68.op .kt68 b'))],['.kh68.op .kn71',cr(document.querySelector('.kh68.op .kn71'))],['#list .tk b',crc(getComputedStyle(document.querySelector('#list .tk b')||tk).color,getComputedStyle($('#list')).backgroundColor)]];
+   const room='rgb(15, 23, 69)',th={};for(const t of ['','tnane','tmercan','tlavanta','tbuz','tgul']){t?document.documentElement.dataset.th=t:delete document.documentElement.dataset.th;const c=getComputedStyle(document.documentElement).getPropertyValue('--mon-face-1').trim();const d=document.createElement('i');d.style.color=c;document.body.appendChild(d);th[t||'vars']=crc(getComputedStyle(d).color,room);d.remove()}delete document.documentElement.dataset.th;
+   return {mw:m.offsetWidth,mh:m.offsetHeight,sw:sw.offsetWidth+'x'+sw.offsetHeight,tkh:tk&&tk.offsetHeight,mon:m.querySelectorAll('.sw71').length,rack:$('#left').querySelectorAll('.sw71').length,khImg,ks:ks.size,
+    kat:txt.some(t=>/Katalog\s*\d|Catalog\s*\d/.test(t)),dot:txt.some(t=>t.includes(' · ')),bef:getComputedStyle(document.querySelector('#list .tk.on')||tk,'::before').content,pairs,th,
+    plate:$('#mon .mp71').textContent,stk:typeof stkZones==='function'?stkZones().length:-1}});
+  add('v71 monitör 1048×778 ve ekran çerçevesi aynı, katalog cebi 72 px',v.mw===1048&&v.mh===778&&v.tkh===72,JSON.stringify({mw:v.mw,mh:v.mh,sw:v.sw,tkh:v.tkh}));
+  add('v71 vidalar: monitör 4, raf 4, her açık plaka 2; en az 3 oluk açısı',v.mon===4&&v.rack===4&&v.khImg.length>0&&v.khImg.every(n=>n>=2)&&v.ks>=3,JSON.stringify({mon:v.mon,rack:v.rack,kh:v.khImg,ks:v.ks}));
+  add('v71 plaka ve cep metni kontrastı ≥ 4,5',v.pairs.every(x=>x[1]>=4.5),JSON.stringify(v.pairs));
+  add('v71 her temada kasa/oda kontrastı ≥ 2:1',Object.values(v.th).every(x=>x>=2),JSON.stringify(v.th));
+  add('v71 plakada "Katalog N" ve " · " yok, seçili cepte ::before şeridi yok, model plakası ilk koşuda boş',!v.kat&&!v.dot&&(v.bef==='none'||v.bef==='normal')&&v.plate==='',JSON.stringify({kat:v.kat,dot:v.dot,bef:v.bef,plate:v.plate}));
+  const lp=await w.evaluate(async()=>{const a=+getComputedStyle($('#mon'),'::before').opacity;document.documentElement.classList.add('lampoff');await new Promise(r=>setTimeout(r,700));const o=+getComputedStyle($('#mon'),'::before').opacity;document.documentElement.classList.remove('lampoff');return {a,o}});
+  add('v71 lamba kapalıyken masa yansıması söner',lp.a>0&&lp.o===0,JSON.stringify(lp));
+  const sp=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const sp=$('#mon .sp71');sp.classList.remove('go');S.fix=0;await W(400);S.fix=1;await W(400);const a=sp.classList.contains('go');sp.classList.remove('go');S.set.rm=1;applyRm();S.fix=0;await W(400);S.fix=1;await W(400);const b2=sp.classList.contains('go');S.set.rm=0;applyRm();return {a,rm:b2}});
+  add('v71 onarımda kasadan tek yansıma geçer, RM\'de geçmez',sp.a&&!sp.rm,JSON.stringify(sp));
+  await w.evaluate(()=>{S.pr=1;hw71()});const pl=await w.evaluate(()=>$('#mon .mp71').textContent);await w.evaluate(()=>{S.pr=0;hw71()});
+  add('v71 ilk prestijden sonra model plakası "TI-70 s/n 02"',/TI-70/.test(pl)&&/02/.test(pl),pl);
+  add('v71 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
