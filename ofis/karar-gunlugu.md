@@ -137,3 +137,10 @@
 
 ## 2026-12-06 — v72 uygulandı
 - Renkli katalog tepsileri (boss adlı başlık, tıklanmaz, alt alta hep açık), açılmamış katalog gizli, ikram tepside en altta, pencere 300'e kısaldı. Ölçüler değişmedi. Sahne 1,2 ölçekli olduğundan kart ölçüleri sahne biriminde ayarlandı (kart 66, ikramla 51). Smoke 169/127.
+
+## 2026-12-10 — v73 uygulandı (görsel + bir denge değişikliği)
+- Kullanıcı "promtu uygula": `docs/v73-prompt.md`. Gümüş kasa #9A9A9A, tek parça gümüş paneller (#ABB1BB / oyuk #2E3D49 / kart #57636D / yazı #FFE1AD), mağaza sağda Yükseltmelerin altında, sol sekme yok, büyüteç simgesi, küçük simgeler, kıvırcık kedi, Aç/Tok yazısı yok, düz besleme çizgisi, pencere kedinin arkasında + 9 hava durumu ve nadir fırtına, prestij metal tek kutu, Ayna kalktı, forma görsel hatası, hakem penaltı balonu.
+- Denge (tek büyük değişiklik): Analiz ×3, Volatilite ×2,5, Kaldıraç ×1,5. Yedek `yedek/index.pre73-fiyat.html`. Sim 8 tohum: ortalama 289,9 → 330,1 dk (+%13,9), iyi 130,0 → 140,2 dk (+%7,8); hedef ≤ +%20, kalibrasyon gerekmedi.
+- Varsayım: kullanıcının "#ABB1B" rengi #ABB1BB alındı. Kart yazısı kontrastı kullanıcı paletinde 3,68:1 (kalın yazı, eşik 3).
+- Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi.
+

@@ -356,3 +356,12 @@ Satır numarası yerine `grep -n` ile ara:
 - JS "v72 BAŞLA … v72 SON": `CATC[2][0]='#9B8CFF'`, `KT72`, `BIC72` 8×8 başlık ikonları, `vis72(k)`, `card72(i,nl)`, `tray72(k,nl)`, `renderSide` sarmalayıcı (v68 akordeonu çağırmaz; anahtar `renderSide.k68`), `scroll72(el)`, klavye Enter/Space, `katDrop68` hedefi tepsi başlığı. Test arayüzü `window.v72`.
 - Oda kurucusu (`grep -n "win=tel"`): pencere `h:300`, ay `top:gh-118`, şehir `bottom:-84px`.
 - Smoke "3r) v72" (6 kontrol).
+
+## v73 (2026-12-10): gümüş metal, sağda mağaza, hava durumu, fiyatlar
+- Saf bölüm: `ANM=[45n,120n,300n]`, `VLM=[100n,250n,625n]`, `LVK73=15n` (Kaldıraç ×1,5; `levC` içinde `*LVK73/10000n`). Sim: `G.LVK`, `lcost` ile çarpılır.
+- CSS `<style id="v73">`: belirteçler `--m73-case/plate/plate-hi/plate-lo/well/well-hi/card/card-hi/card-on/ink/ink-2`, monitör `--mon-face-*` gri; `#left::before` tek levha, `#cashp`/`#v62c` oyuk, `#ch73`, `.cc72` kart, `.uc68`/`.ui68` küçük, `#stage #mon` düğme değişkenleri, `.shop73 #right` levha (`::before`) + oyuk (`::after`, üst `--wt73`), `#dbar.ln73`, `#rb73`, prestij `#ptree` kuralları (`.k1map.m67`, `.tc67`, `.nd67`, `.ps-*`), `.mir65{display:none}`.
+- JS "v73 BAŞLA … v73 SON": `G.tab68` sabit `coins`; `TEL73`, `WIN73`, `lay73()` (`ui` ve `lay68` sarmalanır + 250 ms denetim); `drop68` hedefi `#pgh68`; `renderSide` `.v-coin` satır içi stilini siler; hava `WX73`, `wxState73`, `wxDraw73`, `wxTick73`, `window.wx73={state,set,storm,draw,fly}`; `SVG68.lens`; `#pac` gizli; `drinkTick` sarmalayıcı (`--p73`); `refPen73`; `BC73`, `mapHTML`/`link67` sarmalayıcılar; `mirrorHTML` boş, `G.try65=''`, `shopHTML` `data-try` siler.
+- Oda kurucusu (`grep -n "win=tel"`): pencere kanvası `.wx73`; telefonda `x: st.offsetWidth-288`; oda anahtarı telefonda sahne genişliğini içerir.
+- Kedi `catGrid3`: "v73" yorumlu bloklar (kuyruk kalın + püskül, dış kenar bukleleri, `curl73`, kafa kabarık kenar + perçem).
+- Smoke "3s) v73" (9 kontrol).
+

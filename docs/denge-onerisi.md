@@ -238,3 +238,8 @@ Notlar:
 - Kayıt formatı değişmedi; `checkOpen` yalnız yeni coin açar, eski kayıtta açık coinler açık kalır.
 - Sim (2 koşu, orta oyuncu): toplam 141.3 → 146.8 dk; katalog 52.1/29.8/31.2/27.0 → 55.3/30.6/29.8/29.9 dk.
 - Sim "iyi" oyuncu: toplam 94.7 → 103.3 dk; katalog 32.1/17.6/20.5/23.1 → 34.6/18.3/24.5/24.7 dk.
+
+## v73 (2026-12-10): yükseltme fiyatları
+- Kullanıcı: yükseltme fiyatları artsın, Analiz ve Volatilite Kaldıraçtan çok. Analiz `ANM` 15/40/100 → 45/120/300 (×3), Volatilite `VLM` 40/100/250 → 100/250/625 (×2,5), Kaldıraç `LVK73` ×1,5.
+- Sim (8 tohum, `node araclar/denge/sim.js index.html 8 v73`): ortalama koşular 57,1 / 70,7 / 91,7 / 110,6 dk (önce 47,0 / 56,1 / 83,7 / 103,1), toplam +%13,9; iyi oyuncu +%7,8. Hedef ≤ +%20; eşikler aynı kaldı.
+
