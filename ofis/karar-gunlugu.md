@@ -159,3 +159,8 @@
 
 ## 2026-12-11 — v75b (kullanıcı geri bildirimi)
 - Telefon çerçevesi 16/44 fazla inceydi → 30/72 orta ölçü. Prestij Merkezi v74 düzenine geri döndü (kullanıcı önceki hali daha iyi buldu). Sol katalogun yapısı değişti: 2 sütun kare kart, başlıkta ilerleme, boss/ikram geniş kart. Ders: kullanıcı "biraz incelsin" dediğinde ölçüyü yarı yarıya değiştir, uca gitme; çalışan bir ekranı istenmeden baştan kurma.
+
+## 2026-12-11 — v76 (kullanıcı istekleri)
+- Coinler yine alt alta (2 sütun ızgara beğenilmedi), siyah metal içe basık. Katalog kâğıdı parlak, katlı, sürüklenir. Dükkân 5 Pati, ağaçtan ayrı düğme; masada mini dükkân + başarım kâğıdı, kedi 2. koşuda tanıtır. Prestij tuşu basılı tut = aynı prestijde baştan. Sağ panel tek parça kayar. Besleme çizgisi başta hızlı.
+- Denge (oturumun tek büyük değişikliği): Otomasyon Merkezi ×2→×1, robot ×2→×1, doğruluk ×2→×1,2. Gerekçe: robotsuz sim aynı süreyi veriyordu (robotlar kendini ödemiyordu). Sonuç: koşu 3 77,2→69,7 dk, toplam ~338 dk aynı. Yedek `yedek/index.pre76.html`.
+- Kayıt v53; yeni alan `in76` (varsayılan yok = tanıtım bir kez). Açık soru: "500 jetonla başlama" düğümü bulunamadı, kullanıcıya soruldu.

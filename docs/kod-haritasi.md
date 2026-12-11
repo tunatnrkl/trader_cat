@@ -379,3 +379,8 @@ Satır numarası yerine `grep -n` ile ara:
 - Kanvas "Hazır" ipucu (`grep -n "Hazır! Başla"`): `POPON` ya da `.rc67` varken çizilmez.
 - `BUILD='v75 · 2026-12-11'`. Smoke: v75 tek sağ panel, H6 bildirim kesişmez, v75 renkler (kasa/para/katalog).
 - **v75b:** Prestij CSS/JS (sol ray, `pz75`, `treeHTML`/`nd67`/`detHTML`/`txTxt` sarmalayıcıları) kaldırıldı → v74 düzeni. `card72` sarmalayıcısı `.r3` yerine `.lv75w` (`.lv75` rozet + `.lb72` çubuk), `tray72` sarmalayıcısı `.kn75` + `.pg75` ekler. CSS `#stage×4 #list` ile `.tb72` 2 sütun ızgara, `.cc72` dikey kart; telefon `#stage×4.tel #list`. Telefon çerçevesi `--frs:30px;--frc:72px;--frh:676px`.
+
+## v76 (2026-12-11)
+- JS "v76 BAŞLA … v76 SON" (v75 SON'dan hemen önce): `desk76` (masada `#dk76`: `.tn76` başarım kâğıdı, `.ds76` mini dükkân), `intro76` (`S.in76`), `pcb76` + `restart76/doRestart76` (Prestij tuşu basılı tut, `LP76`), `treeHTML` sarması (`.sh76` dükkân aç düğmesi, `.rs76` baştan başla şeridi), `closeTree` sarması, `auto76` (sekme adları), `renderRobots` sarması (`.shd` başlık), `drawTile` sarması (bölme gölgesi imp68), `food76` (ikram satırına kaydır), `#right` zemini imp68.
+- `dropNext69` içinde kâğıt sürükleme (`body.onRelease`, `pointerdown → grab69`, `bt._drg`). `drawTile`: boş yuva kesik çerçeve, çubuk göstergeler.
+- Fiyat: `SPCP=COINS[7].p`, `RSLOT` başı `COINS[8].p`, `RACCC` başı Omega ×1,2. `SHOPP=5`. Besleme `--p73` = `1-(1-p)^2.4`.

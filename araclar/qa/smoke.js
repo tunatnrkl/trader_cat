@@ -70,7 +70,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const r1=await q.evaluate(()=>{S.fix=1;S.shopOn=1;S.pr=1;S.patiT=130;S.pati=130;S.bp=130;econSync();openTree(true,'shop');document.querySelector('#ptree [data-shopopen]').click();const open=S.cos.shop===1&&!!document.querySelector('#pdukkan');
    const buy=id=>{CTAB=cosOf(id).c;openTree(true);const x=document.querySelector('#ptree [data-cbuy="'+id+'"]');x&&x.click()};buy('ktac');buy('dfular');buy('baltin');buy('tnane');buy('rorman');buy('sroket');
    return {open,pati:S.pati,bp:S.bp,eq:JSON.stringify(S.cos.eq),stk:S.cos.stk.length,th:document.documentElement.dataset.th,bg:document.documentElement.dataset.bg,sticker:!!document.querySelector('#stkl .stk'),edit:document.documentElement.classList.contains('stkedit')}});
-  add('Dükkan: açılır (ücretsiz), eşya puanla alınır ve giyilir (Pati değişmez), sticker yerleşir, tema/oda uygulanır',r1.open&&r1.pati===130&&r1.bp===130-0-38-5-28-8-10-5&&r1.eq.includes('ktac')&&r1.eq.includes('dfular')&&r1.eq.includes('baltin')&&r1.stk===1&&r1.th==='tnane'&&r1.bg==='rorman'&&r1.sticker&&r1.edit,JSON.stringify(r1));
+  add('Dükkan: 5 Pati ile açılır (v76), eşya puanla alınır ve giyilir (Pati değişmez), sticker yerleşir, tema/oda uygulanır',r1.open&&r1.pati===125&&r1.bp===130-0-38-5-28-8-10-5&&r1.eq.includes('ktac')&&r1.eq.includes('dfular')&&r1.eq.includes('baltin')&&r1.stk===1&&r1.th==='tnane'&&r1.bg==='rorman'&&r1.sticker&&r1.edit,JSON.stringify(r1));
   await q.evaluate(()=>{stkEdit(false);save()});await q.reload();await q.waitForTimeout(1000);
   const r2=await q.evaluate(()=>({eq:S.cos.eq.cat,stk:S.cos.stk.length,th:document.documentElement.dataset.th,dk:!!document.querySelector('#pdukkan')}));
   add('Dükkan: yenilemede kozmetik korunur',r2.eq==='ktac'&&r2.stk===1&&r2.th==='tnane'&&r2.dk,JSON.stringify(r2));
@@ -111,7 +111,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const q=await open(b,{ctx,q:'?nomenu'});const go=async s=>{try{await (ctx.hasTouch?q.tap(s,{timeout:2500}):q.click(s,{timeout:2500}));return true}catch(e){return false}};
   await q.evaluate(()=>{S.fix=1;S.introDone=1;S.hintOff=1;S.shopOn=1;S.pr=1;S.runs=[{r:0,ms:1,pts:15}];S.tree={ot1:1,g1:1};S.pati=60;S.patiT=60;S.cos.shop=0;S.pz={r:1,stars:{j:0,s:0,max:10,pj:0,ps:0},jp:0,gm:0,base:180,cb:25,ach:[],achP:20,tot:205,ms:0,coins:10};econSync();ready();ui();runSummary()});await q.waitForTimeout(1200);
   const r={};r.fis=await go('[data-rsgo]');await q.waitForTimeout(500);r.dugum=await go('#ptree [data-tn2="tc2"]');await q.waitForTimeout(200);r.al=await go('#ptree [data-tbuy2]');await q.waitForTimeout(200);
-  r.tc2=await q.evaluate(()=>S.tree.tc2|0);r.sek=await go('#ptree [data-ptab="shop"]');await q.waitForTimeout(200);r.ac=await go('#ptree [data-shopopen]');await q.waitForTimeout(300);
+  r.tc2=await q.evaluate(()=>S.tree.tc2|0);r.sek=(await go('#ptree [data-ptab="shop"]'))||!!(await q.$('#ptree .sh76[data-shopopen]'));await q.waitForTimeout(200);r.ac=await go('#ptree [data-shopopen]');await q.waitForTimeout(300);
   r.urun=await go('#ptree [data-cbuy]:not([disabled])');await q.waitForTimeout(300);r.sahip=await q.evaluate(()=>Object.keys(S.cos.own).length);
   add('Gerçek tıklama '+nm+': fiş → ağaç satın al → dükkân aç → ürün al',r.fis&&r.dugum&&r.al&&r.tc2===1&&r.sek&&r.ac&&r.urun&&r.sahip>=1,JSON.stringify(r));
   add('Gerçek tıklama akışında konsol hatası yok '+nm,q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}}
@@ -313,7 +313,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {mw:m.offsetWidth,mh:m.offsetHeight,sw:sw.offsetWidth+'x'+sw.offsetHeight,tkh:tk&&tk.offsetHeight,mon:m.querySelectorAll('.sw71').length,rack:$('#left').querySelectorAll('.sw71').length,khImg,ks:ks.size,
     kat:txt.some(t=>/Katalog\s*\d|Catalog\s*\d/.test(t)),dot:txt.some(t=>t.includes(' · ')),bef:getComputedStyle(document.querySelector('#list .cc72.on')||tk,'::before').content,pairs,th,
     plate:$('#mon .mp71').textContent,stk:typeof stkZones==='function'?stkZones().length:-1}});
-  add('v71/v72 monitör 1048×778 ve ekran çerçevesi aynı, coin kartı 112 birim (ikramla 88; v75b kare kart)',v.mw===1048&&v.mh===778&&[88,112].includes(v.tkh),JSON.stringify({mw:v.mw,mh:v.mh,sw:v.sw,tkh:v.tkh}));
+  add('v71/v72 monitör 1048×778 ve ekran çerçevesi aynı, coin kartı 66 birim (ikramla 51)',v.mw===1048&&v.mh===778&&[51,66].includes(v.tkh),JSON.stringify({mw:v.mw,mh:v.mh,sw:v.sw,tkh:v.tkh}));
   add('v71/v73 vidalar: monitör 4, raf 4 (tek parça levha, tepsilerde ayrı levha yok); en az 3 oluk açısı',v.mon===4&&v.rack===4&&v.khImg.length>0&&v.khImg.every(n=>n===0)&&v.ks>=3,JSON.stringify({mon:v.mon,rack:v.rack,kh:v.khImg,ks:v.ks}));
   add('v72/v73 tepsi başlığı ≥ 4,5; coin adı ve fiyat (kalın, kullanıcı paleti #FFE1AD/#57636D) ≥ 3',v.pairs[0][1]>=4.5&&v.pairs.every(x=>x[1]>=3),JSON.stringify(v.pairs));
   add('v71 her temada kasa/oda kontrastı ≥ 2:1',Object.values(v.th).every(x=>x>=2),JSON.stringify(v.th));
@@ -379,7 +379,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    for(const t of [1000,2000,3000]){await W(t-(performance.now()-t0));const el=performance.now()-t0,p=+b.style.getPropertyValue('--p73');s.push([+(el/4000).toFixed(3),p,b.querySelector('::after')?1:0])}
    if(G.drink&&G.drink.raf)cancelAnimationFrame(G.drink.raf);G.drink=null;const h=parseFloat(getComputedStyle(b).height);const kids=[...b.children].filter(e=>getComputedStyle(e).display!=='none').length;
    return {s,h:+h.toFixed(1),kids,ln:b.classList.contains('ln73'),bg:getComputedStyle(b,'::after').content}});
-  add('v73 besleme çubuğu düz çizgi (yükseklik 4, tek öğe) ve doğrusal dolar (sapma < %5)',fd.ln&&Math.abs(fd.h-4)<.6&&fd.kids===0&&fd.s.every(([e,p])=>Math.abs(p-e)<.05),JSON.stringify(fd));
+  add('v73/v76 besleme çubuğu düz çizgi (yükseklik 4, tek öğe); başta hızlı sonda yavaş dolar, süre aynı (1-(1-t)^2,4, sapma < %5)',fd.ln&&Math.abs(fd.h-4)<.6&&fd.kids===0&&fd.s.every(([e,p])=>Math.abs(p-(1-Math.pow(1-e,2.4)))<.05),JSON.stringify(fd));
   const wx=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),bad=[],nm=new Set();wx73.storm(0);for(let i=0;i<9;i++){try{wx73.set(i);wx73.draw();nm.add(wx73.state().name)}catch(e){bad.push(i+':'+e.message)}}
    let fl=0,sn='';try{wx73.storm(1);WX73.nf=0;wx73.draw();await W(100);wx73.draw();fl=wx73.fly();sn=wx73.state().name}catch(e){bad.push('st:'+e.message)}
    wx73.storm(0);wx73.set(1);S.set.rm=1;applyRm();WX73.parts.length=0;wx73.draw();const rmP=WX73.parts.length;S.set.rm=0;applyRm();wx73.set(null);wx73.storm(null);
