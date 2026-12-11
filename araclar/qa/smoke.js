@@ -313,7 +313,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {mw:m.offsetWidth,mh:m.offsetHeight,sw:sw.offsetWidth+'x'+sw.offsetHeight,tkh:tk&&tk.offsetHeight,mon:m.querySelectorAll('.sw71').length,rack:$('#left').querySelectorAll('.sw71').length,khImg,ks:ks.size,
     kat:txt.some(t=>/Katalog\s*\d|Catalog\s*\d/.test(t)),dot:txt.some(t=>t.includes(' · ')),bef:getComputedStyle(document.querySelector('#list .cc72.on')||tk,'::before').content,pairs,th,
     plate:$('#mon .mp71').textContent,stk:typeof stkZones==='function'?stkZones().length:-1}});
-  add('v71/v72 monitör 1048×778 ve ekran çerçevesi aynı, coin kartı 66 birim (ikramla 51)',v.mw===1048&&v.mh===778&&[51,66].includes(v.tkh),JSON.stringify({mw:v.mw,mh:v.mh,sw:v.sw,tkh:v.tkh}));
+  add('v71/v72 monitör 1048×778 ve ekran çerçevesi aynı, coin kartı 112 birim (ikramla 88; v75b kare kart)',v.mw===1048&&v.mh===778&&[88,112].includes(v.tkh),JSON.stringify({mw:v.mw,mh:v.mh,sw:v.sw,tkh:v.tkh}));
   add('v71/v73 vidalar: monitör 4, raf 4 (tek parça levha, tepsilerde ayrı levha yok); en az 3 oluk açısı',v.mon===4&&v.rack===4&&v.khImg.length>0&&v.khImg.every(n=>n===0)&&v.ks>=3,JSON.stringify({mon:v.mon,rack:v.rack,kh:v.khImg,ks:v.ks}));
   add('v72/v73 tepsi başlığı ≥ 4,5; coin adı ve fiyat (kalın, kullanıcı paleti #FFE1AD/#57636D) ≥ 3',v.pairs[0][1]>=4.5&&v.pairs.every(x=>x[1]>=3),JSON.stringify(v.pairs));
   add('v71 her temada kasa/oda kontrastı ≥ 2:1',Object.values(v.th).every(x=>x>=2),JSON.stringify(v.th));
@@ -337,10 +337,10 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const sz0=await w.evaluate(()=>['#left','#right','#mon','#list'].map(q=>{const e=$(q);return e.offsetWidth+'x'+e.offsetHeight}));
   await w.evaluate(()=>{S.fix=1;S.cash=D(5000);for(let i=0;i<4;i++)S.open[i]=1;S.cat66=1;G.ci=1;G.tab68='coins';renderSide.k68='';ui()});await w.waitForTimeout(700);
   const a=await w.evaluate(()=>{const L=$('#list'),th=$('.th72');const st0=JSON.stringify([S.open,G.ci,S.kat68]);th.click();const st1=JSON.stringify([S.open,G.ci,S.kat68]);
-   const lb=$('.cc72.on .dt75'),boss=$('.tr72 .cc72.boss');
+   const lb=$('.cc72.on .lv75'),boss=$('.tr72 .cc72.boss');
    return {kh68:document.querySelectorAll('.kh68').length,tr:document.querySelectorAll('.tr72').length,cc:document.querySelectorAll('.tr72[data-k="0"] .cc72').length,
     btn:th.tagName==='BUTTON'||th.getAttribute('role')==='button'||!!th.getAttribute('tabindex'),same:st0===st1,scroll:L.scrollHeight<=L.clientHeight+1,
-    c2:CATC[2][0],bar:lb?String(lb.children.length):'',boss:boss?getComputedStyle(boss,'::before').backgroundImage.includes('repeating-linear-gradient'):false,pri:document.querySelectorAll('.pri70').length,
+    c2:CATC[2][0],bar:lb?lb.textContent:'',boss:boss?getComputedStyle(boss,'::before').backgroundImage.includes('repeating-linear-gradient'):false,pri:document.querySelectorAll('.pri70').length,
     name:th.textContent,sz:['#left','#right','#mon','#list'].map(q=>{const e=$(q);return e.offsetWidth+'x'+e.offsetHeight})}});
   add('v72 tek koşu: 1 tepsi × 5 kart, eski akordeon yok, liste kaymaz',a.kh68===0&&a.tr===1&&a.cc===5&&a.scroll,JSON.stringify(a));
   add('v72 başlık düğme değil, tıklayınca durum değişmez, "Meteor" adı',!a.btn&&a.same&&/Meteor/.test(a.name),JSON.stringify({btn:a.btn,same:a.same,name:a.name}));

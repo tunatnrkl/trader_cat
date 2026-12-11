@@ -156,3 +156,6 @@
 - Şartname `docs/v75-prompt.md` (Taslak 4, 3 psikolog turu). Belge `docs/tasarim/v75-tasarim.md`. Yedek `yedek/index.pre75.html`.
 - Telefon ekranı 1104×626 → 1104×718, yan paneller 336 → 368. Masa monitörü 1048×778 aynı. Kayıt v53, yeni alan yok, denge değişikliği yok. Smoke 179/179.
 - Açık soru (kullanıcıya soruldu, cevap yok): 1. koşuyu kısaltmak için Katalog 1 kaldıraç 2/4/8 × P. Uygulanmadı.
+
+## 2026-12-11 — v75b (kullanıcı geri bildirimi)
+- Telefon çerçevesi 16/44 fazla inceydi → 30/72 orta ölçü. Prestij Merkezi v74 düzenine geri döndü (kullanıcı önceki hali daha iyi buldu). Sol katalogun yapısı değişti: 2 sütun kare kart, başlıkta ilerleme, boss/ikram geniş kart. Ders: kullanıcı "biraz incelsin" dediğinde ölçüyü yarı yarıya değiştir, uca gitme; çalışan bir ekranı istenmeden baştan kurma.

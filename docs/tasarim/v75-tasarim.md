@@ -27,3 +27,14 @@ Kayıt v53, yeni alan yok; para BigInt; denge değişikliği yok. Masa monitör�
 
 ## Ölçüm
 Smoke 179/179 (QUICK 137/137). Konsol temiz. TR/EN, masa 1920×1080 ve telefon 844×390 ekranları `v75-ekran/`.
+
+## v75b (2026-12-11, kullanıcı geri bildirimi)
+- **Telefon çerçevesi orta ölçü:** 16/44 fazla inceydi → 30/72 (v74: 48/104). Ekran 626 → 676 yüksek, yan paneller 336 → 354 (`fit75` +18).
+- **Prestij Merkezi v74 düzenine döndü** (kullanıcı: "önceki hali çok daha iyiydi, gümüş versiyonu"). Sol ray, fiyat rozeti, Tecrübe 1–6, "Masaya dön", ayrıntı değişiklikleri kalktı. Kalan: Esc ile kapatma, açılış kartı/rozeti Prestij üstüne çıkmaz, telefonda bildirim ağaç kutusunun üst kenarında.
+- **Sol katalogun yapısı değişti** (renkler aynı): kutu içinde uzun satırlar yerine
+  - başlık: büyük numara + boss simgesi + ad; altında 5 parçalı "açılan coin" çubuğu ve yıldız sayıları (`.pg75`);
+  - coinler 2 sütun kare kart: simge üstte, ad ve fiyat altta; sol üst köşede seviye rozeti (`.lv75` "Sv n"), sağ üstte yıldızlar, en altta ince seviye çubuğu;
+  - boss ve ikram iki sütunu kaplar (boss yatay kart, kırmızı çizgili kenar);
+  - kilitli coin kısa yuva, "Sıradaki" kare kartta ilerleme çubuğuyla;
+  - ikram açıkken o katalogun kartları kısalır (88), ikram ekranda kalır.
+- Smoke: kart boyu 112 (ikramla 88), seviye rozeti beklentisi.
