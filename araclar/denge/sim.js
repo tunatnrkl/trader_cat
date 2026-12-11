@@ -20,7 +20,7 @@ function loadGame(file, seed) {
   const a = L.findIndex(l => l.includes('/*PURE-START*/')), b = L.findIndex(l => l.startsWith('const BONEC'));
   const pick = p => { const l = L.find(x => x.startsWith(p)); if (!l) throw new Error('yok: ' + p); return l };
   const code = 'let S={};\n' + L.slice(a, b + 1).join('\n') + '\n' + pick('const VSEQ') + '\n' +
-    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,softK:typeof softK==="function"?softK:null,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null,LVK:typeof LVK73!=="undefined"?Number(LVK73)/10:1};';
+    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,softK:typeof softK==="function"?softK:null,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null,LVK:typeof LVK73!=="undefined"?Number(LVK73)/10:1,KM:typeof KM74!=="undefined"?KM74.map(x=>Number(x)/1000):[1,1,1,1]};';
   const ctx = vm.createContext({ console });
   vm.runInContext(`(function(){let s=${seed >>> 0};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`, ctx);
   vm.runInContext(code, ctx);
@@ -179,7 +179,7 @@ function play(G, typeName, r, tree, maxH = 6) {
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };
   const Lr = s => 15 / spd() + Math.min(T.ovh, s.auto ? G.OTD[s.al - 1] * e.otd / spd() : 1e9);
   const hk = i => G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : cf;   // v64 Hatıra: bitmiş katalogda cf yok, ×HATC (×Eski Defter)
-  const acost = (i, lv) => G.acost0[i][lv] * hk(i), vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.price[i] * 2 ** ll * hk(i) * G.LVK;   // oyundaki levC ile aynı
+  const acost = (i, lv) => G.acost0[i][lv] * hk(i), vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.price[i] * 2 ** ll * hk(i) * G.LVK * G.KM[G.COINS[i].cat];   // oyundaki levC ile aynı
   // ağaç kâr çarpanı (prestij hariç, ×4 tavan); aktör 'p' oyuncu, 'b' Bobby, 'r' robot
   const tm = (who, q, j) => { let m = e.gX; if (who !== 'r') m *= 1 + e.col * st.nj; if (who === 'p') m *= e.gP * (1 + Math.min(e.skc, .05 * st.sk)) * (q ? 1 + e.gQ : 1); if (who !== 'r' && j) m *= 1 + e.gJ; return Math.min(G.TMCAP, m) };
   const stk = who => who === 'p' ? G.STK.player : who === 'b' ? G.STK.bobby : G.STK.robot;

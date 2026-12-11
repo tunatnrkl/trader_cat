@@ -51,6 +51,8 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v73 (2026-12-10):** şartname `docs/v73-prompt.md`, belge `docs/tasarim/v73-tasarim.md`, "v73 BAŞLA … v73 SON" JS + `<style id="v73">`, ekran `docs/tasarim/v73-ekran/`. **Gümüş metal:** kasa #9A9A9A (temayla değişmez), paneller tek parça #ABB1BB levha, oyuk #2E3D49, kart #57636D, yazı #FFE1AD (`--m73-*`); monitör düğmeleri aynı renkte.
   Mağaza sağda Yükseltmelerin altında (`lay73`, `#right`), sol sekme yok (`G.tab68` hep `coins`). Pencere kedinin arkasında (`WIN73`, telefonda sağ kenara göre), kanvas hava durumu `wx73` (9 durum, 5 dk, gün batımı, nadir fırtına). Fiyat: Analiz ×3 `ANM`, Volatilite ×2,5 `VLM`, Kaldıraç ×1,5 `LVK73` (sim +%13,9).
   Kıvırcık kedi (`catGrid3`, palet aynı), büyüteç `SVG68.lens`, `#pac` gizli, besleme çizgisi `#dbar.ln73`, hakem penaltı balonu `refPen73`, prestij tek gümüş kutu + krem düğümler, Ayna kalktı, forma önizleme `width:auto`.
+- **v74 (2026-12-11):** belge `docs/tasarim/v74-tasarim.md`, `<style id="v74">`, ekran `docs/tasarim/v74-ekran/`. Paneller pürüzsüz parlak gümüş (`--sv74a/b`), kart/düğmeler siyah parlak (`--bk74`), yükseltme/mağaza kartı grafit (`--gr74`); sol vurgu altın #FFC54D, sağ camgöbeği #5ED8F5, para yeşil #57E39B gömme siyah ekranda (`#v62c`).
+  Prestij: dallar tek grafit kutu, ayraç/başlık kutusu yok, başlık dal renginde (`HC74`), düğümler parlak gümüş. **Fiyat = coin fiyatı × sabit oran:** Analiz 0,6/1,5/3,75, Volatilite 0,5/1,25/3,125, Kaldıraç 3/6/12, Katalog 2–4 ×1,2 (`ANM/VLM/KM74`, `levC`); UTH koşu 2–4 kalibre, Ember 72; `ITEMP` 7M/7.5T/6.2Qi/2.2Sp. Sim ~338 dk.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

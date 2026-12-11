@@ -365,3 +365,10 @@ Satır numarası yerine `grep -n` ile ara:
 - Kedi `catGrid3`: "v73" yorumlu bloklar (kuyruk kalın + püskül, dış kenar bukleleri, `curl73`, kafa kabarık kenar + perçem).
 - Smoke "3s) v73" (9 kontrol).
 
+
+## v74 (2026-12-11): parlak gümüş paneller, siyah parlak düğmeler, tek kutu Pati Ağacı, oranlı fiyatlar
+- Saf bölüm: `ANM=[600n,1500n,3750n]`, `VLM=[500n,1250n,3125n]` (binde, coin fiyatı × oran), `KM74=[1000n,1200n,1200n,1200n]` (Katalog 2–4 ×1,2), `ladd68(ms,PP,k)` = `sg2r(PP*x*KM74[k]/1e6)` (en az $1); `FK68` artık etkisiz (2700). `UTH[0..3]`, `ITEMP` v74 kalibrasyonu.
+- `levC`: `sg2r` (yuvarlama) + `*KM74[c.cat]`; oran her coinde 3/6/12 × P (Kat.2+ ×1,2). Sim: `G.KM`, `lcost` içinde.
+- CSS `<style id="v74">` (v73 stilinin altında): belirteçler `--sv74a/b/sh`, `--bk74/h/sh`, `--wl74/sh`, `--gr74/sh`, `--ink74/lt74/dm74`, `--au74/cy74/gn74/rd74`; sol `#left` (`--rk71*`), `#v62c` gömme ekran, `#ch73` kazıma, `.th72` gümüş başlık, `.cc72` siyah kart; `#up68`, `.uc68`, `.ui68`, `.ub68`, `.lv68`; mağaza `#stage#stage.shop73 #right` (`--card-bg`, `--gold-*`, `--up-*`, `--tx-*`); `#stage #mon` düğme değişkenleri; prestij `.k1map.m67`, `.tc67`, `.nd67`, `.p2-det`, `.pc-tabs`, `.ps-*`.
+- JS (v73 bloğu): `HC74` dal başlık renkleri, `mapHTML` sarmalayıcısı `--hc74`/`--bc` verir; `link67` çizgileri #D5DAE0 / #5A616C.
+- Smoke "3s) v73" içinde v74 renk/fiyat/ağaç kontrolleri; v67b fiyat beklentileri 5/13/31.

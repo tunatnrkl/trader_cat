@@ -144,3 +144,9 @@
 - Varsayım: kullanıcının "#ABB1B" rengi #ABB1BB alındı. Kart yazısı kontrastı kullanıcı paletinde 3,68:1 (kalın yazı, eşik 3).
 - Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi.
 
+
+## 2026-12-11 — v74 uygulandı (görsel + bir denge değişikliği)
+- Kullanıcı: prestij dalları tek kutu, çizgisiz, düğümler parlak gümüş; sol/sağ paneller pürüzsüz parlak gümüş, düğmeler siyah parlak, sol/sağ psikolojik olarak ayrı renk; para gömme siyah ekranda; "renk değiştirme, tasarımla oyna". Uygulama: `docs/tasarim/v74-tasarim.md` (sol altın, sağ camgöbeği, para yeşil).
+- Denge (tek büyük değişiklik): yükseltme fiyatı = coin fiyatı × sabit oran. Analiz 0,6/1,5/3,75, Volatilite 0,5/1,25/3,125, Kaldıraç 3/6/12; Katalog 2–4 ×1,2. Yedek `yedek/index.pre74.html`. Volatilite 0,6 × P üstünde 1. koşu bitirilemiyor (sim 0/8), bu yüzden 0,5.
+- Eşikler: koşu 2–4 `--kalibre` ile, koşu 1 elle (Ember 72). İkram 7M / 7,5T / 6,2Qi / 2,2Sp. Sim 8 tohum ortalama ~338 dk (v73 330), iyi 128,7 dk (v73 140); hepsi 8/8 bitiriyor. 1. koşu 57 → 102 dk (Nova ~40 dk): kullanıcıya bildirildi.
+- Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi. Yeni `!important` yok.

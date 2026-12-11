@@ -243,3 +243,10 @@ Notlar:
 - Kullanıcı: yükseltme fiyatları artsın, Analiz ve Volatilite Kaldıraçtan çok. Analiz `ANM` 15/40/100 → 45/120/300 (×3), Volatilite `VLM` 40/100/250 → 100/250/625 (×2,5), Kaldıraç `LVK73` ×1,5.
 - Sim (8 tohum, `node araclar/denge/sim.js index.html 8 v73`): ortalama koşular 57,1 / 70,7 / 91,7 / 110,6 dk (önce 47,0 / 56,1 / 83,7 / 103,1), toplam +%13,9; iyi oyuncu +%7,8. Hedef ≤ +%20; eşikler aynı kaldı.
 
+## v74 (2026-12-11): yükseltme fiyatı = coin fiyatı × sabit oran
+- Kullanıcı: Analiz ve Volatilite hâlâ ucuz; her yükseltme coin fiyatının sabit katı olsun (Kaldıraç gibi), her coinde aynı oran; Katalog 2 (prestij sonrası) yükseltmeleri %20 pahalı, coin fiyatları aynı.
+- Oranlar (× P): Analiz 0,6 / 1,5 / 3,75; Volatilite 0,5 / 1,25 / 3,125; Kaldıraç 3 / 6 / 12; Katalog 2–4 ×1,2. Basamak kuralı ve Kat.1 indirimi kalktı.
+- Denenen (1. koşu, 8 tohum, bitiren): Analiz 1,2 + Vol 2,5 → 0/8; Analiz 0,5 + Vol 1 → 2/8; Vol 1,5 → 0/8; Vol 0,8 → 4/8; Vol 1,2 (Analiz 0,6 veya 0,25) → 0/8; Analiz 0,6 + Vol 0,5 → 8/8. Darboğaz Volatilite: 1. koşuda ~0,5 × P üstü oyunu bitirilemez yapıyor.
+- Koşu 2–4 eşikleri `--kalibre r 8 9 8 2.5` (final 11) ile yeniden; ikram `ITEMP` 7M / 7,5T / 6,2Qi / 2,2Sp. Koşu 1'de kalibrasyon eşikleri ~0'a itti ama süre düşmedi (darboğaz yükseltme parası): elle: yalnız Ember 382 → 72 (ilk açılış 33 → 9 dk); Nova eşiği 831 → 250 bile süreyi değiştirmedi (Nova ~40 dk: Ember yükseltmelerinin toplamı ~32 × P, çoğu Kaldıraç). Koşu 2 Hatıra Ember 994 → 300 (Hatıra eşiği yeni coinden düşük kalsın).
+- Sim (8 tohum) ortalama: 102,1 / 61,5 / 77,2 / 97,4 = ~338 dk (v73: 57,1 / 70,7 / 91,7 / 110,6 = 330,1). İyi oyuncu: 30,0 / 25,0 / 34,7 / 39,0 = 128,7 dk (v73 140,2). Toplam süre aynı düzeyde; 1. koşu uzadı, 2–4 kısaldı. 1. koşuyu kısaltmanın yolu: Katalog 1 Kaldıraç oranını düşürmek (kullanıcıya soruldu).
+
