@@ -44,8 +44,9 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {sum,tree,bought,resp,pr:S.pr,open:S.open.filter(Boolean).length,ll:S.ll[1],g:E.g,v:S.v,need:String(stageNeed())}});
   add('Prestij: Koşu Özeti → ağaç (≥ 40 düğüm) → düğüm alınır → Sıfırla iade eder → yeni koşu',r2.sum&&r2.tree&&r2.bought&&r2.resp&&r2.pr===1&&r2.open===1&&r2.ll===1&&r2.g>1.14&&r2.v===53&&r2.need!=='null',JSON.stringify(r2));
   await q.waitForTimeout(300);
-  const ov=await q.evaluate(()=>{let y=0;['#hT','#hP','#hN'].forEach(s=>{const e=document.querySelector(s);if(e&&e.offsetParent)y=Math.max(y,e.getBoundingClientRect().bottom)});const bs=[...document.querySelectorAll('#bn .bn')].map(e=>e.getBoundingClientRect().top);return {y,bs}});
-  add('Bant grafik başlığıyla çakışmaz (H6)',ov.bs.length>0&&ov.bs.every(t=>t>=ov.y-1),JSON.stringify(ov));
+  const ov=await q.evaluate(()=>{const sc=document.querySelector('.swrap').getBoundingClientRect(),hit=(a,c)=>a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c.top<a.bottom-1;const bs=[...document.querySelectorAll('#bn .bn')].map(e=>e.getBoundingClientRect());
+   const btn=[...document.querySelectorAll('#stage button')].filter(e=>e.offsetParent&&!e.closest('#bn')).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);return {n:bs.length,scr:bs.filter(b=>hit(b,sc)).length,btn:bs.reduce((k,b)=>k+btn.filter(c=>hit(b,c)).length,0)}});
+  add('v75 bildirim sağ üstte: monitör ekranı ve düğmelerle kesişmez (H6)',ov.n>0&&ov.scr===0&&ov.btn===0,JSON.stringify(ov));
   await q.reload();await q.waitForTimeout(1000);
   const r3=await q.evaluate(()=>({pr:S.pr,tc2:S.tree.tc2,ot1:S.tree.ot1,v:S.v,patib:!!document.querySelector('#patib')}));add('Prestij kayıtta korunuyor (v53)',r3.pr===1&&r3.tc2===1&&r3.ot1===1&&r3.v===53&&!r3.patib,JSON.stringify(r3));
   add('Prestij akışında konsol hatası yok',q.errs.length===0,q.errs.slice(0,3).join(' | '));await q.context().close()}
@@ -195,11 +196,11 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
     kh:$('#list .th72').getBoundingClientRect().top>=$('#list').getBoundingClientRect().top-1}});
   add('v68 ferah: 1920×1080 sahne dolu (≤2 px), monitör 1048×778 (±%2), monitörde ≤ 8 metin, masa nesneleri çakışmaz, sağda 3 kart, solda 2 sekme, Katalog 1 başlığı görünür',v.fill<=2&&Math.abs(v.mw-1)<=.02&&Math.abs(v.mh-1)<=.02&&v.tx<=8&&v.ob>=3&&v.ov===0&&v.up===3&&v.tabs===2&&v.kh,JSON.stringify(v));
   await w.evaluate(()=>{S.fix=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.auto68=1;S.rev=S.rev||{};S.rev.au=1;S.cash=D(1e9);G.tab68='shop';G.pg68=0;ui()});await w.waitForTimeout(400);
-  await w.click('.pa68[data-pg="1"]');await w.waitForTimeout(400);const p1=await w.evaluate(()=>({pg:G.pg68|0,h:($('#pgh68')||{}).textContent||'',n:[...document.querySelectorAll('#shopc [data-pg68="1"]')].filter(e=>getComputedStyle(e).display!=='none'&&e.offsetHeight>0).length}));
-  add('v68 Mağaza: ok → Otomasyon sayfası',p1.pg===1&&/Otomasyon|Automation/.test(p1.h)&&p1.n>0,JSON.stringify(p1));
+  const p1=await w.evaluate(()=>{const vis=e=>getComputedStyle(e).display!=='none'&&e.offsetHeight>0;return {up:$('#up68').parentElement.id,arr:[...document.querySelectorAll('#pgh68 .pa68')].filter(vis).length,n0:[...document.querySelectorAll('#shopc [data-pg68="0"]')].filter(vis).length,n1:[...document.querySelectorAll('#shopc [data-pg68="1"]')].filter(vis).length,h:($('#pgh68')||{}).textContent||''}});
+  add('v75 tek sağ panel: Yükseltmeler mağazayla aynı panelde (#right), ok yok, Bobby/Özel ve Otomasyon bölümleri aynı listede',p1.up==='right'&&p1.arr===0&&p1.n0>0&&p1.n1>0&&/Mağaza|Shop/.test(p1.h),JSON.stringify(p1));
   await w.evaluate(()=>{G.tab68='coins';S.pr=1;econSync();S.kat68=[1,0,0,0];S.co[1]=1;ui();katDrop68(1)});await w.waitForTimeout(1200);await w.click('#katcard68_1');await w.waitForTimeout(1500);
   const k=await w.evaluate(()=>({k:S.kat68[1],gone:!$('#dw68'),h:!!$('#list .th72[data-kh="1"]'),c:getComputedStyle($('#list [data-kh="1"]')).getPropertyValue('--kc').trim()}));
-  add('v68 katalog düşüşü: Katalog 2 düşer → tıkla → solda kendi renginde açık başlık',k.k===1&&k.gone&&k.h&&k.c==='#2EC5E8',JSON.stringify(k));
+  add('v68 katalog düşüşü: Katalog 2 düşer → tıkla → solda kendi renginde açık başlık',k.k===1&&k.gone&&k.h&&k.c==='#FF9E6E',JSON.stringify(k));
   const g=await w.evaluate(()=>{const a=bagGrid64().a,lab=new Set(),pal=new Set();let paw=0;a.forEach((r,y)=>r.forEach((c,x)=>{if(!c)return;pal.add(c.toUpperCase());if(x>=4&&x<18&&y>=11&&y<19){lab.add(c.toUpperCase());if(c.toUpperCase()==='#F3E6C8')paw++}}));
    return {paw,lab:[...lab].join(),blue:[...pal].some(c=>{const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return b>r+40&&g>r+20&&b>120})}});
   add('v68 çanta: etikette krem pati izi (24 piksel), balık/mavi yok',g.paw===24&&!g.blue,JSON.stringify(g));
@@ -326,24 +327,24 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const pm=await w.evaluate(async()=>{const bg=q=>getComputedStyle(document.querySelector(q)).backgroundImage;const up=bg('#up68');const n=(up.match(/data:image\/png/g)||[]).length;
    const sn=()=>[getComputedStyle($('#left'),'::before').backgroundImage,bg('#cashp'),bg('#up68')].map(x=>x.replace(/url\([^)]*\)/g,''));const a=sn();document.documentElement.dataset.th='tnane';await new Promise(r=>setTimeout(r,100));const b2=sn();delete document.documentElement.dataset.th;
    const uc=document.querySelector('#up68 .uc68 .um68 b');const t=uc?{w:uc.scrollWidth,c:uc.clientWidth}:{w:0,c:0};const rgb=c=>{const m=(c.match(/[\d.]+/g)||[0,0,0]).map(Number);return /^color\(srgb/.test(c)?m.map(x=>x*255):m},lum=c=>{const [r,g,b]=rgb(c).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b},cr=(a,b)=>+((Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)).toFixed(2);
-   const hc={};for(const th of ['','tnane','tmercan','tlavanta','tbuz','tgul']){th?document.documentElement.dataset.th=th:delete document.documentElement.dataset.th;hc[th||'vars']=cr(getComputedStyle($('.uh68')).color,getComputedStyle($('#up68')).backgroundColor)}delete document.documentElement.dataset.th;
+   const hc={};for(const th of ['','tnane','tmercan','tlavanta','tbuz','tgul']){th?document.documentElement.dataset.th=th:delete document.documentElement.dataset.th;hc[th||'vars']=cr(getComputedStyle($('.uh68')).color,'rgb(216, 220, 225)')}delete document.documentElement.dataset.th;
    const bk=cr(getComputedStyle($('#v62c .nx')||$('#v62c')).color,getComputedStyle($('#v62c')).backgroundColor);
    return {n,ch:a.map((x,i)=>x!==b2[i]),t,hc,bk}});
-  add('v71b/v73 sağ panel metal: 4 vida; raf, bakiye ve sağ panel sabit gümüş (temayla değişmez); kart adı kesilmez; kazınmış başlık ve gömme bakiye ekranı kontrastı ≥ 4,5',pm.n>=4&&pm.ch.every(x=>!x)&&pm.t.w<=pm.t.c+1&&Object.values(pm.hc).every(x=>x>=4.5)&&pm.bk>=4.5,JSON.stringify(pm));
+  add('v71b/v75 sağ panel: vida yok (pürüzsüz); raf, bakiye ve sağ panel sabit gümüş (temayla değişmez); kart adı kesilmez; kazınmış başlık ve gömme bakiye ekranı kontrastı ≥ 4,5',pm.n===0&&pm.ch.every(x=>!x)&&pm.t.w<=pm.t.c+1&&Object.values(pm.hc).every(x=>x>=4.5)&&pm.bk>=4.5,JSON.stringify(pm));
   add('v71 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
 // 3r) v72 coin kataloğu: renkli tepsiler, tıklanmaz başlık, açılmamış katalog yok, pencere kısa
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
   const sz0=await w.evaluate(()=>['#left','#right','#mon','#list'].map(q=>{const e=$(q);return e.offsetWidth+'x'+e.offsetHeight}));
   await w.evaluate(()=>{S.fix=1;S.cash=D(5000);for(let i=0;i<4;i++)S.open[i]=1;S.cat66=1;G.ci=1;G.tab68='coins';renderSide.k68='';ui()});await w.waitForTimeout(700);
   const a=await w.evaluate(()=>{const L=$('#list'),th=$('.th72');const st0=JSON.stringify([S.open,G.ci,S.kat68]);th.click();const st1=JSON.stringify([S.open,G.ci,S.kat68]);
-   const lb=$('.cc72.on .lb72 u'),boss=$('.tr72 .cc72.boss');
+   const lb=$('.cc72.on .dt75'),boss=$('.tr72 .cc72.boss');
    return {kh68:document.querySelectorAll('.kh68').length,tr:document.querySelectorAll('.tr72').length,cc:document.querySelectorAll('.tr72[data-k="0"] .cc72').length,
     btn:th.tagName==='BUTTON'||th.getAttribute('role')==='button'||!!th.getAttribute('tabindex'),same:st0===st1,scroll:L.scrollHeight<=L.clientHeight+1,
-    c2:CATC[2][0],bar:lb?lb.style.width:'',boss:boss?getComputedStyle(boss,'::before').backgroundImage.includes('repeating-linear-gradient'):false,pri:document.querySelectorAll('.pri70').length,
+    c2:CATC[2][0],bar:lb?String(lb.children.length):'',boss:boss?getComputedStyle(boss,'::before').backgroundImage.includes('repeating-linear-gradient'):false,pri:document.querySelectorAll('.pri70').length,
     name:th.textContent,sz:['#left','#right','#mon','#list'].map(q=>{const e=$(q);return e.offsetWidth+'x'+e.offsetHeight})}});
   add('v72 tek koşu: 1 tepsi × 5 kart, eski akordeon yok, liste kaymaz',a.kh68===0&&a.tr===1&&a.cc===5&&a.scroll,JSON.stringify(a));
   add('v72 başlık düğme değil, tıklayınca durum değişmez, "Meteor" adı',!a.btn&&a.same&&/Meteor/.test(a.name),JSON.stringify({btn:a.btn,same:a.same,name:a.name}));
-  add('v72 paneller büyümedi (sol/sağ/monitör/liste aynı), mor #9B8CFF, seviye çubuğu, boss çizgisi, ≤1 .pri70',JSON.stringify(a.sz)===JSON.stringify(sz0)&&a.c2==='#9B8CFF'&&a.bar!==''&&a.boss&&a.pri<=1,JSON.stringify({sz0,sz:a.sz,c2:a.c2,bar:a.bar,boss:a.boss,pri:a.pri}));
+  add('v72/v75 paneller büyümedi (sol/sağ/monitör/liste aynı), lavanta #D4B8FF, seviye noktaları, boss çizgisi, ≤1 .pri70',JSON.stringify(a.sz)===JSON.stringify(sz0)&&a.c2==='#D4B8FF'&&a.bar!==''&&a.boss&&a.pri<=1,JSON.stringify({sz0,sz:a.sz,c2:a.c2,bar:a.bar,boss:a.boss,pri:a.pri}));
   const m=await w.evaluate(()=>{S.pr=2;S.cash=D(5e12);S.kat68=[1,1,0,0];for(let k=0;k<=2;k++)S.co[k]=1;for(let i=0;i<10;i++)S.open[i]=1;renderSide.k68='';ui();
    const tr=[...document.querySelectorAll('.tr72')],bg=tr.map(e=>getComputedStyle(e).getPropertyValue('--kt-acc').trim());
    const vis2=(S.kat68[2]=1,renderSide.k68='',ui(),document.querySelectorAll('.tr72').length);
@@ -361,13 +362,13 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const lum=c=>{const [r,g,b]=rgb(c).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b},cr=(a,b)=>+((Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05)).toFixed(2);
    const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim().toUpperCase(),cc=$('#list .cc72'),uh=$('.uh68'),tabs=[...document.querySelectorAll('#tabs68 button')].filter(e=>e.offsetParent).length;
    const sv=$('#up68 .uc68 .ui68 svg'),R=e=>e.getBoundingClientRect(),rt=R($('#right')),up=R($('#up68'));
-   return {tab:G.tab68,tabs,shop:!!$('#right #shopc'),rv:getComputedStyle($('#right')).visibility,both:rt.top>=up.bottom-2&&rt.height>40,ups:document.querySelectorAll('#up68 .uc68').length,
+   return {tab:G.tab68,tabs,shop:!!$('#right #shopc'),rv:getComputedStyle($('#right')).visibility,both:$('#up68').parentElement===$('#right')&&R($('#shop')).top>=up.bottom-2&&R($('#shop')).height>40,ups:document.querySelectorAll('#up68 .uc68').length,
     cimg:getComputedStyle(cc).backgroundImage,cv:hx(getComputedStyle($('#v62c .cv')).color),cvbg:hx(getComputedStyle($('#v62c')).backgroundColor),lc:hx(getComputedStyle(cc.querySelector('.pr72')).color),rc:hx(getComputedStyle($('#up68 .ub68')).color),sil:/#F2F4F7/i.test(v('--sv74b')),
-    case:v('--m73-case'),face:v('--mon-face-1'),plate:v('--m73-plate'),well:v('--m73-well'),card:hx(getComputedStyle(cc).backgroundColor),ink:hx(getComputedStyle(cc.querySelector('.r1 b')).color),
-    wellC:cr(getComputedStyle(uh).color,getComputedStyle($('#up68')).backgroundColor),lens:SVG68.lens?(SVG68.lens.match(/<(path|circle|line|rect|ellipse|polyline)\b/g)||[]).length:-1,box:Math.round(R($('#up68 .ui68')).width/(innerWidth/1600)),
+    case:getComputedStyle($('#mon')).getPropertyValue('--mon-face-0').trim().toUpperCase(),face:getComputedStyle($('#mon')).getPropertyValue('--mon-face-1').trim().toUpperCase(),scr:[...document.querySelectorAll('#mon .sw71')].filter(e=>getComputedStyle(e).display!=='none').length,plate:v('--m73-plate'),well:v('--m73-well'),card:hx(getComputedStyle(cc).backgroundColor),ink:hx(getComputedStyle(cc.querySelector('.r1 b')).color),
+    wellC:cr(getComputedStyle(uh).color,'rgb(216, 220, 225)'),lens:SVG68.lens?(SVG68.lens.match(/<(path|circle|line|rect|ellipse|polyline)\b/g)||[]).length:-1,box:Math.round(R($('#up68 .ui68')).width/(innerWidth/1600)),
     pac:(()=>{const p=$('#pac');return !p||!p.offsetParent||getComputedStyle(p).display==='none'||getComputedStyle(p).visibility==='hidden'})()}});
-  add('v73 solda sekme yok (G.tab68 coins), mağaza sağ panelde Yükseltmeler (3 kart) altında, ikisi birlikte görünür',a.tab==='coins'&&a.tabs===0&&a.shop&&a.rv==='visible'&&a.both&&a.ups===3,JSON.stringify(a));
-  add('v74 renkler: kasa #9A9A9A, levhalar pürüzsüz parlak gümüş, coin kartı parlak siyah degrade (yazı #EEF1F5), para gömme siyah ekranda yeşil, sol altın / sağ camgöbeği vurgu',a.case==='#9A9A9A'&&a.face==='#9A9A9A'&&a.sil&&/gradient/.test(a.cimg)&&!/svg/.test(a.cimg)&&a.ink==='#EEF1F5'&&a.cv==='#57E39B'&&a.cvbg==='#0C0F12'&&a.lc==='#FFC54D'&&/^#(5ED8F5|9BEBFF)$/.test(a.rc)&&a.wellC>=4.5,JSON.stringify(a));
+  add('v73/v75 solda sekme yok (G.tab68 coins), Yükseltmeler (3 kart) ve mağaza tek sağ panelde birlikte görünür',a.tab==='coins'&&a.tabs===0&&a.shop&&a.rv==='visible'&&a.both&&a.ups===3,JSON.stringify(a));
+  add('v75 renkler: kasa parlak gümüş (#F2F4F7/#D8DCE1, vida yok), coin kartı katalog renkli degrade (yazı #F3F5F8, fiyat beyaz), bakiye gömme siyah ekranda altın, sağ camgöbeği vurgu',a.case==='#F2F4F7'&&a.face==='#D8DCE1'&&a.scr===0&&a.sil&&/gradient/.test(a.cimg)&&!/svg/.test(a.cimg)&&a.ink==='#F3F5F8'&&a.cv==='#FFC54D'&&a.cvbg==='#0C0F12'&&a.lc==='#FFFFFF'&&/^#(5ED8F5|9BEBFF)$/.test(a.rc)&&a.wellC>=4.5,JSON.stringify(a));
   add('v73 Analiz simgesi tek büyüteç (≤ 2 şekil), simge kutusu ≤ 44; Bobby altında Aç/Tok yazısı yok',a.lens>0&&a.lens<=2&&a.box<=44&&a.pac,JSON.stringify({lens:a.lens,box:a.box,pac:a.pac}));
   const pr=await w.evaluate(()=>{const n=x=>Number(x),q=(x,y)=>n(x)/n(y);const nb=COINS.filter(c=>!c.boss),km=c=>c.cat?1.2:1,eq=(a,b)=>Math.abs(a/b-1)<.06;
    const an=COINS.every(c=>c.a0.every((x,j)=>eq(q(x,c.p)/km(c),q(COINS[0].a0[j],COINS[0].p)))),vl=nb.every(c=>c.c0.every((x,j)=>eq(q(x,c.p)/km(c),q(COINS[0].c0[j],COINS[0].p))));

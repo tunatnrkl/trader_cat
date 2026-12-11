@@ -150,3 +150,9 @@
 - Denge (tek büyük değişiklik): yükseltme fiyatı = coin fiyatı × sabit oran. Analiz 0,6/1,5/3,75, Volatilite 0,5/1,25/3,125, Kaldıraç 3/6/12; Katalog 2–4 ×1,2. Yedek `yedek/index.pre74.html`. Volatilite 0,6 × P üstünde 1. koşu bitirilemiyor (sim 0/8), bu yüzden 0,5.
 - Eşikler: koşu 2–4 `--kalibre` ile, koşu 1 elle (Ember 72). İkram 7M / 7,5T / 6,2Qi / 2,2Sp. Sim 8 tohum ortalama ~338 dk (v73 330), iyi 128,7 dk (v73 140); hepsi 8/8 bitiriyor. 1. koşu 57 → 102 dk (Nova ~40 dk): kullanıcıya bildirildi.
 - Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi. Yeni `!important` yok.
+
+## 2026-12-11 — v75 uygulandı (yalnız görsel/düzen)
+- Kullanıcı: monitör gümüş, pürüzsüz, parlak; telefonda çerçeve ince; katalogda sarı yazı yok, her katalog kendi renginde; şartname yaz → psikologla kusursuz olana dek test et → uygula; mağaza ile yükseltmeler tek yerde; para altın olabilir.
+- Şartname `docs/v75-prompt.md` (Taslak 4, 3 psikolog turu). Belge `docs/tasarim/v75-tasarim.md`. Yedek `yedek/index.pre75.html`.
+- Telefon ekranı 1104×626 → 1104×718, yan paneller 336 → 368. Masa monitörü 1048×778 aynı. Kayıt v53, yeni alan yok, denge değişikliği yok. Smoke 179/179.
+- Açık soru (kullanıcıya soruldu, cevap yok): 1. koşuyu kısaltmak için Katalog 1 kaldıraç 2/4/8 × P. Uygulanmadı.

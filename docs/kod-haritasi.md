@@ -372,3 +372,9 @@ Satır numarası yerine `grep -n` ile ara:
 - CSS `<style id="v74">` (v73 stilinin altında): belirteçler `--sv74a/b/sh`, `--bk74/h/sh`, `--wl74/sh`, `--gr74/sh`, `--ink74/lt74/dm74`, `--au74/cy74/gn74/rd74`; sol `#left` (`--rk71*`), `#v62c` gömme ekran, `#ch73` kazıma, `.th72` gümüş başlık, `.cc72` siyah kart; `#up68`, `.uc68`, `.ui68`, `.ub68`, `.lv68`; mağaza `#stage#stage.shop73 #right` (`--card-bg`, `--gold-*`, `--up-*`, `--tx-*`); `#stage #mon` düğme değişkenleri; prestij `.k1map.m67`, `.tc67`, `.nd67`, `.p2-det`, `.pc-tabs`, `.ps-*`.
 - JS (v73 bloğu): `HC74` dal başlık renkleri, `mapHTML` sarmalayıcısı `--hc74`/`--bc` verir; `link67` çizgileri #D5DAE0 / #5A616C.
 - Smoke "3s) v73" içinde v74 renk/fiyat/ağaç kontrolleri; v67b fiyat beklentileri 5/13/31.
+
+## v75 (2026-12-11): gümüş monitör, tek sağ panel, renkli kataloglar, Prestij sol ray
+- CSS `<style id="v75">` (v74 stilinin altında): belirteçler `--sv75a/h/b/p`, `--pri75/t/d/dt`; monitör `--mon-face-*` + `--sheen71/--diag71/--brush71` üzerinden; telefon çerçeve `--frs:16px;--frc:44px;--frh:718px`; katalog `.tr72[data-k]` → `--kt-acc/--t75/--h75/--k75a/--k75b`, `.kn75`, `.dt75`, `.poor` kilit (`--lk75`); Prestij seçicisi `html body #stage×7 #ptree` (telefon `#stage.tel…`), `.pc` ızgarası 280px | 1fr, `.pc-h/.pc-f` `display:contents`; `em.pz75` fiyat rozeti.
+- JS "v75 BAŞLA … v75 SON" (v73 SON'dan sonra): `fit75` (telefonda yan panel +32), `stand75`, `lay73` yeniden (`#up68` → `#right`, `off75`), `tag68`/`pg68` (tek liste), `CATC` yeni renkler, `card72`/`tray72`/`treeHTML`/`nd67`/`detHTML` sarmalayıcıları, Esc, `bnPlace` yeniden (masa: kupa solu, ekran üstünde; telefon: `#hN`; Prestij açıkken altta), `lbl75` (Süre/Değişim), `revealCard67` ve `popNext` Prestij açıkken bekler.
+- Kanvas "Hazır" ipucu (`grep -n "Hazır! Başla"`): `POPON` ya da `.rc67` varken çizilmez.
+- `BUILD='v75 · 2026-12-11'`. Smoke: v75 tek sağ panel, H6 bildirim kesişmez, v75 renkler (kasa/para/katalog).

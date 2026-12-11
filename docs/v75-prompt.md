@@ -1,6 +1,6 @@
 # v75 şartnamesi — Gümüş yeniden yapım: parlak gümüş bilgisayar, katalog renkleri, ferah telefon, yeni Prestij düzeni
 
-Taslak 2 (2026-12-11). Durum: psikolog 1. tur incelemesi işlendi (bkz. §11).
+Taslak 4 — SON (2026-12-11). Durum: psikolog 1. tur + kullanıcı ek istekleri işlendi (bkz. §11).
 
 ## 0. Kullanıcının sözleri (2026-12-11)
 > bilgisayar gümüş rengi ve parlasın demiştim hala metalik bir renkte. gümüş ve pürüzsüz bir yüzeyi olsun ve parlasın. mobildeki görünümü beğenmedim her şey çok sıkışık duruyor onu düzelt bilgisayar çerçevesini falan incelt mobil için. soldaki coinler kataloğunun tasarımını düzelt sarı yazı rengi olmasın her kataloğun rengi farklı bir şekilde belli olsun o renk onu sen seç. mesela kırmızıysa katalog rengi arkası kırmızımsı siyah olabilir gibi. ve benim söylemediğim tasarım yanlışlarını falan düzeltecek gümüş yapıyı baştan bir prompt gir ama bu sefer mesela artık prestij ekranındaki butonların yeri değişsin artık yani tasarım değiştir diyorum sadece buton renkleri değişiyor tasarım değişsin demek bu.
@@ -29,11 +29,11 @@ Sorunlar: sarı fiyat yazısı her yerde; katalogların rengi yalnız ince şeri
 - Her kataloğun kimlik rengi zeminden belli olur ("kırmızıysa kırmızımsı siyah"):
   | Katalog | Ad (boss) | Kimlik rengi (vurgu) | Tepsi zemini | Kart zemini |
   |---|---|---|---|---|
-  | 1 | Meteor | Kobalt mavi #7EA8FF (~220°) | #101A33 | #1A2A55 → #0D1630 |
-  | 2 | Magnetar | Bakır #FF9E6E (~20°) | #2A160D | #44261A → #22120A |
-  | 3 | Kara Delik | Mor #C79BFF (~270°, kobalttan ≥ 10 L* açık) | #1C1336 | #2E2058 → #150F2C |
-  | 4 | Big Bang | Fuşya #F27BD0 (~320°) | #2A0E24 | #3D1636 → #200A1C |
-  Kızıl kullanılmaz: zarar kırmızısı #FF5A6A ve BOSS etiketiyle karışır ("hep zarardayım" algısı).
+  | 1 | Meteor | Kobalt mavi #5B8CFF (L* ~60) | #101A33 | #1A2A55 → #0D1630 |
+  | 2 | Magnetar | Bakır #FF9E6E (L* ~74) | #2A160D | #44261A → #22120A |
+  | 3 | Kara Delik | Lavanta #D4B8FF (L* ~79) | #1C1336 | #2E2058 → #150F2C |
+  | 4 | Big Bang | Fuşya #F27BD0 (L* ~68) | #2A0E24 | #3D1636 → #200A1C |
+  Renk körlüğü için ayrışma açıklık basamağına dayanır: mavi/mor/pembe vurgular arası ΔL* ≥ 8. Kızıl kullanılmaz: zarar kırmızısı #FF5A6A ve BOSS etiketiyle karışır ("hep zarardayım" algısı).
   Kart zemininde parlak siyah dokunun (üst %45 hafif ışık) korunması; böylece "siyah parlak" + renk tonu birlikte.
 - Yazı: coin adı #F3F5F8, ikincil yazılar #B9C2CC. Fiyat: **alınabiliyorsa** #FFFFFF kalın; **alınamıyorsa** #B9C2CC + küçük kilit simgesi (kırmızı değil; kırmızı yalnız zarar). Vurgu rengi yalnız: seçili kartın 2 px halkası, seviye noktaları, katalog başlığındaki ikon ve ince sol şerit.
 - Renk körlüğü: katalog kimliği yalnız renge dayanmaz; başlıkta katalog numarası (1–4) + boss ikonu. Kartta 1 px vurgu rengi %35 çerçeve (tepsiden ayrışma).
@@ -43,23 +43,28 @@ Sorunlar: sarı fiyat yazısı her yerde; katalogların rengi yalnız ince şeri
 - Katalog başlığı: numara rozeti + boss ikonu + tek satır "Meteor Kataloğu" + sağda yıldız sayaçları; başlık zemini katalog tepsi zemininin bir ton açığı; yapışkan başlık opak, arkasından başka başlık görünmez.
 - `CATC`/kâğıt katalog renkleri yeni kimlik renkleriyle aynı olur (masaya düşen kâğıt katalog da aynı renkte).
 
-## 4. Sağ panel: Yükseltmeler + Mağaza
+## 4. Sağ panel: Yükseltmeler + Mağaza TEK panelde
+- **Kullanıcı (kesin):** yükseltmeler ile mağaza ayrı kutularda alt alta durmaz; ikisi **tek bir gümüş panelin** içinde, tek kaydırılan listede: önce Yükseltmeler (3 kart), hemen ardından aynı listede Mağaza bölümleri. Aralarında ayrı kutu/çerçeve yok, yalnız bölüm başlığı. "Yükseltmeler" ve mağaza bölüm başlıkları yapışkan; panel açılışta en üstten başlar (asıl döngü olan yükseltmeler önce görünür).
 Sorunlar: mağaza içeriği alt kenarda kesiliyor ("Özel" bölümü yarım); oklar + açılır menü iki ayrı gezinme.
 - Mağaza paneli içeriği kesilmez: kaydırma alanı panelin içinde, son öğe tam görünür; alt kenarda 8 px boşluk.
 - Gezinme tek biçim: **oklar ve açılır menü (`Bobby ▾`) kalkar**; mağaza tek kaydırılan liste, yapışkan bölüm başlıkları (Bobby / Robotlar / Özel …).
 - Yükseltme kartı: "Sv 0/3" yazısı + çubuk yerine 3 nokta (sol paneldekiyle aynı dil); fiyat düğmesi sağda siyah parlak, camgöbeği yazı (v74).
 - Kilitli Volatilite kartı kısa metin: "Analiz Sv 2 ister" (telefonda kesilmez).
 
+## 4b. Para rengi
+- **Kullanıcı önerisi, kabul:** bakiye (para) **altın sarı** #FFC54D gömme siyah ekranda (altın = para/servet, evrensel ve oyun türünde yerleşik kod). Yeşil yalnız kâr (+), kırmızı yalnız zarar (−). "Sol panelde sarı metin yok" kuralı katalog kartları içindir; bakiye ekranı bu kuralın dışında, sol paneldeki tek altın öğe (göz bakiyeyi ilk bakışta bulur).
+
 ## 5. Monitör içi
 - "Başla" düğmesi ekrandaki **tek dolu birincil** düğme. Renk para yeşiliyle karışmasın diye **parlak gümüş-beyaz** dolgu (#F2F4F7 → #C9CED5) + koyu yazı #11161C, yükseklik ≥ 64 (masaüstü) / ≥ 44 CSS px (telefon). Altın sarı yazı kalkar.
 - Kaldıraç seçici: "1x" çipi ve açıklama aynı satırda kalır; çip siyah parlak, beyaz yazı.
 - Etiketsiz büyük sayılar: üst şeritteki süre ("15.0") ve değişim ("−%90") sayılarının üstüne 12 px etiket ("Süre", "Değişim"); değişim sayısı 36 px'e iner (56 px etiketsiz kırmızı/eksi sayı "zarar" gibi okunuyor).
+- **Birincil düğme dili tek** (`--pri75`): Başla, Yeni koşuya başla, ağaçta Satın al, dükkânda Al/Kuşan aynı: #F2F4F7 → #C9CED5, yazı #11161C. Etkin: üstte 1 px #FFFFFF, alt gölge 0 2px 0 #6E757E. Devre dışı: #3A424C zemin + #B9C2CC yazı (asla açık gri değil; parlaklığı etkininkinin < %50'si). Basılı: 1 px aşağı, gölge yok. Başla ekran iç dudağından ≥ 16 px içeride, yarıçap 8.
 - Açılış kartları (katalog/otomasyon kartı) "Hazır! Başla'ya bas" ipucuyla aynı anda ekranın ortasında durmaz: ipucu kartlar kapanınca gösterilir; ipucu tıklanmaz (pointer-events:none).
 
 ## 6. Bildirimler (başarım tostları)
 Sorun: tost monitörün/prestij ağacının ortasında içeriği kapatıyor.
 - Masaüstü: tost sağ üstte, Başarımlar (kupa) simgesinin hemen altından kayarak gelir (kaynağıyla ilişki). Genişlik ≤ 300, monitör ekranı ve düğmelerle kesişmez. Prestij Merkezi açıkken sağ üstte, ağaç kutusunun dışında.
-- Telefon: tost monitörün üst çerçeve şeridinde ortada; yükseklik ≤ 36 CSS px, 2,5 sn, pointer-events:none; hiçbir düğmeyle kesişmez (sağ üst köşe "Analiz $60" düğmesine düşer, yanlış dokunmaya yol açar).
+- Telefon: tost ekranın üst başlık satırının ortasında, coin adının yerinde 2,5 sn opak; pointer-events:none; düğmelerle ve Süre/Değişim sayılarıyla kesişmez (sağ üst köşe "Analiz $60" düğmesine düşer, yanlış dokunmaya yol açar).
 
 ## 7. Prestij Merkezi: yeni yerleşim
 Sorunlar: üstte ortada sekmeler, sağ üstte kavanoz, sağ altta "Kapat", altta yarısı boş özet şeridi; ayrıntı panelinin alt yarısı boş; "Önce: Kendi Emeğin" üç kez yazıyor; düğüm üstündeki "Al" rozeti "AI" gibi okunuyor; dal ilerleme çubukları 0'da kırık gibi siyah.
@@ -67,10 +72,10 @@ Sorunlar: üstte ortada sekmeler, sağ üstte kavanoz, sağ altta "Kapat", altta
 ### 7.1 Masaüstü (sol ray + ağaç + ayrıntı)
 - Genişlik bütçesi (1920 px ekranda): ray 280 · içerik ≥ 1080 · ayrıntı 400.
 - **Sol üst köşe: "← Masaya dön"** (eski sağ alttaki "Kapat"); masaüstünde Esc de kapatır. Telefonda da aynı köşe (iki platformda aynı yer).
-- **Sol dikey ray** (280): "← Masaya dön" altında başlık "Prestij Merkezi" + "2. koşu"; Pati sayacı (kavanoz + sayı); dikey gezinme **Pati Ağacı / Pati Dükkânı** (tam genişlik, ikon + yazı). Seçili: siyah zemin + 4 px vurgu renginde sol şerit + kalın beyaz yazı; seçili değil: gümüş yüzey, koyu yazı (parlak gümüş "basılacak düğme" gibi okunduğu için seçili durum gümüş yapılmaz). Altında "Bu koşu" özeti alt alta (★ sarı, ★ mavi, sarsıntı, toplam Pati). Rayın altı yalnız prestij anında kullanılır: dolu birincil "Yeni koşuya başla" (56 px); "Sıfırla" ondan 24 px yukarıda, çerçeveli ikincil, onay ister.
+- **Sol dikey ray** (280): "← Masaya dön" altında başlık "Prestij Merkezi" + "2. koşu"; Pati sayacı (kavanoz + sayı); dikey gezinme **Pati Ağacı / Pati Dükkânı** (tam genişlik, ikon + yazı). Seçili: siyah zemin + 4 px #F3F5F8 sol şerit + kalın beyaz yazı; seçili değil: gümüş yüzey, koyu yazı (parlak gümüş "basılacak düğme" gibi okunduğu için seçili durum gümüş yapılmaz). Altında "Bu koşu" özeti alt alta (★ sarı, ★ mavi, sarsıntı, toplam Pati). Prestij anında "← Masaya dön" gizli ve Esc kapalı (geri dönüş yok). Rayın altı yalnız prestij anında kullanılır: dolu birincil "Yeni koşuya başla" (56 px); "Sıfırla" ondan 24 px yukarıda, çerçeveli ikincil, onay ister.
 - **Orta:** ağaç kutusu tam yükseklikte (alttaki özet şeridi kalktığı için daha uzun).
 - **Sağ ayrıntı paneli tam yükseklik:** üstte dal etiketi + Sv; büyük ikon (64 px) + ad; seviye noktaları; açıklama; "Şimdi → Sonraki"; alta yaslanmış **Satın al** düğmesi (her düğümde aynı yerde). Ön koşul yalnız bir kez yazılır (düğme metni "Önce: X açılmalı", ayrıca satır yok).
-- Düğüm rozeti: "Al" yerine **fiyat rozeti** (pati simgesi + sayı, örn. "6"); alınamıyorsa rozet yok.
+- Düğüm rozeti: "Al" yerine **fiyat rozeti** (pati simgesi + sayı). Alınabilir: dolu (siyah zemin, beyaz sayı). Pati yetmiyor: çerçeveli (1 px #B9C2CC, #B9C2CC sayı) — hedefe yaklaşma etkisi için fiyat görünür kalır. Ön koşul eksik: rozet yok.
 - Düğüm durumları tek anlamlı: seçili = 3 px #F3F5F8 halka; alınabilir = fiyat rozeti; dolu = dal renginde 2 px çerçeve. Altın halka kullanılmaz.
 - Tecrübe sütunu: açıklama başlıkta bir kez; düğüm altlarında yalnız "1"…"6" (6 kez "Sarsıntı 0/N → açılır" tekrarı kalkar).
 - Dal başlığı ilerleme çubuğu: koyu oluk #0E1116 + dal renginde dolgu; 0'da da oluk görünür.
@@ -102,15 +107,18 @@ Sorun: her şey sıkışık; kalın monitör çerçevesi (48/104) yer yiyor; met
 
 ## 10. Kabul (smoke)
 - Kasa: vida 0, fırça deseni yok, parlaklık artışı ≥ %25.
-- Sol panel: hiçbir metin rengi sarı/altın tonunda değil (ton 40°–60°, doygunluk > %50; yıldız simgeleri hariç); 4 katalog tepsisi 4 farklı zemin tonu; vurgular arası ΔE2000 ≥ 20, zarar kırmızısına ΔE ≥ 15; deuteranopi benzetiminde 4 vurgu ayrışır.
+- Sol panel: hiçbir metin rengi sarı/altın tonunda değil (ton 40°–60°, doygunluk > %50; yıldız simgeleri ve bakiye ekranı hariç); 4 katalog tepsisi 4 farklı zemin tonu; vurgular arası ΔE2000 ≥ 20, zarar kırmızısına ΔE ≥ 15; deuteranopi benzetiminde 4 vurgu ayrışır.
 - Alınamayan fiyat rengi ≠ alınabilen fiyat rengi; hiçbiri kırmızı değil.
 - Kilitli: en fazla 1 tam "Sıradaki" kart, diğer kilitliler yarım yükseklik.
 - Mağaza: son öğe panel içinde tam görünür.
 - Prestij: "Masaya dön" sol üst köşede (masaüstü + telefon), Esc kapatır; sekmeler masaüstünde dikey; ayrıntı paneli ağaçla aynı yükseklik, boş alan ≤ %30; "Önce:" metni ayrıntıda ≤ 1 kez; rozet metni "Al" değil; altın halka yok; dükkânda iç içe ikinci sol gezinme yok.
 - Telefon: monitör çerçevesi ≤ 16/44; yan paneller v74'ten geniş; hiçbir metin kesilmiyor (`scrollWidth ≤ clientWidth`); yatay taşma yok; dokunma hedefleri ≥ 44 px; fiyat yazısı ≥ 12 px; kâğıt katalog ekranla kesişmiyor.
-- Tost: düğmelerle ve monitör ekranıyla kesişim alanı 0.
+- Tost: düğmelerle kesişim 0 (masaüstünde monitör ekranıyla da 0). Alınabilir/alınamaz fiyat rozetleri farklı görünür. Devre dışı birincil düğme parlaklığı < etkinin %50'si.
 - Konsol temiz, TR/EN, eski kayıt açılır, full smoke geçer.
 
 ## 11. Psikolog incelemesi
 - **1. tur (DÜZELTME GEREKLİ), işlendi:** seçili sekme gümüş değil siyah + şerit; güç ışığı (yeşil) kalktı; mağaza okları da kalktı (tek kaydırma); yıldızlar sarı metin kuralı dışında; Kat.4 kızıl → fuşya, mor açıldı; alınamayan fiyat ayrı renk (kırmızı değil); gümüş değer aralığı + ufuk çizgisi; Geri iki platformda sol üst + Esc; Sıfırla ayrık + onay; Başla ≥ 64/44 ve para yeşilinden ayrı; dokunma hedefi ≥ 44; telefon tostu üst şeritte; kâğıt katalog telefonda %40; büyük sayılara etiket; renk körlüğü için numara + ikon; Pati Dükkânı aynı iskelet + yatay çipler + önizleme; altın halka yok; Tecrübe tekrarları kalktı; paneller aynı gümüş malzeme; genişlik bütçesi.
 - Uygulanmayan öneri: "ortadaki Oto-tur kartını Başla'nın yanına taşı" — o kart kalıcı bir düğme değil, tek seferlik açılış kartıdır (otomasyon açıldığında); yerine kural: açılış kartı ile "Hazır" ipucu aynı anda gösterilmez.
+- **2. tur (DÜZELTME GEREKLİ), işlendi:** telefon tostu başlık satırında; vurgu açıklık basamakları (kobalt #5B8CFF, lavanta #D4B8FF); alınamaz düğüm de çerçeveli fiyat rozeti gösterir; tek birincil düğme dili `--pri75` + devre dışı/basılı durumları; Başla 16 px içeride; prestij anında Geri gizli; seçili şerit #F3F5F8.
+- **Kullanıcı ek istekleri (taslak 3):** yükseltme + mağaza tek panel (§4); bakiye altın sarı (§4b; psikolog 1. turda para yeşilini sorgulamadı, kullanıcı haklı: yeşil kâr anlamında da kullanıldığı için bakiye ile kâr karışıyordu).
+- **3. tur, işlendi → KUSURSUZ:** 2. turun 4 maddesi Taslak 3'te zaten işlenmişti (psikolog eski kopyayı okudu); kalan iki madde eklendi: sarı metin testi bakiye ekranını hariç tutar; tek panelde yapışkan bölüm başlıkları + en üstten açılış. Psikolog bakiyenin yeşil olmasını 1. turda gözden kaçırdığını kabul etti (yeşil kâr anlamında da kullanılıyordu).

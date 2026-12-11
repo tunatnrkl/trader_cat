@@ -53,6 +53,8 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   Kıvırcık kedi (`catGrid3`, palet aynı), büyüteç `SVG68.lens`, `#pac` gizli, besleme çizgisi `#dbar.ln73`, hakem penaltı balonu `refPen73`, prestij tek gümüş kutu + krem düğümler, Ayna kalktı, forma önizleme `width:auto`.
 - **v74 (2026-12-11):** belge `docs/tasarim/v74-tasarim.md`, `<style id="v74">`, ekran `docs/tasarim/v74-ekran/`. Paneller pürüzsüz parlak gümüş (`--sv74a/b`), kart/düğmeler siyah parlak (`--bk74`), yükseltme/mağaza kartı grafit (`--gr74`); sol vurgu altın #FFC54D, sağ camgöbeği #5ED8F5, para yeşil #57E39B gömme siyah ekranda (`#v62c`).
   Prestij: dallar tek grafit kutu, ayraç/başlık kutusu yok, başlık dal renginde (`HC74`), düğümler parlak gümüş. **Fiyat = coin fiyatı × sabit oran:** Analiz 0,6/1,5/3,75, Volatilite 0,5/1,25/3,125, Kaldıraç 3/6/12, Katalog 2–4 ×1,2 (`ANM/VLM/KM74`, `levC`); UTH koşu 2–4 kalibre, Ember 72; `ITEMP` 7M/7.5T/6.2Qi/2.2Sp. Sim ~338 dk.
+- **v75 (2026-12-11):** şartname `docs/v75-prompt.md` (psikolog 3 tur), belge `docs/tasarim/v75-tasarim.md`, "v75 BAŞLA … v75 SON" JS + `<style id="v75">`, ekran `docs/tasarim/v75-ekran/`. Monitör pürüzsüz parlak gümüş (vida/fırça/ızgara yok, `--sv75*`), telefonda çerçeve 16/44 (ekran 718 yüksek, paneller 368, `fit75`).
+  **Mağaza + Yükseltmeler tek sağ panel** (`#up68` `#right` içinde, ok/açılır liste yok). Bakiye altın #FFC54D. Kataloglar kobalt/bakır/lavanta/fuşya (`CATC`, `--t75/--h75/--k75*`), sarı yazı yok, seviye nokta `.dt75`. Prestij: sol ray (Masaya dön, sekmeler dikey, Yeni koşu altta), sağ tam boy ayrıntı, düğümde fiyat rozeti `pz75`, Esc. Başla gümüş-beyaz `--pri75`. Bildirim ekranı/düğmeyi örtmez (`bnPlace`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -72,7 +74,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (179 kontrol, QUICK=1 ile 137; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (179 kontrol, QUICK=1 ile 137; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

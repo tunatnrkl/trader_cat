@@ -3556,6 +3556,151 @@ html:not(#z){
 #stage#stage#stage#stage#stage#stage #ptree .ps-b.buy.nm{color:var(--rd74)}
 #stage#stage#stage#stage#stage#stage #ptree .ps-b.use{background:var(--bk74h);color:var(--gn74)}
 </style>
+<style id="v75">
+#stage:has(#ptree.on) .rc67,body:has(#ptree.on) .rc67,body:has(#ptree.on) #dw68,body:has(#ptree.on) #pop{visibility:hidden}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-sum.slate65::before{position:static;display:block;margin-bottom:2px}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pt-buy[data-shopopen]{background:var(--pri75);color:var(--pri75t);border:0;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 rgba(0,0,0,.4)}
+
+/* v75 §9: panel vidaları kalkar; paneller monitörle aynı gümüş, biraz koyu */
+#stage#stage #left,#stage#stage #right,#stage#stage.shop73 #right,#stage#stage #rc68{--rk71bg:var(--sv75a),var(--sv75p)}
+
+/* v75 (docs/v75-prompt.md): parlak pürüzsüz gümüş bilgisayar, ince telefon çerçevesi, tek sağ panel, renkli kataloglar, yeni Prestij düzeni. Yeni !important yok. */
+:root{--sv75a:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.35) 20.6%,rgba(255,255,255,.35) 29%,rgba(255,255,255,0) 29.6%,rgba(255,255,255,0) 64%,rgba(255,255,255,.14) 64.6%,rgba(255,255,255,.14) 67%,rgba(255,255,255,0) 67.6%);
+ --sv75h:linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 1.2%,rgba(0,0,0,0) 51.4%,rgba(127,135,144,.9) 51.6%,rgba(127,135,144,.9) 51.9%,rgba(233,236,239,.9) 52.1%,rgba(233,236,239,0) 54%,rgba(0,0,0,0) 99%,rgba(110,117,126,.9) 100%);
+ --sv75b:linear-gradient(180deg,#F2F4F7 0%,#D8DCE1 50%,#B9BFC7 53%,#9EA5AE 100%);
+ --sv75p:linear-gradient(180deg,#E4E7EB 0%,#CBD0D6 50%,#ADB3BB 53%,#959CA5 100%);
+ --pri75:linear-gradient(180deg,#F2F4F7,#C9CED5);--pri75t:#11161C;--pri75d:#3A424C;--pri75dt:#B9C2CC}
+html.lampoff{--sv75a:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.25) 20.6%,rgba(255,255,255,.25) 29%,rgba(255,255,255,0) 29.6%)}
+/* 2) monitör kasası: fırça izi, anodize ve vida yok; keskin ufuk çizgisi + tek parlama bandı */
+#stage#stage #mon{--brush71:linear-gradient(transparent,transparent);--sheen71:var(--sv75h);--diag71:var(--sv75a);
+ --mon-face-0:#F2F4F7;--mon-face-1:#D8DCE1;--mon-face-2:#9EA5AE;--mon-edge-hi:#FFFFFF;--mon-edge-lo:#6E757E;--mon-side:#8D949D;--mon-lip:#1A1F26;--mon-chin-0:#C3C8CF;--mon-chin-1:#A7AEB6}
+#stage .sw71{display:none}
+#stage #mon .gr71,#stage #mon .chin .pled{display:none}
+#stage#stage #mon .swrap{outline:2px solid #1A1F26}
+/* 8) telefon: ince çerçeve (yan/üst 16, çene 44); ekran yüksekliği artar, kazanılan genişlik yan panellere (JS fit75) */
+#stage#stage.tel{--frs:16px;--frc:44px;--frh:718px}
+#stage.tel #mon .mp71{right:24px;height:28px;font-size:14px}
+/* §4 tek sağ panel: #right levhası yükseltmeleri de kapsar; #up68'ın kendi levhası/vidası yok; bölüm başlıkları kazıma yazı */
+#stage#stage #right #up68{position:static;background:none;box-shadow:none;border:0;padding:4px 6px 0;margin:0;flex:none;width:auto}
+#stage#stage #right #up68::before,#stage#stage #right #up68::after{display:none}
+#stage#stage #right{display:flex;flex-direction:column}
+#stage#stage #right.off75 #pgh68,#stage#stage #right.off75 #shop{display:none}
+#stage#stage #right #pgh68{justify-content:center;background:none;box-shadow:none;margin:6px 10px 2px;height:30px;border-top:1px solid rgba(110,117,126,.55)}
+#stage#stage #right #pgh68 .pa68,#stage#stage #right #pgh68 .pd68{display:none}
+#stage#stage #right #shop{flex:1 1 auto;min-height:0}
+#stage#stage #right .shd.sbt i{display:none}
+/* §4b bakiye altın sarı (para = altın); yeşil yalnız kâr, kırmızı yalnız zarar */
+#stage#stage#stage #v62c .cv,#stage#stage#stage #v62c .cv *{color:#FFC54D}
+#stage#stage#stage #v62c .v-bar .vf{background:#FFC54D}
+/* §3 katalog kimlik renkleri: zemin "renkli siyah", vurgu açıklık basamaklı (kobalt L60 · fuşya L68 · bakır L74 · lavanta L79) */
+#stage .tr72[data-k="0"]{--kt-acc:#5B8CFF;--kt-bar:#5B8CFF;--kt-price:#FFFFFF;--t75:#101A33;--h75:#1A2A55;--k75a:#1A2A55;--k75b:#0D1630}
+#stage .tr72[data-k="1"]{--kt-acc:#FF9E6E;--kt-bar:#FF9E6E;--kt-price:#FFFFFF;--t75:#2A160D;--h75:#44261A;--k75a:#44261A;--k75b:#22120A}
+#stage .tr72[data-k="2"]{--kt-acc:#D4B8FF;--kt-bar:#D4B8FF;--kt-price:#FFFFFF;--t75:#1C1336;--h75:#2E2058;--k75a:#2E2058;--k75b:#150F2C}
+#stage .tr72[data-k="3"]{--kt-acc:#F27BD0;--kt-bar:#F27BD0;--kt-price:#FFFFFF;--t75:#2A0E24;--h75:#3D1636;--k75a:#3D1636;--k75b:#200A1C}
+#stage#stage#stage #list .tr72{background:var(--t75);border-radius:12px;padding:0 6px 6px;margin-bottom:8px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kt-acc) 30%,transparent),0 1px 0 rgba(255,255,255,.5)}
+#stage#stage#stage #list .th72{background:var(--h75);margin:0 -6px 6px;border-radius:12px 12px 0 0;box-shadow:inset 4px 0 0 var(--kt-acc),inset 0 -1px 0 rgba(0,0,0,.4)}
+#stage#stage#stage #list .th72{grid-template-columns:auto 16px minmax(0,1fr) auto;gap:6px;padding:0 6px 0 10px}
+#stage#stage#stage.tel #list .th72{grid-template-columns:auto 32px minmax(0,1fr) auto}
+#stage#stage#stage #list .th72 .tt72{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:4px;overflow:hidden}
+#stage#stage#stage #list .th72 .tt72 b{font-size:15px}#stage#stage#stage.tel #list .th72 .tt72 b{font-size:26px}
+#stage#stage#stage #list .th72 .tt72 b,#stage#stage#stage #list .th72 .tt72 small{color:#F3F5F8;text-shadow:none}
+#stage#stage#stage #list .th72 .tt72 small{display:none}
+#stage#stage#stage #list .th72 .st72{flex-direction:row;gap:3px}#stage#stage#stage #list .th72 .st72 em.h72{position:static}
+#stage#stage#stage #list .th72 .st72 em{background:rgba(0,0,0,.45);color:#F3F5F8;box-shadow:none}
+#stage .kn75{flex:none;display:grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--kt-acc);color:var(--t75);font:700 13px/1 var(--k-fr);font-style:normal}
+#stage.tel .kn75{min-width:40px;height:40px;font-size:24px;border-radius:10px}
+#stage#stage#stage #list .cc72{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18)),linear-gradient(180deg,var(--k75a),var(--k75b));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kt-acc) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+#stage#stage#stage #list .cc72:hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.12)),linear-gradient(180deg,var(--k75a),var(--k75b))}
+#stage#stage#stage #list .cc72.on{box-shadow:inset 0 0 0 2px var(--kt-acc),inset 0 1px 0 rgba(255,255,255,.2)}
+#stage#stage#stage #list .cc72.lk{background:linear-gradient(180deg,color-mix(in srgb,var(--k75b) 70%,#000),#07080A)}
+#stage#stage#stage #list .cc72.lk:not(.nx){min-height:0;height:36px;padding-top:0;padding-bottom:0}
+#stage#stage#stage #list .cc72.lk:not(.nx) .so72{width:24px;height:24px}#stage#stage#stage #list .cc72.lk:not(.nx) .so72 .v-coin{transform:scale(.55)}
+#stage#stage#stage.tel #list .cc72.lk:not(.nx){height:60px}
+#stage#stage#stage #list .cc72 .r1 b{color:#F3F5F8}
+#stage#stage#stage #list .cc72 .pr72{color:#FFFFFF;font-weight:700}
+#stage#stage#stage #list .cc72.poor .pr72{color:#B9C2CC;font-weight:600}
+#stage#stage#stage #list .cc72.poor .pr72::after{content:'';display:inline-block;width:.75em;height:.75em;margin-left:4px;background:currentColor;-webkit-mask:var(--lk75) center/contain no-repeat;mask:var(--lk75) center/contain no-repeat}
+#stage{--lk75:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3h1.5v12h-13V10zm2.5 0h5V7a2.5 2.5 0 0 0-5 0z'/%3E%3C/svg%3E")}
+#stage#stage#stage #list .cc72 .r2,#stage#stage#stage #list .cc72 .d72,#stage#stage#stage #list .cc72 .r3,#stage#stage#stage #list .cc72 .r3 small{color:#B9C2CC}
+#stage#stage#stage #list .cc72 .s72.j svg{fill:rgba(255,197,77,.2);stroke:#FFC54D}#stage#stage#stage #list .cc72 .s72.j.f svg{fill:#FFC54D}
+#stage#stage#stage #list .cc72 .s72.v svg{fill:rgba(127,200,255,.2);stroke:#7FC8FF}#stage#stage#stage #list .cc72 .s72.v.f svg{fill:#7FC8FF}
+#stage#stage#stage #list .cc72 .so72{background:rgba(0,0,0,.45)}
+#stage#stage#stage .cc72 .v-coin{color:var(--kt-acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kt-acc) 55%,transparent)}
+#stage#stage#stage .cc72 .v-coin svg{stroke:var(--kt-acc)}
+#stage .dt75{display:flex;gap:4px;align-items:center}
+#stage .dt75 i{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kt-acc) 55%,transparent)}
+#stage .dt75 i.f{background:var(--kt-acc);box-shadow:none}
+#stage.tel .dt75 i{width:14px;height:14px}#stage.tel .dt75{gap:6px}
+#stage#stage#stage #list .cc72 .r3.dt75w{justify-content:flex-end}
+#stage#stage#stage #list .cc72 .lb72 u{background:var(--kt-acc)}
+/* §8 telefon: "COİNLER" başlığı gizli (katalog başlığı yeterli) */
+#stage.tel#stage#stage #ch73{display:none}
+/* §7 Prestij Merkezi yeni yerleşim: masaüstünde sol ray (Masaya dön · başlık · Pati · dikey sekmeler · bu koşu · Yeni koşu), ortada ağaç, sağda tam boy ayrıntı */
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:18px;row-gap:14px}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-h,html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-f{display:contents}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-go[data-tclose]{grid-column:1;grid-row:1;justify-self:stretch;height:52px;border-radius:10px;background:var(--bk74);color:#F3F5F8;font:600 17px var(--k-fr);box-shadow:var(--bk74sh);clip-path:none;padding:0 16px;text-align:left}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-t{grid-column:1;grid-row:2;align-self:start}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-bal{grid-column:1;grid-row:3;justify-self:start}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-tabs{grid-column:1;grid-row:4;display:flex;flex-direction:column;gap:8px;align-self:start;width:100%;padding:0;background:none;box-shadow:none}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-tabs button{width:100%;height:56px;text-align:left;padding:0 18px;border-radius:10px;background:var(--sv75p);color:#1E242B;box-shadow:inset 0 1px 0 #FFFFFF,0 1px 0 rgba(0,0,0,.35);font:600 17px var(--k-fr)}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-tabs button.on{background:var(--bk74);color:#FFFFFF;font-weight:700;box-shadow:inset 4px 0 0 #F3F5F8,var(--bk74sh)}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-sum{grid-column:1;grid-row:5;align-self:end;flex-direction:column;align-items:flex-start;gap:8px;height:auto;padding:14px 16px}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-sum .ch66{flex-wrap:wrap}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-go[data-tgo]{grid-column:1;grid-row:6;height:56px;width:100%;background:var(--pri75);color:var(--pri75t);box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 #6E757E;clip-path:none;border-radius:10px;font:700 17px var(--k-fr)}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .pc-b{grid-column:2;grid-row:1 / -1;min-height:0}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .p2-g{grid-template-columns:minmax(0,1fr) 400px;height:100%}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .k1side{height:100%}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .k1side .p2-det{flex:1 1 auto;min-height:0}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .p2-det .p2-act{margin-top:auto}
+/* §7.1 düğüm rozetleri: fiyat (dolu = alınabilir, çerçeveli = Pati yetmiyor); seçili beyaz halka; altın halka yok */
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67 em.pz75{background:#11161C;color:#FFFFFF;border:0;font:700 12px/1 var(--k-fr);padding:3px 6px;border-radius:6px;display:inline-flex;align-items:center;gap:3px;box-shadow:0 1px 0 rgba(255,255,255,.4)}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67 em.pz75.np{background:rgba(17,22,28,.55);color:#B9C2CC;box-shadow:inset 0 0 0 1px #B9C2CC}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67 em.pz75 svg{width:11px;height:11px;fill:currentColor}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67.av,html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67.np{outline:0;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 0 #6E757E}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67.sel{outline:3px solid #F3F5F8;outline-offset:2px}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .nd67.al{box-shadow:inset 0 0 0 2px var(--hc74),inset 0 1px 0 #FFFFFF,0 2px 0 #6E757E}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .tc67 header i{background:#0E1116;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .tc67 header i u{background:var(--hc74)}
+/* §7.2 Pati Dükkânı: kategoriler yatay çip (iç içe ikinci sol gezinme yok) */
+html body #stage#stage#stage#stage#stage#stage#stage #ptree .ps-cats{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;height:auto;align-self:start}
+/* §7.3 telefon: üst çubuk (Geri · sekmeler · Pati), dallar yatay çip, ağaç geniş, ayrıntı sağda */
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px;row-gap:8px}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-go[data-tclose]{grid-column:1;grid-row:1;height:88px;font-size:30px;padding:0 26px;align-self:center}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-t,html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-sum{display:none}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-tabs{grid-column:2;grid-row:1;flex-direction:row;justify-content:center;width:auto;justify-self:center}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-tabs button{width:auto;height:88px;font-size:30px;padding:0 30px;text-align:center}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-bal{grid-column:3;grid-row:1;justify-self:end}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-b{grid-column:1 / -1;grid-row:2}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .pc-go[data-tgo]{grid-column:1 / -1;grid-row:3;height:88px;font-size:30px}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .p2-g{grid-template-columns:minmax(0,1fr) 520px;grid-template-rows:auto minmax(0,1fr);gap:10px}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .p2-bt{grid-column:1;grid-row:1;flex-direction:row;gap:10px;height:auto;width:auto}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .p2-bt button{flex:1 1 0;height:84px;min-height:0;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .p2-map{grid-column:1;grid-row:2;min-height:0}
+html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .p2-det,html body #stage.tel#stage#stage#stage#stage#stage#stage #ptree .k1side{grid-column:2;grid-row:1 / -1;min-height:0}
+/* §6 bildirim kutusu: masaüstünde ≤ 300 geniş, sağda; telefonda alçak (≤ 36 px) */
+#bn{max-width:300px}
+#bn .bn{text-align:left;max-width:300px}
+#bn.t75 .bn{padding:3px 10px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bn.t75 .bn b{display:inline;font-size:13px}#bn.d75 .bn{padding:6px 14px;max-width:340px}#bn.d75 .bn b{font-size:15px}#bn.d75 .bn small{font-size:13px}#bn.t75 .bn small{display:inline;font-size:11px;margin-left:6px}
+/* §5 Başla: tek birincil düğme dili (--pri75); kaldıraç çipi beyaz yazı; büyük sayılara etiket */
+#stage#stage #mon #main{--gold-400:#F2F4F7;--gold-500:#C9CED5;--gold-700:#6E757E;--on-gold:#11161C;--acc:#C9CED5;--accT:#11161C}
+#stage#stage #mon .pbtn{--on-gold:#F3F5F8}
+#stage .tstrip .tl[data-l75],#stage .tstrip .tr[data-l75]{position:relative}
+#stage .tstrip .tl[data-l75]::before,#stage .tstrip .tr[data-l75]::before{content:attr(data-l75);position:absolute;top:-16px;font:600 12px/1 var(--k-fr);letter-spacing:.06em;text-transform:uppercase;color:#B9C2CC}
+#stage .tstrip .tl[data-l75]::before{left:2px}#stage .tstrip .tr[data-l75]::before{right:2px}
+#stage.tel .tstrip .tl[data-l75]::before,#stage.tel .tstrip .tr[data-l75]::before{font-size:22px;top:-26px}
+#stage#stage#stage #hP{font-size:36px}
+/* §8 telefon: kâğıt katalog %60, hedef tek satır */
+#stage.tel .cat68.c69{scale:.6;transform-origin:50% 100%}
+#stage#stage#stage #v62c .tg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage.tel#stage#stage#stage #left #v62c .tg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:38px}#stage.tel#stage#stage#stage #left #v62c .tg .n{display:inline}
+/* §8 dokunma hedefi ≥ 44 CSS px (sahne ölçeği ~0,43 → ≥ 102 sahne birimi): görünmez genişletilmiş alan */
+#stage.tel .ub68,#stage.tel #right .go,#stage.tel #ptree .pc-tabs button,#stage.tel #ptree .p2-bt button{position:relative}
+#stage.tel .ub68::before,#stage.tel #right .go::before{content:'';position:absolute;inset:-24px -18px}
+/* §3 başlık sığsın: yıldız sayaçları küçük, Hatıra rozeti başlıkta yok (kartlarda var) */
+#stage#stage#stage #list .th72 .st72 em{font-size:10px;padding:2px 4px}
+#stage#stage#stage #list .th72 .st72 em.h72{display:none}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -3590,7 +3735,7 @@ html:not(#z){
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v74 · 450bd72+ · 2026-12-11';
+const BUILD='v75 · d2eaa31+ · 2026-12-11';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -5266,7 +5411,7 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  x.beginPath();x.arc(ex,ey,8,0,7);x.fillStyle='#F4EEE3';x.fill();x.lineWidth=3.5;x.strokeStyle=OLC;x.stroke();x.beginPath();x.arc(ex,ey,3.5,0,7);x.fillStyle=cc;x.fill();
  {const th=TEL?42:26,ty=Math.min(B-12,Math.max(T+12,ey)),tx=fa(G.cur),tw=SW-R-12;rr(x,R+4,ty-th/2+3,tw,th,th/2);x.fillStyle=OLC;x.fill();rr(x,R+4,ty-th/2,tw,th,th/2);x.fillStyle=cc;x.fill();x.lineWidth=2.5;x.strokeStyle=OLC;x.stroke();
   x.fillStyle='#060A20';x.font=fitF(x,tx,tw-14,TEL?30:18).replace('800','900');x.textAlign='center';x.fillText(tx,R+4+tw/2,ty+1);x.textAlign='left'}
- if(G.st==='ready'||G.st==='over'){const msg=G.st==='over'?'':LANG==='en'?'Ready! Press start':'Hazır! Başla’ya bas';if(msg){x.font='650 '+(TEL?30:22)+'px '+KF;const w=x.measureText(msg).width+44,cx=(L+R)/2,cy=(T+B)/2-34,hh=TEL?56:44;
+ if(G.st==='ready'||G.st==='over'){const msg=(G.st==='over'||POPON||document.querySelector('.rc67'))?'':LANG==='en'?'Ready! Press start':'Hazır! Başla’ya bas';if(msg){x.font='650 '+(TEL?30:22)+'px '+KF;const w=x.measureText(msg).width+44,cx=(L+R)/2,cy=(T+B)/2-34,hh=TEL?56:44;
   rr(x,cx-w/2,cy-hh/2,w,hh,12);x.fillStyle='rgba(16,23,52,.92)';x.fill();x.lineWidth=1.5;x.strokeStyle='rgba(150,172,255,.28)';x.stroke();x.fillStyle='#DCE3F7';x.textAlign='center';x.fillText(msg,cx,cy+1);x.textAlign='left'}}}
 /* Tur 2/Adım 4: SAT etiketi ve başlıktaki büyük yüzde aynı fonksiyondan, aynı karede (fark 0) */
 function satTxt(tr){const v=eq(tr,G.curU);return 'SAT · '+fm(v)+(TEL?'\n':' ')+'('+(v>=tr.st?'▲ ':'▼ ')+pcs(Number(v-tr.st)/Number(tr.st))+')'}
@@ -8573,4 +8718,62 @@ G.try65='';mirrorHTML=function(){return ''};
 {const sh=shopHTML;shopHTML=function(){G.try65='';return sh.apply(this,arguments).replace(/ data-try="[^"]*"/g,'').replace(/ data-on65="1"/g,'')}}
 window.v73={lay73,WIN73};
 /* ===================== v73 SON ===================== */
+/* ===================== v75 BAŞLA: gümüş yeniden yapım (docs/v75-prompt.md) ===================== */
+/* §8 telefon: çerçeve inceldi → yan paneller her biri +32 sahne birimi, ekran genişliği aynı kalır */
+function fit75(){const st=$('#stage');if(!st||!TEL)return;const W=parseFloat(st.style.width)||0,cw0=parseFloat(st.dataset.cw75||st.style.getPropertyValue('--cw'))||0;if(!W||!cw0)return;
+ st.dataset.cw75=cw0;const cw=cw0+32,sw=W-2*cw-40;st.style.setProperty('--cw',cw+'px');st.style.setProperty('--sw',sw+'px');st.style.setProperty('--pk',((cw-6)/((parseFloat(st.style.getPropertyValue('--cw0'))||cw0)-6)).toFixed(4))}
+{const f0=fit;fit=function(){const st=$('#stage');if(st)delete st.dataset.cw75;const r=f0.apply(this,arguments);fit75();try{lay73()}catch(e){}return r}}
+fit();
+/* §2 monitör ayağı gümüş (eski kural !important; satır içi önem eski imp68 kalıbı) */
+function stand75(){const n=document.querySelector('#scene .stand.n'),f=document.querySelector('#scene .stand.f');
+ imp68(n,{background:'linear-gradient(90deg,#9EA5AE,#E4E7EB 38%,#C3C8CF 70%,#9EA5AE)','background-blend-mode':'normal','box-shadow':'inset 0 -6px 8px rgba(0,0,0,.18)'});
+ imp68(f,{background:'linear-gradient(180deg,#F2F4F7,#C3C8CF 55%,#9EA5AE)','background-blend-mode':'normal','box-shadow':'0 2px 0 #6E757E,inset 0 1px 0 #FFFFFF'})}
+stand75();
+/* §4 Yükseltmeler + Mağaza TEK panel (kullanıcı: ayrı kutularda alt alta olmasın): #up68, #right'ın içine taşınır; #right her zaman görünür,
+   mağaza kapalıyken yalnız yükseltmeler. Mağaza sayfaları (oklar) kalkar: Bobby/Özel ve Otomasyon bölümleri tek listede. */
+lay73=function(){const st=$('#stage'),r=$('#right'),rc=$('#rc68'),up=$('#up68'),ic=$('#ic68'),t=$('#tabs68');if(!st||!r||!rc||!up)return;
+ if(t)imp68(t,{display:'none'});
+ let h=$('#ch73');if(!h){h=document.createElement('div');h.id='ch73';const li=$('#list');li.before(h)}
+ const hk=LANG;if(h._k!==hk){h._k=hk;h.textContent=L('Coinler')}
+ if(up.parentElement!==r)r.insertBefore(up,r.firstChild);
+ const on=!!S.shop67&&!S.pz;if(on)pgh68();
+ const top=rc.offsetTop+(ic?ic.offsetTop+ic.offsetHeight:0)+14,bot=WIN73().y-12;
+ imp68(r,{left:rc.offsetLeft+'px',top:top+'px',width:rc.offsetWidth+'px',height:Math.max(160,bot-top)+'px',visibility:'visible','pointer-events':'auto','z-index':'3'});
+ r.classList.toggle('off75',!on);st.classList.toggle('shop68',false);st.classList.toggle('shop73',true)};
+{const t0=tag68;tag68=function(){G.pg68=0;const sc=$('#shopc');if(!sc)return t0.apply(this,arguments);const sec=['c','0','1','0'];let si=-1;
+ [...sc.children].forEach(n=>{if(n.classList.contains('shd'))si++;n.dataset.pg68=sec[Math.max(0,Math.min(3,si))]});
+ [...$('#shop').children].forEach(n=>{if(n.id!=='shopc')n.dataset.pg68='1'});
+ document.querySelectorAll('#shop [data-pg68]').forEach(n=>{if(n.dataset.pg68!=='c')n.style.removeProperty('display');else n.style.setProperty('display','none','important')})}}
+pg68=function(){G.pg68=0;try{tag68();pgh68()}catch(e){}};
+try{lay73();tag68()}catch(e){}
+/* §3 katalog: kimlik renkleri CATC (kâğıt katalog dahil), numara rozeti, seviye noktaları */
+CATC[0]=['#5B8CFF','#2A4AA8','#FFFFFF'];CATC[1]=['#FF9E6E','#A8522A','#2A1206'];CATC[2]=['#D4B8FF','#6B4FB8','#1C1336'];CATC[3]=['#F27BD0','#A23A86','#2A0E24'];
+{const c0=card72;card72=function(i,nl){let h=c0.apply(this,arguments);if(!S.open[i])return h;const s=svOf68(i)||[0,1],n=Math.min(6,s[1]|0);
+ if(n>0)h=h.replace(/<span class="r3( mx)?"><small>[^<]*<\/small><i class="lb72">.*?<\/i><\/span>/,`<span class="r3 dt75w"><span class="dt75" aria-hidden="true">${Array.from({length:n},(_,k)=>`<i class="${k<s[0]?'f':''}"></i>`).join('')}</span></span>`);return h}}
+{const t0=tray72;tray72=function(k,nl){return t0.apply(this,arguments).replace('<img class="bi72"',`<em class="kn75" aria-hidden="true">${k+1}</em><img class="bi72"`)}}
+try{renderSide.k68='';renderSide()}catch(e){}
+/* §7 Prestij: "Kapat" → "← Masaya dön" (sol üst), Esc kapatır (prestij anı hariç); fiyat rozetleri; Tecrübe tekrarı kalkar; ön koşul bir kez */
+I18N.en['Masaya dön']='Back to desk';I18N.en['Bu dal açılınca ayrıntılar görünür.']='Details appear once the previous node is unlocked.';
+{const t0=treeHTML;treeHTML=function(){return t0.apply(this,arguments).replace(/(<button class="pc-go sec" data-tclose="1"[^>]*>)[^<]*(<\/button>)/,`$1← ${L('Masaya dön')}$2`)}}
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const o=$('#ptree');if(!o||!o.classList.contains('on')||S.pz)return;const b=o.querySelector('[data-tclose]');if(b){e.preventDefault();b.click()}});
+{const n0=nd67;nd67=function(n){let h=n0.apply(this,arguments);const s=st67(n);if(s==='av'||s==='np'){const c=tCost(n),pz=`<em class="pz75${s==='np'?' np':''}" aria-hidden="true">${PAWSVG}${c}</em>`;
+ h=h.replace(/<em>[^<]*<\/em>/,'');h=h.replace('</svg>','</svg>'+pz)}return h}}
+txTxt=function(n){return String(n)};
+{const d0=detHTML;detHTML=function(){let d=d0.apply(this,arguments);try{const n=tnode2(TRSEL2);if(n&&n.q&&!tReq(n)){let k=0;d=d.replace(new RegExp(L('Önce')+':','g'),m=>(k++===0?m:m));
+ d=d.replace(/<small class="p2-when[^"]*">[^<]*<\/small>/g,'').replace(/<p class="req">[\s\S]*?<\/p>/g,'').replace(/<small class="p2-req[^"]*">[^<]*<\/small>/g,'').replace(/<p class="p2-dd">[^<]*<\/p>/,`<p class="p2-dd">${L('Bu dal açılınca ayrıntılar görünür.')}</p>`)}}catch(e){}return d}}
+/* §6 bildirimler: masaüstünde Başarımlar (kupa) simgesinin altında sağda; telefonda ekran başlık satırında coin adının yerinde; düğmelerle kesişmez */
+bnPlace=function(){const c=$('#bn');if(!c)return;try{const tl=document.body.classList.contains('tel');
+ if(tl&&document.querySelector('#ptree.on')){const h=c.offsetHeight||30;c.style.top=Math.max(0,Math.round(innerHeight-h-6))+'px';c.style.left=Math.round(innerWidth/2)+'px';c.style.right='auto';c.style.transform='translateX(-50%)';c.classList.add('t75');return}
+ if(tl){const n=$('#hN');if(n&&n.offsetParent){const r=n.getBoundingClientRect();c.style.top=Math.round(r.top)+'px';c.style.left=Math.round(r.left+r.width/2)+'px';c.style.right='auto';c.style.transform='translateX(-50%)';c.classList.add('t75');return}}
+ const ic=document.querySelector('#ic68 .ib68');if(ic){const r=ic.getBoundingClientRect();c.style.top=Math.round(r.top)+'px';c.style.left='auto';c.style.right=Math.round(innerWidth-r.left+10)+'px';c.style.transform='none';c.style.alignItems='flex-end';c.classList.add('t75','d75');
+  const sw=document.querySelector('.swrap');if(sw){const st=sw.getBoundingClientRect().top,h=c.offsetHeight||0;if(h&&Math.round(r.top)+h>st-2)c.style.top=Math.max(0,Math.round(st-h-2))+'px'}}}catch(e){}};
+{const b1=bp68;bp68=function(){const r=b1.apply(this,arguments);bnPlace();return r}}
+addEventListener('resize',()=>setTimeout(bnPlace,120));
+/* §5 büyük sayı etiketleri (Süre / Değişim) */
+I18N.en['Süre']=I18N.en['Süre']||'Time';I18N.en['Değişim']='Change';
+function lbl75(){const a=document.querySelector('.tstrip .tl'),b=document.querySelector('.tstrip .tr');if(a&&a.dataset.l75!==L('Süre'))a.dataset.l75=L('Süre');if(b&&b.dataset.l75!==L('Değişim'))b.dataset.l75=L('Değişim')}
+{const u=ui;ui=function(){const r=u.apply(this,arguments);try{lbl75()}catch(e){}return r}}lbl75();
+{const f0=revealCard67;revealCard67=function(o){if(document.querySelector('#ptree.on')){if(!G['rw75'+o.id]){G['rw75'+o.id]=1;setTimeout(()=>{G['rw75'+o.id]=0;revealCard67(o)},800)}return}return f0.apply(this,arguments)}}   /* v75: açılış kartı Prestij Merkezi kapanınca gelir */
+{const f0=popNext;popNext=function(){if(document.querySelector('#ptree.on')&&POPQ.length){$('#pop').classList.remove('on');clearTimeout(G.pw75);G.pw75=setTimeout(popNext,800);return}return f0.apply(this,arguments)}}   /* v75: açılış rozeti Prestij Merkezi üstüne çıkmaz */
+/* ===================== v75 SON ===================== */
 </script></body></html>
