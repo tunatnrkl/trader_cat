@@ -57,6 +57,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   **Mağaza + Yükseltmeler tek sağ panel** (`#up68` `#right` içinde, ok/açılır liste yok). Bakiye altın #FFC54D. Kataloglar kobalt/bakır/lavanta/fuşya (`CATC`, `--t75/--h75/--k75*`), sarı yazı yok; **v75b yapı:** başlıkta numara + 5 parçalı ilerleme `.pg75`, coinler 2 sütun kare kart (112, ikramla 88), seviye rozeti `.lv75` + alt çubuk, boss/ikram iki sütun. **Prestij Merkezi v74 düzeninde** (kullanıcı geri aldı); yalnız Esc kapatır. Başla gümüş-beyaz `--pri75`. Bildirim ekranı/düğmeyi örtmez (`bnPlace`).
 - **v76 (2026-12-11):** belge `docs/tasarim/v76-tasarim.md`, "v76 BAŞLA … v76 SON" JS, ekran `docs/tasarim/v76-ekran/`. Coinler yine alt alta, siyah metal içe basık; katalog kâğıdı parlak + sürüklenir (`grab69`); dükkân 5 Pati (`SHOPP=5`, `.sh76`), masada mini dükkân + katlı başarım kâğıdı (`desk76`), kedi tanıtımı (`intro76`, `S.in76`);
   Prestij tuşu enine, basılı tut 1,2 sn = aynı prestijde koşu baştan (`restart76`); sağ panel tek parça kayar (zemin `#right`'ın kendi arka planı); Otomasyon Merkezi sade + ucuz (`SPCP` ×1, `RSLOT` ×1, `RACCC` ×1,2; sim toplam ~338 dk); besleme çizgisi `1-(1-t)^2,4`.
+- **v77 (2026-12-12):** belge `docs/tasarim/v77-tasarim.md`, "v77 BAŞLA … v77 SON" JS + `<style id="v77">`, ekran `docs/tasarim/v77-ekran/`. Yükseltmeler düğmesi hatası (`#up68` dinleyicisi); katalog/mağaza açılmadan zeminleri görünmez (`lc77`, kapalı `#right` = Yükseltmeler boyu);
+  açılış animasyonları (sol zemin bakiyenin altından uzar `gr77`, mağaza kartları sağdan `rv77s`, katalog 2–4 tepsi `in77`); kasa bir tık koyu; Dükkân + Başarımlar Prestij Merkezi'nden (kupa öncesi gizli), Prestij tuşu yalnız `S.pr≥1`;
+  basılı tut → onay `cf77` + Pati: coin 2/10/50/250, jackpot 1/5/25/125 (mavi 2×), seviye başına bir kez (`S.rp77`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

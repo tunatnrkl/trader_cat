@@ -3751,6 +3751,49 @@ html.lampoff{--sv75a:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255
 #stage#stage#stage#stage #up68 .um68 b{letter-spacing:-.015em}   /* v76: "Kaldıraç" 1 px taşıyordu */
 #stage#stage#stage#stage #right::before,#stage#stage#stage#stage #right::after{display:none}
 </style>
+<style id="v77">
+/* v77 (kullanıcı 12-11): bilgisayar bir tık koyu (yapı aynı) */
+#stage#stage#stage #mon{--mon-face-0:#E4E7EB;--mon-face-1:#C9CED4;--mon-face-2:#8E959E;--mon-edge-hi:#F3F5F7;--mon-side:#7E858E;--mon-chin-0:#B5BBC2;--mon-chin-1:#99A0A8}
+/* sol panel: katalog açılmadan zemin bakiyenin altında biter; açılınca aşağı uzar */
+#stage#stage#stage#stage#stage #left::before{clip-path:inset(0 0 var(--lc77,0px) 0 round 16px);transition:clip-path var(--lt77,0s) cubic-bezier(.25,.8,.25,1)}
+body.nocat66 #stage #ch73{visibility:hidden}
+#stage #left.gr77 #ch73,#stage #left.gr77 #list{animation:gl77 .6s .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes gl77{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+/* mağaza açılışı: kartlar sağdan sırayla */
+body.rv77s #stage #shop .shd,body.rv77s #stage #shop .sc{animation:sh77 .6s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:calc(.3s + var(--i77,0) * .06s)}
+@keyframes sh77{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+/* katalog 2–4: tepsi yukarıdan açılır, plaka soldan gelir, kartlar sırayla */
+#stage #list .tr72.in77{animation:tr77 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d77,0s)}
+@keyframes tr77{0%{clip-path:inset(0 0 100% 0 round 10px);transform:translateY(-10px)}55%{clip-path:inset(0 0 0 0 round 10px);transform:none}100%{clip-path:inset(-30px -30px -30px -30px);transform:none}}
+#stage #list .tr72.in77 .th72{animation:th77 .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d77,0s) + .15s)}
+@keyframes th77{from{transform:translateX(-105%);opacity:0}to{transform:none;opacity:1}}
+#stage #list .tr72.in77 .tb72>*{animation:cd77 .45s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--d77,0s) + .3s + var(--i77,0) * .07s)}
+@keyframes cd77{from{opacity:0;transform:scale(.86) translateY(8px)}to{opacity:1;transform:none}}
+/* Prestij Merkezi'ne dön onayı */
+#stage #cf77{position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(6,9,30,.62);animation:cf77in .2s ease-out;font-family:Inter,system-ui,sans-serif}
+@keyframes cf77in{from{opacity:0}}
+#cf77 .cf77b{width:min(540px,88%);box-sizing:border-box;background:linear-gradient(180deg,#F2F4F7,#C9CED5);border-radius:14px;padding:24px 28px 22px;color:#1A1F26;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 #FFFFFF;animation:cf77b .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes cf77b{from{transform:translateY(14px) scale(.97);opacity:0}}
+#cf77 .cf77i{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#1E2731;color:#C08BFF}
+#cf77 .cf77i svg{width:30px;height:30px}
+#cf77 .cf77i svg *{fill:currentColor}
+#cf77 h3{margin:12px 0 6px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+#cf77 p{margin:0 0 14px;font-size:15px;color:#3A424C;line-height:1.4}
+#cf77 ul{list-style:none;margin:0 0 8px;padding:10px 14px;background:#1E2731;border-radius:10px;box-shadow:inset 0 2px 6px rgba(0,0,0,.55);text-align:left}
+#cf77 li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:5px 0;color:#C9D0DA;font-size:14px}
+#cf77 li+li{border-top:1px solid rgba(255,255,255,.07)}
+#cf77 .k77{font-weight:700;color:#EEF1F5;border-left:3px solid var(--kc);padding-left:8px}
+#cf77 li b{color:#C08BFF;font-weight:700}
+#cf77 .cf77t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 14px;background:#1E2731;border-radius:10px;color:#C9D0DA;font-size:15px;box-shadow:inset 0 2px 6px rgba(0,0,0,.55)}
+#cf77 .cf77t b{color:#C08BFF;font-size:26px;font-weight:700}
+#cf77 .cf77t.z{justify-content:center;text-align:center}
+#cf77 small{display:block;margin:10px 0 0;font-size:12px;color:#4A535E}
+#cf77 .cf77a{display:flex;gap:10px;justify-content:center;margin-top:16px}
+#cf77 .cf77a button{font:600 16px Inter,system-ui,sans-serif;border:0;border-radius:8px;padding:12px 20px;cursor:pointer;background:#2E3742;color:#EEF1F5;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #12171D}
+#cf77 .cf77a .pri77{background:#C08BFF;color:#1C1336;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #6B4FB8}
+#cf77 .cf77a button:focus-visible{outline:3px solid #5ED8F5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#stage #left.gr77 #ch73,#stage #left.gr77 #list,body.rv77s #stage #shop .shd,body.rv77s #stage #shop .sc,#stage #list .tr72.in77,#stage #list .tr72.in77 .th72,#stage #list .tr72.in77 .tb72>*,#stage #cf77,#cf77 .cf77b{animation:none}}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -3785,7 +3828,7 @@ html.lampoff{--sv75a:linear-gradient(118deg,rgba(255,255,255,0) 20%,rgba(255,255
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v76 · d6defcf+ · 2026-12-11';
+const BUILD='v77 · a232ab8+ · 2026-12-12';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -6142,7 +6185,7 @@ function detHTML(){const n=tnode2(TRSEL2)||tnode2('tc2'),lv=tlv(n.id),bc=BR62[n.
  return `<div class="p2-det" style="--bc:${bc[1]};--bd:${bc[2]}"><div class="p2-dh"><em class="p2-pill">${L(bc[0])}</em><span>${n.tx?(txOn(n.tx)?'1/1':'0/1'):L('Sv')+' '+lv+'/'+mx}</span></div>
  <b class="p2-dn">${hid?L('Gizli'):L(n.n)}</b>${n.tx?'':`<div class="p2-dl">${n.c.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</div>`}<p class="p2-dd">${hid?L('Önce')+': '+L(tnode2(n.q).n):desc}</p>
  ${n.tx||hid?'':`<dl class="p2-nn"><dt>${L('ŞİMDİ')}</dt><dd>${lv?now:L('yok')}</dd>${nx?`<dt>${L('SONRAKİ')}</dt><dd class="nx">${nx}</dd>`:''}</dl>`}
- ${act}<small class="p2-ft">${n.tx?L('Sarsıntı: boss çöküşüne açık pozisyonla yakalanmak ya da likidasyon. Koşu başına en çok 2.'):L('Pati yalnız prestijde kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.')}</small>${n.q?`<small class="p2-req ${tReq(n)?'ok':''}">${L('Önce')}: ${L(tnode2(n.q).n)}${tReq(n)?' ✓':''}</small>`:''}</div>`}
+ ${act}<small class="p2-ft">${n.tx?L('Sarsıntı: boss çöküşüne açık pozisyonla yakalanmak ya da likidasyon. Koşu başına en çok 2.'):L('Pati prestijde ve Prestij Merkezi\'ne dönünce kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.')}</small>${n.q?`<small class="p2-req ${tReq(n)?'ok':''}">${L('Önce')}: ${L(tnode2(n.q).n)}${tReq(n)?' ✓':''}</small>`:''}</div>`}
 function sumChips(pz){const rows=pzRows67(pz),tot=rows.reduce((x,y)=>x+y[2],0);return rows.map(x=>`<span>${x[0]} <b>${x[2]<0?'−':'+'}${Math.abs(x[2])}</b></span>`).join('')+`<span class="tot67">${L('TOPLAM')} <b>+${tot}</b></span>`}
 treeHTML=function(){const pz=S.pz,lvP=pz?pz.r+1:S.pr;
  const sub=pz?`${L('PRESTİJ')} ${lvP} · ${L('KATALOG')} ${pz.r+1} ${L('TAMAMLANDI')}`:`${L('PRESTİJ')} ${lvP} · ${L('KOŞU')} ${S.pr+1}`;
@@ -7359,7 +7402,7 @@ if(/[?&]debug\b/.test(location.search)){const tag=document.createElement('div');
  addEventListener('pointerdown',e=>{const t=document.elementFromPoint(e.clientX,e.clientY);if(!t)return;const r=t.getBoundingClientRect();
   tag.style.cssText=`display:block;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;tag.dataset.n=(t.id?'#'+t.id:'')+(t.className&&typeof t.className==='string'?'.'+t.className.trim().split(/\s+/).join('.'):'')+' <'+t.tagName.toLowerCase()+'>';
   clearTimeout(tag._t);tag._t=setTimeout(()=>tag.style.display='none',1000)},true)}
-Object.assign(I18N.en,{'Oyun bitti':'Game over','Hemen uygulanır':'Applies right away','Sonraki koşuda uygulanır':'Applies from the next run','Pati yalnız prestijde kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.':'Paws are earned only at prestige; the tree can be bought any time, Respec only at prestige.'});
+Object.assign(I18N.en,{'Oyun bitti':'Game over','Hemen uygulanır':'Applies right away','Sonraki koşuda uygulanır':'Applies from the next run','Pati prestijde ve Prestij Merkezi\'ne dönünce kazanılır; ağaç her zaman alınır, Sıfırla yalnız prestijde.':'Paws are earned at prestige and when you return to the Prestige Center; the tree can be bought any time, Respec only at prestige.'});
 /* ---- v64 5.7: Pati Dükkânı ilk prestijde kendiliğinden açılır ---- */
 Object.assign(I18N.en,{'Yeni':'New','Pati Dükkânı açıldı':'Paw Shop is open','İlk prestijde açılır':'Opens at your first prestige'});
 /* v76: dükkân artık kendiliğinden açılmaz; Prestij Merkezi'nde ağaçtan ayrı "Dükkânı aç · 5 Pati" (SHOPP) */
@@ -8825,7 +8868,7 @@ function lbl75(){const a=document.querySelector('.tstrip .tl'),b=document.queryS
 
 /* ===================== v76 BAŞLA (kullanıcı 12-11): dükkân 5 Pati, masada dükkân + başarım çizelgesi, kedi tanıtımı, Prestij tuşu basılı tut = koşu baştan ===================== */
 Object.assign(I18N.en,{'Aç':'Open','DÜKKÂN':'SHOP','Koşu baştan başlayacak':'The run will restart','Yükseltmelerini al, sonra kapat: koşu yükseltmelerinle yeniden başlar.':'Buy your upgrades, then close: the run restarts with them.','Vazgeç':'Cancel','Baştan başla':'Restart','Koşu baştan başladı':'Run restarted','Basılı tut: baştan başla':'Hold: restart run','Prestij':'Prestige','Merkezi':'Center',
- 'Dükkânı açtın! Masadaki küçük dükkân benim.':'You opened the shop! The little shop on the desk is mine.','Oradan bana ve Bobby\'ye kıyafet, kap ve sticker alabilirsin.':'You can get outfits, bowls and stickers for me and Bobby there.','Yanındaki katlı kâğıt başarım çizelgesi.':'The folded card next to it is the achievement chart.','Başarımlar puan verir; puanla dükkândan alışveriş yaparsın.':'Achievements give points; you spend points in the shop.','Sağ üstteki Prestij Merkezi tuşunu basılı tutarsan koşu baştan başlar.':'Hold the Prestige Center button at the top right to restart the run.'});
+ 'Dükkânı açtın! Masadaki küçük dükkân benim.':'You opened the shop! The little shop on the desk is mine.','Oradan bana ve Bobby\'ye kıyafet, kap ve sticker alabilirsin.':'You can get outfits, bowls and stickers for me and Bobby there.','Yanındaki katlı kâğıt başarım çizelgesi.':'The folded card next to it is the achievement chart.','Başarımlar puan verir; puanla dükkândan alışveriş yaparsın.':'Achievements give points; you spend points in the shop.','Sağ üstteki Prestij Merkezi tuşunu basılı tutarsan Prestij Merkezi\'ne dönersin; açtığın coinler ve jackpotlar Pati kazandırır.':'Hold the Prestige Center button at the top right to return there; unlocked coins and jackpots earn Paws.'});
 {const t0=treeHTML;treeHTML=function(){try{if(S.cos&&!S.cos.shop&&PTAB==='shop')PTAB='tree'}catch(e){}let h=t0.apply(this,arguments);try{
  if(S.cos&&!S.cos.shop){const ok=S.pati>=SHOPP;h=h.replace(/<button data-ptab="shop"[^>]*>[^<]*<\/button>/,`<button type="button" class="sh76${ok?'':' np'}" data-shopopen="1">${PAWSVG}<span>${L('Pati Dükkanı')}</span><em>${L('Aç')} · ${SHOPP} ${L('Pati')}</em></button>`)}
  if(G.rst76)h=h.replace(/(<button[^>]*data-tclose="1"[^>]*>)[^<]*(<\/button>)/,`<div class="rs76"><b>${L('Koşu baştan başlayacak')}</b><span>${L('Yükseltmelerini al, sonra kapat: koşu yükseltmelerinle yeniden başlar.')}</span><button type="button" data-rst76c="1">${L('Vazgeç')}</button></div>$1${L('Baştan başla')}$2`)}catch(e){}return h}}
@@ -8844,7 +8887,7 @@ function desk76(){const st=$('#stage');if(!st)return;let w=$('#dk76');const on=!
 addEventListener('resize',()=>{try{desk76()}catch(e){}});
 /* 2. koşu başında kedi dükkânı, çizelgeyi ve Prestij tuşunu tanıtır (bir kez; S.in76) */
 function intro76(){if(S.in76||!(S.cos&&S.cos.shop)||(S.pr|0)<1||S.pz||S.over||G.treeOn||G.mod||G.st==='active'||$('#dw68')||G.in76t)return;
- S.in76=1;save();const L5=[['Dükkânı açtın! Masadaki küçük dükkân benim.','shop'],['Oradan bana ve Bobby\'ye kıyafet, kap ve sticker alabilirsin.','shop'],['Yanındaki katlı kâğıt başarım çizelgesi.','ach'],['Başarımlar puan verir; puanla dükkândan alışveriş yaparsın.','ach'],['Sağ üstteki Prestij Merkezi tuşunu basılı tutarsan koşu baştan başlar.','pc']];
+ S.in76=1;save();const L5=[['Dükkânı açtın! Masadaki küçük dükkân benim.','shop'],['Oradan bana ve Bobby\'ye kıyafet, kap ve sticker alabilirsin.','shop'],['Yanındaki katlı kâğıt başarım çizelgesi.','ach'],['Başarımlar puan verir; puanla dükkândan alışveriş yaparsın.','ach'],['Sağ üstteki Prestij Merkezi tuşunu basılı tutarsan Prestij Merkezi\'ne dönersin; açtığın coinler ve jackpotlar Pati kazandırır.','pc']];
  G.in76t=1;L5.forEach(([t,q],i)=>setTimeout(()=>{try{catSay66(L(t));document.querySelectorAll('.hl76').forEach(x=>x.classList.remove('hl76'));const el=q==='pc'?document.querySelector('#ic68 [data-ib68="pc"]'):document.querySelector(`#dk76 [data-dk76="${q}"]`);if(el)el.classList.add('hl76');if(i===L5.length-1)setTimeout(()=>{document.querySelectorAll('.hl76').forEach(x=>x.classList.remove('hl76'));G.in76t=0},5000)}catch(e){}},1200+i*5200))}
 /* Prestij tuşu: enine dikdörtgen; kısa dokunuş = Prestij Merkezi, 1,2 sn basılı tut = Prestij Merkezi açılır, kapatınca koşu yükseltmelerle baştan başlar */
 const LP76=1200;
@@ -8873,5 +8916,64 @@ function food76(){const L=$('#list'),row=L&&L.querySelector('[data-food="1"].can
 {const d0=drawTile;drawTile=function(i){const r=d0.apply(this,arguments);try{const cv=$('#tc'+i),t=cv&&cv.parentNode;if(t&&t._c76!==t.className){t._c76=t.className;const ad=t.classList.contains('add');imp68(t,{'box-shadow':'inset 0 2px 8px rgba(0,0,0,.65),0 0 0 '+(ad?'2px #C9D0DA':'1px rgba(255,255,255,.08)'),animation:'none',opacity:'1'})}}catch(e){}return r}}
 Object.assign(I18N.en,{'Ana PC':'Main PC','Otomasyon Merkezi':'Automation Center','Robotlar':'Robots','Boş yuva':'Empty slot'});
 /* ===================== v76 SON ===================== */
+/* ===================== v77 BAŞLA (kullanıcı 12-11): yükseltme düğmesi, kapalı panel zemini gizli, açılış animasyonları, Prestij'e dön = Pati (coin + jackpot) ===================== */
+/* §1 hata: v75'te #up68 #right'a taşındı, tıklama dinleyicisi #rc68'de kaldı → Yükseltmeler düğmeleri çalışmıyordu */
+{const u=$('#up68');if(u&&!u._v77){u._v77=1;u.addEventListener('click',e=>{const b=e.target.closest('[data-u68]');if(b){e.stopPropagation();upBuy68(b);return}if(e.target.closest('.uc68.lk68'))pulse68('aup68')})}}
+/* §2 sol panel: katalog açılmadan yalnız bakiye kutusu; ilk katalog alınınca gümüş zemin bakiyenin altından aşağı uzar */
+function lc77(){const l=$('#left'),v=$('#v62c');if(!l||!v)return;const shut=!S.cat66&&!S.over;
+ if(!shut){const v0=l.style.getPropertyValue('--lc77');if(v0!=='0px'){if(v0)l.style.setProperty('--lt77',S.set.rm?'0s':'1.1s');l.style.setProperty('--lc77','0px')}return}
+ try{const cs=getComputedStyle(l,'::before'),lr=l.getBoundingClientRect(),k=lr.width/l.offsetWidth||1,vb=([v,...v.querySelectorAll('*')].reduce((m,x)=>{const r=x.getBoundingClientRect();return r.height?Math.max(m,r.bottom):m},0)-lr.top)/k,top=parseFloat(cs.top)||0,h=parseFloat(cs.height)||0;
+  if(h>0){const c=Math.max(0,Math.round(top+h-vb-14))+'px';if(l.style.getPropertyValue('--lc77')!==c){l.style.setProperty('--lt77','0s');l.style.setProperty('--lc77',c)}}}catch(e){}}
+{const c0=catOpen67;catOpen67=function(){const l=$('#left');const r=c0.apply(this,arguments);if(l){l.classList.remove('rv66','gr77');void l.offsetWidth;l.style.setProperty('--lt77',S.set.rm?'0s':'1.1s');l.style.setProperty('--lc77','0px');l.classList.add('gr77');setTimeout(()=>{l.classList.remove('gr77');l.style.setProperty('--lt77','0s')},2200)}return r}}
+/* §3 sağ panel: mağaza açılmadan yalnız Yükseltmeler kadar; mağaza açılınca panel aşağı uzar, kartlar sağdan sırayla kayar (bilgisayar açılışı gibi değil) */
+{const l0=lay73;lay73=function(){const r=l0.apply(this,arguments);try{const rt=$('#right'),up=$('#up68');if(rt&&up){const on=!!S.shop67&&!S.pz;
+ imp68(rt,{transition:S.set.rm?'none':'height 1.1s cubic-bezier(.25,.8,.25,1)'});if(!on)imp68(rt,{height:(up.offsetTop+up.offsetHeight+10)+'px','overflow-y':'hidden'});else rt.style.removeProperty('overflow-y')}}catch(e){}return r}}
+openShopAnim=function(){S.shopOn=1;SH='';save();document.body.classList.remove('noshop');ui();frameFit();try{lay73()}catch(e){}
+ if(S.set.rm)return;let i=0;document.querySelectorAll('#shop .shd,#shop .sc').forEach(n=>{if(n.offsetParent)n.style.setProperty('--i77',i++)});
+ document.body.classList.remove('rv77s');void document.body.offsetWidth;document.body.classList.add('rv77s');setTimeout(()=>document.body.classList.remove('rv77s'),2400)};
+/* §4 katalog 2–4 açılışı: tepsi yukarıdan açılır, plaka soldan gelir, kartlar sırayla belirir */
+G.an77=G.an77||{};
+{const r0=renderSide;renderSide=function(){const r=r0.apply(this,arguments);try{const now=performance.now(),seen=G.tv77||(G.tv77=new Set());const first=!G.tv77i;G.tv77i=1;
+ document.querySelectorAll('#list .tr72[data-k]').forEach(t=>{const k=+t.dataset.k;if(!seen.has(k)){seen.add(k);if(!first&&k>0&&!S.set.rm)G.an77[k]=now}
+  const a=G.an77[k];if(a&&now-a<1600){if(!t.classList.contains('in77')){t.style.setProperty('--d77',(-(now-a)/1000).toFixed(3)+'s');t.querySelectorAll('.cc72,.fd72r,.tb72>*').forEach((c,i)=>c.style.setProperty('--i77',i));t.classList.add('in77')}}});
+ if(G.cat66w!==!!S.cat66){G.cat66w=!!S.cat66;if(!S.cat66){seen.clear();G.tv77i=0}}}catch(e){}return r}}
+{const n0=newRun;newRun=function(){const r=n0.apply(this,arguments);try{G.tv77=new Set();G.tv77i=0;G.an77={}}catch(e){}return r}}
+/* §5 Prestij Merkezi'ne dön (sağ üst, basılı tut): yalnız 1. katalog bitip Prestij Merkezi bir kez açıldıktan sonra (S.pr ≥ 1).
+   Ödül: bu prestij seviyesinde ilk kez açılan her coin CU77[katalog] Pati, her jackpot (sarı yıldız) JK77[katalog], süper (mavi) 2×.
+   Aynı seviyede tekrar dönülürse yalnız yeni coin/yıldız sayılır (S.rp77 = {pr, c, j, s} bit maskeleri). Normal ikram prestiji eski formülle ayrıca öder. */
+const CU77=[2,10,50,250],JK77=[1,5,25,125];
+function rp77(){const pr=S.pr|0,p=(S.rp77&&S.rp77.pr===pr)?S.rp77:{pr,c:0,j:0,s:0},js=S.js|0,ss=S.ss|0,o={pr,k:[0,0,0,0].map(()=>({c:0,j:0,s:0})),tot:0,c:p.c|0,j:p.j|0,s:p.s|0};
+ for(let ci=0;ci<=Math.min(19,5*pr+4);ci++){const k=COINS[ci].cat,b=bit(ci);if(S.open[ci]&&!(p.c&b)){o.k[k].c++;o.c|=b}if(js&b&&!(p.j&b)){o.k[k].j++;o.j|=b}if(ss&b&&!(p.s&b)){o.k[k].s++;o.s|=b}}
+ o.k.forEach((x,k)=>{x.p=x.c*CU77[k]+(x.j+2*x.s)*JK77[k];o.tot+=x.p});return o}
+function cf77(){if(S.pz||S.over||(S.pr|0)<1||$('#cf77'))return;const o=rp77(),st=$('#stage');if(!st)return;
+ const rows=o.k.map((x,k)=>x.p?`<li><span class="k77" style="--kc:${CATC[k][0]}">${L('Katalog')} ${k+1}</span><span>${x.c?`${x.c} ${L('coin')} × ${CU77[k]}`:''}${x.c&&(x.j||x.s)?' · ':''}${x.j||x.s?`${x.j+x.s} ${L('jackpot')}`:''}</span><b>+${x.p}</b></li>`:'').join('');
+ const d=document.createElement('div');d.id='cf77';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<div class="cf77b"><span class="cf77i">${PAWSVG}</span><h3>${L('Prestij Merkezi\'ne döneceksin')}</h3><p>${L('Emin misin? Koşu baştan başlar; yükseltmelerin ve Pati Ağacın kalır.')}</p>
+ ${o.tot?`<ul>${rows}</ul><div class="cf77t"><span>${L('Karşılığında kazanacağın')}</span><b>+${o.tot} ${L('Pati')}</b></div>`:`<div class="cf77t z"><span>${L('Bu seviyede yeni coin ya da jackpot yok, Pati kazanmazsın.')}</span></div>`}
+ <small>${L('Coin açmak ve jackpot yapmak Pati kazandırır')}: ${L('Katalog')} 1 · 2/1 · ${L('Katalog')} 2 · 10/5 · ${L('Katalog')} 3 · 50/25 · ${L('Katalog')} 4 · 250/125</small>
+ <div class="cf77a"><button type="button" data-cf77="no">${L('Vazgeç')}</button><button type="button" class="pri77" data-cf77="ok">${L('Prestij Merkezi\'ne dön')}${o.tot?` · +${o.tot}`:''}</button></div></div>`;
+ st.appendChild(d);PAUSED=true;PAUSE_AT=performance.now();
+ const end=()=>{d.remove();if(!G.treeOn&&!G.mod&&!$('#menu').classList.contains('on'))PAUSED=false};
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-cf77]');if(!b){if(e.target===d)end();return}e.stopPropagation();
+  if(b.dataset.cf77==='no'){end();return}
+  const p=rp77();d.remove();S.rp77={pr:p.pr,c:p.c,j:p.j,s:p.s};if(p.tot>0){S.pati=(S.pati|0)+p.tot;S.patiT=(S.patiT|0)+p.tot;try{notify62(L('Pati kazandın'),'+'+p.tot+' '+L('Pati'),'i')}catch(er){}}
+  save();G.rst76=1;PTAB='tree';openTree(true,'tree')});
+ const kd=e=>{if(!document.body.contains(d)){removeEventListener('keydown',kd);return}if(e.key==='Escape'){e.preventDefault();end();removeEventListener('keydown',kd)}};addEventListener('keydown',kd);
+ setTimeout(()=>{const b=d.querySelector('[data-cf77="ok"]');if(b)b.focus()},30)}
+restart76=function(){if(S.pz||S.over)return;if((S.pr|0)<1){openTree(true);return}cf77()};
+{const n0=newRun;newRun=function(){const k=S.rp77;const r=n0.apply(this,arguments);if(k&&k.pr===(S.pr|0))S.rp77=k;save();return r}}   /* aynı seviyede baştan: ödenenler korunur; yeni seviye: sıfır */
+{const t0=treeHTML;treeHTML=function(){let h=t0.apply(this,arguments);try{h=h.replace(/<button type="button" data-rst76c="1">[^<]*<\/button>/,'').replace(L('Yükseltmelerini al, sonra kapat: koşu yükseltmelerinle yeniden başlar.'),L('Pati\'ni harca, sonra kapat: koşu yükseltmelerinle yeniden başlar.'));
+ if(S.cos&&!S.cos.shop)h=h.replace(`<span>${L('Pati Dükkanı')}</span>`,`<span>${L('Dükkân ve Başarımlar')}</span>`)}catch(e){}return h}}
+/* §6 sağ üst: Prestij tuşu yalnız S.pr ≥ 1; Başarımlar (kupa) dükkânla birlikte Prestij Merkezi'nde açılır */
+{const i0=icons68;icons68=function(){const r=i0.apply(this,arguments);try{const rc=$('#rc68'),pc=rc&&rc.querySelector('[data-ib68="pc"]'),ac=rc&&rc.querySelector('[data-ib68="ach"]');
+ if(pc)pc.style.display=(S.pr|0)>=1&&!S.over?'':'none';if(ac)ac.style.display=(S.cos&&S.cos.shop)||S.over?'':'none'}catch(e){}return r}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#ptree [data-shopopen]');if(t&&!((S.pr|0)>=1||S.pz)){e.stopPropagation();e.preventDefault()}},true);
+setInterval(()=>{try{lc77()}catch(e){}},400);addEventListener('resize',()=>setTimeout(lc77,60));
+{const u0=ui;ui=function(){const r=u0.apply(this,arguments);try{lc77()}catch(e){}return r}}
+setTimeout(()=>{try{lc77();lay73();icons68()}catch(e){}},0);
+Object.assign(I18N.en,{'coin':'coins','jackpot':'jackpots','Prestij Merkezi\'ne döneceksin':'You will return to the Prestige Center','Emin misin? Koşu baştan başlar; yükseltmelerin ve Pati Ağacın kalır.':'Are you sure? The run restarts; your upgrades and Paw Tree stay.',
+ 'Karşılığında kazanacağın':'You will earn','Bu seviyede yeni coin ya da jackpot yok, Pati kazanmazsın.':'No new coins or jackpots at this level, so no Paws.','Coin açmak ve jackpot yapmak Pati kazandırır':'Unlocking coins and jackpots earn Paws',
+ 'Prestij Merkezi\'ne dön':'Return to Prestige Center','Pati kazandın':'Paws earned','Pati\'ni harca, sonra kapat: koşu yükseltmelerinle yeniden başlar.':'Spend your Paws, then close: the run restarts with your upgrades.','Dükkân ve Başarımlar':'Shop and Achievements'});
+/* ===================== v77 SON ===================== */
 /* ===================== v75 SON ===================== */
 </script></body></html>

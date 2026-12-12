@@ -384,3 +384,10 @@ Satır numarası yerine `grep -n` ile ara:
 - JS "v76 BAŞLA … v76 SON" (v75 SON'dan hemen önce): `desk76` (masada `#dk76`: `.tn76` başarım kâğıdı, `.ds76` mini dükkân), `intro76` (`S.in76`), `pcb76` + `restart76/doRestart76` (Prestij tuşu basılı tut, `LP76`), `treeHTML` sarması (`.sh76` dükkân aç düğmesi, `.rs76` baştan başla şeridi), `closeTree` sarması, `auto76` (sekme adları), `renderRobots` sarması (`.shd` başlık), `drawTile` sarması (bölme gölgesi imp68), `food76` (ikram satırına kaydır), `#right` zemini imp68.
 - `dropNext69` içinde kâğıt sürükleme (`body.onRelease`, `pointerdown → grab69`, `bt._drg`). `drawTile`: boş yuva kesik çerçeve, çubuk göstergeler.
 - Fiyat: `SPCP=COINS[7].p`, `RSLOT` başı `COINS[8].p`, `RACCC` başı Omega ×1,2. `SHOPP=5`. Besleme `--p73` = `1-(1-p)^2.4`.
+
+## v77 (2026-12-12)
+- JS "v77 BAŞLA … v77 SON" (v76 SON'dan hemen sonra), `<style id="v77">` (v75 stilinden sonra).
+- `#up68` tıklama dinleyicisi (Yükseltmeler hatası). `lc77()`: `#left::before` `clip-path` alt payı `--lc77` (katalog kapalıyken bakiye altı), `--lt77` geçiş süresi; `catOpen67` sarmalı `gr77`.
+- `lay73` sarmalı: mağaza kapalıyken `#right` yüksekliği = `#up68` + 10, yükseklik geçişi 1,1 sn. `openShopAnim` yeniden: `body.rv77s` + `--i77` sırası.
+- `renderSide` sarmalı: yeni görünen tepsi (k>0) `G.an77[k]` zamanı, `.tr72.in77` + `--d77` (yeniden çizimde kaldığı yerden).
+- `CU77/JK77`, `rp77()` (ödenmemiş coin/yıldız, `S.rp77={pr,c,j,s}`), `cf77()` onay penceresi `#cf77`; `restart76` artık `cf77`'yi açar. `icons68` sarmalı: Prestij tuşu `S.pr≥1`, kupa `S.cos.shop`.

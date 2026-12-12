@@ -164,3 +164,10 @@
 - Coinler yine alt alta (2 sütun ızgara beğenilmedi), siyah metal içe basık. Katalog kâğıdı parlak, katlı, sürüklenir. Dükkân 5 Pati, ağaçtan ayrı düğme; masada mini dükkân + başarım kâğıdı, kedi 2. koşuda tanıtır. Prestij tuşu basılı tut = aynı prestijde baştan. Sağ panel tek parça kayar. Besleme çizgisi başta hızlı.
 - Denge (oturumun tek büyük değişikliği): Otomasyon Merkezi ×2→×1, robot ×2→×1, doğruluk ×2→×1,2. Gerekçe: robotsuz sim aynı süreyi veriyordu (robotlar kendini ödemiyordu). Sonuç: koşu 3 77,2→69,7 dk, toplam ~338 dk aynı. Yedek `yedek/index.pre76.html`.
 - Kayıt v53; yeni alan `in76` (varsayılan yok = tanıtım bir kez). Açık soru: "500 jetonla başlama" düğümü bulunamadı, kullanıcıya soruldu.
+
+## 2026-12-12 — v77 (kullanıcı istekleri)
+- Hata: Yükseltmeler düğmeleri tıklanınca almıyordu (v75'te `#up68` `#right`'a taşınmış, dinleyici `#rc68`'de kalmıştı) → `#up68`'e kendi dinleyicisi.
+- Başta açık görünme: sağ panel zemini mağaza kapalıyken de tam boydu → kapalıyken yalnız Yükseltmeler boyu; sol zemin katalog alınmadan bakiyenin altında biter (`--lc77` clip-path).
+- Animasyonlar: 1. katalog = gümüş zemin bakiyenin altından aşağı uzar; mağaza = panel aşağı uzar + kartlar sağdan sırayla (eski "ekran açılışı" adımlı animasyon kalktı); katalog 2–4 = tepsi yukarıdan açılır, plaka soldan, kartlar sırayla. Bilgisayar kasası bir tık koyu.
+- Dükkân + Başarımlar birlikte, 1. katalog bitince Prestij Merkezi'nden (5 Pati); kupa simgesi o zamana kadar gizli. Prestij tuşu yalnız S.pr ≥ 1.
+- Prestij Merkezi'ne dön (basılı tut → onay penceresi): coin 2/10/50 (Kat. 4 için 250 varsayıldı), jackpot (sarı) 1/5/25 (125), süper (mavi) 2×; aynı prestij seviyesinde her coin/yıldız bir kez (`S.rp77`, yeni alan, varsayılan yok). Normal ikram prestiji eski formülle öder (denge simi değişmedi; dönüş isteğe bağlı ek Pati). Yedek `yedek/index.pre77.html`.
