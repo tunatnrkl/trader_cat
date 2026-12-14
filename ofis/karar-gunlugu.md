@@ -86,3 +86,101 @@
 - Tek büyük denge değişikliği: süre bütçesi (Hatıra + zaman bütçeli ikram + kalibre UTH), ağaç 1065, final Pati 385. Sim: toplam 6,5 → 4,6 sa.
 - v63 hatası bulundu ve düzeltildi: göç işaretleri yeni koşuda kayboluyordu (telafi tekrar veriliyordu).
 - Açık: otomasyon payı (koşu 2–3 %17–19), koşu 1 Bobby %41; Safari'de gerçek test yok.
+
+## 2026-12-03 — v66 uygulandı
+- Kullanıcı: "tamam bunları yap" (v66 + EK 1). EK 1 açılış akışı ve masa düzeltmeleri, D1–D10 tasarım, §4.4 ikram süresi, §4.5 Altın seri.
+- Tek büyük denge değişikliği: piyasa yumuşaması + Bobby/robot çarpanları + koşu başı nakit, UTH ve ITEMP yeniden kalibre.
+- Sim: ortalama 4,55 sa ✓, gerçekçi K4 oyuncu payı %36 ✓, K1 Bobby %8 ✓; temkinli 10,2 sa (hedef 7 sa ✗; önce 13 sa). İkinci denge değişikliği yapılmadı.
+
+## 2026-12-04 — v67 + v67b uygulandı
+- Kullanıcı: 5cb80f5'teki volatilite yanlıştı ("diğer level fiyatları DEĞİŞMEYECEK"). v67b: yalnız 4 adet 1. coine 64 dönümlü yeni seviye (fiyatın 2/5'i), eski fiyatlar aynen; kayıt göçü `vm67/vm68`.
+- Kullanıcı: "kataloğa tıklayınca coin kataloğu açılmıyor, mağaza kendi açılıyor" → katalog ve mağaza açılış kartları (`S.shop67`), BUILD etiketi ana menüde.
+- v67 §1 ahşap kaldırıldı (menü, ayarlar, Merkez, fiş masası, final). §4 Prestij Merkezi lacivert: 3 sütun ağaç + Tecrübe, detayda "Al · N Pati"/"N Pati eksik"/"Tamamlandı", dükkân "12 Pati", fiş sayacı ve sayı tutarlılığı, final telefonda sığar. §5 geliştirici düğmeleri.
+- Tek denge değişikliği v67b (sim 8 koşu: 46/61/79/99 dk, toplam ~4,7 sa). Başka denge değişikliği yok.
+- Smoke 124/124. `main` güncellenmedi (izin gerekli).
+
+## 2026-12-04 — v68 ekonomi (tek denge değişikliği): fiyat merdiveni + Analiz
+- Fiyat merdiveni `ladd68`: her basamak bir öncekinin en az 1,5 katı, iki anlamlı basamağa yuvarlı; Katalog 1'de 10/27 indirim. Pebble Volatilite $1.5 / $3.7 / $9.3 (eski $4 / $3.6 sorunu kalktı).
+- Analiz (`ANM`, `an` 0–3): Sv0 turda 3 kötü haber (−%8), Sv1 2 (−%5, 0,6 sn uyarı), Sv2 1 (−%3, 1,2 sn), Sv3 yok. Volatilite Analiz Sv2 ister. Haber `genK` içinde (`K.news`, `newsF`), oyun ve sim aynı yolu görür.
+- Sim (8 tohum, ortalama): koşu 1 48,2 dk · koşu 2 57,9 · koşu 3 81,8 · koşu 4 102,5 → toplam ~4,8 sa (hedef 4,3–4,8). Yeni coin 8–10 dk, Hatıra 2,4–2,7 dk.
+- Analiz'siz oyuncu (`ANALIZYOK=1`): koşu 1'i 8 tohumda da bitiremedi (Ember 25 dk+) → en az %40 yavaşlık şartı fazlasıyla sağlandı. UTH kalibrasyonu gerekmedi.
+
+## 2026-12-04 — v69 uygulandı (yalnız görsel, denge değişikliği yok)
+- Kullanıcı "yap hepsini promtta": `docs/v69-prompt.md` varsayılan ONAY'larla uygulandı (başlıklar aynı, katalog masaya düşer, özel kıyafet 60 puan, §4.10 açık, kedi balonları açık).
+- Fizik katmanı `#ph69` (DOM, z 3): paket, ikram, katalog, kemik, mama taneleri; lamba + Verlet askı; kedi/Bobby tepkileri; Bornoz yalanma; Koşu Yeleği getirme. Ayar "Masa fiziği" (varsayılan açık), RM'de kapalı.
+- Şartnameden sapmalar belgede (`docs/tasarim/v69-tasarim.md` → Sapmalar): ip ~42 px (lamba kısa), çekme işaretçi mesafesiyle, kıyafetler aksesuar yuvasında, paket dağıtıcıdan doğar, Bobby göz izleme yok.
+- Ölçümde bulunan ve düzeltilen: ip 6 sn'yi aşabiliyordu (yavaşken sürtünme), telefonda ağır çekim (2 → 4 alt adım), nesne kedinin omzunda/duvar arasında kalıyordu (`shrug69`), sol basamak kenarında titreme (yerleşme + `snapDX`), taşınan kemik beyaz ağızda görünmüyordu (kontur).
+- Monitör 1048×778 ve masa değişmedi; kayıt sürümü 53. Smoke 144/144.
+
+## 2026-12-06 — v70 uygulandı (görünüm + ses, denge değişikliği yok)
+- Kullanıcı "bu promtu uygula şimdi": `docs/v70-prompt.md` varsayılan ONAY'larla (katalog başlığı sol şerit, müzik araları açık, Bobby aynı, boss giriş sesi, bakiye 38 px).
+- Olgun görünüm: 800/900 ağırlıklar 700'e (tüm CSS/JS), aşımlı eğriler kalktı, yarıçaplar 10/8/6/12, sekme alt çizgisi, tek dolu birincil, tamir terminal dili, piksel ay.
+- Müzik yeni motor: set 2–4 dk + 40–90 sn ara, 4 ton, tohumlu akor/motif çeşitlemesi, lowpass 3,2 kHz + kompresör, boss'ta tempo aynı; "Müzik sesi" 4 kademe, "Müzik araları".
+- Siren 14×13 piksel, 8 kare dönen ışık; kedi 48'lik ızgara (otomatik örnekleme + kural temizliği; elle çizim yerine, belgede sapma).
+- Monitör, masa, kedi kutusu ve kayıt (v53) değişmedi.
+
+## 2026-12-06 — v71 uygulandı (yalnız görsel, denge değişikliği yok)
+- Kullanıcı "uygula": `docs/v71-prompt.md` varsayılan ONAY'larla (tema renginde anodize monitör, vidalar 4/4/2, kâğıt katalog aynı, model plakası ilk prestijden sonra, sağ panel dokunulmadı).
+- Monitör: fırça izi, lambaya bağlı sıcak pah + masa yansıması, freze ekran yuvası, çene ızgara/LED/model plakası, çelik ayak, onarımda tek yansıma. Sol panel: çelik raf, anodize katalog plakası, içe basık cep.
+- Yeni `!important` yok (eski kurallar değişkene bağlandı). Sapma: monitör vidaları sticker bölgesinde (stkZones değişmedi).
+- Monitör 1048×778, masa, kayıt (v53) değişmedi. Smoke 162 (QUICK 120).
+
+## 2026-12-06 — v71b: sol ve sağ paneller tema renginde metal
+- Kullanıcı "bilgisayar, sağ ve sol kataloglar temaları metalik olsun": raf, bakiye paneli ve sağ Yükseltmeler paneli monitörle aynı fırça izli metal, renk temadan (`--pm71*`). Sağ panele 4 vida, içe basık kartlar. Yeni `!important` yok. Smoke 163.
+
+## 2026-12-06 — v71c: metal gerçekten metal
+- Kullanıcı "metalik olmuş ama metal olmamış": renkli/zayıf doku → gri tonlu belirgin fırça izi + yansıma bandı + çapraz parlama + kalın pah; paneller açık çelik (tema %30). Bakiye gömme ekran, sekmeler oyukta, başlık kazıma; kontrastlar smoke'ta.
+
+## 2026-12-06 — v72 şartnamesi yazıldı (uygulanmadı)
+- Kullanıcı: coin kataloğu görsel olarak kötü, akordeon açılıp kapanmasın, sağ panel küçülsün, her katalog ayrı renk. `docs/v72-prompt.md`: sekmeli katalog tepsisi, katalog başına elle seçilmiş renk teması, sol 340 / sağ 232, monitör ölçüsü aynı (54 px kayar). ONAY 6 soru.
+- v72 şartnamesi güncellendi (kullanıcı cevapları + referans görsel): ölçüler sabit, alt alta hep açık renkli katalog tepsileri, açılmamış katalog görünmez, oda penceresi dikeyde kısalır.
+
+## 2026-12-06 — v72 uygulandı
+- Renkli katalog tepsileri (boss adlı başlık, tıklanmaz, alt alta hep açık), açılmamış katalog gizli, ikram tepside en altta, pencere 300'e kısaldı. Ölçüler değişmedi. Sahne 1,2 ölçekli olduğundan kart ölçüleri sahne biriminde ayarlandı (kart 66, ikramla 51). Smoke 169/127.
+
+## 2026-12-10 — v73 uygulandı (görsel + bir denge değişikliği)
+- Kullanıcı "promtu uygula": `docs/v73-prompt.md`. Gümüş kasa #9A9A9A, tek parça gümüş paneller (#ABB1BB / oyuk #2E3D49 / kart #57636D / yazı #FFE1AD), mağaza sağda Yükseltmelerin altında, sol sekme yok, büyüteç simgesi, küçük simgeler, kıvırcık kedi, Aç/Tok yazısı yok, düz besleme çizgisi, pencere kedinin arkasında + 9 hava durumu ve nadir fırtına, prestij metal tek kutu, Ayna kalktı, forma görsel hatası, hakem penaltı balonu.
+- Denge (tek büyük değişiklik): Analiz ×3, Volatilite ×2,5, Kaldıraç ×1,5. Yedek `yedek/index.pre73-fiyat.html`. Sim 8 tohum: ortalama 289,9 → 330,1 dk (+%13,9), iyi 130,0 → 140,2 dk (+%7,8); hedef ≤ +%20, kalibrasyon gerekmedi.
+- Varsayım: kullanıcının "#ABB1B" rengi #ABB1BB alındı. Kart yazısı kontrastı kullanıcı paletinde 3,68:1 (kalın yazı, eşik 3).
+- Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi.
+
+
+## 2026-12-11 — v74 uygulandı (görsel + bir denge değişikliği)
+- Kullanıcı: prestij dalları tek kutu, çizgisiz, düğümler parlak gümüş; sol/sağ paneller pürüzsüz parlak gümüş, düğmeler siyah parlak, sol/sağ psikolojik olarak ayrı renk; para gömme siyah ekranda; "renk değiştirme, tasarımla oyna". Uygulama: `docs/tasarim/v74-tasarim.md` (sol altın, sağ camgöbeği, para yeşil).
+- Denge (tek büyük değişiklik): yükseltme fiyatı = coin fiyatı × sabit oran. Analiz 0,6/1,5/3,75, Volatilite 0,5/1,25/3,125, Kaldıraç 3/6/12; Katalog 2–4 ×1,2. Yedek `yedek/index.pre74.html`. Volatilite 0,6 × P üstünde 1. koşu bitirilemiyor (sim 0/8), bu yüzden 0,5.
+- Eşikler: koşu 2–4 `--kalibre` ile, koşu 1 elle (Ember 72). İkram 7M / 7,5T / 6,2Qi / 2,2Sp. Sim 8 tohum ortalama ~338 dk (v73 330), iyi 128,7 dk (v73 140); hepsi 8/8 bitiriyor. 1. koşu 57 → 102 dk (Nova ~40 dk): kullanıcıya bildirildi.
+- Kayıt v53, yeni alan yok. Monitör 1048×778 ve masa değişmedi. Yeni `!important` yok.
+
+## 2026-12-11 — v75 uygulandı (yalnız görsel/düzen)
+- Kullanıcı: monitör gümüş, pürüzsüz, parlak; telefonda çerçeve ince; katalogda sarı yazı yok, her katalog kendi renginde; şartname yaz → psikologla kusursuz olana dek test et → uygula; mağaza ile yükseltmeler tek yerde; para altın olabilir.
+- Şartname `docs/v75-prompt.md` (Taslak 4, 3 psikolog turu). Belge `docs/tasarim/v75-tasarim.md`. Yedek `yedek/index.pre75.html`.
+- Telefon ekranı 1104×626 → 1104×718, yan paneller 336 → 368. Masa monitörü 1048×778 aynı. Kayıt v53, yeni alan yok, denge değişikliği yok. Smoke 179/179.
+- Açık soru (kullanıcıya soruldu, cevap yok): 1. koşuyu kısaltmak için Katalog 1 kaldıraç 2/4/8 × P. Uygulanmadı.
+
+## 2026-12-11 — v75b (kullanıcı geri bildirimi)
+- Telefon çerçevesi 16/44 fazla inceydi → 30/72 orta ölçü. Prestij Merkezi v74 düzenine geri döndü (kullanıcı önceki hali daha iyi buldu). Sol katalogun yapısı değişti: 2 sütun kare kart, başlıkta ilerleme, boss/ikram geniş kart. Ders: kullanıcı "biraz incelsin" dediğinde ölçüyü yarı yarıya değiştir, uca gitme; çalışan bir ekranı istenmeden baştan kurma.
+
+## 2026-12-11 — v76 (kullanıcı istekleri)
+- Coinler yine alt alta (2 sütun ızgara beğenilmedi), siyah metal içe basık. Katalog kâğıdı parlak, katlı, sürüklenir. Dükkân 5 Pati, ağaçtan ayrı düğme; masada mini dükkân + başarım kâğıdı, kedi 2. koşuda tanıtır. Prestij tuşu basılı tut = aynı prestijde baştan. Sağ panel tek parça kayar. Besleme çizgisi başta hızlı.
+- Denge (oturumun tek büyük değişikliği): Otomasyon Merkezi ×2→×1, robot ×2→×1, doğruluk ×2→×1,2. Gerekçe: robotsuz sim aynı süreyi veriyordu (robotlar kendini ödemiyordu). Sonuç: koşu 3 77,2→69,7 dk, toplam ~338 dk aynı. Yedek `yedek/index.pre76.html`.
+- Kayıt v53; yeni alan `in76` (varsayılan yok = tanıtım bir kez). Açık soru: "500 jetonla başlama" düğümü bulunamadı, kullanıcıya soruldu.
+
+## 2026-12-12 — v77 (kullanıcı istekleri)
+- Hata: Yükseltmeler düğmeleri tıklanınca almıyordu (v75'te `#up68` `#right`'a taşınmış, dinleyici `#rc68`'de kalmıştı) → `#up68`'e kendi dinleyicisi.
+- Başta açık görünme: sağ panel zemini mağaza kapalıyken de tam boydu → kapalıyken yalnız Yükseltmeler boyu; sol zemin katalog alınmadan bakiyenin altında biter (`--lc77` clip-path).
+- Animasyonlar: 1. katalog = gümüş zemin bakiyenin altından aşağı uzar; mağaza = panel aşağı uzar + kartlar sağdan sırayla (eski "ekran açılışı" adımlı animasyon kalktı); katalog 2–4 = tepsi yukarıdan açılır, plaka soldan, kartlar sırayla. Bilgisayar kasası bir tık koyu.
+- Dükkân + Başarımlar birlikte, 1. katalog bitince Prestij Merkezi'nden (5 Pati); kupa simgesi o zamana kadar gizli. Prestij tuşu yalnız S.pr ≥ 1.
+- Prestij Merkezi'ne dön (basılı tut → onay penceresi): coin 2/10/50 (Kat. 4 için 250 varsayıldı), jackpot (sarı) 1/5/25 (125), süper (mavi) 2×; aynı prestij seviyesinde her coin/yıldız bir kez (`S.rp77`, yeni alan, varsayılan yok). Normal ikram prestiji eski formülle öder (denge simi değişmedi; dönüş isteğe bağlı ek Pati). Yedek `yedek/index.pre77.html`.
+
+## 2026-12-14 — v78 (kullanıcı istekleri)
+- Kestirme (`ks10`) 100 / 500 Pati; Sv 2 = 4. koşudan itibaren Katalog 2 de bitmiş başlar. 500, 1. katalog bitiminde kazanılan Pati ile alınamaz (kullanıcının isteği).
+- Kural değişti: Volatilite önce. Volatilite Sv n, Analiz Sv n−1 ister (v68'den beri her Volatilite Analiz Sv 2 istiyordu). Oyun ve sim (`araclar/denge/sim.js` aday listesi) aynı kural.
+- Denge (oturumun tek büyük değişikliği): ilk coin (Pebble) fiyatları Volatilite 6/15/30 (v78b; ilk hali 6/20/22), Analiz 8/10/30 $; diğer coinler v74 oranında. Kullanıcı örneği (Analiz 2 = 30) ile sim ortalama 1. koşu 0/8; ayrıntı `docs/tasarim/v78-tasarim.md`. Yedek `yedek/index-v77.html`.
+- Sim 8 tohum (v77 → v78): ortalama koşu 1 8/8 102,1 dk → 7/8 93,7 dk; koşu 2 61,7 → 59,7; koşu 3 69,7 → 71,8; koşu 4 104,0 → 104,6. İyi oyuncu hepsi 8/8 (30,1 / 27,0 / 34,3 / 38,5 dk). Bir tohumda ortalama oyuncu Analiz 1 + Volatilite 1 ile takılıyor; kullanıcıya bildirildi.
+- Mağaza kartı tıklanmadan sağ panel (yükseltmeler dahil) gizli; ayrı otomasyon kâğıdı kalktı, mağaza açılınca otomasyon açılır.
+- Coin kutucukları piksel plaka, piksel yıldızlar, daha derin sert iç gölge (renk/boyut/gümüş çerçeve/siyah tepsi aynı). Bitiş: altın mama dökülür, sonra kuş bakışı piksel sokakta 10 sokak hayvanı beslenir (`street78`), sonra eski bitiş yazısı.
+- Ekran görüntüsü alınamadı (bu ortamda tarayıcı yok); smoke koşulamadı, yeni v78 testi `araclar/qa/smoke.js` içinde. jsdom ile kontrol: fiyatlar, kilit, gizleme, Kestirme, sokak oyunu baştan sona (10/10 → bitiş yazısı).
+- Kayıt v53, yeni kalıcı alan yok. Yeni `!important` yok (gizleme mevcut `imp68` ile).
+- v78b: kullanıcı Volatilite 2 ile 3 arasındaki 2 $ farkı sordu. Ölçüm: takılmanın sebebi Analiz 2 fiyatı; Volatilite 3 yalnız süreyi uzatıyor. Volatilite 6/15/30 (yaklaşık 2 kat merdiven), sim ortalama 1. koşu 7/8.
+- v78b: 2. coin (Ember) yalnız Pebble'ın bütün seviyeleri alınınca açılır, aşama barı ve Sıradaki barı o sırada gizli (kullanıcı isteği). Grafik titremesinin nedeni: örnek noktaları her karede kayıyordu; sabit ızgara + dönüm noktaları. Tuval ≥2×. Kullanıcı yayını onayladı.
+- v78b sim (8 tohum, ortalama): koşu 1 81,4 dk 8/8 (Ember 9 → 18 dk), koşu 2 63,0, koşu 3 79,0, koşu 4 95,8; iyi 31,6/26,1/34,3/36,9; hepsi 8/8.

@@ -20,13 +20,13 @@ function loadGame(file, seed) {
   const a = L.findIndex(l => l.includes('/*PURE-START*/')), b = L.findIndex(l => l.startsWith('const BONEC'));
   const pick = p => { const l = L.find(x => x.startsWith(p)); if (!l) throw new Error('yok: ' + p); return l };
   const code = 'let S={};\n' + L.slice(a, b + 1).join('\n') + '\n' + pick('const VSEQ') + '\n' +
-    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null};';
+    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,softK:typeof softK==="function"?softK:null,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null,LVK:typeof LVK73!=="undefined"?Number(LVK73)/10:1,KM:typeof KM74!=="undefined"?KM74.map(x=>Number(x)/1000):[1,1,1,1]};';
   const ctx = vm.createContext({ console });
   vm.runInContext(`(function(){let s=${seed >>> 0};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`, ctx);
   vm.runInContext(code, ctx);
   const G = ctx.G; G.rng = vm.runInContext('Math.random', ctx);
   const n = x => Number(x) / 1e4;
-  G.price = G.COINS.map(c => n(c.p)); G.vcost0 = G.COINS.map(c => c.costs.map(n));
+  G.price = G.COINS.map(c => n(c.p)); G.vcost0 = G.COINS.map(c => c.costs.map(n)); G.acost0 = G.COINS.map(c => (c.ac || []).map(n));   // v68 Analiz
   G.nRC = G.RC.map(r => r.map(n)); G.nRL = [0, 1, 2, 3].map(k => Array.from({ length: G.BMAXR[k] - 1 }, (_, i) => n(G.rlcost(k, i + 1))));
   G.nTCC = {}; for (const k in G.TCC) G.nTCC[k] = n(G.TCC[k]);
   G.nOTC = G.OTC.map(n); G.nSPC = n(G.SPCP); G.nRSLOT = G.RSLOT.map(n); G.nRACC = G.RACCC.map(n); G.nRLEV = G.RLEVC.map(n);
@@ -61,8 +61,8 @@ const TYPES = {
 /* SIMTIP ortam değişkeni (JSON): profilleri ayarlamak için geçici üzerine yazma, ör. SIMTIP='{"gercekci":{"att":.5}}' */
 if (process.env.SIMTIP) { const o = JSON.parse(process.env.SIMTIP); for (const k in o) TYPES[k] = Object.assign({}, TYPES[k] || TYPES.ortalama, o[k]) }
 /* örnek Pati Ağacı yolu (her koşunun başındaki ağaç; prestij-v62 4.3, 36+6 düğümlü ağaca uyarlandı: R1 ≈ 30, R2 ≈ 132, R3 ≈ 374 Pati) */
-const R1 = { ot1: 1, ks1: 2, tc1: 1, ks3: 1, ot2: 2, tc2: 2, tc3: 1, ot3: 1, ks2: 1, tc6: 1, tc4: 1, ks5: 1, tx1: 1, tx2: 1 };
-const R2 = Object.assign({}, R1, { ks3: 3, ot2: 4, tc2: 3, ks1: 3, tc6: 3, tc1: 2, ot4: 2, tc5: 1, ot6: 1, tc3: 2, tc7: 1, ks6: 1, ks2: 2, ks4: 1, ks12: 1, ot9: 1, ks11: 1, tx3: 1, tx4: 1 });
+const R1 = { ot1: 1, ks1: 2, ks3: 1, ot2: 2, tc2: 2, ot3: 1, ks2: 1, tc6: 1, tc4: 1, ks5: 1, tx1: 1, tx2: 1 };
+const R2 = Object.assign({}, R1, { ks3: 3, ot2: 4, tc2: 3, ks1: 3, tc6: 3, ot4: 2, tc5: 1, ot6: 1, tc7: 1, ks6: 1, ks2: 2, ks4: 1, ks12: 1, ot9: 1, ks11: 1, tx3: 1, tx4: 1 });
 const R3 = Object.assign({}, R2, { ks3: 4, ot2: 5, tc2: 4, tc6: 4, ot6: 2, ot7: 2, ks6: 2, ks7: 1, tc8: 1, ks8: 1, ot3: 2, tc5: 2, ks5: 2, tc4: 3, ot5: 1, tc11: 1, ot11: 1, ot10: 1, ks11: 2, tx5: 1, tx6: 1 });
 const REF = [{}, R1, R2, R3];
 /* v63 ağaç satın alma politikası: tipik oyuncu her prestijde Pati'nin HEPSİNİ harcar. Öncelik: kökler (tc1, ks1; ot1 ilk prestij hediyesi) →
@@ -72,7 +72,7 @@ function polTree(G, bank, r, base) {
   const tr = Object.assign({}, base || {}); tr.ot1 = 1; let left = bank, spent = 0;
   const lv = id => tr[id] | 0, node = id => G.TREE.find(n => n.id === id), avail = n => !n.tx && lv(n.id) < n.c.length && (!n.q || lv(n.q) > 0);
   const buy = n => { const c = n.c[lv(n.id)]; if (c > left) return false; left -= c; spent += c; tr[n.id] = lv(n.id) + 1; return true };
-  for (const id of ['tc1', 'ks1']) { const n = node(id); if (avail(n)) buy(n) }
+  for (const id of ['tc2', 'ks1']) { const n = node(id); if (avail(n)) buy(n) }
   for (let guard = 0; guard < 500; guard++) {
     let done = false;
     for (const br of POLORD) {
@@ -110,10 +110,10 @@ function botRound(G, K, d, f, e, lev, stop, mx, ins) {
   if (pos !== null) { const lt = liqT(t0, 15); if (lt >= 0) { close(lim, lt, lim <= -1); if (lim <= -1) liq++ } else close(Math.max(lim, lev * (G.ratioAt(K, 15) / pos - 1)), 15, false) }
   return { gross, loss, liq, tr };
 }
-function humanRound(G, ci, cl, lev, T, spd, stop, ins) {
-  const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl);
+function humanRound(G, ci, cl, lev, T, spd, stop, ins, an) {
+  const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an);
   const d = Math.min(.85, Math.max(.15, T.tau * spd / (15 / (N + 1)))), f = Math.min(T.fmax, 15 / (T.pace * spd) / (N / 2));
-  if (T.real) return realRound(G, ci, cl, lev, T, spd, stop, ins);
+  if (T.real) return realRound(G, ci, cl, lev, T, spd, stop, ins, an);
   if (d > .45) {   // takip edilemeyecek kadar hızlı grafik: al-tut (VARSAYIM)
     const lim = stop && lev > 1 ? -.5 : -1, b = G.ratioAt(K, .3); let y = Math.max(lim, lev * (G.ratioAt(K, 15) / b - 1)), liq = 0, te = 15;
     if (lev > 1) for (let t = .3; t < 15; t += .05) if ((G.ratioAt(K, t) / b - 1) * lev <= lim) { y = lim; te = t; if (lim <= -1) liq = 1; break }
@@ -127,8 +127,8 @@ function humanRound(G, ci, cl, lev, T, spd, stop, ins) {
    - Satış: kaldıraçlı kâr kişisel hedefe (tp, tur başına rastgele) varınca, tepki gecikmesiyle; hedefe varmadan dönüş gelirse dönüşten tepki kadar sonra.
      Hedef kaldıraçlı kâr üzerinden (ekranda görülen %), bu yüzden kaldıraç arttıkça ham hareket (yıldız ölçüsü) küçülür.
    - Tur başına en çok 15/(pace·spd) işlem; err olasılıkla rastgele anda alım (hata). Boss çöküşünde tepki kadar sonra satar. */
-function realRound(G, ci, cl, lev, T, spd, stop, ins) {
-  const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl), TT = K.T, R = T.real, rnd = G.rng;
+function realRound(G, ci, cl, lev, T, spd, stop, ins, an) {
+  const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an), TT = K.T, R = T.real, rnd = G.rng;
   const lim = stop && lev > 1 ? -.5 : -1, tc = K.crash ? K.crash.t : 99, rx = () => (R.rx[0] + rnd() * (R.rx[1] - R.rx[0])) * spd;
   const maxTr = Math.max(1, Math.round(15 / (T.pace * spd))), tr = []; let gross = 0, loss = 0, liq = 0, tFree = 0;
   const legs = []; for (let i = 0; i < K.length - 1; i++) if (K[i + 1] > K[i]) legs.push(i);
@@ -164,48 +164,56 @@ function play(G, typeName, r, tree, maxH = 6) {
   const T = TYPES[typeName], e = G.econ(r, tree || {}); G.PMOD.mq = e.mq; G.PMOD.cq = e.cq;
   const cf = e.cf, last = 5 * r + 4, C = new Map();
   const mc = (key, fn, ci) => { let v = C.get(key); if (!v) { v = { g00: 0, g10: 0, g01: 0, g11: 0, l: 0 }; for (let i = 0; i < MC; i++) { const s = summ(G, ci, fn()); for (const k in v) v[k] += s[k] } for (const k in v) v[k] /= MC; C.set(key, v) } return v };
-  const PL = (ci, cl, lev, spd) => mc(`p${ci}|${cl}|${lev}|${spd}`, () => humanRound(G, ci, cl, lev, T, spd, e.stop, e.ins), ci);
+  const PL = (ci, cl, lev, spd, an) => mc(`p${ci}|${cl}|${lev}|${spd}|${an}`, () => humanRound(G, ci, cl, lev, T, spd, e.stop, e.ins, an), ci);
   const bLev = (ci, k, s) => G.bossLev(ci, 2 ** (s.rl[k] - 1));
-  const BB = (ci, cl, lv, lev) => mc(`b${ci}|${cl}|${lv}|${lev}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl), [d, f, er] = bobbyParams(G, ci, lv, e.coach); return botRound(G, K, d, f, er, lev, false, G.BTM(lv), e.ins) }, ci);
-  const RR = (ci, cl, a, v) => mc(`r${ci}|${cl}|${a}|${v}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl); return botRound(G, K, G.rD(a), G.rF(a), G.raErr(a) / 100, 2 ** (v - 1), false, G.RTM(a)) }, ci);
-  const st = { t: r === 0 ? INTRO : 5, cash: r === 0 ? 7 : e.cash0, stp: 0, open: G.COINS.map((_, i) => i === 0 ? 1 : 0), cl: G.COINS.map((c, i) => Math.min(c.max, (i === 0 ? 2 : 1) + e.cl0)), ll: G.COINS.map(() => 1),
+  const BB = (ci, cl, lv, lev, an) => mc(`b${ci}|${cl}|${lv}|${lev}|${an}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an), [d, f, er] = bobbyParams(G, ci, lv, e.coach); return botRound(G, K, d, f, er, lev, false, G.BTM(lv), e.ins) }, ci);
+  const RR = (ci, cl, a, v, an) => mc(`r${ci}|${cl}|${a}|${v}|${an}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an); return botRound(G, K, G.rD(a), G.rF(a), G.raErr(a) / 100, 2 ** (v - 1), false, G.RTM(a)) }, ci);
+  const st = { t: r === 0 ? INTRO : 5, cash: r === 0 ? 7 : e.cash0, stp: 0, open: G.COINS.map((_, i) => i === 0 ? 1 : 0), cl: G.COINS.map((c, i) => Math.min(c.max, (e.cl0 && i % 5 === 0 ? 2 : 1) + e.cl0)), ll: G.COINS.map(() => 1), an: G.COINS.map(() => 0),
     rob: e.bob0 ? 1 : 0, rlv: [1, 1, 1, 1].map(v => Math.min(10, v + e.bob1)), rl: [1, 1, 1, 1], auto: e.auto0 ? 1 : 0, al: e.auto0 ? e.al0 : 1, tc: 1, spc: e.spc0 && !process.env.ROBOTYOK ? 1 : 0, rb: e.rb0 && !process.env.ROBOTYOK ? [{ a: e.ra0, v: 1 }] : [], rclock: 0, tot: 0, fu: 0,
     sk: 0, js: 0, ss: 0, nj: 0, bossW: 0, liqP: 0, dth: 0, lastShop: -1e9 };
   const ll1 = i => G.COINS[i].boss ? 1 : Math.min(e.lmax, 1 + e.ll0); st.ll[0] = ll1(0);
   const unl = { 0: st.t / 60 }, buys = [], SRC = { p: 0, b: 0, r: 0 }, STAR = { p: 0, b: 0, r: 0 };
   const spd = () => st.tc, val = o => .5 * o.g + .5 * o.n;
+  const full0 = () => st.cl[0] >= G.COINS[0].max && st.an[0] >= G.acost0[0].length && st.ll[0] >= e.lmax;
   const nextLocked = () => { for (let i = 0; i <= last; i++) if (!st.open[i]) return i; return -1 };
   const levCap = () => T.lev10 && st.t < 600 ? T.lev10 : T.levCap || 1e9;
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };
   const Lr = s => 15 / spd() + Math.min(T.ovh, s.auto ? G.OTD[s.al - 1] * e.otd / spd() : 1e9);
   const hk = i => G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : cf;   // v64 Hatıra: bitmiş katalogda cf yok, ×HATC (×Eski Defter)
-  const vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.price[i] * 2 ** ll * hk(i);   // oyundaki levC ile aynı
+  const acost = (i, lv) => G.acost0[i][lv] * hk(i), vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.price[i] * 2 ** ll * hk(i) * G.LVK * G.KM[G.COINS[i].cat];   // oyundaki levC ile aynı
   // ağaç kâr çarpanı (prestij hariç, ×4 tavan); aktör 'p' oyuncu, 'b' Bobby, 'r' robot
   const tm = (who, q, j) => { let m = e.gX; if (who !== 'r') m *= 1 + e.col * st.nj; if (who === 'p') m *= e.gP * (1 + Math.min(e.skc, .05 * st.sk)) * (q ? 1 + e.gQ : 1); if (who !== 'r' && j) m *= 1 + e.gJ; return Math.min(G.TMCAP, m) };
   const stk = who => who === 'p' ? G.STK.player : who === 'b' ? G.STK.bobby : G.STK.robot;
   // v63: değerlemede (real=false) oyuncunun dikkat oranı T.att ve Bobby'nin etkin oranı T.bob beklenen değer olarak çarpılır; gerçek işlemde (adjTr) çarpılmaz, tur atlanır
-  const adj = (o, who, real) => { if (who === 'p' && T.idle && st.auto) return { g: 0, n: 0 }; const g = e.g * (o.g00 * tm(who, 0, 0) + o.g10 * tm(who, 1, 0) + o.g01 * tm(who, 0, 1) + o.g11 * tm(who, 1, 1)), sk = stk(who) * (real ? 1 : who === 'p' ? T.att || 1 : who === 'b' ? T.bob || 1 : 1), lf = who === 'p' ? e.lP : who === 'b' ? e.lB : 1; return { g: g * sk, n: (g - o.l * e.l * lf) * sk } };
-  const adjTr = (o, ci, who) => adj(summ(G, ci, o), who, true);
+  const af = (ci, who) => ci === undefined || who === 'p' ? 1 : (who === 'b' ? (e.gB || 1) : 1) * (G.COINS[ci].cat === r ? (e.gN || 1) : 1);   // v66: Bobby koşu 1, otomasyon yeni katalog
+  const adj = (o, who, real, ci) => { if (who === 'p' && T.idle && st.auto) return { g: 0, n: 0 }; const g = af(ci, who) * e.g * (o.g00 * tm(who, 0, 0) + o.g10 * tm(who, 1, 0) + o.g01 * tm(who, 0, 1) + o.g11 * tm(who, 1, 1)), sk = stk(who) * (real ? 1 : who === 'p' ? T.att || 1 : who === 'b' ? T.bob || 1 : 1), lf = who === 'p' ? e.lP : who === 'b' ? e.lB : 1; return { g: g * sk, n: (g - o.l * e.l * lf) * sk } };
+  const adjTr = (o, ci, who) => adj(summ(G, ci, o), who, true, ci);
   function best(s) {
     let bv = -1e300, pick = null;
     for (let ci = 0; ci <= last; ci++) {
       if (!s.open[ci] || s.cash < G.price[ci]) continue;
       for (const lv of levs(ci, s)) {
-        const p = adj(PL(ci, s.cl[ci], lv, spd()), 'p'); let g = p.g, n = p.n;
-        if (s.rob) { const k = G.COINS[ci].cat, b = adj(BB(ci, s.cl[ci], s.rlv[k], bLev(ci, k, s)), 'b'); g += b.g; n += b.n }
+        const p = adj(PL(ci, s.cl[ci], lv, spd(), s.an[ci]), 'p'); let g = p.g, n = p.n;
+        if (s.rob) { const k = G.COINS[ci].cat, b = adj(BB(ci, s.cl[ci], s.rlv[k], bLev(ci, k, s), s.an[ci]), 'b', false, ci); g += b.g; n += b.n }
         const v = val({ g, n }) * G.price[ci]; if (v > bv) { bv = v; pick = { ci, lv } }
       }
     }
     return pick;
   }
-  function robotBest(s) { let bv = 0, bc = -1; for (let ci = 0; ci <= last; ci++) { if (!s.open[ci] || G.COINS[ci].boss) continue; let v = 0; for (const R of s.rb) v += val(adj(RR(ci, s.cl[ci], R.a, R.v), 'r')) * G.price[ci]; if (bc < 0 || v > bv) { bv = v; bc = ci } } return { ci: bc, v: bv } }
-  function rate(s) { const p = best(s); let pr = 0; if (p) { const o = adj(PL(p.ci, s.cl[p.ci], p.lv, spd()), 'p'); let v = val(o); if (s.rob) { const k = G.COINS[p.ci].cat; v += val(adj(BB(p.ci, s.cl[p.ci], s.rlv[k], bLev(p.ci, k, s)), 'b')) } pr = v * G.price[p.ci] / Lr(s) } return pr + (s.spc && s.rb.length ? robotBest(s).v * spd() / 16 : 0) }
+  function robotBest(s) { let bv = 0, bc = -1; for (let ci = 0; ci <= last; ci++) { if (!s.open[ci] || G.COINS[ci].boss) continue; let v = 0; for (const R of s.rb) v += val(adj(RR(ci, s.cl[ci], R.a, R.v, s.an[ci]), 'r', false, ci)) * G.price[ci]; if (bc < 0 || v > bv) { bv = v; bc = ci } } return { ci: bc, v: bv } }
+  function rate(s) { const p = best(s); let pr = 0; if (p) { const o = adj(PL(p.ci, s.cl[p.ci], p.lv, spd(), s.an[p.ci]), 'p'); let v = val(o); if (s.rob) { const k = G.COINS[p.ci].cat; v += val(adj(BB(p.ci, s.cl[p.ci], s.rlv[k], bLev(p.ci, k, s)), 'b', false, p.ci)) } pr = v * G.price[p.ci] / Lr(s) } return pr + (s.spc && s.rb.length ? robotBest(s).v * spd() / 16 : 0) }
   const rev = first => st.tot >= 1.5 * first;
   function candidates() {
     const c = [];
     for (let i = 0; i <= last; i++) {
+      if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68
       if (!st.open[i] || G.COINS[i].boss) continue;
-      for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += vcost(i, st.cl[i] - 1 + q); c.push({ k: 'cup', i, cost, step: vcost(i, st.cl[i] - 1), ap: s => s.cl[i] += j, ap1: s => s.cl[i]++ }) }
+      if (!process.env.ANALIZYOK) for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) {   // v78: Volatilite Sv n için Analiz Sv n−1; eksik Analiz basamakları alıma eklenir
+        const AL = G.acost0[i].length, need = Math.min(AL, st.cl[i] - 2 + j), need1 = Math.min(AL, st.cl[i] - 1);   // v78: Volatilite Sv n, Analiz Sv n−1 ister
+        let pre = 0; for (let q = st.an[i]; q < need; q++) pre += acost(i, q);
+        let pre1 = 0; for (let q = st.an[i]; q < need1; q++) pre1 += acost(i, q);
+        let cost = pre; for (let q = 0; q < j; q++) cost += vcost(i, st.cl[i] - 1 + q);
+        c.push({ k: pre ? 'analiz+cup' : 'cup', i, cost, step: pre1 + vcost(i, st.cl[i] - 1), ap: s => { s.an[i] = Math.max(s.an[i], need); s.cl[i] += j }, ap1: s => { s.an[i] = Math.max(s.an[i], need1); s.cl[i]++ } }) }
       for (let j = 1; st.ll[i] + j <= e.lmax; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += lcost(i, st.ll[i] + q); c.push({ k: 'lup', i, cost, step: lcost(i, st.ll[i]), ap: s => s.ll[i] += j, ap1: s => s.ll[i]++ }) }
     }
     if (!st.rob && rev(G.nROBP * cf)) c.push({ k: 'bobby', cost: G.nROBP * cf, w: T.wA, ap: s => s.rob = 1 });
@@ -226,9 +234,15 @@ function play(G, typeName, r, tree, maxH = 6) {
     });
     return c;
   }
-  const clone = s => ({ ...s, cl: s.cl.slice(), ll: s.ll.slice(), rlv: s.rlv.slice(), rl: s.rl.slice(), rb: s.rb.map(R => ({ ...R })), open: s.open.slice() });
+  const clone = s => ({ ...s, cl: s.cl.slice(), ll: s.ll.slice(), rlv: s.rlv.slice(), rl: s.rl.slice(), rb: s.rb.map(R => ({ ...R })), open: s.open.slice(), an: s.an.slice() });
   function shop() {
     if (T.shopEvery && st.auto && st.t - st.lastShop < T.shopEvery) return; st.lastShop = st.t;
+    if (G.COINS[0].g78 && st.open[0] && !st.open[1]) for (let g = 0; g < 12 && !full0(); g++) {   // v78b: oyuncu 2. coin için 1. coinin eksik seviyelerini en ucuzdan alır
+      let bc = null; for (const c of candidates()) { if (c.i !== 0 || !['analiz', 'cup', 'analiz+cup', 'lup'].includes(c.k)) continue; const st1 = c.step || c.cost; if (!bc || st1 < (bc.step || bc.cost)) bc = c }
+      if (!bc || st.cash - (bc.step || bc.cost) < G.price[0]) break;
+      st.cash -= bc.step || bc.cost; (bc.ap1 || bc.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'g78:' + bc.k });
+      if (full0()) { const n = nextLocked(); if (n === 1) { st.open[1] = 1; st.stp = 0; unl[1] = st.t / 60; st.stS = st.t; st.ll[1] = Math.max(st.ll[1], ll1(1)) } }
+    }
     for (let guard = 0; guard < 40; guard++) {
       const base = rate(st), cur = best(st), reserve = cur ? G.price[cur.ci] : 0;
       let bestC = null, bestPB = Infinity;
@@ -244,9 +258,10 @@ function play(G, typeName, r, tree, maxH = 6) {
       buys.push({ t: +(st.t / 60).toFixed(1), k: bestC.k + (bestC.i !== undefined ? ':' + G.COINS[bestC.i].n : '') });
     }
   }
-  function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g;
-    const nl = nextLocked(); if (nl >= 0) { if (st.stp >= G.need(r, nl, e)) { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) } }
-    else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60 } }
+  function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
+    const nl = nextLocked(); if (nl >= 0) { if (nl === 1 && G.COINS[0].g78 ? full0() : st.stp >= G.need(r, nl, e)) {   // v78b: 2. coin, 1. coinin tüm seviyeleri alınınca açılır
+ st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) } }
+    else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
   // yıldız: likidasyonla kapanmayan işlemin ham hareketi eşiği geçerse (koşu başına coin başına bir sarı, bir mavi)
   const star = (ci, trs, who) => { for (const t of trs) { if (t.liq) continue; const b = 1 << ci;
     if (!(st.js & b) && t.chg >= G.JPT[ci][0] * e.jg && (!T.ps || who === 'r' || G.rng() < T.ps[0])) { st.js |= b; st.nj++; STAR[who]++ }
@@ -255,12 +270,12 @@ function play(G, typeName, r, tree, maxH = 6) {
   const fp = G.foodPrice(r), lim = maxH * 3600; let rounds = 0, liqs = 0;
   while (st.t < lim) {
     shop();
-    if (st.fu && st.cash >= fp) { st.t += 20; unl.food = st.t / 60; break }
+    if (st.fu && st.cash >= fp * (G.softK ? G.softK(st.t - (st.stS || 0)) : 1)) { st.t += 20; unl.food = st.t / 60; break }
     const p = best(st), L = p ? Lr(st) : 5.5;
-    const pv = p ? val(adj(PL(p.ci, st.cl[p.ci], p.lv, spd()), 'p')) * G.price[p.ci] : 0;
+    const pv = p ? val(adj(PL(p.ci, st.cl[p.ci], p.lv, spd(), st.an[p.ci]), 'p')) * G.price[p.ci] : 0;
     if (!p || (r === 0 && pv / L < 1 / 5.5 && st.cash < 50 && !T.idle) || (T.idle && !st.auto && !st.rob && st.cash < 50)) { credit(1, 1); st.t += 5.5 }   // kediye mama (+1$ net, aşama +1$)
     else {
-      const ci = p.ci, o = humanRound(G, ci, st.cl[ci], p.lv, T, spd(), e.stop, e.ins); rounds++;
+      const ci = p.ci, o = humanRound(G, ci, st.cl[ci], p.lv, T, spd(), e.stop, e.ins, st.an[ci]); rounds++;
       let g = 0, n = 0, pnet = 0;
       const act = !(T.idle && st.auto) && !(T.att && G.rng() > T.att);   // v63: dikkat dışı tur: oyuncu işlem yapmaz (Bobby/robot sürer)
       if (act) { liqs += o.liq; if (o.liq) { st.liqP = 1; setback() } else if (o.tr.some(t => t.caught)) setback();
@@ -272,7 +287,7 @@ function play(G, typeName, r, tree, maxH = 6) {
     }
     if (st.spc && st.rb.length) {
       st.rclock += L; const rl = 16 / spd(), rc = robotBest(st).ci;
-      while (st.rclock >= rl) { st.rclock -= rl; if (rc < 0) break; for (const R of st.rb) { const stake = G.price[rc] * G.STK.robot; if (st.cash < stake) continue; const K = G.genK(rc, G.VSEQ(rc)[Math.min(G.VSEQ(rc).length, st.cl[rc]) - 1], st.cl[rc]); const bo = botRound(G, K, G.rD(R.a), G.rF(R.a), G.raErr(R.a) / 100, 2 ** (R.v - 1), false, G.RTM(R.a)), b = adjTr(bo, rc, 'r'); SRC.r += b.g * G.price[rc]; if (e.jr) star(rc, bo.tr, 'r'); credit(b.g * G.price[rc], b.n * G.price[rc]) } }
+      while (st.rclock >= rl) { st.rclock -= rl; if (rc < 0) break; for (const R of st.rb) { const stake = G.price[rc] * G.STK.robot; if (st.cash < stake) continue; const K = G.genK(rc, G.VSEQ(rc)[Math.min(G.VSEQ(rc).length, st.cl[rc]) - 1], st.cl[rc], st.an[rc]); const bo = botRound(G, K, G.rD(R.a), G.rF(R.a), G.raErr(R.a) / 100, 2 ** (R.v - 1), false, G.RTM(R.a)), b = adjTr(bo, rc, 'r'); SRC.r += b.g * G.price[rc]; if (e.jr) star(rc, bo.tr, 'r'); credit(b.g * G.price[rc], b.n * G.price[rc]) } }
     }
   }
   // Pati (prestijde): yıldız değerleri + Jackpot Gücü × yıldız + ikram ödülü + başarımlar (her biri 2 × JPV[son katalog])

@@ -250,3 +250,144 @@ Satır numarası yerine `grep -n` ile ara:
   `--cw0`, `--pk` hayvan ölçeği), dar sütun sıkıştırma, hareket dili (`--e-out`, `--e-spr`, `#pstamp`).
 - **fit():** `cw0` eski sütun genişliği, `cw=cw0×0,7`, `sw=W-2cw-40`; masaüstü de artık `--cw/--sw` ile çizilir.
 - **Test:** smoke.js'e prestij akışı ve v49 kayıt dönüşümü eklendi.
+
+## v68 (2026-12-04): Analiz, ferah düzen, 3B katalog, başarımlar
+
+`grep -n` ile ara; hepsi son `<script>` sonundaki "v68 BAŞLA" bloğunda ve `</head>` önündeki `<style id="v68">`'de:
+- **Saf bölüm:** `AMAX`, `NWS`, `newsGen(an)`, `c.a0` (Analiz fiyatı), `genK(..., an)` dördüncü argüman.
+- **Analiz:** `news68` (oyun döngüsünde `setPrice` sonrası), `NH68`, `nshow68`, `pulse68`; `renderShop` içinde `aup68` kartı ve Volatilite kilidi.
+- **Düzen:** `fit68`, `rc68`/`icons68` (sağ üst ikonlar), `up68`/`upBuy68` (3 kart), `tabs68`, `pg68`/`pgh68`/`tag68` (Mağaza sayfaları), `lay68`, `bobE68`, `mon68`, `desk68`.
+- **Katalog listesi:** `renderSide` sarmalayıcısı (`renderSide.k68` anahtarı), `kav68`, `kOpen68`, `khead68`, `svOf68`, `post68`, `fitx68`, `fixK68`.
+- **Düşüş:** `drop68`, `dropNext68`, `autoDrop68`, `katDrop68`, `watch68`; `revealCard67` yönlendirmesi.
+- **Eğitim:** `vt68Show`, `vtWatch68`. **Başarım:** `ACH68`, `ac68`, `check68`, `mig68`, `openAch68`/`achRender68`. **Bildirim:** `bq68`, `bp68`. **Ayarlar:** `set68`.
+
+## v69 (2026-12-04): masa fiziği, lamba askısı, piksel katalog, Bornoz ve Koşu Yeleği
+
+`grep -n` ile ara. Kodun çoğu son `<script>` sonundaki "v69 BAŞLA … v69 SON" bloğunda, CSS'i `</head>` önündeki `<style id="v69">`'de. Belge: `docs/tasarim/v69-tasarim.md`.
+
+### Bloğun dışındaki kancalar
+- `charTick` içinde `catO69(o,now,eating)`, `bobTick` içinde `dogO69(...)`.
+- Kap çiziminde `!G.bone69`: kemik birleşince parçalar çizilmez.
+- `catOutfit3` 'kbornoz', `dogOutfitBody3` 'dyelek'.
+- Taşınan kemik: `dogGrid3` `o.carry`, koyu kontur.
+
+### Dünya ve döngü
+- Durum: `PH69` (cisimler `b`, lamba, ip `rope`, geometri `g`).
+- Temel: `rnd69`, `phOn69`, `sm69`/`rS69`/`c2s69`, `geo69`/`regeo69`, `floor69`.
+- Döngü: `loop69` (1/120 sn, ≤ 4 alt adım), `step69`.
+- Çarpışma:
+  - `coll69`, `cpt69` (kedi/Bobby temasında `b.pet`).
+  - `boxHit69`: lamba dönmesiyle birlikte.
+  - `pairs69` / `pair69`.
+- Uyuma ve oturma: `sleep69` (`stab` oturma, basamak kenarı `snapDX`), `seat69`, `shrug69`, `bodyA69`.
+- Görünüm ve etkiler:
+  - `render69`.
+  - Etkiler: `impact69`, `dust69`, `shake69`, `spill69`.
+- Tutma: `relV69`, `grab69`.
+
+### Nesneler
+- **Paket:** `BAG69`, `bagSpawn69`, `bagRest69`, `startDrag`/`cancelDrink` sarmalayıcıları, yakalama aşamalı `pointerup`.
+- **İkram:** `TR69`, `trBody69`, `trRest69`.
+  - Sarmalayıcılar: `sackIntro`, `treatRest`, `giveTreat`, `pourSeq`.
+  - Temizlik: `clear69` (`newRun`/`endGame`/`resetAll`).
+- **Lamba:** `lampStep69`, `lampRender69`, `lampKick69`, `lampToggle69`.
+- **Askı:** `anchor69`, `ropeInit69`, `ropeStep69`, `kick69`, `ropeClick69`, `ropeRm69`, `ropeUI69` (`#rh69`), `ropeRender69` (`#rope69`).
+
+### Tepkiler ve kıyafetler
+- **Tepkiler:** `CA69`/`DA69`, `anim69`, `hit69`.
+  - Kedi: `catReact69`, `catO69`, `look69`.
+  - Bobby: `dogReact69`, `dogO69`.
+  - Her karede: `animTick69`.
+- **Bornoz:** `groomOn69`, `groomStart69`, `groomPose69`; `#catw` için yakalama aşamalı tıklama.
+- **Koşu Yeleği:** `FE69`, `yelekOn69`.
+  - Kemik: `boneCanvas69`, `bonePart69`, `boneBody69`, `boneThrown69`, `boneMerge69`, `boneSplit69`, `bowlRedraw69`.
+  - Getirme: `actor69` (`#dog69`), `fetchGo69`, `fetchTick69`, `fetchAbort69`.
+
+### Katalog ve ayar
+- **Katalog:** `dropNext69` (`dropNext68` yerine), `paper69`, `mix69`, `catSize69`, `CW69`.
+- **Ayar ve eşitleme:** `set68` sarmalayıcısı (`data-set="phys"`), `treeHTML` sarmalayıcısı (`.sp69` notu), `sync69`, `physDef69`.
+- **Başarım ve dükkân:**
+  - Başarımlar: `groom69`, `fetch69` (`ACH68`'e eklenir).
+  - Sayaç: `acc69`.
+  - Dükkân ürünleri: COS `kbornoz`, `dyelek` (60 puan).
+
+### Test
+- Test arayüzü: `window.ph69`.
+  - Alanlar: `PH69`, `FE69`, `CA69`, `DA69`, `BAG69`, `TR69`, `anim69`.
+  - İşlevler: `seed`, `bag`, `geo`, `kick`, `thrown`, `go`.
+- Smoke: "3n) v69" (1920×1080) ve "3o) v69 telefon".
+
+## v70 (2026-12-06): olgun görünüm, döngüsüz müzik, siren, 48'lik piksel kedi
+`grep -n` ile ara. JS son `<script>` sonundaki "v70 BAŞLA … v70 SON" bloğunda, CSS `</head>` önündeki `<style id="v70">`'de. Belge: `docs/tasarim/v70-tasarim.md`.
+
+### Görünüm
+- CSS belirteçleri `#stage`'de: `--r-card/--r-btn/--r-chip/--r-pan`, `--tx70a/b/c`, `--e70`.
+- Tek birincil düğme: `pri70()` (250 ms), sınıf `.pri70`.
+- Tamir etiketi `fix66Sync` içinde ("ONARIM GEREKLİ", "$4 · Onar"). Ay `.moon70` (`room62` içinde 8×8 SVG).
+- Haber şeridi boss'ta `--nt70` (`.screen.bossin`).
+
+### Müzik
+- Veri: `M70K` (tonlar), `M70C` (akor aralıkları), `M70P` (maj/min/boss diziler), `M70PEN`, `M70VOL`, `m70rng`, `m70wave`.
+- Motor: `m70make(c,dest,{seed,boss,gap,vol})` → `st.sched(ufuk)`, `st.sets` (`key,bpm,t0,t1,mh,secs`), `st.osc`.
+- Çalışma: `M70`, `mvol70`, `musStart`/`musSync` sarmalayıcısı, `mBoss70` (boss girişi + giriş sesi), visibilitychange sönme.
+- Eski motor `window.__musTick0` (yalnız test).
+
+### Siren ve kedi
+- Siren: `SIR70`, `sirenG70(fr|'rm')`, `sirenDraw`/`sirenSet` yeniden tanımlı (`SIREN.on/out/fr/t/ot`).
+- Kedi: `CAT70`, `cat48(g)`, `catCanvas3` sarmalayıcısı (`window.__cat64` eski çizim).
+
+### Ayarlar ve test
+- Ayar satırları `set68` sarmalayıcısında (`data-set="mvol"`, `data-set="mgap"`), yakalama aşamalı tıklama.
+- Test arayüzü `window.m70` (`make`, `M70`, `cat48`, `sirenG70`, `SIR70`).
+- Smoke "3p) v70". Müzik denetimi: `araclar/qa/muzik70.js`.
+
+## v71 (2026-12-06): işlenmiş metal monitör ve sol panel
+`grep -n` ile ara. JS "v71 BAŞLA … v71 SON" (v70 bloğundan sonra), CSS `</head>` önündeki `<style id="v71">`. Belge: `docs/tasarim/v71-tasarim.md`.
+- `SCR71`, `SCR71P`, `scr71(k)`: 4×4 vida sprite'ları → `--scr71a..d` (documentElement).
+- `SW71`: monitör köşe → oluk eşlemesi. `hw71()`: `.sw71` vidalar (monitör + `#left` rafı), `.sp71` yansıma, çenede `.gr71` ızgara ve `.mp71` model plakası (`S.pr>=1` iken yazılı).
+- `tick71()` 300 ms: `hw71` + `S.fix` 0→1 yansıması (RM'de yok). `ui` sarmalı `hw71` çağırır. Test: `window.v71`.
+- CSS değişkenleri: `--grain71/--grain71v`, `--lw71` (`html.lampoff` → .06), raf `--rk71bg/bm/bd/r/sh` (eski `#left::before` kuralı), cep `--tk71bg/sh/hv/lk/bs/bson/on/onsh` (eski `#list .tk` kuralları).
+- `khead68` işaretlemesi: `.kn71` numara, `.sj71/.ss71` yıldız sayaçları; "Katalog N" metni yok (yalnız `aria-label`).
+- Smoke "3q) v71".
+- v71b: `--pm71a/b/c/g` (tema metali), `#up68` vidalar arka plan katmanı, `#cashp` eski kuralı `--rk71*`'e bağlı; smoke "v71b sağ panel metal".
+
+## v72 (2026-12-06): coin kataloğu tepsileri + kısa pencere
+- CSS `<style id="v72">`: `.tr72` tepsi (tema değişkenleri `--kt-acc/0/1/ink-l/g/pocket/pocket-hv/on/bar/price/lock`, `data-k` 0..3), `.th72` başlık (sticky, `data-kh`, `--kc`), `.tb72` oluk, `.cc72` kart (`.so72` yuva + `coin62`, `.cb72` → `.r1` ad/yıldız `.s72`/BOSS `.bs72`, `.r2` fiyat `.pr72` + H çipi `.h72`, `.r3` Lv + `.lb72`), `.boss::before` çizgi, `.lk/.nx` kilitli/sıradaki. İkram kartı `--tx-1/--gold-400` yerel değişkenlerle krem zeminde.
+- JS "v72 BAŞLA … v72 SON": `CATC[2][0]='#9B8CFF'`, `KT72`, `BIC72` 8×8 başlık ikonları, `vis72(k)`, `card72(i,nl)`, `tray72(k,nl)`, `renderSide` sarmalayıcı (v68 akordeonu çağırmaz; anahtar `renderSide.k68`), `scroll72(el)`, klavye Enter/Space, `katDrop68` hedefi tepsi başlığı. Test arayüzü `window.v72`.
+- Oda kurucusu (`grep -n "win=tel"`): pencere `h:300`, ay `top:gh-118`, şehir `bottom:-84px`.
+- Smoke "3r) v72" (6 kontrol).
+
+## v73 (2026-12-10): gümüş metal, sağda mağaza, hava durumu, fiyatlar
+- Saf bölüm: `ANM=[45n,120n,300n]`, `VLM=[100n,250n,625n]`, `LVK73=15n` (Kaldıraç ×1,5; `levC` içinde `*LVK73/10000n`). Sim: `G.LVK`, `lcost` ile çarpılır.
+- CSS `<style id="v73">`: belirteçler `--m73-case/plate/plate-hi/plate-lo/well/well-hi/card/card-hi/card-on/ink/ink-2`, monitör `--mon-face-*` gri; `#left::before` tek levha, `#cashp`/`#v62c` oyuk, `#ch73`, `.cc72` kart, `.uc68`/`.ui68` küçük, `#stage #mon` düğme değişkenleri, `.shop73 #right` levha (`::before`) + oyuk (`::after`, üst `--wt73`), `#dbar.ln73`, `#rb73`, prestij `#ptree` kuralları (`.k1map.m67`, `.tc67`, `.nd67`, `.ps-*`), `.mir65{display:none}`.
+- JS "v73 BAŞLA … v73 SON": `G.tab68` sabit `coins`; `TEL73`, `WIN73`, `lay73()` (`ui` ve `lay68` sarmalanır + 250 ms denetim); `drop68` hedefi `#pgh68`; `renderSide` `.v-coin` satır içi stilini siler; hava `WX73`, `wxState73`, `wxDraw73`, `wxTick73`, `window.wx73={state,set,storm,draw,fly}`; `SVG68.lens`; `#pac` gizli; `drinkTick` sarmalayıcı (`--p73`); `refPen73`; `BC73`, `mapHTML`/`link67` sarmalayıcılar; `mirrorHTML` boş, `G.try65=''`, `shopHTML` `data-try` siler.
+- Oda kurucusu (`grep -n "win=tel"`): pencere kanvası `.wx73`; telefonda `x: st.offsetWidth-288`; oda anahtarı telefonda sahne genişliğini içerir.
+- Kedi `catGrid3`: "v73" yorumlu bloklar (kuyruk kalın + püskül, dış kenar bukleleri, `curl73`, kafa kabarık kenar + perçem).
+- Smoke "3s) v73" (9 kontrol).
+
+
+## v74 (2026-12-11): parlak gümüş paneller, siyah parlak düğmeler, tek kutu Pati Ağacı, oranlı fiyatlar
+- Saf bölüm: `ANM=[600n,1500n,3750n]`, `VLM=[500n,1250n,3125n]` (binde, coin fiyatı × oran), `KM74=[1000n,1200n,1200n,1200n]` (Katalog 2–4 ×1,2), `ladd68(ms,PP,k)` = `sg2r(PP*x*KM74[k]/1e6)` (en az $1); `FK68` artık etkisiz (2700). `UTH[0..3]`, `ITEMP` v74 kalibrasyonu.
+- `levC`: `sg2r` (yuvarlama) + `*KM74[c.cat]`; oran her coinde 3/6/12 × P (Kat.2+ ×1,2). Sim: `G.KM`, `lcost` içinde.
+- CSS `<style id="v74">` (v73 stilinin altında): belirteçler `--sv74a/b/sh`, `--bk74/h/sh`, `--wl74/sh`, `--gr74/sh`, `--ink74/lt74/dm74`, `--au74/cy74/gn74/rd74`; sol `#left` (`--rk71*`), `#v62c` gömme ekran, `#ch73` kazıma, `.th72` gümüş başlık, `.cc72` siyah kart; `#up68`, `.uc68`, `.ui68`, `.ub68`, `.lv68`; mağaza `#stage#stage.shop73 #right` (`--card-bg`, `--gold-*`, `--up-*`, `--tx-*`); `#stage #mon` düğme değişkenleri; prestij `.k1map.m67`, `.tc67`, `.nd67`, `.p2-det`, `.pc-tabs`, `.ps-*`.
+- JS (v73 bloğu): `HC74` dal başlık renkleri, `mapHTML` sarmalayıcısı `--hc74`/`--bc` verir; `link67` çizgileri #D5DAE0 / #5A616C.
+- Smoke "3s) v73" içinde v74 renk/fiyat/ağaç kontrolleri; v67b fiyat beklentileri 5/13/31.
+
+## v75 (2026-12-11): gümüş monitör, tek sağ panel, renkli kataloglar, Prestij sol ray
+- CSS `<style id="v75">` (v74 stilinin altında): belirteçler `--sv75a/h/b/p`, `--pri75/t/d/dt`; monitör `--mon-face-*` + `--sheen71/--diag71/--brush71` üzerinden; telefon çerçeve `--frs:16px;--frc:44px;--frh:718px`; katalog `.tr72[data-k]` → `--kt-acc/--t75/--h75/--k75a/--k75b`, `.kn75`, `.dt75`, `.poor` kilit (`--lk75`); Prestij seçicisi `html body #stage×7 #ptree` (telefon `#stage.tel…`), `.pc` ızgarası 280px | 1fr, `.pc-h/.pc-f` `display:contents`; `em.pz75` fiyat rozeti.
+- JS "v75 BAŞLA … v75 SON" (v73 SON'dan sonra): `fit75` (telefonda yan panel +32), `stand75`, `lay73` yeniden (`#up68` → `#right`, `off75`), `tag68`/`pg68` (tek liste), `CATC` yeni renkler, `card72`/`tray72`/`treeHTML`/`nd67`/`detHTML` sarmalayıcıları, Esc, `bnPlace` yeniden (masa: kupa solu, ekran üstünde; telefon: `#hN`; Prestij açıkken altta), `lbl75` (Süre/Değişim), `revealCard67` ve `popNext` Prestij açıkken bekler.
+- Kanvas "Hazır" ipucu (`grep -n "Hazır! Başla"`): `POPON` ya da `.rc67` varken çizilmez.
+- `BUILD='v75 · 2026-12-11'`. Smoke: v75 tek sağ panel, H6 bildirim kesişmez, v75 renkler (kasa/para/katalog).
+- **v75b:** Prestij CSS/JS (sol ray, `pz75`, `treeHTML`/`nd67`/`detHTML`/`txTxt` sarmalayıcıları) kaldırıldı → v74 düzeni. `card72` sarmalayıcısı `.r3` yerine `.lv75w` (`.lv75` rozet + `.lb72` çubuk), `tray72` sarmalayıcısı `.kn75` + `.pg75` ekler. CSS `#stage×4 #list` ile `.tb72` 2 sütun ızgara, `.cc72` dikey kart; telefon `#stage×4.tel #list`. Telefon çerçevesi `--frs:30px;--frc:72px;--frh:676px`.
+
+## v76 (2026-12-11)
+- JS "v76 BAŞLA … v76 SON" (v75 SON'dan hemen önce): `desk76` (masada `#dk76`: `.tn76` başarım kâğıdı, `.ds76` mini dükkân), `intro76` (`S.in76`), `pcb76` + `restart76/doRestart76` (Prestij tuşu basılı tut, `LP76`), `treeHTML` sarması (`.sh76` dükkân aç düğmesi, `.rs76` baştan başla şeridi), `closeTree` sarması, `auto76` (sekme adları), `renderRobots` sarması (`.shd` başlık), `drawTile` sarması (bölme gölgesi imp68), `food76` (ikram satırına kaydır), `#right` zemini imp68.
+- `dropNext69` içinde kâğıt sürükleme (`body.onRelease`, `pointerdown → grab69`, `bt._drg`). `drawTile`: boş yuva kesik çerçeve, çubuk göstergeler.
+- Fiyat: `SPCP=COINS[7].p`, `RSLOT` başı `COINS[8].p`, `RACCC` başı Omega ×1,2. `SHOPP=5`. Besleme `--p73` = `1-(1-p)^2.4`.
+
+## v77 (2026-12-12)
+- JS "v77 BAŞLA … v77 SON" (v76 SON'dan hemen sonra), `<style id="v77">` (v75 stilinden sonra).
+- `#up68` tıklama dinleyicisi (Yükseltmeler hatası). `lc77()`: `#left::before` `clip-path` alt payı `--lc77` (katalog kapalıyken bakiye altı), `--lt77` geçiş süresi; `catOpen67` sarmalı `gr77`.
+- `lay73` sarmalı: mağaza kapalıyken `#right` yüksekliği = `#up68` + 10, yükseklik geçişi 1,1 sn. `openShopAnim` yeniden: `body.rv77s` + `--i77` sırası.
+- `renderSide` sarmalı: yeni görünen tepsi (k>0) `G.an77[k]` zamanı, `.tr72.in77` + `--d77` (yeniden çizimde kaldığı yerden).
+- `CU77/JK77`, `rp77()` (ödenmemiş coin/yıldız, `S.rp77={pr,c,j,s}`), `cf77()` onay penceresi `#cf77`; `restart76` artık `cf77`'yi açar. `icons68` sarmalı: Prestij tuşu `S.pr≥1`, kupa `S.cos.shop`.

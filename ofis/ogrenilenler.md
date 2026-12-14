@@ -18,3 +18,7 @@
 - Yeni durum sınıfı adı mevcut genel sınıfla çakıştı (`.mx` = MAKS rozeti) ve beklenmedik çerçeve verdi → yeni bileşende önekli sınıf adı kullan → kesin
 - v61'de 'renk aynı, biçim olgun' derken paneller koyu cam + gri yazı + koyu monitör oldu; kullanıcı bunu SOLUK buldu → ana yüzeylerde (çerçeve, monitör, kart, buton) doygun renk kalmalı; koyulaştırma da soluklaştırmadır → kesin
 - Prestij içeriği referans oyunu (Scritchy) araştırmadan uyduruldu → referans verilen oyunun yapısını önce somut kaynakla çıkar, sonra uyarla → kesin
+
+## 2026-12-11 (v75b)
+- "Biraz incelsin" = ölçünün yaklaşık yarısı kadar değişim; uç değere gitme (telefon çerçevesi 48 → 16 fazlaydı, 30 doğru).
+- Kullanıcının beğendiği bir ekranı (Prestij) "tasarım değişsin" genel isteğiyle baştan kurma; değişiklik istenen yeri değiştir (katalog yapısı), sorulmayanı yalnız renk/boyutla iyileştir.

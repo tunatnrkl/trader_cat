@@ -13,7 +13,7 @@ case "$dal" in main|master) echo "RET: $dal dalına kayıt yok (patron izni gere
 
 # sürüm etiketi: index.html kaydediliyorsa const BUILD satırı güncellenir (ayarlarda ve konsolda görünür)
 for f in "$@"; do if [ "$f" = index.html ] && grep -q "^const BUILD='" index.html; then
-  sed -i "s/^const BUILD='[^']*'/const BUILD='v64 · $(git rev-parse --short HEAD)+ · $(date +%Y-%m-%d)'/" index.html; fi; done
+  sed -i "s/^const BUILD='\(v[0-9a-z]*\) [^']*'/const BUILD='\1 · $(git rev-parse --short HEAD)+ · $(date +%Y-%m-%d)'/" index.html; fi; done
 git add -- "$@"
 if git diff --cached --quiet; then echo "Kaydedilecek değişiklik yok."; exit 0; fi
 
