@@ -369,7 +369,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
     wellC:cr(getComputedStyle(uh).color,'rgb(216, 220, 225)'),lens:SVG68.lens?(SVG68.lens.match(/<(path|circle|line|rect|ellipse|polyline)\b/g)||[]).length:-1,box:Math.round(R($('#up68 .ui68')).width/(innerWidth/1600)),
     pac:(()=>{const p=$('#pac');return !p||!p.offsetParent||getComputedStyle(p).display==='none'||getComputedStyle(p).visibility==='hidden'})()}});
   add('v73/v75 solda sekme yok (G.tab68 coins), Yükseltmeler (3 kart) ve mağaza tek sağ panelde birlikte görünür',a.tab==='coins'&&a.tabs===0&&a.shop&&a.rv==='visible'&&a.both&&a.ups===3,JSON.stringify(a));
-  add('v75/v77 renkler: kasa parlak gümüş, v77 bir tık koyu (#E4E7EB/#C9CED4, vida yok), coin kartı katalog renkli degrade (yazı #F3F5F8, fiyat beyaz), bakiye gömme siyah ekranda altın, sağ camgöbeği vurgu',a.case==='#E4E7EB'&&a.face==='#C9CED4'&&a.scr===0&&a.sil&&/gradient/.test(a.cimg)&&!/svg/.test(a.cimg)&&a.ink==='#F3F5F8'&&a.cv==='#FFC54D'&&a.cvbg==='#0C0F12'&&a.lc==='#FFFFFF'&&/^#(5ED8F5|9BEBFF)$/.test(a.rc)&&a.wellC>=4.5,JSON.stringify(a));
+  add('v75/v77 renkler: kasa parlak gümüş, v77 bir tık koyu (#E4E7EB/#C9CED4, vida yok), coin kartı katalog renkli düz piksel plaka (v78; yazı #F3F5F8, fiyat beyaz), bakiye gömme siyah ekranda altın, sağ camgöbeği vurgu',a.case==='#E4E7EB'&&a.face==='#C9CED4'&&a.scr===0&&a.sil&&!/svg/.test(a.cimg)&&a.ink==='#F3F5F8'&&a.cv==='#FFC54D'&&a.cvbg==='#0C0F12'&&a.lc==='#FFFFFF'&&/^#(5ED8F5|9BEBFF)$/.test(a.rc)&&a.wellC>=4.5,JSON.stringify(a));
   add('v73 Analiz simgesi tek büyüteç (≤ 2 şekil), simge kutusu ≤ 44; Bobby altında Aç/Tok yazısı yok',a.lens>0&&a.lens<=2&&a.box<=44&&a.pac,JSON.stringify({lens:a.lens,box:a.box,pac:a.pac}));
   const pr=await w.evaluate(()=>{const n=x=>Number(x),q=(x,y)=>n(x)/n(y);const nb=COINS.filter(c=>!c.boss),km=c=>c.cat?1.2:1,eq=(a,b)=>Math.abs(a/b-1)<.06;
    const an=COINS.every(c=>c.a0.every((x,j)=>eq(q(x,c.p)/km(c),q(COINS[0].a0[j],COINS[0].p)))),vl=nb.every(c=>c.c0.every((x,j)=>eq(q(x,c.p)/km(c),q(COINS[0].c0[j],COINS[0].p))));
@@ -393,6 +393,15 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.click('#up68 [data-u68="aup68"]');await w.waitForTimeout(150);const an77=await w.evaluate(()=>S.an[G.ci]|0);
   add('v77: Yükseltmeler düğmesi gerçek tıklamayla alır; katalog açılmadan sol zemin bakiyede biter; mağaza kapalıyken sağ panel yalnız Yükseltmeler; Prestij\'e dön Pati 2/10/50 coin, 1/5/25 jackpot (mavi 2×), aynı seviyede bir kez; onay penceresi + Vazgeç',
    an77===1&&v77.clip>200&&v77.hc<=v77.hu+40&&v77.tot===241&&v77.tot2===0&&v77.tot3===66&&v77.dlg&&v77.gone&&v77.pt,JSON.stringify(Object.assign({an77},v77)));
+  const v78=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),c=COINS[0],ci0=G.ci,k={cl:S.cl[0],an:S.an[0],s67:S.shop67};
+   const pe=[c.c0,c.a0].map(a=>a.map(v=>Number(v)/1e4).join('/'));G.ci=0;S.open[0]=1;S.cl[0]=1;S.an[0]=0;SH68='';up68();const l1=!!$('#up68 .uc68[data-k="cup"].lk68');S.cl[0]=2;SH68='';up68();const l2=!!$('#up68 .uc68[data-k="cup"].lk68'),first=($('#up68 .uc68')||{dataset:{}}).dataset.k;
+   S.shop67=0;lay73();const hid=getComputedStyle($('#right')).visibility,hh=parseFloat($('#right').style.height);S.shop67=k.s67||1;lay73();
+   Object.assign(S.cl,{0:k.cl});S.an[0]=k.an;G.ci=ci0;SH68='';ui();
+   const ks=(TREE.find(n=>n.id==='ks10')||{}).c,star=getComputedStyle(document.documentElement).getPropertyValue('--ps78j').length>100;
+   let st=false;try{st=street78()&&!!$('#st78')&&!!$('#hud78')}catch(e){}cancelAnimationFrame(G.st78raf||0);['#st78','#hud78'].forEach(q=>{const n=$(q);if(n)n.remove()});FX.pour=false;$('#end').classList.remove('on');$('#end').style.cursor='';
+   return {pe,l1,l2,first,hid,hh,ks:String(ks),star,st}});
+  add('v78: ilk coinde Volatilite 6/20/22, Analiz 8/10/30; Volatilite Sv 1 kilitsiz, Sv 2 Analiz 1 ister, kart listede ilk; mağaza kartı tıklanmadan sağ panel gizli; Kestirme 100/500 Pati; piksel yıldız; sokak finali kurulur',
+   v78.pe[0]==='6/20/22'&&v78.pe[1]==='8/10/30'&&!v78.l1&&v78.l2&&v78.first==='cup'&&v78.hid==='hidden'&&v78.hh===0&&v78.ks==='100,500'&&v78.star&&v78.st,JSON.stringify(v78));
   const wx=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),bad=[],nm=new Set();wx73.storm(0);for(let i=0;i<9;i++){try{wx73.set(i);wx73.draw();nm.add(wx73.state().name)}catch(e){bad.push(i+':'+e.message)}}
    let fl=0,sn='';try{wx73.storm(1);WX73.nf=0;wx73.draw();await W(100);wx73.draw();fl=wx73.fly();sn=wx73.state().name}catch(e){bad.push('st:'+e.message)}
    wx73.storm(0);wx73.set(1);S.set.rm=1;applyRm();WX73.parts.length=0;wx73.draw();const rmP=WX73.parts.length;S.set.rm=0;applyRm();wx73.set(null);wx73.storm(null);

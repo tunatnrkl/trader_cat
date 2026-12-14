@@ -60,6 +60,8 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v77 (2026-12-12):** belge `docs/tasarim/v77-tasarim.md`, "v77 BAŞLA … v77 SON" JS + `<style id="v77">`, ekran `docs/tasarim/v77-ekran/`. Yükseltmeler düğmesi hatası (`#up68` dinleyicisi); katalog/mağaza açılmadan zeminleri görünmez (`lc77`, kapalı `#right` = Yükseltmeler boyu);
   açılış animasyonları (sol zemin bakiyenin altından uzar `gr77`, mağaza kartları sağdan `rv77s`, katalog 2–4 tepsi `in77`); kasa bir tık koyu; Dükkân + Başarımlar Prestij Merkezi'nden (kupa öncesi gizli), Prestij tuşu yalnız `S.pr≥1`;
   basılı tut → onay `cf77` + Pati: coin 2/10/50/250, jackpot 1/5/25/125 (mavi 2×), seviye başına bir kez (`S.rp77`).
+- **v78 (2026-12-14):** belge `docs/tasarim/v78-tasarim.md`, "v78 BAŞLA … v78 SON" JS + `<style id="v78">`. **Volatilite önce:** Volatilite Sv n, Analiz Sv n−1 ister (oyun + sim aynı); Pebble Volatilite 6/20/22, Analiz 8/10/30 $ (sim ortalama 1. koşu 7/8). Kestirme `ks10` 100/500 (Sv 2: Katalog 2 de hazır, 4. koşudan).
+  Mağaza kartı tıklanmadan `#right` gizli (`hid78`), otomasyon kâğıdı yok (mağaza açılınca `S.auto68`). Coin kartları piksel plaka (`--p78/--hi78/--lo78/--sl78/--lt78`), piksel yıldız (`--ps78j/v`), derin sert iç gölge. Bitiş: altın mama + sokak hayvanları oyunu `street78()` (`#st78`, `#hud78`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

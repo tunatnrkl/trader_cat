@@ -171,3 +171,13 @@
 - Animasyonlar: 1. katalog = gümüş zemin bakiyenin altından aşağı uzar; mağaza = panel aşağı uzar + kartlar sağdan sırayla (eski "ekran açılışı" adımlı animasyon kalktı); katalog 2–4 = tepsi yukarıdan açılır, plaka soldan, kartlar sırayla. Bilgisayar kasası bir tık koyu.
 - Dükkân + Başarımlar birlikte, 1. katalog bitince Prestij Merkezi'nden (5 Pati); kupa simgesi o zamana kadar gizli. Prestij tuşu yalnız S.pr ≥ 1.
 - Prestij Merkezi'ne dön (basılı tut → onay penceresi): coin 2/10/50 (Kat. 4 için 250 varsayıldı), jackpot (sarı) 1/5/25 (125), süper (mavi) 2×; aynı prestij seviyesinde her coin/yıldız bir kez (`S.rp77`, yeni alan, varsayılan yok). Normal ikram prestiji eski formülle öder (denge simi değişmedi; dönüş isteğe bağlı ek Pati). Yedek `yedek/index.pre77.html`.
+
+## 2026-12-14 — v78 (kullanıcı istekleri)
+- Kestirme (`ks10`) 100 / 500 Pati; Sv 2 = 4. koşudan itibaren Katalog 2 de bitmiş başlar. 500, 1. katalog bitiminde kazanılan Pati ile alınamaz (kullanıcının isteği).
+- Kural değişti: Volatilite önce. Volatilite Sv n, Analiz Sv n−1 ister (v68'den beri her Volatilite Analiz Sv 2 istiyordu). Oyun ve sim (`araclar/denge/sim.js` aday listesi) aynı kural.
+- Denge (oturumun tek büyük değişikliği): ilk coin (Pebble) fiyatları Volatilite 6/20/22, Analiz 8/10/30 $; diğer coinler v74 oranında. Kullanıcı örneği (Analiz 2 = 30) ile sim ortalama 1. koşu 0/8; ayrıntı `docs/tasarim/v78-tasarim.md`. Yedek `yedek/index-v77.html`.
+- Sim 8 tohum (v77 → v78): ortalama koşu 1 8/8 102,1 dk → 7/8 93,7 dk; koşu 2 61,7 → 59,7; koşu 3 69,7 → 71,8; koşu 4 104,0 → 104,6. İyi oyuncu hepsi 8/8 (30,1 / 27,0 / 34,3 / 38,5 dk). Bir tohumda ortalama oyuncu Analiz 1 + Volatilite 1 ile takılıyor; kullanıcıya bildirildi.
+- Mağaza kartı tıklanmadan sağ panel (yükseltmeler dahil) gizli; ayrı otomasyon kâğıdı kalktı, mağaza açılınca otomasyon açılır.
+- Coin kutucukları piksel plaka, piksel yıldızlar, daha derin sert iç gölge (renk/boyut/gümüş çerçeve/siyah tepsi aynı). Bitiş: altın mama dökülür, sonra kuş bakışı piksel sokakta 10 sokak hayvanı beslenir (`street78`), sonra eski bitiş yazısı.
+- Ekran görüntüsü alınamadı (bu ortamda tarayıcı yok); smoke koşulamadı, yeni v78 testi `araclar/qa/smoke.js` içinde. jsdom ile kontrol: fiyatlar, kilit, gizleme, Kestirme, sokak oyunu baştan sona (10/10 → bitiş yazısı).
+- Kayıt v53, yeni kalıcı alan yok. Yeni `!important` yok (gizleme mevcut `imp68` ile).

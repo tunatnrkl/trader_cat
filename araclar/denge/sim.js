@@ -207,10 +207,12 @@ function play(G, typeName, r, tree, maxH = 6) {
     for (let i = 0; i <= last; i++) {
       if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68
       if (!st.open[i] || G.COINS[i].boss) continue;
-      if (!process.env.ANALIZYOK) for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) {   // v68: Volatilite için Analiz Sv 2 gerekir; eksik Analiz basamakları alıma eklenir
-        let pre = 0; for (let q = st.an[i]; q < 2; q++) pre += acost(i, q);
+      if (!process.env.ANALIZYOK) for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) {   // v78: Volatilite Sv n için Analiz Sv n−1; eksik Analiz basamakları alıma eklenir
+        const AL = G.acost0[i].length, need = Math.min(AL, st.cl[i] - 2 + j), need1 = Math.min(AL, st.cl[i] - 1);   // v78: Volatilite Sv n, Analiz Sv n−1 ister
+        let pre = 0; for (let q = st.an[i]; q < need; q++) pre += acost(i, q);
+        let pre1 = 0; for (let q = st.an[i]; q < need1; q++) pre1 += acost(i, q);
         let cost = pre; for (let q = 0; q < j; q++) cost += vcost(i, st.cl[i] - 1 + q);
-        c.push({ k: pre ? 'analiz+cup' : 'cup', i, cost, step: pre + vcost(i, st.cl[i] - 1), ap: s => { s.an[i] = Math.max(s.an[i], 2); s.cl[i] += j }, ap1: s => { s.an[i] = Math.max(s.an[i], 2); s.cl[i]++ } }) }
+        c.push({ k: pre ? 'analiz+cup' : 'cup', i, cost, step: pre1 + vcost(i, st.cl[i] - 1), ap: s => { s.an[i] = Math.max(s.an[i], need); s.cl[i] += j }, ap1: s => { s.an[i] = Math.max(s.an[i], need1); s.cl[i]++ } }) }
       for (let j = 1; st.ll[i] + j <= e.lmax; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += lcost(i, st.ll[i] + q); c.push({ k: 'lup', i, cost, step: lcost(i, st.ll[i]), ap: s => s.ll[i] += j, ap1: s => s.ll[i]++ }) }
     }
     if (!st.rob && rev(G.nROBP * cf)) c.push({ k: 'bobby', cost: G.nROBP * cf, w: T.wA, ap: s => s.rob = 1 });
