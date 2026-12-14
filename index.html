@@ -3989,7 +3989,7 @@ function newsGen(an){const r=NWS[clamp(an|0,0,AMAX)],n=r[0],sp=11-3*Math.max(0,n
 function newsF(K,t){const n=K.news;if(!n||!n.length)return 1;let f=1;for(const x of n){if(t<=x.t)break;const u=Math.min(1,(t-x.t)/.5),e=u*u*(3-2*u);f*=1-x.d*e}return f}
 const COINS=[];DEF.forEach((cat,k)=>cat.forEach((r,j)=>{const boss=j===4,PP=P(PRICE[k*5+j]),P0=PP,costs=boss?[]:ladd68(VLM,PP,k),ac=ladd68(ANM,PP,k);   /* v67b: kataloğun 1. coinine en başa yeni seviye (64 dönüm), 1→2 = coin fiyatının 2/5'i; eski seviyelerin fiyatı aynen */
  COINS.push({i:COINS.length,cat:k,k:j,n:r[0],boss,p:PP,p0:P0,pf:Number(PP)/1e4,costs,c0:costs.slice(),ac,a0:ac.slice(),max:costs.length+1,base:boss?32:[32,64,128,256][j],c:COL[COINS.length]})}));
-{const c=COINS[0];c.costs=[60000n,200000n,220000n];c.c0=c.costs.slice();c.ac=[80000n,100000n,300000n];c.a0=c.ac.slice()}   /* v78 (kullanıcı 12-14): ilk coinde yeni oyuncu merdiveni: Volatilite 6/20/22 $, Analiz 8/10/30 $ (kullanıcı örneği 6/8/20/30; Analiz 2 = 30 ve Volatilite 3 = 50 ile sim ortalama oyuncu 1. koşuda 0/8 takılıyor, 10 ve 22 ile 7/8). Kural: Volatilite Sv n, Analiz Sv n−1 ister (Sv 1 serbest) */
+{const c=COINS[0];c.costs=[60000n,150000n,300000n];c.c0=c.costs.slice();c.ac=[80000n,100000n,300000n];c.a0=c.ac.slice();c.g78=1}   /* v78 (kullanıcı 12-14): ilk coinde yeni oyuncu merdiveni: Volatilite 6/15/30 $, Analiz 8/10/30 $ (kullanıcı örneği 6/8/20/30; Analiz 2 = 30 ile sim ortalama oyuncu 1. koşuda takılıyor, 10 ile 7/8; Volatilite her seviyede yaklaşık 2 kat). Kural: Volatilite Sv n, Analiz Sv n−1 ister (Sv 1 serbest) */
 const FLOOR=Math.log(.003);
 const PMOD={mq:1,cq:1};   /* v60: Pati ağacı (Şanslı Pati) tepe/çöküş şansı çarpanı */
 /* Fiyat yolu: tam N dönüm noktası. N+1 bacak; her bacak tek yönlü, yön sırayla değişir, geçişler smoothstep.
@@ -5532,7 +5532,7 @@ function ui(){if(!S.hintOff&&(S.open[1]||S.tot>=D(50)))S.hintOff=1;if(S.set.test
  {const bo=!!c.boss&&S.view!=='auto'&&!$('#mon').classList.contains('fall');$('#mon').classList.remove('boss');$('#screen').classList.toggle('bossin',bo);sirenSet(bo)}finalGuide()}
 /* ---------- ekran içi grafik: ekranın gerçek çözünürlüğünde, 60 FPS, nokta aralarında sürekli eğri ---------- */
 let SW=812,SH2=682,CVS=1;
-function sizeCv(){const sc=$('#screen');SW=sc.offsetWidth||812;SH2=sc.offsetHeight||682;const cv=$('#cv'),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(8,Math.round(r.width*d)),h=Math.max(8,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}CVS=cv.width/SW}
+function sizeCv(){const sc=$('#screen');SW=sc.offsetWidth||812;SH2=sc.offsetHeight||682;const cv=$('#cv'),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,f0=Math.max(d,2),f=Math.min(f0,4096/Math.max(1,r.width,r.height)),w=Math.max(8,Math.round(r.width*f)),h=Math.max(8,Math.round(r.height*f));if(Math.abs(cv.width-w)>1||Math.abs(cv.height-h)>1){cv.width=w;cv.height=h}CVS=cv.width/SW}   /* v78: çizgi keskin; arka tampon cihaz pikseli, 1× ekranda 2× (yumuşak kenar); 1 px'lik yuvarlama oynamasında yeniden boyutlanıp silinmez */
 function fitF(x,t,mw,px){let s=px;do{x.font='800 '+s+'px '+KF;if(x.measureText(t).width<=mw)break;s--}while(s>12);return '800 '+s+'px '+KF}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 /* K3: tok grafik — iç kart paneli, koyu konturlu kalın çizgi (glow yok), yuvarlak işaretler, hap etiketler.
@@ -5546,8 +5546,8 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  const L=26,R=SW-(TEL?136:84),T=TEL?178:128,B=SH2-(TEL?222:148),PW=R-L,PH=B-T,sp=c.pf,AF=TEL?30:17,act=(G.st==='active'||G.st==='done')&&G.K&&G.K.length,tn=act?G.tn:0,OLC='#060A20';
  x.fillStyle=c.boss?'#160A16':'#070A1A';x.fillRect(0,0,SW,SH2);
  rr(x,L-14,T-16,SW-L+2,PH+58,22);x.fillStyle=c.boss?'#1E0E1E':'#0B1028';x.fill();
- const N=Math.max(2,Math.round(PW*Math.max(tn,.05)/15/1.2)),ys=[];let mn=sp,mx=sp;
- if(act){for(let i=0;i<=N;i++){const v=sp*ratioAt(G.K,tn*i/N);ys.push(v);if(v<mn)mn=v;if(v>mx)mx=v}}
+ const ys=[],ts=[];let mn=sp,mx=sp;   /* v78 titreme düzeltmesi: örnekler sabit zaman ızgarasında (yarım mantıksal px) + grafiğin dönüm noktalarında; eskiden her karede örnek noktaları kaydığı için sert harekette tepe/dip her kare başka yerden örneklenip titriyordu */
+ if(act){const dt=7.5/PW,KT=(G.K&&G.K.T)||[];let j=0;const add=t=>{const v=sp*ratioAt(G.K,t);ts.push(t);ys.push(v);if(v<mn)mn=v;if(v>mx)mx=v};for(let i=0;i*dt<tn;i++){const t=i*dt;while(j<KT.length&&KT[j]<=t){if(KT[j]<t&&KT[j]>(ts.length?ts[ts.length-1]:-1))add(KT[j]);j++}add(t)}while(j<KT.length&&KT[j]<tn){if(!ts.length||KT[j]>ts[ts.length-1])add(KT[j]);j++}add(tn);if(ts.length<2)add(tn)}
  if(G.pt){mn=Math.min(mn,G.pt.bf);mx=Math.max(mx,G.pt.bf)}
  const rg=Math.max(mx-mn,sp*.1),pad=rg*.18,t0=Math.max(0,mn-pad),t1=mx+pad;
  if(G.y0===null||G.y0===undefined){G.y0=t0;G.y1=t1}else{G.y0+=(t0-G.y0)*.1;G.y1+=(t1-G.y1)*.1}
@@ -5565,7 +5565,7 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  if(pos){const by=Y(ref);x.setLineDash([9,7]);x.lineWidth=2;x.strokeStyle='#8FA3E0';x.beginPath();x.moveTo(L,by);x.lineTo(R,by);x.stroke();x.setLineDash([]);
   const lb=LANG==='en'?'BUY':'ALIŞ',lh=TEL?40:24;x.font='900 '+(TEL?30:14)+'px '+KF;const w=x.measureText(lb).width+(TEL?28:18),ly=Math.min(B-12,Math.max(T+12,by));const lx=R-w-8,lyy=ly-lh-6<T?ly+lh/2+6:ly-lh/2-6;rr(x,lx,lyy-lh/2,w,lh,lh/2);x.fillStyle='#1B2C6B';x.fill();x.lineWidth=2;x.strokeStyle=OLC;x.stroke();x.fillStyle='#C9D6F5';x.fillText(lb,lx+(TEL?14:9),lyy+1)}
  let ex=X(0),ey=Y(sp);
- if(act){x.save();x.beginPath();x.rect(L-8,T-14,R-L+16,B-T+14);x.clip();const pts=ys.map((v,i)=>[X(tn*i/N),Y(v)]);ex=pts[pts.length-1][0];ey=pts[pts.length-1][1];
+ if(act){x.save();x.beginPath();x.rect(L-8,T-14,R-L+16,B-T+14);x.clip();const pts=ys.map((v,i)=>[X(ts[i]),Y(v)]);ex=pts[pts.length-1][0];ey=pts[pts.length-1][1];
   const path=()=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))};
   path();x.lineTo(ex,B);x.lineTo(pts[0][0],B);x.closePath();x.fillStyle=`rgba(${cg},.13)`;x.fill();
   x.lineJoin='round';x.lineCap='round';const lw=TEL?(pos&&!up?4:4.5):(pos&&!up?3:3.5);path();x.strokeStyle=OLC;x.lineWidth=lw+4;x.stroke();path();x.strokeStyle=cc;x.lineWidth=lw;x.stroke();x.restore();   /* v60: ince, parlaksız çizgi (daha gerçekçi) */ey=Math.min(B,Math.max(T-8,ey))}
@@ -9206,6 +9206,16 @@ function street78(){const end=$('#end');if(!end)return false;
  try{const end=$('#end');clearFx();FX.done=false;end.classList.add('on');$('#endblack').style.transition='';$('#endblack').classList.remove('on');$('#endt').classList.remove('on');if(street78())return}catch(e){console.error(e)}
  return pf.apply(this,arguments)}}
 {const ra=resetAll;resetAll=function(){cancelAnimationFrame(G.st78raf||0);['#st78','#hud78'].forEach(q=>{const n=$(q);if(n)n.remove()});const e=$('#end');if(e)e.style.cursor='';return ra.apply(this,arguments)}}
+/* v78b (kullanıcı 12-14): 2. coin ancak 1. coinin bütün seviyeleri (Volatilite, Analiz, Kaldıraç) alınınca açılır; o sırada aşama barı ve "Sıradaki" barı gösterilmez */
+I18N.en['tüm seviyeleri al']='buy all its levels';
+function gate78(){return !!(S.fix&&!S.over&&S.open&&S.open[0]&&!S.open[1]&&!(S.set&&S.set.test)&&typeof nextLocked==='function'&&nextLocked()===1)}
+function full78(){const v=svOf68(0);return !!(v&&v[0]>=v[1])}
+{const co=checkOpen;checkOpen=function(){try{if(gate78()){const n=needU(S.pr,1,E);if(full78()){if((S.stp||0n)<n)S.stp=n}else if((S.stp||0n)>=n)S.stp=n>0n?n-1n:0n}}catch(e){}return co.apply(this,arguments)}}
+{const su=stageUI;stageUI=function(){const r=su.apply(this,arguments);try{const g=gate78(),t=$('#cnx'),b=$('#cbar');document.body.classList.toggle('gate78',g);if(g){document.body.classList.add('nobar');if(t)t.style.visibility='hidden';if(b)b.style.visibility='hidden'}}catch(e){}return r}}
+{const c0=card72;card72=function(i,nl){if(i===1&&nl===1&&!S.open[1]&&gate78()){const a=COINS[0],v=svOf68(0)||[0,1];
+  return `<div class="cc72 lk nx g78"><span class="so72"><span class="v-coin lk">${SVG62(ICN62.lock)}</span></span><span class="cb72"><span class="r1"><b>${L('Sıradaki')}</b></span><span class="r3"><small>${esc(L(a.n))}: ${L('tüm seviyeleri al')} · ${v[0]}/${v[1]}</small></span></span></div>`}
+ return c0.apply(this,arguments)}}
+{const ub=upBuy68;upBuy68=function(){const r=ub.apply(this,arguments);try{if(S.open&&!S.open[1])checkOpen()}catch(e){}return r}}
 try{SH68='';SH='';renderSide.k68='';lay73();renderSide();up68()}catch(e){}
 /* ===================== v78 SON ===================== */
 </script></body></html>

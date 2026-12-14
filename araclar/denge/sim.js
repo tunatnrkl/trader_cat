@@ -174,6 +174,7 @@ function play(G, typeName, r, tree, maxH = 6) {
   const ll1 = i => G.COINS[i].boss ? 1 : Math.min(e.lmax, 1 + e.ll0); st.ll[0] = ll1(0);
   const unl = { 0: st.t / 60 }, buys = [], SRC = { p: 0, b: 0, r: 0 }, STAR = { p: 0, b: 0, r: 0 };
   const spd = () => st.tc, val = o => .5 * o.g + .5 * o.n;
+  const full0 = () => st.cl[0] >= G.COINS[0].max && st.an[0] >= G.acost0[0].length && st.ll[0] >= e.lmax;
   const nextLocked = () => { for (let i = 0; i <= last; i++) if (!st.open[i]) return i; return -1 };
   const levCap = () => T.lev10 && st.t < 600 ? T.lev10 : T.levCap || 1e9;
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };
@@ -236,6 +237,12 @@ function play(G, typeName, r, tree, maxH = 6) {
   const clone = s => ({ ...s, cl: s.cl.slice(), ll: s.ll.slice(), rlv: s.rlv.slice(), rl: s.rl.slice(), rb: s.rb.map(R => ({ ...R })), open: s.open.slice(), an: s.an.slice() });
   function shop() {
     if (T.shopEvery && st.auto && st.t - st.lastShop < T.shopEvery) return; st.lastShop = st.t;
+    if (G.COINS[0].g78 && st.open[0] && !st.open[1]) for (let g = 0; g < 12 && !full0(); g++) {   // v78b: oyuncu 2. coin için 1. coinin eksik seviyelerini en ucuzdan alır
+      let bc = null; for (const c of candidates()) { if (c.i !== 0 || !['analiz', 'cup', 'analiz+cup', 'lup'].includes(c.k)) continue; const st1 = c.step || c.cost; if (!bc || st1 < (bc.step || bc.cost)) bc = c }
+      if (!bc || st.cash - (bc.step || bc.cost) < G.price[0]) break;
+      st.cash -= bc.step || bc.cost; (bc.ap1 || bc.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'g78:' + bc.k });
+      if (full0()) { const n = nextLocked(); if (n === 1) { st.open[1] = 1; st.stp = 0; unl[1] = st.t / 60; st.stS = st.t; st.ll[1] = Math.max(st.ll[1], ll1(1)) } }
+    }
     for (let guard = 0; guard < 40; guard++) {
       const base = rate(st), cur = best(st), reserve = cur ? G.price[cur.ci] : 0;
       let bestC = null, bestPB = Infinity;
@@ -252,7 +259,8 @@ function play(G, typeName, r, tree, maxH = 6) {
     }
   }
   function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
-    const nl = nextLocked(); if (nl >= 0) { if (st.stp >= G.need(r, nl, e)) { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) } }
+    const nl = nextLocked(); if (nl >= 0) { if (nl === 1 && G.COINS[0].g78 ? full0() : st.stp >= G.need(r, nl, e)) {   // v78b: 2. coin, 1. coinin tüm seviyeleri alınınca açılır
+ st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) } }
     else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
   // yıldız: likidasyonla kapanmayan işlemin ham hareketi eşiği geçerse (koşu başına coin başına bir sarı, bir mavi)
   const star = (ci, trs, who) => { for (const t of trs) { if (t.liq) continue; const b = 1 << ci;

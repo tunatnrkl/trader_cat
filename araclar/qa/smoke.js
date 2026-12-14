@@ -400,8 +400,13 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const ks=(TREE.find(n=>n.id==='ks10')||{}).c,star=getComputedStyle(document.documentElement).getPropertyValue('--ps78j').length>100;
    let st=false;try{st=street78()&&!!$('#st78')&&!!$('#hud78')}catch(e){}cancelAnimationFrame(G.st78raf||0);['#st78','#hud78'].forEach(q=>{const n=$(q);if(n)n.remove()});FX.pour=false;$('#end').classList.remove('on');$('#end').style.cursor='';
    return {pe,l1,l2,first,hid,hh,ks:String(ks),star,st}});
-  add('v78: ilk coinde Volatilite 6/20/22, Analiz 8/10/30; Volatilite Sv 1 kilitsiz, Sv 2 Analiz 1 ister, kart listede ilk; mağaza kartı tıklanmadan sağ panel gizli; Kestirme 100/500 Pati; piksel yıldız; sokak finali kurulur',
-   v78.pe[0]==='6/20/22'&&v78.pe[1]==='8/10/30'&&!v78.l1&&v78.l2&&v78.first==='cup'&&v78.hid==='hidden'&&v78.hh===0&&v78.ks==='100,500'&&v78.star&&v78.st,JSON.stringify(v78));
+  add('v78: ilk coinde Volatilite 6/15/30, Analiz 8/10/30; Volatilite Sv 1 kilitsiz, Sv 2 Analiz 1 ister, kart listede ilk; mağaza kartı tıklanmadan sağ panel gizli; Kestirme 100/500 Pati; piksel yıldız; sokak finali kurulur',
+   v78.pe[0]==='6/15/30'&&v78.pe[1]==='8/10/30'&&!v78.l1&&v78.l2&&v78.first==='cup'&&v78.hid==='hidden'&&v78.hh===0&&v78.ks==='100,500'&&v78.star&&v78.st,JSON.stringify(v78));
+  const v78b=await w.evaluate(()=>{const k=JSON.stringify({open:S.open,cl:S.cl[0],an:S.an[0],ll:S.ll[0],stp:String(S.stp),fix:S.fix,over:S.over,pz:S.pz}),o={};
+   S.fix=1;S.over=0;S.pz=0;S.open=COINS.map((c,i)=>i===0?1:0);S.cl[0]=1;S.an[0]=0;S.ll[0]=1;S.stp=D(100000);checkOpen();o.a=S.open[1];renderSide.k68='';SD='';renderSide();const nx=document.querySelector('#list .cc72.nx');o.bar=!!(nx&&nx.querySelector('.lb72'));stageUI();o.cnx=getComputedStyle(document.getElementById('cnx')).visibility;
+   S.cl[0]=COINS[0].max;S.an[0]=AMAX;S.ll[0]=LMAX(0);S.stp=0n;checkOpen();o.b=S.open[1];
+   const j=JSON.parse(k);S.open=j.open;S.cl[0]=j.cl;S.an[0]=j.an;S.ll[0]=j.ll;S.stp=BigInt(j.stp);S.fix=j.fix;S.over=j.over;S.pz=j.pz;renderSide.k68='';SD='';renderSide();stageUI();return o});
+  add('v78b: 2. coin 1. coinin tüm seviyeleri alınmadan açılmaz (kâr yetse de), Sıradaki barı ve aşama barı gizli; hepsi alınınca açılır', !v78b.a&&!v78b.bar&&v78b.cnx==='hidden'&&v78b.b===1,JSON.stringify(v78b));
   const wx=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),bad=[],nm=new Set();wx73.storm(0);for(let i=0;i<9;i++){try{wx73.set(i);wx73.draw();nm.add(wx73.state().name)}catch(e){bad.push(i+':'+e.message)}}
    let fl=0,sn='';try{wx73.storm(1);WX73.nf=0;wx73.draw();await W(100);wx73.draw();fl=wx73.fly();sn=wx73.state().name}catch(e){bad.push('st:'+e.message)}
    wx73.storm(0);wx73.set(1);S.set.rm=1;applyRm();WX73.parts.length=0;wx73.draw();const rmP=WX73.parts.length;S.set.rm=0;applyRm();wx73.set(null);wx73.storm(null);

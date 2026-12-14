@@ -175,9 +175,12 @@
 ## 2026-12-14 — v78 (kullanıcı istekleri)
 - Kestirme (`ks10`) 100 / 500 Pati; Sv 2 = 4. koşudan itibaren Katalog 2 de bitmiş başlar. 500, 1. katalog bitiminde kazanılan Pati ile alınamaz (kullanıcının isteği).
 - Kural değişti: Volatilite önce. Volatilite Sv n, Analiz Sv n−1 ister (v68'den beri her Volatilite Analiz Sv 2 istiyordu). Oyun ve sim (`araclar/denge/sim.js` aday listesi) aynı kural.
-- Denge (oturumun tek büyük değişikliği): ilk coin (Pebble) fiyatları Volatilite 6/20/22, Analiz 8/10/30 $; diğer coinler v74 oranında. Kullanıcı örneği (Analiz 2 = 30) ile sim ortalama 1. koşu 0/8; ayrıntı `docs/tasarim/v78-tasarim.md`. Yedek `yedek/index-v77.html`.
+- Denge (oturumun tek büyük değişikliği): ilk coin (Pebble) fiyatları Volatilite 6/15/30 (v78b; ilk hali 6/20/22), Analiz 8/10/30 $; diğer coinler v74 oranında. Kullanıcı örneği (Analiz 2 = 30) ile sim ortalama 1. koşu 0/8; ayrıntı `docs/tasarim/v78-tasarim.md`. Yedek `yedek/index-v77.html`.
 - Sim 8 tohum (v77 → v78): ortalama koşu 1 8/8 102,1 dk → 7/8 93,7 dk; koşu 2 61,7 → 59,7; koşu 3 69,7 → 71,8; koşu 4 104,0 → 104,6. İyi oyuncu hepsi 8/8 (30,1 / 27,0 / 34,3 / 38,5 dk). Bir tohumda ortalama oyuncu Analiz 1 + Volatilite 1 ile takılıyor; kullanıcıya bildirildi.
 - Mağaza kartı tıklanmadan sağ panel (yükseltmeler dahil) gizli; ayrı otomasyon kâğıdı kalktı, mağaza açılınca otomasyon açılır.
 - Coin kutucukları piksel plaka, piksel yıldızlar, daha derin sert iç gölge (renk/boyut/gümüş çerçeve/siyah tepsi aynı). Bitiş: altın mama dökülür, sonra kuş bakışı piksel sokakta 10 sokak hayvanı beslenir (`street78`), sonra eski bitiş yazısı.
 - Ekran görüntüsü alınamadı (bu ortamda tarayıcı yok); smoke koşulamadı, yeni v78 testi `araclar/qa/smoke.js` içinde. jsdom ile kontrol: fiyatlar, kilit, gizleme, Kestirme, sokak oyunu baştan sona (10/10 → bitiş yazısı).
 - Kayıt v53, yeni kalıcı alan yok. Yeni `!important` yok (gizleme mevcut `imp68` ile).
+- v78b: kullanıcı Volatilite 2 ile 3 arasındaki 2 $ farkı sordu. Ölçüm: takılmanın sebebi Analiz 2 fiyatı; Volatilite 3 yalnız süreyi uzatıyor. Volatilite 6/15/30 (yaklaşık 2 kat merdiven), sim ortalama 1. koşu 7/8.
+- v78b: 2. coin (Ember) yalnız Pebble'ın bütün seviyeleri alınınca açılır, aşama barı ve Sıradaki barı o sırada gizli (kullanıcı isteği). Grafik titremesinin nedeni: örnek noktaları her karede kayıyordu; sabit ızgara + dönüm noktaları. Tuval ≥2×. Kullanıcı yayını onayladı.
+- v78b sim (8 tohum, ortalama): koşu 1 81,4 dk 8/8 (Ember 9 → 18 dk), koşu 2 63,0, koşu 3 79,0, koşu 4 95,8; iyi 31,6/26,1/34,3/36,9; hepsi 8/8.
