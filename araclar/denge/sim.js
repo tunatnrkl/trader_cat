@@ -88,6 +88,7 @@ function polTree(G, bank, r, base) {
 }
 /* politika ağaçları: koşu r başındaki birikim = önceki koşuların TİPİK Pati'si (v63 hedef tablosu 4.7.2: 85 / 220 / 420; ot1 hediye ayrı).
    POLBANK ortam değişkeniyle değiştirilebilir (ör. POLBANK=0,90,310,730). v63 formülü (patiOf) olan dosyada varsayılan ağaç POL, yoksa REF. */
+const ESKI78 = !!process.env.ESKI78, LEV78 = +(process.env.LEV78 || 1);   // LEV78: coin bitti sayılması için gereken kaldıraç seviyesi (1 = kaldıraç şart değil; v78 kararı)   // v78: 1 = eski eşik (needU) kuralıyla coin açılır
 const POLORD = (process.env.POLORD || '0,1,2').split(',').map(Number);   // dal önceliği (varsayılan Tüccar → Otomasyon → Kasa)
 const POLBANK = (process.env.POLBANK || '0,85,305,725').split(',').map(Number);
 const treeFor = (G, r) => process.env.AGAC === 'ref' || (!G.patiOf && process.env.AGAC !== 'pol') ? REF[r] : polTree(G, POLBANK[r], r).tree;
@@ -205,12 +206,14 @@ function play(G, typeName, r, tree, maxH = 6) {
   function candidates() {
     const c = [];
     for (let i = 0; i <= last; i++) {
-      if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68
+      if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length && (G.COINS[i].boss || st.an[i] + j <= st.cl[i] - 1); j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68; v78: Analiz Sv n için Volatilite Sv n
       if (!st.open[i] || G.COINS[i].boss) continue;
       if (!process.env.ANALIZYOK) for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) {   // v68: Volatilite için Analiz Sv 2 gerekir; eksik Analiz basamakları alıma eklenir
-        let pre = 0; for (let q = st.an[i]; q < 2; q++) pre += acost(i, q);
+        const need = st.cl[i] - 1 + j - 1, need1 = st.cl[i] - 1;   // v78: Volatilite Sv v+1 için Analiz Sv v (sıra V1 → A1 → V2 → A2 …); eksik Analiz basamakları alıma eklenir
+        let pre = 0; for (let q = st.an[i]; q < need; q++) pre += acost(i, q);
+        let pre1 = 0; for (let q = st.an[i]; q < need1; q++) pre1 += acost(i, q);
         let cost = pre; for (let q = 0; q < j; q++) cost += vcost(i, st.cl[i] - 1 + q);
-        c.push({ k: pre ? 'analiz+cup' : 'cup', i, cost, step: pre + vcost(i, st.cl[i] - 1), ap: s => { s.an[i] = Math.max(s.an[i], 2); s.cl[i] += j }, ap1: s => { s.an[i] = Math.max(s.an[i], 2); s.cl[i]++ } }) }
+        c.push({ k: pre ? 'analiz+cup' : 'cup', i, cost, step: pre1 + vcost(i, st.cl[i] - 1), ap: s => { s.an[i] = Math.max(s.an[i], need); s.cl[i] += j }, ap1: s => { s.an[i] = Math.max(s.an[i], need1); s.cl[i]++ } }) }
       for (let j = 1; st.ll[i] + j <= e.lmax; j++) { let cost = 0; for (let q = 0; q < j; q++) cost += lcost(i, st.ll[i] + q); c.push({ k: 'lup', i, cost, step: lcost(i, st.ll[i]), ap: s => s.ll[i] += j, ap1: s => s.ll[i]++ }) }
     }
     if (!st.rob && rev(G.nROBP * cf)) c.push({ k: 'bobby', cost: G.nROBP * cf, w: T.wA, ap: s => s.rob = 1 });
@@ -237,20 +240,29 @@ function play(G, typeName, r, tree, maxH = 6) {
     for (let guard = 0; guard < 40; guard++) {
       const base = rate(st), cur = best(st), reserve = cur ? G.price[cur.ci] : 0;
       let bestC = null, bestPB = Infinity;
+      const nlP = ESKI78 ? -9 : nextLocked() - 1; let priC = null, priN = 0;   // v78: açılacak coinin öncesi — oyuncu onu bitirmeye öncelik verir
       for (const c of candidates()) {
         const cost = c.cost + (c.extra || 0), now = (c.step || c.cost) + (c.extra || 0);
         if (st.cash - now < reserve && !(st.cash - now >= 0 && reserve === 0)) continue;
+        if (c.i === nlP && nlP >= 0 && /^(analiz|cup|analiz\+cup|lup)$/.test(c.k) && (c.k !== 'lup' || st.ll[c.i] < lmaxOf(c.i))) { if (!priC || now < priN) { priC = c; priN = now } continue }
         const s2 = clone(st); s2.cash -= cost; (c.combo || c.ap)(s2);
         const gain = rate(s2) - base; if (gain <= 0) continue;
         const pb = cost / gain / (c.w || 1); if (pb < bestPB) { bestPB = pb; bestC = c }
       }
+      if (priC) { bestC = priC; bestPB = -1 }
       if (!bestC || bestPB > T.H) return;
       const pay = (bestC.step || bestC.cost) + (bestC.extra || 0); st.cash -= pay; (bestC.combo || bestC.ap1 || bestC.ap)(st); st.t += T.buyOvh || BUY_OVH;
       buys.push({ t: +(st.t / 60).toFixed(1), k: bestC.k + (bestC.i !== undefined ? ':' + G.COINS[bestC.i].n : '') });
+      chk78();
     }
   }
+  // v78: sonraki coin, önceki coinin bütün yükseltmeleri (Volatilite, Analiz, Kaldıraç) bitince açılır; eşik çubuğu kalktı (ESKI78=1 eski eşik kuralı)
+  const lmaxOf = i => G.COINS[i].boss ? 1 : Math.min(e.lmax, LEV78), amax = i => G.acost0[i].length;
+  const maxed = i => i >= 0 && st.open[i] && st.an[i] >= amax(i) && (G.COINS[i].boss || (st.cl[i] >= G.COINS[i].max && st.ll[i] >= lmaxOf(i)));
+  const openN = nl => { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) };
+  const chk78 = () => { if (ESKI78) return; for (let g = 0; g < 25; g++) { const nl = nextLocked(); if (nl >= 0 && maxed(nl - 1)) openN(nl); else break } };
   function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
-    const nl = nextLocked(); if (nl >= 0) { if (st.stp >= G.need(r, nl, e)) { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) } }
+    const nl = nextLocked(); if (nl >= 0) { if (ESKI78 ? st.stp >= G.need(r, nl, e) : maxed(nl - 1)) openN(nl) }
     else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
   // yıldız: likidasyonla kapanmayan işlemin ham hareketi eşiği geçerse (koşu başına coin başına bir sarı, bir mavi)
   const star = (ci, trs, who) => { for (const t of trs) { if (t.liq) continue; const b = 1 << ci;

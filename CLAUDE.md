@@ -60,6 +60,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v77 (2026-12-12):** belge `docs/tasarim/v77-tasarim.md`, "v77 BAŞLA … v77 SON" JS + `<style id="v77">`, ekran `docs/tasarim/v77-ekran/`. Yükseltmeler düğmesi hatası (`#up68` dinleyicisi); katalog/mağaza açılmadan zeminleri görünmez (`lc77`, kapalı `#right` = Yükseltmeler boyu);
   açılış animasyonları (sol zemin bakiyenin altından uzar `gr77`, mağaza kartları sağdan `rv77s`, katalog 2–4 tepsi `in77`); kasa bir tık koyu; Dükkân + Başarımlar Prestij Merkezi'nden (kupa öncesi gizli), Prestij tuşu yalnız `S.pr≥1`;
   basılı tut → onay `cf77` + Pati: coin 2/10/50/250, jackpot 1/5/25/125 (mavi 2×), seviye başına bir kez (`S.rp77`).
+- **v78 (2026-12-15):** belge `docs/tasarim/v78-tasarim.md`, "v78 BAŞLA … v78 SON" JS + `<style id="v78">`, ekran `docs/tasarim/v78-ekran/`. Kestirme `ks10` 100/500 (`kst78`). Yükseltme sırası Volatilite ↔ Analiz dönüşümlü (kilit kartı), `VLM` 0,6/2/3,5, `ANM` 0,8/3/5.
+  **Coin n+1 = coin n'nin tüm V+A seviyeleri** (`maxed78/upN78/upD78`, kaldıraç şart değil; eşik çubuğu yok, `#v62c.nob78`). Sağ panel mağaza kâğıdına kadar gizli, otomasyon kâğıdı yok. Kartlar `.cc78` (madalyon `.md78`, `pips78`; `.mx` değil `mx78`).
+  Grafik `tGrid78` sabit zaman ızgarası + DPR kanvas. Final sokak `#sk78` (`sk78Start`, `window.sk78`). Sim `LEV78`/`ESKI78`; toplam ~234 dk.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

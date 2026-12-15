@@ -391,3 +391,10 @@ Satır numarası yerine `grep -n` ile ara:
 - `lay73` sarmalı: mağaza kapalıyken `#right` yüksekliği = `#up68` + 10, yükseklik geçişi 1,1 sn. `openShopAnim` yeniden: `body.rv77s` + `--i77` sırası.
 - `renderSide` sarmalı: yeni görünen tepsi (k>0) `G.an77[k]` zamanı, `.tr72.in77` + `--d77` (yeniden çizimde kaldığı yerden).
 - `CU77/JK77`, `rp77()` (ödenmemiş coin/yıldız, `S.rp77={pr,c,j,s}`), `cf77()` onay penceresi `#cf77`; `restart76` artık `cf77`'yi açar. `icons68` sarmalı: Prestij tuşu `S.pr≥1`, kupa `S.cos.shop`.
+
+## v78 (2026-12-15)
+- JS "v78 BAŞLA … v78 SON" (v77 SON'dan sonra), `<style id="v78">` (v77 stilinden sonra). Saf bölüm: `ANM/VLM`, `ks10.c`.
+- §1 `kst78()` + `newRun` sarmalı (Kestirme). §3 `upN78/upD78/maxed78`, `checkOpen` yeniden (coin = önceki coin bitti; ikram `needF`), `stageNeed` coin için 1n, `goal62` sarmalı (`nob78`), `upBuy68` sarmalı.
+- §4 `autoDrop68` yalnız `S.auto68=1`; `lay73` sarmalı (`!S.shop67` → `#right` gizli); `openShopAnim` sarmalı. §5 `ST78`, `pips78`, `card72` yeniden (`.cc78`).
+- §6 final sokak: `SK78`, `sk78Start(done)`, `playFinal`/`showEndText`/`resetAll` sarmalları, `window.sk78`.
+- Grafik (v78 dışı, yerinde): `sizeCv` DPR ölçeği, `tGrid78(K,tn,PW)`, `drawChart` ızgarası, ölçek `kf=1-0.9^(dt/16.67)`. Kilitler: `renderShop`, `#shop` onclick, `up68()`.

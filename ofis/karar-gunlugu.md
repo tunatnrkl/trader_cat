@@ -171,3 +171,9 @@
 - Animasyonlar: 1. katalog = gümüş zemin bakiyenin altından aşağı uzar; mağaza = panel aşağı uzar + kartlar sağdan sırayla (eski "ekran açılışı" adımlı animasyon kalktı); katalog 2–4 = tepsi yukarıdan açılır, plaka soldan, kartlar sırayla. Bilgisayar kasası bir tık koyu.
 - Dükkân + Başarımlar birlikte, 1. katalog bitince Prestij Merkezi'nden (5 Pati); kupa simgesi o zamana kadar gizli. Prestij tuşu yalnız S.pr ≥ 1.
 - Prestij Merkezi'ne dön (basılı tut → onay penceresi): coin 2/10/50 (Kat. 4 için 250 varsayıldı), jackpot (sarı) 1/5/25 (125), süper (mavi) 2×; aynı prestij seviyesinde her coin/yıldız bir kez (`S.rp77`, yeni alan, varsayılan yok). Normal ikram prestiji eski formülle öder (denge simi değişmedi; dönüş isteğe bağlı ek Pati). Yedek `yedek/index.pre77.html`.
+
+## 2026-12-15 — v78 (kullanıcı istekleri)
+- Kestirme 100/500 Pati. Yükseltme sırası Volatilite → Analiz dönüşümlü ($6/$8/$20/$30 Pebble'da); 3. seviyeler 3,5×/5× (ilk coin ~16 dk yerine 33 dk olmasın).
+- Coin n+1 = coin n'nin tüm Volatilite + Analiz seviyeleri (kaldıraç şart değil: risk seçimi; şart olsa ilk coin ~33 dk). Eşik çubuğu kalktı.
+- Sağ panel mağaza kâğıdına kadar tamamen gizli; otomasyon kâğıdı kalktı. Coin kartları yeniden (madalyon, nokta grupları). Grafik sabit zaman ızgarası (titreme) + yüksek çözünürlük.
+- Final: altın mama dökme + oynanabilir sokak (hayvanları besle, ev taşar). Denge: toplam ~338 → ~234 dk (sim 6 tohum). Kayıt v53, yeni alan yok.
