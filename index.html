@@ -3893,6 +3893,40 @@ body.rv77s #stage #up68 .uc68,body.rv77s #stage #up68 .hd68{animation:sh77 .6s c
 #end.sk78on #endblack{display:none}
 @media (prefers-reduced-motion:reduce){#sk78{animation:none}}
 </style>
+<style id="v79">
+/* v79 (docs/v79-prompt.md): Wi-Fi ping göstergesi, bekleyen emir, bağlantı hatası, modem */
+#png79{position:absolute;right:16px;top:9px;z-index:6;display:flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:6px;background:rgba(6,10,24,.55);color:#1FCB8F;font:600 12px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+#png79 .br79{display:flex;align-items:flex-end;gap:2px;width:14px;height:12px}
+#png79 .br79 b{flex:1;background:currentColor;opacity:.22;border-radius:1px}
+#png79 .br79 b:nth-child(1){height:30%}#png79 .br79 b:nth-child(2){height:55%}#png79 .br79 b:nth-child(3){height:78%}#png79 .br79 b:nth-child(4){height:100%}
+#png79[data-n="1"] .br79 b:nth-child(-n+1),#png79[data-n="2"] .br79 b:nth-child(-n+2),#png79[data-n="3"] .br79 b:nth-child(-n+3),#png79[data-n="4"] .br79 b{opacity:1}
+#png79[data-c="g"]{color:#FFB627}#png79[data-c="r"]{color:#FF5A6A}
+#png79 .x79{display:none;font-weight:700}#png79[data-n="0"] .x79{display:inline}
+#png79 .sp79{display:none;width:8px;height:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp79 .6s linear infinite}
+#png79.fz .sp79{display:inline-block}
+@keyframes sp79{to{transform:rotate(360deg)}}
+#stage.tel #png79{height:30px;gap:8px;padding:0 10px;font-size:20px;top:8px}
+#stage.tel #png79 .br79{width:20px;height:18px}
+#main.pd79{animation:pd79 .32s ease-in-out infinite alternate}
+@keyframes pd79{from{filter:brightness(1)}to{filter:brightness(.86)}}
+#ce79{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:7;display:none;width:300px;border-radius:10px;background:#C9CED6;box-shadow:0 0 0 2px #11161C,0 10px 24px rgba(0,0,0,.5);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#ce79.on{display:block}
+#ce79 .h79{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#FF5A6A;color:#11161C;font-weight:700;font-size:14px}
+#ce79 .h79 i{width:14px;height:14px;background:#11161C;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#ce79 p{margin:14px 14px 10px;color:#11161C;font-size:14px;line-height:1.35}
+#ce79 button{display:block;margin:0 14px 14px auto;padding:7px 18px;border:0;border-radius:8px;background:#11161C;color:#F5F7FA;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+#stage.tel #ce79{width:460px}#stage.tel #ce79 .h79{font-size:22px;padding:10px 14px}#stage.tel #ce79 p{font-size:22px}#stage.tel #ce79 button{font-size:22px;padding:10px 26px;min-height:44px}
+#mdm79{position:absolute;z-index:6;width:96px;height:72px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%}
+#mdm79 canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#mdm79.up79{animation:up79 .4s ease-out}
+#mdm79.hit79{animation:hit79 .3s ease-out}
+@keyframes up79{0%{transform:translateY(0)}35%{transform:translateY(-8px)}70%{transform:translateY(0) scaleY(.94)}100%{transform:none}}
+@keyframes hit79{0%,100%{transform:none}25%{transform:rotate(-3deg)}60%{transform:rotate(2deg)}}
+#dk76{display:none}
+#stage#stage#stage#stage#stage #list .cc78 .w79 b{font:700 9px/1 var(--font);color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+#stage#stage#stage#stage#stage.tel #list .cc78 .w79 b{font-size:15px}
+@media (prefers-reduced-motion:reduce){#png79 .sp79,#main.pd79,#mdm79.up79,#mdm79.hit79{animation:none}}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -3927,7 +3961,7 @@ body.rv77s #stage #up68 .uc68,body.rv77s #stage #up68 .hd68{animation:sh77 .6s c
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v78 · 4285307+ · 2026-12-15';
+const BUILD='v79 · eb55ca9+ · 2026-12-16';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -3996,14 +4030,20 @@ const PRICE=['10','100','1.2K','15K','200K','2.5M','30M','400M','5B','60B','800B
    Her basamak öncekinin en az 1,5 katı, en az $1, 2 anlamlı basamağa yuvarlanır (gösterilen = ödenen). */
 /* v74 (kullanıcı 12-11): bütün coinlerde fiyat = coin fiyatı × sabit oran (binde). Analiz 0,6/1,5/3,75 · Volatilite 0,5/1,25/3,125 (×2,5 her seviye; 1. koşu sim'inde 0,5 üstü kilitleniyor) · Kaldıraç 3/6/12 (×2 her seviye).
    Katalog 2–4 yükseltmeleri %20 pahalı (KM74; coin fiyatı aynı). Basamak kuralı ve Kat.1 indirimi (FK68 10/27) kalktı. */
-const ANM=[800n,3000n,5000n],VLM=[600n,2000n,3500n],LVK73=15n,KM74=[1000n,1200n,1200n,1200n],AMAX=3,FK68=[2700n,2700n,2700n,2700n];
+/* v79 (docs/v79-prompt.md §1–§3): Analiz → Wi-Fi (coin başına 8 seviye, ortak numara 8i+1…8i+8), grafik genliği −%25, coin eşiği ×1,5. */
+const AMP79=.75,UTHK79=1.5,WMAX79=8,WFM79=[150n,250n,400n,600n,900n,1300n,1800n,2500n];
+const PING79=[4,10,29,44,83,125,236,452],PDL79=[0,0,.05,.15,.35,.6,1,0];   /* kademe 1–8: ortalama ping (ms) ve emir gecikmesi (oyun sn) */
+const wTier79=(i,W)=>{const d=Math.max(0,8*(i+1)-W);return Math.min(8,1+Math.ceil(d/2))};   /* §3.2: her 2 eksik Wi-Fi bir kademe */
+const vOK79=(c,cl,an)=>c.boss||an>=3*(cl-1);   /* Volatilite Sv cl→cl+1 için o coinin Wi-Fi'si ≥ 3·(cl−1) */
+const wOK79=(c,cl,an)=>c.boss||cl-1>=Math.ceil((an+1)/3);   /* Wi-Fi an+1 için Volatilite Sv ⌈(an+1)/3⌉ */
+const ANM=[800n,3000n,5000n],VLM=[600n,2000n,3500n],LVK73=15n,KM74=[1000n,1200n,1200n,1200n],AMAX=WMAX79,FK68=[2700n,2700n,2700n,2700n];
 const sg2r=n=>{const s=n.toString();if(s.length<=2)return n;const m=10n**BigInt(s.length-2);return (n+m/2n)/m*m};
 const ladd68=(ms,PP,k)=>ms.map(x=>{const c=sg2r(PP*x*KM74[k]/1000000n);return c<10000n?10000n:c});   /* v74: sabit oran, 2 anlamlı basamak (gösterilen = ödenen) */
 /* v68 Analiz: kötü haber olayları (fiyat yolunun parçası; oyun ve sim aynı). NWS[sv] = [tur başına haber, düşüş, önceden uyarı sn] */
 const NWS=[[3,.08,0],[2,.05,.6],[1,.03,1.2],[0,0,0]];
-function newsGen(an){const r=NWS[clamp(an|0,0,AMAX)],n=r[0],sp=11-3*Math.max(0,n-1);return Array.from({length:n},()=>Math.random()*sp).sort((a,b)=>a-b).map((u,i)=>({t:2+u+3*i,d:r[1],w:r[2]}))}   /* 2.–13. sn, aralık ≥ 3 sn, tam n haber */
+function newsGen(an){return [];const r=NWS[clamp(an|0,0,AMAX)],n=r[0],sp=11-3*Math.max(0,n-1);return Array.from({length:n},()=>Math.random()*sp).sort((a,b)=>a-b).map((u,i)=>({t:2+u+3*i,d:r[1],w:r[2]}))}   /* 2.–13. sn, aralık ≥ 3 sn, tam n haber */
 function newsF(K,t){const n=K.news;if(!n||!n.length)return 1;let f=1;for(const x of n){if(t<=x.t)break;const u=Math.min(1,(t-x.t)/.5),e=u*u*(3-2*u);f*=1-x.d*e}return f}
-const COINS=[];DEF.forEach((cat,k)=>cat.forEach((r,j)=>{const boss=j===4,PP=P(PRICE[k*5+j]),P0=PP,costs=boss?[]:ladd68(VLM,PP,k),ac=ladd68(ANM,PP,k);   /* v67b: kataloğun 1. coinine en başa yeni seviye (64 dönüm), 1→2 = coin fiyatının 2/5'i; eski seviyelerin fiyatı aynen */
+const COINS=[];DEF.forEach((cat,k)=>cat.forEach((r,j)=>{const boss=j===4,PP=P(PRICE[k*5+j]),P0=PP,costs=boss?[]:ladd68(VLM,PP,k),ac=ladd68(WFM79,PP,k);   /* v67b: kataloğun 1. coinine en başa yeni seviye (64 dönüm), 1→2 = coin fiyatının 2/5'i; eski seviyelerin fiyatı aynen */
  COINS.push({i:COINS.length,cat:k,k:j,n:r[0],boss,p:PP,p0:P0,pf:Number(PP)/1e4,costs,c0:costs.slice(),ac,a0:ac.slice(),max:costs.length+1,base:boss?32:[32,64,128,256][j],c:COL[COINS.length]})}));
 const FLOOR=Math.log(.003);
 const PMOD={mq:1,cq:1};   /* v60: Pati ağacı (Şanslı Pati) tepe/çöküş şansı çarpanı */
@@ -4033,7 +4073,7 @@ const NZF=[1.3,2.9,5.1,8.3,13.1,21.7],NZW=NZF.map(f=>Math.pow(f,-.7)),NZS=NZW.re
 function nzAt(K,t){if(!K.nz)return 0;let s=0;for(let k=0;k<K.nz.length;k++)s+=NZW[k]*(Math.sin(6.2832*K.nz[k][0]*t+K.nz[k][1])-Math.sin(K.nz[k][1]));return s/NZS*K.na*Math.min(1,t*2)}
 const AMP=.5;function ratioAt0(K,t){const T=K.T;t=clamp(t,0,15);const i=segAt(T,t),u=clamp((t-T[i])/(T[i+1]-T[i]),0,1),e=u*u*(3-2*u);const v=Math.exp(K[i]+(K[i+1]-K[i])*e),a=K.amp||AMP;return v<1&&a>1?Math.pow(v,a):1+(v-1)*a}   /* v64: kullanıcı isteği — v60 öncesi gibi: dönüm noktaları arası düzgün geçiş, gürültü (nzAt) yok, tırtık yok */
 /* v22 çöküş: haberle ani %40 düşüş (0,25 sn), sonra fiyat x (1-u)^8 ile sıfıra iner; tur sonunda ~%0,2'si kalır */
-function ratioAt(K,t){return ratioAt1(K,t)*newsF(K,t)}
+function ratioAt(K,t){return 1+AMP79*(ratioAt1(K,t)-1)}   /* v79: genlik −%25 (haber etkisi kalktı) */
 function ratioAt1(K,t){const c=K.crash;if(c&&t>c.t){const b=ratioAt0(K,c.t),u=Math.min(1,(t-c.t)/Math.max(.5,15-c.t)),q=1-u,s=Math.min(1,(t-c.t)/.25),gs=s*s*(3-2*s);return b*(.002+.998*(1-.4*gs)*Math.pow(q,8))}return ratioAt0(K,t)}
 /* çöküşte Bobby ve robotlar: çöküşten sonra alım yapmaz, açık pozisyonu hemen kapatır */
 function crashEv(K,ev){if(!K.crash)return ev.sort((x,y)=>x.t-y.t);const tc=K.crash.t;ev=ev.filter(e=>!(e.k==='b'&&e.t>=tc-.05));ev.push({t:Math.min(15,tc+.2),k:'s'});return ev.sort((x,y)=>x.t-y.t)}
@@ -4091,7 +4131,7 @@ const BLEV=(ci,lv)=>COINS[ci].boss?Math.min(2,lv):lv;
 const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[65,180,300,385];   /* v63: PATI = prestij tabanı (koşu 1..4; 4. = final, dükkan için). sim 2026-12-01: tipik 87/225/428/445 */
 /* v62 YILDIZLAR: tek işlemin HAM hareketi (satış/alış − 1, kaldıraçsız) eşiği geçerse coinin koşu başına sarı (jackpot) / mavi (süper) yıldızı.
    JPT[ci]=[sarı, mavi]: kataloğun 1. coini +%25/+%75, 2.–4. coin +%50/+%150, boss +%25/+%50. JPV[katalog] = sarı yıldızın Pati değeri (mavi 2×, boss 2×). */
-const JPT=COINS.map(c=>c.boss?[.25,.5]:c.k===0?[.25,.75]:[.5,1.5]),JPV=[3,6,12,24];   /* v63: ×1,5 */
+const JPT=COINS.map(c=>(c.boss?[.25,.5]:c.k===0?[.25,.75]:[.5,1.5]).map(x=>x*AMP79)),JPV=[3,6,12,24];   /* v63: ×1,5 */
 const jpVal=(ci,s)=>JPV[COINS[ci].cat]*(s?2:1)*(COINS[ci].boss?2:1);
 /* v63 PATİ ÖDÜLÜ (saf; oyunda pzCalc, simde araclar/denge/sim.js aynı formülü kullanır). Taban garantili, yıldızlar bonus.
    CATB(r): koşuda ilk kez bitirilen katalog (r+1) 10 × no, önceki koşularda bitirilmiş kataloglar 5 × no. ACHP(r): başarım başına 10 × (r+1).
@@ -4162,7 +4202,7 @@ const UTH=[   /* v74 (2026-12-11): yükseltme fiyatı = coin fiyatı × sabit or
  [0,2870,4740,3190,3540,415,1560,4390,1500,4880,509,1740,5350,1520,5630,2360,8340,7590,13200,8880]];
 const UFD=[0,0,0,0];   /* v64: ikram boss açılınca hemen görünür (aşama eşiği yok); süre ITEMP fiyatıyla ayarlı. Eski: [129,449,1480,2710] */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
-const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*(e&&e.soft?e.soft:1)*100))/10000n;
+const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*(e&&e.soft?e.soft:1)*UTHK79*100))/10000n;   /* v79: eşik ×1,5 */
 /* v66 §4.1 Piyasa yumuşar: aşamada 10 dk'dan uzun kalınırsa eşik (ve ikram fiyatı) dakikada %8 düşer, en çok %65 (temkinli profil hedefi: yeni coin ≤ 14 dk) */
 const SOFT={t0:600,k:.08,min:.35},softK=sec=>Math.max(SOFT.min,1-SOFT.k*Math.max(0,(sec-SOFT.t0)/60));
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
@@ -4255,6 +4295,7 @@ mkIc('arrow',g=>{g.tri(13,8,4,2,4,14,'g')});
   coin:ICONS[0]});window.ICNV_UNLOCK=ICN.unlock}
 /* v68: Analiz ikonu (büyüteç + grafik) */
 ICN.lens=svgURL(`<rect x="14" y="16" width="56" height="46" rx="8" fill="#1E2A6B"/><path d="M22 50 L34 38 L44 44 L60 26" fill="none" stroke="#1FCB8F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="58" r="18" fill="none" stroke="#FFB627" stroke-width="8"/><path d="M75 71 L88 84" stroke="#FFB627" stroke-width="10" stroke-linecap="round"/>`);
+ICN.wifi=svgURL(`<rect x="14" y="16" width="68" height="60" rx="8" fill="#1E2A6B"/><path d="M24 44 Q48 22 72 44" fill="none" stroke="#1FCB8F" stroke-width="7" stroke-linecap="round"/><path d="M32 54 Q48 40 64 54" fill="none" stroke="#1FCB8F" stroke-width="7" stroke-linecap="round"/><path d="M40 63 Q48 57 56 63" fill="none" stroke="#FFB627" stroke-width="7" stroke-linecap="round"/><rect x="44" y="66" width="8" height="8" rx="2" fill="#FFB627"/>`);   /* v79 Wi-Fi */
 const icn=(n,s)=>`<img class="ic" src="${ICN[n]}" width="${16*(s||2)}" height="${16*(s||2)}" alt="">`;
 const gearCanvas=()=>{const g=new Grid(24,24);g.ell(12,12,8,8,'w');for(let i=0;i<8;i++){const a=i*Math.PI/4;g.rect(Math.round(12+Math.cos(a)*9.3)-2,Math.round(12+Math.sin(a)*9.3)-2,4,4,'w')}g.ell(12,12,3.5,3.5,null);return render(g,1)};
 /* ---------- piksel rakam fontu (2/8, O/0 net ayrışır) ---------- */
@@ -4495,7 +4536,7 @@ function sirenGrid2(fr){const g=new Grid(26,15),cx=13;g.rect(7,0,12,2,'S2');g.re
  return g}
 
 /* ---------- kayıt ---------- */
-const defS=()=>({v:53,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map(()=>1),vm67:1,vm68:1,shop67:0,an:COINS.map(()=>0),bp:0,bpT:0,ach68:{},vt68:0,auto68:0,kat68:[0,0,0,0],pmig68:0,nr68:0,ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
+const defS=()=>({v:53,wf79:1,wt79:0,pr:0,pati:0,patiT:0,tree:{},fu:0,rt:0,runs:[],rs:{},pz:0,js:0,ss:0,dth:0,dthr:0,rj:0,mj:0,asi:1,tpo:1,sbn:0,rci:null,rbOn:1,hintOff:0,tot:0n,lc:D(2),introDone:0,rev:{},finG:0,bl:1,bc:1,en:0,enT:0,cash:D(2),open:COINS.map(()=>0),co:[1,0,0,0],cl:COINS.map(()=>1),vm67:1,vm68:1,shop67:0,an:COINS.map(()=>0),bp:0,bpT:0,ach68:{},vt68:0,auto68:0,kat68:[0,0,0,0],pmig68:0,nr68:0,ll:COINS.map(()=>1),rob:0,robOn:1,rlv:[1,1,1,1],rl:[1,1,1,1],tc:1,tcOn:1,ptm:0,pc2:0,spc:0,rb:[],rerr:0,rlvl:0,view:'main',auto:0,autoOn:1,al:1,food:0,over:0,done:0,bottles:0,hist:[],set:{mk:1,lb:1,snd:1}});
 const KEY='trading-idle-save';let S=defS();
 /* v62: göç için yüklemeden önceki ham kayıt */
 const RAW0=(()=>{try{return localStorage.getItem('trading-idle-save')}catch(e){return null}})();
@@ -4616,9 +4657,9 @@ function renderShop(){const ci=G.ci,c=COINS[ci],k=G.cat,act=G.st==='active',cl=S
  let hb='',ho='',hz='';const mx='<span class="mx">MAKS</span>',cI=`<img class="ic" src="${ICONS[ci]}" width="48" height="48" alt="">`,lev=Math.pow(2,rk-1);
  let h=c.boss?card('cup',cI,'VOLATİLİTE',c.n,'','<span class="mx">SABİT</span>','Boss coinin volatilitesi sabittir: 64 dönüm noktası.',''):card('cup',cI,'VOLATİLİTE',c.n,vseg(ci,cl),cl<c.max?go('cup',cc,!act&&afford(cc)):mx,`Volatilite = grafikteki tepe + dip (dönüm noktası) sayısı.\nHer seviye yarıya indirir (en az 8). Daha az dönüm noktası: zamanlaması daha kolay hareketler.\nŞimdi ${NPT(ci)}${cl<c.max?', sonraki seviyede '+VSEQ(ci)[cl]:''} dönüm noktası.`,cl<c.max&&!act&&afford(cc)?'can':'');
  h+=card('lup',icn('bolt',3),'KALDIRAÇ',`${c.n} · ${L}x`,c.boss?'':seg(ll,LMAX(ci)),c.boss?'<span class="mx">SABİT</span>':ll<LMAX(ci)?go('lup',lc,!act&&afford(lc)):mx,c.cat?'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür. Fiyat = coin fiyatı × hedef kaldıraç.':'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür. Fiyat = coin fiyatı × hedef kaldıraç.',ll<LMAX(ci)&&!act&&afford(lc)?'can':'');
- if(!c.boss&&an68<cl-1&&cl<c.max)h=card('cup',icn('lock',3),'VOLATİLİTE',L68('Analiz Sv '+(cl-1)+' gerekli'),'','','','na lk68')+h.slice(h.indexOf('<div class="sc',1));   /* v78: Volatilite Sv n+1 için Analiz Sv n */
- {const acc=an68<AMAX?c.ac[an68]:0n;if(!c.boss&&an68<AMAX&&cl-1<an68+1)h=card('aup68',icn('lock',3),'ANALİZ',L68('Önce Volatilite Sv '+(an68+1)),'','','','na lk68')+h;else h=card('aup68',icn('lens',3),'ANALİZ',`${c.n} · ${L68('Sv')} ${an68}/${AMAX}`,seg(an68,AMAX),an68<AMAX?go('aup68',acc,!act&&afford(acc)):mx,'',an68<AMAX&&!act&&afford(acc)?'can':'')+h}
- if(!S.open[ci])h=lockN('aup68','ANALİZ')+lockN('cup','VOLATİLİTE')+lockN('lup','KALDIRAÇ');   /* v49: coin kilitliyken seviyeleri de kilitli */
+ if(!vOK79(c,cl,an68)&&cl<c.max)h=card('cup',icn('lock',3),'VOLATİLİTE',L68('Wi-Fi Sv '+(8*ci+3*(cl-1))+' gerekli'),'','','','na lk68')+h.slice(h.indexOf('<div class="sc',1));   /* v78: Volatilite Sv n+1 için Analiz Sv n */
+ {const acc=an68<AMAX?c.ac[an68]:0n;if(an68<AMAX&&!wOK79(c,cl,an68))h=card('aup68',icn('lock',3),'WI-FI',L68('Önce Volatilite Sv '+Math.ceil((an68+1)/3)),'','','','na lk68')+h;else h=card('aup68',icn(ICN.wifi?'wifi':'lens',3),'WI-FI',`${c.n} · ${L68('Sv')} ${an68?8*ci+an68:'—'}`,'',an68<AMAX?go('aup68',acc,!act&&afford(acc)):mx,'',an68<AMAX&&!act&&afford(acc)?'can':'')+h}
+ if(!S.open[ci])h=lockN('aup68','WI-FI')+lockN('cup','VOLATİLİTE')+lockN('lup','KALDIRAÇ');   /* v49: coin kilitliyken seviyeleri de kilitli */
  /* BOBBY: satın alma, anahtar, seviye, kaldıraç ve enerji barı tek kartta */
  hb+=!rev('rb',ROBP,S.rob)?lockN('rb','BOBBY'):`<div class="sc bob ${!S.rob&&afford(ROBP)?'can':''}" data-k="rb"><div class="bh"><div class="si">${icn('dog',3)}</div><div class="sm"><b>BOBBY</b><span class="st">${S.rob?'Katalog '+(k+1):'Köpek yavrusu'}</span></div><div class="sb">${S.rob?tg('rt',S.robOn):goU('rb',ROBP,afford(ROBP))}</div></div>
  ${S.rob?`<div class="br" data-tip="Bobby seviyesi: bu katalogda daha çok ve daha iyi zamanlanmış işlem yapar."><small>SEVİYE ${rl}/${ML}</small>${seg(rl,ML)}${rl<ML?go('rlup',ru,afford(ru)):mx}</div>
@@ -4637,8 +4678,8 @@ function renderShop(){const ci=G.ci,c=COINS[ci],k=G.cat,act=G.st==='active',cl=S
  if(G.fx){const el=$('#shop [data-k="'+G.fx+'"]');G.fx='';if(el){el.classList.add('flash','hop');for(let i=0;i<10;i++){const s=document.createElement('i');s.className='sp2';s.style.cssText=`left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;--dx:${(Math.random()-.5)*80}px;--dy:${-20-Math.random()*50}px`;el.appendChild(s)}setTimeout(()=>{el.classList.remove('flash','hop');el.querySelectorAll('.sp2').forEach(n=>n.remove())},300)}}}
 $('#shop').onclick=e=>{if(e.target.closest('[data-bobc]')){S.set.bobC=S.set.bobC?0:1;save();SH='';ui();return}if(e.target.closest('[data-feed]')){feed(e);return}
  const t=e.target.closest('[data-a]');if(!t)return;   /* v33: kart gövdesine tıklamak satın almaz; yalnız buton */if(t.dataset.dis){nope(t);return}const a=t.dataset.a,ci=G.ci,c=COINS[ci],k=G.cat,key=(t.closest('.sc')||{dataset:{}}).dataset.k||'';let tier='',t1='',t2='';
- if(a==='aup68'){const an=S.an[ci]|0;if(G.st!=='active'&&an<AMAX&&(c.boss||S.cl[ci]-1>an)&&pay(c.ac[an],c.n+' Analiz Sv'+(an+1))){S.an[ci]=an+1;tier=an+1===AMAX?'B':'A';t1=c.n+' Analiz Sv'+(an+1)}}
- else if(a==='cup'){if(G.st!=='active'&&S.cl[ci]<c.max&&((S.an[ci]|0)>=S.cl[ci]-1||c.boss)&&pay(c.costs[S.cl[ci]-1],c.n+' Coin Lv'+(S.cl[ci]+1))){S.cl[ci]++;tier=S.cl[ci]===c.max?'B':'A';t1=c.n+' maksimum seviye'}}
+ if(a==='aup68'){const an=S.an[ci]|0;if(G.st!=='active'&&an<AMAX&&wOK79(c,S.cl[ci],an)&&pay(c.ac[an],c.n+' Wi-Fi Sv'+(8*ci+an+1))){S.an[ci]=an+1;tier=an+1===AMAX?'B':'A';t1=c.n+' Wi-Fi Sv'+(8*ci+an+1)}}
+ else if(a==='cup'){if(G.st!=='active'&&S.cl[ci]<c.max&&vOK79(c,S.cl[ci],S.an[ci]|0)&&pay(c.costs[S.cl[ci]-1],c.n+' Coin Lv'+(S.cl[ci]+1))){S.cl[ci]++;tier=S.cl[ci]===c.max?'B':'A';t1=c.n+' maksimum seviye'}}
  else if(a==='lup'){if(G.st!=='active'&&S.ll[ci]<LMAX(ci)&&pay(levC(c,S.ll[ci]),c.n+' Kaldıraç '+Math.pow(2,S.ll[ci])+'x')){S.ll[ci]++;G.lev=Math.pow(2,S.ll[ci]-1);tier=S.ll[ci]===LMAX(ci)?'B':'A';t1=c.n+' kaldıraç '+Math.pow(2,S.ll[ci]-1)+'x'}}
  else if(a==='rb'){if(pay(ROBP,'Bobby sahiplenildi')){S.rob=1;S.en=CB[0]/2;S.enT=Date.now();tier='B';t1='Bobby artık senin!';t2='Enerji barına tıklayarak besle'}}else if(a==='rt')S.robOn^=1;
  else if(a==='rlup'){const l=S.rlv[k];if(S.rob&&l<BMAXL[k]&&pay(RC[k][l-1],'Bobby Katalog '+(k+1)+' Lv'+(l+1))){S.rlv[k]++;tier=l+1===BMAXL[k]?'C':l+1===5?'B':'A';t1=l+1===BMAXL[k]?'BOBBY MAKSİMUM SEVİYE':'Bobby Lv'+(l+1);t2='Katalog '+(k+1)}}
@@ -6362,11 +6403,11 @@ function _v62bk(){return {S:(typeof structuredClone==='function'?structuredClone
 function _v62rs(k){(catCelebrate.tm||[]).forEach(clearTimeout);try{$('#catcel').className='';layersOff();document.querySelectorAll('.ms').forEach(e=>e.remove())}catch(e){}S=k.S;Object.assign(G,k.G);TMOFF=k.TM;PAUSED=k.PZ;PTAB=k.PT;econSync();SD=SH='';try{closeSum();const o=$('#ptree');if(o)o.classList.remove('on');document.querySelectorAll('#bn .bn,.it-drop,.it-heart,#pstamp,#pseq').forEach(e=>e.remove());const b=$('#bigsack');if(b){b.className='';b.innerHTML=''}}catch(e){}if(G.pour){G.pour.tm.forEach(clearTimeout);G.pour=null}save();ui()}
 function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;S.pr=0;S.pz=0;S.over=0;S.js=0;S.ss=0;S.rj=0;S.tree={};econSync();
-  ok('Eşik: 1. coin +%25/+%75',JPT[0][0]===.25&&JPT[0][1]===.75&&JPT[5][0]===.25);ok('Eşik: normal coin +%50/+%150',JPT[1][0]===.5&&JPT[3][1]===1.5);ok('Eşik: boss +%25/+%50',JPT[4][0]===.25&&JPT[4][1]===.5);
+  ok('Eşik (v79 ×0,75): 1. coin +%18,75/+%56,25',JPT[0][0]===.1875&&JPT[0][1]===.5625&&JPT[5][0]===.1875);ok('Eşik: normal coin +%37,5/+%112,5',JPT[1][0]===.375&&JPT[3][1]===1.125);ok('Eşik: boss +%18,75/+%37,5',JPT[4][0]===.1875&&JPT[4][1]===.375);
   ok('Değer: JPV=[3,6,12,24], mavi 2×, boss 2×',JPV.join()==='3,6,12,24'&&jpVal(1,0)===3&&jpVal(1,1)===6&&jpVal(4,0)===6&&jpVal(9,1)===24);
-  ok('Eşik altı yıldız yok',jpCheck(1,.49,'p')===0&&!S.js);
-  ok('İlk yıldız: +%52 sarı',jpCheck(1,.52,'p')===1&&(S.js&2)&&!(S.ss&2));ok('Aynı koşuda ikinci kez yok',jpCheck(1,.6,'p')===0);
-  ok('Tek işlemde sarı + mavi',jpCheck(2,1.6,'p')===2&&(S.js&4)&&(S.ss&4));
+  ok('Eşik altı yıldız yok',jpCheck(1,.36,'p')===0&&!S.js);
+  ok('İlk yıldız: +%39 sarı',jpCheck(1,.39,'p')===1&&(S.js&2)&&!(S.ss&2));ok('Aynı koşuda ikinci kez yok',jpCheck(1,.6,'p')===0);
+  ok('Tek işlemde sarı + mavi',jpCheck(2,1.2,'p')===2&&(S.js&4)&&(S.ss&4));
   S.js=0;S.ss=0;G.ci=1;G.K=genK(1,32,1);delete G.K.crash;const u0=COINS[1].p;
   {const tr=openTrade('R',1,1,u0,1);settle(tr,'bot',2,u0*152n/100n);ok('Bobby işlemi yıldız sayar',(S.js&2)&&tr.res&&tr.res.chg>.5)}
   S.js=0;{const c0=S.cash;S.cash=COINS[1].p*4n;const tr=openTrade('Sen',1,1,u0);settle(tr,'liq',2,u0*170n/100n);ok('Likidasyonla kapanış yıldız vermez',!(S.js&2));
@@ -6374,7 +6415,7 @@ function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
    const t3=openTrade('Sen',1,1,u0);settle(t3,'manual',2,u0*155n/100n);ok('Oyuncu işlemi yıldız sayar (settle)',!!(S.js&2));S.cash=c0}
   S.js=0;S.ss=0;{const st=stakeOf('robot',2),rt={ci:2,pl:0n,tr:{b:COINS[2].p,bf:COINS[2].pf,lv:1,st,t0:0,open:true}};S.cash+=st;rSettle(rt,3,false,COINS[2].p*160n/100n);ok('Robot: Yıldız Avcısı yokken yıldız yok',!(S.js&4));
    S.tree={ot1:1,ot3:1,ot6:1,ot8:1};econSync();const rt2={ci:2,pl:0n,tr:{b:COINS[2].p,bf:COINS[2].pf,lv:1,st,t0:0,open:true}};S.cash+=st;rSettle(rt2,3,false,COINS[2].p*160n/100n);ok('Robot: Yıldız Avcısı ile yıldız',!!(S.js&4))}
-  S.js=0;S.ss=0;S.tree={tx3:1};econSync();ok('Süper Şans: mavi eşik %20 düşük (+%125 yeter)',jpCheck(1,1.25,'p')===2);S.tree={};econSync();S.js=0;S.ss=0;ok('Süper Şans yokken +%125 mavi değil',jpCheck(1,1.25,'p')===1);
+  S.js=0;S.ss=0;S.tree={tx3:1};econSync();ok('Süper Şans: mavi eşik %20 düşük (+%95 yeter)',jpCheck(1,.95,'p')===2);S.tree={};econSync();S.js=0;S.ss=0;ok('Süper Şans yokken +%95 mavi değil',jpCheck(1,.95,'p')===1);
   {const t=[...document.querySelectorAll('#bn .bn')].map(e=>e.textContent).join(' ')+' '+(G.bq68||[]).map(x=>x[0]+' '+x[1]).join(' ');ok('Bantta Pati sayısı yok',!/Pati|Paw/.test(t)&&/JACKPOT/.test(t))}
   ok('Koşu kapsamı: koşu 1\'de Katalog 2 coini yıldız almaz',jpCheck(6,2,'p')===0);
  }catch(e){out['HATA']=e.message}
@@ -7888,12 +7929,12 @@ function up68(){const box=$('#upc68');if(!box)return;const ci=G.ci,c=COINS[ci],o
  const key=[ci,op,an,cl,ll,act,LANG,aC!==null&&afford(aC),vC!==null&&afford(vC),lC!==null&&afford(lC)].join('|');if(key===SH68)return;SH68=key;
  const bar=(v,m)=>`<span class="lv68"><small>${L('Sv')} ${v}/${m}</small><i><u style="width:${m?Math.round(v/m*100):100}%"></u></i></span>`;
  const card=(k,ic,n,v,m,cost,lock,tip)=>{const done=cost===null&&!lock,can=cost!==null&&!lock&&afford(cost)&&!act;
-  return `<div class="uc68 ${lock?'lk68':''}" data-k="${k}" data-tip="${esc(L(tip))}"><span class="ui68 k-${k}">${lock?SVG68.lock:ic}</span><span class="um68"><b>${L(n)}</b>${lock?`<small class="ul68">${L(lock)}</small>`:bar(v,m)}</span>${done?`<em class="ud68">${L('Tamamlandı')}</em>`:lock?'':`<button type="button" class="ub68 ${can?'ok':'no'}" data-u68="${k}">$${cp(cost)}</button>`}</div>`};
+  return `<div class="uc68 ${lock?'lk68':''}" data-k="${k}" data-tip="${esc(L(tip))}"><span class="ui68 k-${k}">${lock?SVG68.lock:ic}</span><span class="um68"><b>${L(n)}</b>${lock?`<small class="ul68">${L(lock)}</small>`:m===-1?`<span class="lv68 wf79"><small>${L('Sv')} ${v<0?'—':v}</small></span>`:bar(v,m)}</span>${done?`<em class="ud68">${L('Tamamlandı')}</em>`:lock?'':`<button type="button" class="ub68 ${can?'ok':'no'}" data-u68="${k}">$${cp(cost)}</button>`}</div>`};
  let h='';
  if(!op)h=`<div class="uc68 lk68x"><span class="ui68">${SVG68.lock}</span><span class="um68"><b>${L('Kilitli')}</b></span></div>`;
- else{const vL=!c.boss&&vC!==null&&an<cl-1?'Analiz Sv '+(cl-1)+' gerekli':false,aL=!c.boss&&aC!==null&&cl-1<an+1?'Önce Volatilite Sv '+(an+1):false;   /* v78: sıra Volatilite 1 → Analiz 1 → Volatilite 2 → Analiz 2 … */
+ else{const vL=vC!==null&&!vOK79(c,cl,an)?'Wi-Fi Sv '+(8*ci+3*(cl-1))+' gerekli':false,aL=aC!==null&&!wOK79(c,cl,an)?'Önce Volatilite Sv '+Math.ceil((an+1)/3):false;   /* v79: V1 → Wi-Fi 1–3 → V2 → Wi-Fi 4–6 → V3 → Wi-Fi 7–8 */   /* v78: sıra Volatilite 1 → Analiz 1 → Volatilite 2 → Analiz 2 … */
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-cup">${SVG68.wave}</span><span class="um68"><b>${L('Boss: volatilite yok')}</b></span></div>`:card('cup',SVG68.wave,'Volatilite',cl-1,c.max-1,vC,vL,'Volatilite = grafikteki tepe + dip sayısı. Her seviye yarıya indirir.');
-  h+=card('aup68',SVG68.lens,'Analiz',an,AMAX,aC,aL,'Analiz: kötü haberleri azaltır. Her seviye sonraki Volatilite\'yi açar, Sv 3\'te kötü haber kalmaz.');
+  h+=card('aup68',SVG68.wifi||SVG68.lens,'Wi-Fi',an?8*ci+an:-2,-1,aC,aL,'Wi-Fi: Daha yüksek coinler daha iyi internet ister. Yetmezse işlemlerin gecikir, sonunda bağlantı kopar. Her 3 Wi-Fi sonraki Volatilite\'yi açar.');
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-lup">${SVG68.bolt}</span><span class="um68"><b>${L('Kaldıraç')}</b><small class="ul68">${L('Sabit')} · 1x</small></span></div>`:card('lup',SVG68.bolt,'Kaldıraç',ll-1,lm-1,lC,false,'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür.')}
  box.innerHTML=h;fitx68(box)}
 function fitx68(root){const tel=TEL;requestAnimationFrame(()=>{root.querySelectorAll('.um68 b,.ul68,.lv68 small,.kt68 b,.kt68 small,.sv68 small,.more68,#tabs68 button,#pgh68 b').forEach(el=>{if(!el.clientWidth)return;fit62(el,tel?20:11);if(el.scrollWidth>el.clientWidth+1&&el.tagName!=='SMALL'){el.style.whiteSpace='normal';el.style.lineHeight='1.1'}})})}
@@ -9089,12 +9130,7 @@ I18N.en['Analiz: kötü haberleri azaltır. Her seviye sonraki Volatilite\'yi a�
 function upN78(i){const c=COINS[i];return c.boss?AMAX:(c.max-1)+AMAX}   /* v78: kaldıraç risk seçimidir, coin açmak için şart değil (sim: LEV78=1) */
 function upD78(i){const c=COINS[i];return Math.min(AMAX,(S.an||[])[i]|0)+(c.boss?0:Math.min(c.max-1,(S.cl[i]|0)-1))}
 const maxed78=i=>i>=0&&!!S.open[i]&&upD78(i)>=upN78(i);
-checkOpen=function(){syncTot();if(S.over||S.pz)return;if(S.stp===undefined)S.stp=0n;if(!S.fix)return;const nl=nextLocked();
- if(nl>=0){if(maxed78(nl-1))openCoin(nl);return}if(!S.fu&&S.stp>=needF(S.pr,E))openFood()};
-{const sn=stageNeed;stageNeed=function(){if(S.fix&&nextLocked()>=0)return 1n;return sn.apply(this,arguments)}}   /* eski çubuk kodları için: coin hedefi artık eşik değil */
-{const g0=goal62;goal62=function(){const r=g0.apply(this,arguments);try{const c=cashEl62();if(!c)return r;const nl=S.fix?nextLocked():-1,on=nl>=0;c.classList.toggle('nob78',on);
-  const sm=c.querySelector('.nx small');if(on){const p=nl-1,t=c.querySelector('.tg'),x=L(COINS[nl].n);if(t.textContent!==x)t.textContent=x;const y=L('Önce')+' '+L(COINS[p].n)+' · '+upD78(p)+'/'+upN78(p);if(sm&&sm.textContent!==y)sm.textContent=y;c.querySelectorAll('.pc').forEach(b=>{if(b.textContent)b.textContent=''})}
-  else if(sm&&sm.textContent!==L('Sonraki hedef'))sm.textContent=L('Sonraki hedef')}catch(e){}return r}}
+/* v79: v78 coin kuralı kalktı — eski eşik (needU ×1,5) yine geçerli */
 {const b0=upBuy68;upBuy68=function(u){const r=b0.apply(this,arguments);try{checkOpen();ui()}catch(e){}return r}}
 Object.assign(I18N.en,{'önce':'finish','Önce':'Finish','yükseltmeleri bitir':'finish upgrades','Sıradaki':'Next','Sonraki hedef':'Next goal'});
 /* §4 sağ taraf = mağaza: mağaza kartı düşüp tıklanmadan Yükseltmeler dahil hiçbir şey görünmez; Otomasyon için ayrı kart düşmez (mağazanın içinde) */
@@ -9109,12 +9145,13 @@ if(S.shop67&&!S.auto68){S.auto68=1;save()}
    Kart: kabartma madalyon (katalog renginde metal, ikon oyma) · ad · fiyat · sağ üstte yıldız rozeti · altta 3 yükseltme grubu (V/A/K noktaları; seviye çubuğu yok). */
 const ST78='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9l2.15 4.5 4.95.6-3.65 3.35 1 4.9L8 11.8l-4.45 2.45 1-4.9L.9 6l4.95-.6z"/></svg>';
 function pips78(i){const c=COINS[i],a=Math.min(AMAX,(S.an||[])[i]|0),g=(t,n,m,nm)=>`<span class="g78" title="${L(nm)}"><u>${L(t)}</u>${Array.from({length:m},(_,q)=>`<i${q<n?' class="f"':''}></i>`).join('')}</span>`;
- if(c.boss)return g('A',a,AMAX,'Analiz');
- return g('V',Math.min(c.max-1,S.cl[i]-1),c.max-1,'Volatilite')+g('A',a,AMAX,'Analiz')+g('K',Math.min(LMAX(i)-1,S.ll[i]-1),LMAX(i)-1,'Kaldıraç')}
+ const w=`<span class="g78 w79" title="Wi-Fi"><u>Wi-Fi</u><b>${a?8*i+a:'—'}</b></span>`;   /* v79: Wi-Fi ortak numara, nokta yok */
+ if(c.boss)return w;
+ return g('V',Math.min(c.max-1,S.cl[i]-1),c.max-1,'Volatilite')+w+g('K',Math.min(LMAX(i)-1,S.ll[i]-1),LMAX(i)-1,'Kaldıraç')}
 card72=function(i,nl){const c=COINS[i],k=c.cat,bo=c.boss?' boss':'';
  if(!S.open[i]){const lk=`<span class="md78 lk"><span class="v-coin">${SVG62(ICN62.lock)}</span></span>`;
-  if(i===nl&&S.fix){const p=i-1,d=p>=0?upD78(p):0,n=p>=0?upN78(p):0;
-   return `<div class="cc72 cc78 lk nx${bo}">${lk}<span class="bd78"><span class="t78"><b>${L('Sıradaki')}</b>${c.boss?'<em class="bs78">BOSS</em>':''}</span><span class="nx78">${p>=0?`${L('önce')} <b>${L(COINS[p].n)}</b> · ${d}/${n}`:''}</span></span></div>`}
+  if(i===nl&&S.fix){   /* v79: eşik sistemi döndü — "önce X · d/n" yok, yalnız coin fiyatı */
+   return `<div class="cc72 cc78 lk nx${bo}">${lk}<span class="bd78"><span class="t78"><b>${L('Sıradaki')}</b>${c.boss?'<em class="bs78">BOSS</em>':''}</span><span class="nx78">$${cp(c.p)}</span></span></div>`}
   return `<div class="cc72 cc78 lk${bo}">${lk}<span class="bd78"><span class="t78"><b>${L('Kilitli')}</b>${c.boss?'<em class="bs78">BOSS</em>':''}</span></span></div>`}
  const jj=!!((S.js|0)&bit(i)),sv=!!((S.ss|0)&bit(i)),on=i===G.ci,poor=c.p>S.cash,hat=k<(S.pr|0),s=svOf68(i)||[0,1],mx=s[0]>=s[1];
  const al=`${L(c.n)}, $${cp(c.p)}, ${L('seviye')} ${s[0]}/${s[1]}, ${L('sarı yıldız')} ${jj?L('var'):L('yok')}, ${L('mavi yıldız')} ${sv?L('var'):L('yok')}`;
@@ -9239,5 +9276,106 @@ function sk78Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
 {const se=showEndText;showEndText=function(instant){if(S.over&&!SK78.on){sk78Start(!!S.done&&instant);if(!instant)return}const r=se.apply(this,arguments);return r}}
 {const ra=resetAll;resetAll=function(){try{if(SK78.on)SK78.stop();clearTimeout(SK78.tm)}catch(e){}return ra.apply(this,arguments)}}
 /* ===================== v78 SON ===================== */
+/* ===================== v79 BAŞLA ===================== */
+/* v79a (docs/v79-prompt.md §3): Wi-Fi — simge, eski kayıt göçü, ping göstergesi, emir gecikmesi, donma, bağlantı hatası, modem.
+   Etki yalnız oyuncunun elle al/sat'ına; Bobby, robotlar, tasfiye, tur sonu ve boss çöküşü gecikmez. */
+SVG68.wifi='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 9.6a13 13 0 0 1 18 0"/><path d="M6.4 13.1a8.2 8.2 0 0 1 11.2 0"/><path d="M9.7 16.5a3.4 3.4 0 0 1 4.6 0"/><circle cx="12" cy="19.7" r="1.4" fill="currentColor" stroke="none"/></svg>';
+SH68='';SH='';
+/* §3.2 göç (bir kez, bayrak wf79): Analiz 0..3 → Wi-Fi 0,3,5,8. Bayrak defS'te 1; yalnız ham kayıtta wf79 yoksa çevrilir. */
+(function(){try{if(RAW0&&!/"wf79"/.test(RAW0)&&Array.isArray(S.an)){S.an=S.an.map(v=>[0,3,5,8][Math.max(0,Math.min(3,v|0))]);S.wf79=1;save()}}catch(e){}})();
+/* yeni koşuda korunan v79 işaretleri (sonraki aşamalar listeye ekler) */
+const KEEP79=['wf79','wt79'];
+{const nr=newRun;newRun=function(){const k={};KEEP79.forEach(n=>{if(S[n]!==undefined)k[n]=S[n]});const r=nr.apply(this,arguments);Object.assign(S,k);S.wf79=1;save();return r}}
+const W79=()=>(S.an||[]).reduce((a,v,i)=>a+(S.open[i]?Math.min(WMAX79,v|0):0),0);
+const tier79=ci=>wTier79(ci,W79());
+function pci79(){if(S.open[G.ci])return G.ci;let m=0;S.open.forEach((o,i)=>{if(o)m=i});return m}
+const rm79=()=>!!(S.set&&S.set.rm)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* ---- §3.8 ping göstergesi ---- */
+const P79={j:1,nx:0,spN:0,spE:0,last:-1};
+function ping79(){const t=tier79(pci79()),b=PING79[t-1],n=performance.now();if(rm79())return b;
+ if(n>=P79.nx){P79.j=1+(Math.random()*2-1)*.08;P79.nx=n+600+Math.random()*400}
+ if(t>=5){if(!P79.spN)P79.spN=n+8000+Math.random()*7000;if(n>=P79.spN){P79.spE=n+1000;P79.spN=n+8000+Math.random()*7000}}else P79.spN=0;
+ return Math.round(b*P79.j*(n<P79.spE?1.3:1))}
+function png79(){const sc=$('#screen');if(!sc)return;let e=$('#png79');
+ if(!e){e=document.createElement('div');e.id='png79';e.setAttribute('aria-label','Ping');e.innerHTML='<i class="br79"><b></b><b></b><b></b><b></b></i><span class="ms79"></span><b class="x79">×</b><i class="sp79"></i>';sc.appendChild(e)}
+ const t=tier79(pci79()),n=t<=2?4:t<=4?3:t<=6?2:t===7?1:0;e.dataset.n=n;e.dataset.c=t<=4?'y':t<=6?'g':'r';
+ e.querySelector('.ms79').textContent=ping79()+' ms';e.classList.toggle('fz',frz79());e.style.display=S.over?'none':''}
+/* ---- §3.7 gecikme ve donma ---- */
+const PD79={pend:null,fzE:0,fzN:0,ce:{}};
+const frz79=()=>performance.now()<PD79.fzE;
+const dly79=()=>PDL79[tier79(G.ci)-1]||0;
+/* yalnız #main düğmesine gerçek dokunuş "elle" sayılır (testler ve otomatik satışlar gecikmez) */
+document.addEventListener('pointerdown',e=>{if(e.target&&e.target.closest&&e.target.closest('#main')){G.uin79=1;setTimeout(()=>{G.uin79=0},0)}},true);
+document.addEventListener('click',e=>{if(e.detail===0&&e.target&&e.target.closest&&e.target.closest('#main')){G.uin79=1;setTimeout(()=>{G.uin79=0},0)}},true);
+function order79(k,tr){const d=dly79();if(d<=0)return false;PD79.pend={k,t:G.tn+d,tr,d};
+ if(tier79(G.ci)===6&&Math.random()<.1)PD79.fzE=performance.now()+500;   /* kademe 6: her emirde %10 ihtimalle 0,5 sn donma */
+ const m=$('#main');if(m&&d>.15)m.classList.add('pd79');return true}
+{const b0=buy;buy=function(){if(G.uin79&&G.st==='active'){if(tier79(G.ci)>=8||frz79()||PD79.pend)return;if(!G.pt&&order79('b')){ui();return}}return b0.apply(this,arguments)}
+ const s0=settle;settle=function(tr,why){if(G.uin79&&why==='manual'&&tr&&tr.w==='Sen'&&tr.open&&G.st==='active'){if(frz79()||PD79.pend)return;if(order79('s',tr))return}return s0.apply(this,arguments)}
+ /* bekleyen emir: tıklama + gecikme anındaki fiyattan dolar (oyun zamanı) */
+ var fill79=function(){const p=PD79.pend;if(!p)return;if(G.st!=='active'){PD79.pend=null;return}if(G.tn<p.t)return;PD79.pend=null;{const m=$('#main');if(m)m.classList.remove('pd79')}
+  const u=priceU(p.t);if(p.k==='b'){if(!G.pt){const tr=openTrade('Sen',G.lev,p.t,u);if(tr){G.pt=tr;G.msg='';sfx('A')}}}else if(G.pt&&G.pt===p.tr&&G.pt.open)s0(G.pt,'manual',p.t,u);ui()}}
+{const f0=frame;frame=function(){G.uin79=0;const r=f0.apply(this,arguments);try{if(G.st==='active'){fill79();
+  if(tier79(G.ci)===7){if(!PD79.fzN)PD79.fzN=G.tn+4+Math.random()*2;if(G.tn>=PD79.fzN){PD79.fzE=performance.now()+1000/(G.sp||1);PD79.fzN=G.tn+1+4+Math.random()*2}}}   /* kademe 7: 4–6 sn'de bir 1 sn donma */
+  else{PD79.pend=null;const m=$('#main');if(m)m.classList.remove('pd79')}}catch(e){}return r}}
+{const u0=ui;ui=function(){const r=u0.apply(this,arguments);try{const m=$('#main'),p=PD79.pend;if(m&&p&&p.d>.15&&G.st==='active')m.classList.add('pd79')}catch(e){}return r}}   /* ui() sınıfı her seferinde yeniden yazar */
+{const d0=drawChart;drawChart=function(){if(G.st==='active'&&frz79())return;return d0.apply(this,arguments)}}
+/* ---- kademe 8: bağlantı yok ---- */
+function ce79(on){const sc=$('#screen');if(!sc)return;let e=$('#ce79');
+ if(!e&&on){e=document.createElement('div');e.id='ce79';e.setAttribute('role','alertdialog');e.innerHTML=`<div class="h79"><i></i><b></b></div><p></p><button type="button"></button>`;sc.appendChild(e);
+  e.querySelector('button').addEventListener('click',ev=>{ev.stopPropagation();PD79.ce[G.ci]=1;ce79(false)});e.addEventListener('pointerdown',ev=>ev.stopPropagation())}
+ if(!e)return;if(on){e.querySelector('.h79 b').textContent=L('Bağlantı hatası');e.querySelector('p').textContent=L('Bu coine internet yetmiyor.');e.querySelector('button').textContent=L('Tamam')}e.classList.toggle('on',!!on)}
+function ceShow79(){PD79.ce[G.ci]=0;ce79(true);if(!((S.wt79|0)&1)){S.wt79=(S.wt79|0)|1;save();try{catSay66(L('Modem bu coine yetmiyor. Önceki coinlerin Wi-Fi\'sini yükselt, ping düşsün.'))}catch(e){}}}
+{const s0=start;start=function(){if(G.st==='ready'&&S.open[G.ci]&&tier79(G.ci)>=8){ceShow79();return}PD79.pend=null;PD79.fzN=0;PD79.fzE=0;return s0.apply(this,arguments)}}
+function wat79(){if(S.over||S.pz)return;const ci=G.ci,op=!!S.open[ci],t=op?tier79(ci):1;
+ ce79(op&&t>=8&&G.st!=='active'&&!PD79.ce[ci]);
+ if(op&&t>=4&&t<8&&S.shop67&&!((S.wt79|0)&2)&&G.st!=='active'){S.wt79=(S.wt79|0)|2;save();try{catSay66(L('Ekran biraz geç tepki veriyor. Wi-Fi\'ye bakalım mı?'))}catch(e){}}}
+/* ---- §3.9 modem (desk76 masa dükkânının yerine; 4 Wi-Fi'de bir görünüm, 40 görünüm) ---- */
+desk76=function(){};intro76=function(){};
+const MPAL79=[   /* gövde başına 5 palet: [kasa, açık, koyu, şerit] — katalog rengine yakın, soluk değil */
+ [['#D9C49A','#EEDDB8','#A88F62','#5B4A2E'],['#D7B07A','#EFCB98','#A27C4A','#4A3520'],['#C9C08C','#E3DBAA','#958B5A','#3F3A22'],['#DDB894','#F2D2B2','#A88260','#523A26'],['#CFC6A8','#E8E0C4','#9C9274','#433D2C']],
+ [['#4A4F58','#6A707B','#2C3036','#1FCB8F'],['#3E4A5C','#5C6B80','#252D38','#5ED8F5'],['#55485C','#76667F','#332A38','#C08BFF'],['#4F4A3E','#706A5A','#302C24','#FFB627'],['#3C4F4A','#58716A','#22302C','#57E39B']],
+ [['#E9ECF0','#FFFFFF','#B7BEC8','#9B8CFF'],['#E6EEF4','#FFFFFF','#AFC0CF','#5B8CFF'],['#F0EAF4','#FFFFFF','#C2B4CF','#C08BFF'],['#EAF2EC','#FFFFFF','#B3C8B9','#1FCB8F'],['#F4ECE6','#FFFFFF','#CFBBAE','#FF8A5B']],
+ [['#1E2A6B','#33459A','#121A45','#FFC54D'],['#24306E','#3A4DA3','#151C48','#FFB627'],['#2A2466','#433B99','#191542','#FFD27A'],['#1B3360','#2E4F8E','#10203E','#E8B04A'],['#2B2A5E','#454392','#1A193C','#FFC54D']]];
+const MLINE79=['Bu kutu benden yaşlı.','Işıklar yanıyorsa her şey yolunda… sanırım.','Anten! Artık uydu gibiyiz.','Modemi yeniledik, mama hızlandı.','Bu kule mahalleye internet dağıtır.','Fiber! Ping o kadar düşük ki zaman geriye akıyor.'];
+const MD79={g:-1,raf:0,ix:0,t0:0};
+function mdmG79(){return Math.min(39,Math.floor(W79()/4))}
+function mdmDraw79(cv,g,tier,lit){const x=cv.getContext('2d');x.clearRect(0,0,32,24);const b=Math.floor(g/10),pl=MPAL79[b][Math.floor((g%10)/2)],det=g%2,[cA,cL,cD,cS]=pl;
+ const R=(a,y,w,h,c)=>{x.fillStyle=c;x.fillRect(a,y,w,h)};
+ R(3,22,26,2,'rgba(0,0,0,.28)');   /* gölge */
+ const box=[[3,13,26,9],[4,13,24,9],[9,4,14,18],[8,5,16,17]][b],[bx,by,bw,bh]=box;
+ const ant=[[],[[24,3]],[[10,0],[21,0]],[[9,1],[15,0],[22,1]]][b];
+ ant.forEach(([ax,ay])=>{R(ax,ay,1,by-ay,cD);if(det&&(b===1||b===2))R(ax,ay,1,1,tierC79(tier))});
+ if(b===3)ant.forEach(([ax,ay])=>R(ax,ay,1,1,cS));
+ R(bx,by,bw,bh,cA);R(bx,by,bw,1,cL);R(bx,by+bh-1,bw,1,cD);R(bx,by,1,bh,cL);R(bx+bw-1,by,1,bh,cD);
+ const sy=b<2?by+5:by+bh-5,sx=bx+2,sw=bw-4;R(sx,sy,sw,2,cS);
+ if(b===3){R(bx+1,by+3,bw-2,1,cS);if(det)R(sx,by+bh-9,sw,2,cS)}   /* altın şerit; ayrıntı: ikinci LED şeridi */
+ if(b===0&&det)for(let i=0;i<4;i++)R(bx+bw-8+2*i,by+2,1,3,cD);   /* ön ızgara */
+ if(b===2&&det){R(bx+3,by+3,bw-6,4,'#FFFFFF');R(bx+4,by+4,bw-8,1,cS);R(bx+4,by+6,bw-10,1,cD)}   /* etiket */
+ const lc=tierC79(tier),ly=sy;for(let i=0;i<3;i++){const on=i<lit;R(sx+2+i*4,ly,2,2,on?lc:'#0B1020')}
+ if(b===3&&det)for(let i=0;i<3;i++)R(sx+2+i*4,by+bh-9,2,2,lit>i?lc:'#0B1020')}
+function tierC79(t){return t<=4?'#1FCB8F':t<=6?'#FFB627':'#FF5A6A'}
+function modem79(){const st=$('#stage');if(!st)return;let w=$('#mdm79');if(S.over){if(w)w.style.display='none';return}
+ if(!w){w=document.createElement('button');w.type='button';w.id='mdm79';w.innerHTML='<canvas width="32" height="24"></canvas>';st.appendChild(w);
+  w.addEventListener('click',e=>{e.stopPropagation();const b=Math.floor(Math.max(0,MD79.g)/10);try{catSay66(L(MLINE79[(b+MD79.ix++)%MLINE79.length]))}catch(er){}})}
+ w.style.display='';w.setAttribute('aria-label',L('Modem'));
+ try{const sr=st.getBoundingClientRect(),k=sr.width/st.offsetWidth,bw=$('#bowl'),sd=document.querySelector('#scene .stand');if(bw&&sd&&k){const br=bw.getBoundingClientRect(),dr=sd.getBoundingClientRect(),y=(br.bottom-sr.top)/k,xl=(dr.right-sr.left)/k+18,xr=(br.left-sr.left)/k-28;
+  const tel=st.classList.contains('tel'),wd=tel?128:96,ht=tel?96:72;w.style.width=wd+'px';w.style.height=ht+'px';w.style.left=Math.round(Math.max(xl,xr-wd))+'px';w.style.top=Math.round(y-ht+2)+'px'}}catch(e){}
+ const g=mdmG79(),t=tier79(pci79()),n=performance.now();
+ if(g!==MD79.g){if(MD79.g>=0&&!rm79()){w.classList.remove('up79');void w.offsetWidth;w.classList.add('up79');MD79.t0=n}MD79.g=g}
+ let lit=3;if(MD79.t0&&n-MD79.t0<450)lit=Math.floor((n-MD79.t0)/150);
+ if(!rm79()){if(t===7&&Math.floor(n/700)%2)lit=0;if(t===8&&Math.floor(n/180)%2)lit=0}
+ mdmDraw79(w.firstChild,g,t,lit)}
+{const g0=geo69;geo69=function(){const g=g0.apply(this,arguments);try{const e=$('#mdm79');if(vis69(e)){const R=rS69(e,g.m);g.st.push({t:'b',x0:R.l+2,y0:R.t+R.h*.25,x1:R.r-2,y1:R.b,who:'modem',e:.2})}}catch(e){}return g}}
+{const h0=hit69;hit69=function(who){if(who==='modem'){const w=$('#mdm79');if(w&&!rm79()){w.classList.remove('hit79');void w.offsetWidth;w.classList.add('hit79')}return}return h0.apply(this,arguments)}}
+setInterval(()=>{try{png79();modem79();wat79()}catch(e){}},120);
+Object.assign(I18N.en,{'Wi-Fi':'Wi-Fi','Bağlantı hatası':'Connection error','Bu coine internet yetmiyor.':'Not enough internet for this coin.','Tamam':'OK','Modem':'Modem',
+ 'Modem bu coine yetmiyor. Önceki coinlerin Wi-Fi\'sini yükselt, ping düşsün.':"The modem can't handle this coin. Upgrade Wi-Fi on earlier coins to bring the ping down.",
+ 'Ekran biraz geç tepki veriyor. Wi-Fi\'ye bakalım mı?':'The screen is lagging a bit. Shall we check the Wi-Fi?',
+ 'Wi-Fi: Daha yüksek coinler daha iyi internet ister. Yetmezse işlemlerin gecikir, sonunda bağlantı kopar. Her 3 Wi-Fi sonraki Volatilite\'yi açar.':'Wi-Fi: Higher coins need better internet. Without it your trades lag, and in the end the connection drops. Every 3 Wi-Fi unlocks the next Volatility.',
+ 'Sıradaki':'Next','Bu kutu benden yaşlı.':'This box is older than me.','Işıklar yanıyorsa her şey yolunda… sanırım.':'If the lights are on, all is fine… I think.','Anten! Artık uydu gibiyiz.':"An antenna! We're basically a satellite now.",
+ 'Modemi yeniledik, mama hızlandı.':'New modem, faster food.','Bu kule mahalleye internet dağıtır.':'This tower could run the whole street.','Fiber! Ping o kadar düşük ki zaman geriye akıyor.':'Fiber! The ping is so low time runs backwards.'});
+I18N.pat.push([/^Wi-Fi Sv (\d+) gerekli$/,'Wi-Fi Lv $1 needed']);
+/* ===================== v79 SON ===================== */
 /* ===================== v75 SON ===================== */
 </script></body></html>

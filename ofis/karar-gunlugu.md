@@ -177,3 +177,13 @@
 - Coin n+1 = coin n'nin tüm Volatilite + Analiz seviyeleri (kaldıraç şart değil: risk seçimi; şart olsa ilk coin ~33 dk). Eşik çubuğu kalktı.
 - Sağ panel mağaza kâğıdına kadar tamamen gizli; otomasyon kâğıdı kalktı. Coin kartları yeniden (madalyon, nokta grupları). Grafik sabit zaman ızgarası (titreme) + yüksek çözünürlük.
 - Final: altın mama dökme + oynanabilir sokak (hayvanları besle, ev taşar). Denge: toplam ~338 → ~234 dk (sim 6 tohum). Kayıt v53, yeni alan yok.
+
+## 2026-12-16 — v79a (şartname docs/v79-prompt.md §1–§3, §12)
+- Coin açılışı: v78 "önceki coinin tüm V+A seviyeleri" kuralı kalktı; eski eşik (needU) ×1,5 (`UTHK79`), kalibrasyon yok (kullanıcı "1,5 kat deneyelim").
+- Grafik genliği −%25 (`AMP79`, ratioAt = 1 + 0,75·(eski − 1); oyuncu, Bobby, robot hepsi); yıldız eşikleri `JPT` ×0,75 (yıldız oranı aynı kalsın diye). runJackpotTests eşikleri buna göre.
+- Analiz → Wi-Fi: coin başına 8 seviye, ortak numara 8i+1…8i+8, fiyat coin × 0,15/0,25/0,4/0,6/0,9/1,3/1,8/2,5 (`WFM79`); sıra V1 → W1–3 → V2 → W4–6 → V3 → W7–8 (`vOK79/wOK79`), boss yalnız Wi-Fi. Kötü haber sistemi kalktı (`newsGen` boş).
+- Ping kademesi t = min(8, 1 + ⌈(8(i+1) − W)/2⌉), W = açık coinlerdeki Wi-Fi toplamı; gecikme yalnız oyuncunun #main düğmesine gerçek dokunuşunda (tasfiye, tur sonu, oto satış, Bobby/robot gecikmez). Kademe 6–7 donma, 8 bağlantı hatası.
+- Sapma (kayıt): şartname "kademe 8'de açılmamış coinin açma düğmesi" diyor; oyunda coinler eşikle kendiliğinden açılıyor, açma düğmesi yok → kademe 8 yalnız Başla/Al/Sat'ı kilitler (pencere + kedi). Kedi "ekran geç tepki" cümlesi mağaza açıldıktan sonra (önce Wi-Fi alınamaz).
+- Masa: desk76 (mini dükkân + başarım kâğıdı) yerine modem (40 görünüm); dükkân/başarımlar v79c masaüstü uygulamalarına taşınacak, o zamana dek Prestij Merkezi'nden.
+- Sim: v78 kuralı varsayılan kapalı (`V78=1` ile denenir); ping gecikmesi tepkiye eklenir, donma ortalama gecikmeye katılır, kademe 8 coin oynanmaz; ortalama oyuncu en yüksek açık coinde kademe ≥ 4 (iyi ≥ 3) olunca parası yettiğinde önce Wi-Fi alır (yoksa diğer alımlar sürer — biriktirme kuralı ilk denemede Ember adımını 300 dk'ya çıkardı).
+- Sonuç (8 tohum): ortalama 127,7 / 140,0 / 110,8 / 139,3 = ~518 dk (8,6 sa; v78 ~234) · iyi 52,2 / 47,3 / 58,6 / 71,1 = ~229 dk. Duvarlar: Nova 51,5 (koşu 1), Zenith 24,2 (koşu 2), Titan 17,7 (koşu 1). 8 saati geçiyor → kullanıcıya uyarı; sayılar onaysız değiştirilmedi. Yedek `yedek/index.pre79.html`, `yedek/sim.pre79.js`.
