@@ -187,3 +187,10 @@
 - Masa: desk76 (mini dükkân + başarım kâğıdı) yerine modem (40 görünüm); dükkân/başarımlar v79c masaüstü uygulamalarına taşınacak, o zamana dek Prestij Merkezi'nden.
 - Sim: v78 kuralı varsayılan kapalı (`V78=1` ile denenir); ping gecikmesi tepkiye eklenir, donma ortalama gecikmeye katılır, kademe 8 coin oynanmaz; ortalama oyuncu en yüksek açık coinde kademe ≥ 4 (iyi ≥ 3) olunca parası yettiğinde önce Wi-Fi alır (yoksa diğer alımlar sürer — biriktirme kuralı ilk denemede Ember adımını 300 dk'ya çıkardı).
 - Sonuç (8 tohum): ortalama 127,7 / 140,0 / 110,8 / 139,3 = ~518 dk (8,6 sa; v78 ~234) · iyi 52,2 / 47,3 / 58,6 / 71,1 = ~229 dk. Duvarlar: Nova 51,5 (koşu 1), Zenith 24,2 (koşu 2), Titan 17,7 (koşu 1). 8 saati geçiyor → kullanıcıya uyarı; sayılar onaysız değiştirilmedi. Yedek `yedek/index.pre79.html`, `yedek/sim.pre79.js`.
+
+## 2026-12-16 — v79b + v79c (şartname §4–§6)
+- Ayrı kasalar: Bobby `S.bw`, robotlar `S.rw`; boş kasada işlem açılmaz (Bobby 45 sn'de bir uyarır, robot "KASA BOŞ"). Göç `wl79` bir kez: eski kayıtta kasalar 5× stake ile başlar.
+- Sim (kasalı, 8 tohum): koşu 1–4 ort. 120,3 / 141,9 / 115,2 / 141,1 dk, toplam ~518 dk (8,6 sa). 8 saati aşıyor; şartname §12.3 gereği sayılar değiştirilmedi, kullanıcıya bildirilecek.
+- Monitör: güç düğmesi, dişli, masaüstü + 12 uygulama (Trading, Bobby Bankası, Otomasyon, Başarımlar, Galeri, Pati Dükkânı, Posta, Hava, Defter, Kamera, Çöp Kutusu, Not Defteri). Oda kupası/ayar düğmesi kalktı (masaüstünde).
+- Prestij tuşu: basılı tut 1,2 sn → onay; yeniden başlatma Pati'si koşu Pati'sinin en çok %50'si (`rpCap79`).
+- Kamera fotoğrafları ayrı anahtar `trading-idle-foto` (en çok 12, 320×180 JPEG), ana kayıt büyümez.

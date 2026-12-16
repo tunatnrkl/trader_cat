@@ -174,7 +174,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const m3=await mg(()=>{S.open=COINS.map((c,i)=>i<5?1:0);S.an=COINS.map((c,i)=>[0,1,2,3,3][i]||0);delete S.wf79;save()});const m4=await mg(()=>{save()});
    add('v79 göç: Analiz 0/1/2/3 → Wi-Fi 0/3/5/8 bir kez (wf79), ikinci yüklemede değişmez',m3.an==='0,3,5,8,8,0'&&m4.an==='0,3,5,8,8,0',JSON.stringify([m3,m4]))}
   {const h77=await q.evaluate(()=>{S.cos.shop=0;icons68();const h=getComputedStyle(document.querySelector('[data-ib68="ach"]')).display==='none';S.cos.shop=1;icons68();return h});add('v77 Başarımlar (kupa) dükkân açılmadan gizli',h77);
-   await q.evaluate(()=>{const A=ac68();delete A.d.t1;A.c.win=0;S.pmig68=1;save()});await q.click('[data-ib68="ach"]');await q.waitForTimeout(300);
+   await q.evaluate(()=>{const A=ac68();delete A.d.t1;A.c.win=0;S.pmig68=1;save()});await q.evaluate(()=>openAch68());await q.waitForTimeout(300);   /* v79: kupa odadan kalktı, masaüstü uygulaması */
    const a0=await q.evaluate(()=>({open:!!$('#ach68'),cards:document.querySelectorAll('#ach68 .ac68').length,n:ACH68.length,tot:ACH68.reduce((s,x)=>s+x.p,0),bp:S.bp|0}));
    await q.evaluate(()=>{ac68().c.win=1});await q.waitForTimeout(1300);const a1=await q.evaluate(()=>({bp:S.bp|0,d:!!ac68().d.t1}));await q.click('#ach68 .ax68');
    const a2=await q.evaluate(()=>{S.cos.shop=1;S.bp=100;const p0=S.pati|0;PTAB='shop';openTree(true);const it=COS.find(x=>!S.cos.own[x.id]&&!x.gold&&x.c!=='kit'&&x.c!=='stk');const b=document.querySelector(`#ptree [data-cbuy="${it.id}"]`);const txt=b?b.textContent:'';if(b)b.click();const r={id:it.id,p:it.p,txt,bp:S.bp,own:!!S.cos.own[it.id],pati:(S.pati|0)===p0};closeTree&&closeTree();return r});
@@ -447,10 +447,10 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.evaluate(()=>{S.fix=1;S.introDone=1;S.cat66=1;S.shop67=1;S.cash=D(500);S.open=COINS.map((c,i)=>i<1?1:0);S.an=COINS.map(()=>0);S.cl[0]=1;G.ci=0;G.lev=1;ready();ui()});
   await w.click('#main');await w.waitForTimeout(700);
   const d0=await w.evaluate(()=>({st:G.st,t:tier79(0),d:dly79(),png:$('#png79').textContent,n:$('#png79').dataset.n,vis:getComputedStyle($('#png79')).display}));
-  const tc=await w.evaluate(()=>G.tn);await w.click('#main');const d1=await w.evaluate(()=>({pend:PD79.pend&&PD79.pend.k,pt:!!G.pt,pd:$('#main').classList.contains('pd79')}));
+  await w.click('#main');const d1=await w.evaluate(()=>({tc:PD79.pend?PD79.pend.t-PD79.pend.d:-9,pend:PD79.pend&&PD79.pend.k,pt:!!G.pt,pd:$('#main').classList.contains('pd79')}));
   await w.waitForTimeout(700);const d2=await w.evaluate(()=>({pt:!!G.pt,t0:G.pt?G.pt.t0:-1,pt0:G.pt?Number(G.pt.b)===Number(priceU(G.pt.t0)):false}));
   await w.click('#main');const d3=await w.evaluate(()=>({pend:PD79.pend&&PD79.pend.k}));await w.waitForTimeout(700);const d4=await w.evaluate(()=>({pt:!!G.pt}));
-  add('v79 kademe 5 (Pebble, Wi-Fi 0): gerçek tıklamada al/sat 0,35 sn bekler, tıklama + gecikme anındaki fiyattan dolar; ping göstergesi "NN ms", 2 çubuk',d0.st==='active'&&d0.t===5&&d0.d===.35&&/^\d+ ms/.test(d0.png)&&d0.n==='2'&&d0.vis!=='none'&&d1.pend==='b'&&!d1.pt&&d1.pd&&d2.pt&&Math.abs(d2.t0-tc-.35)<.12&&d2.pt0&&d3.pend==='s'&&!d4.pt,JSON.stringify({d0,d1,d2,d3,d4,tc}));
+  add('v79 kademe 5 (Pebble, Wi-Fi 0): gerçek tıklamada al/sat 0,35 sn bekler, tıklama + gecikme anındaki fiyattan dolar; ping göstergesi "NN ms", 2 çubuk',d0.st==='active'&&d0.t===5&&d0.d===.35&&/^\d+ ms/.test(d0.png)&&d0.n==='2'&&d0.vis!=='none'&&d1.pend==='b'&&!d1.pt&&d1.pd&&d2.pt&&Math.abs(d2.t0-d1.tc-.35)<.12&&d2.pt0&&d3.pend==='s'&&!d4.pt,JSON.stringify({d0,d1,d2,d3,d4}));
   const d5=await w.evaluate(()=>{finish();S.an[0]=8;ready();ui();buy();const t1=G.st;start();const t=tier79(0);buy();return {t,pt:!!G.pt,pend:!!PD79.pend,t1}});
   add('v79 Wi-Fi tamken (kademe 1) gecikme yok; kod içi alımlar (oto satış, testler) hiç gecikmez',d5.t===1&&d5.pt&&!d5.pend,JSON.stringify(d5));
   const e8=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));finish();S.wt79=0;S.open[1]=1;S.an=COINS.map(()=>0);G.ci=1;ready();ui();await W(300);const on=!!document.querySelector('#ce79.on');
@@ -470,6 +470,66 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const nr=await w.evaluate(()=>{S.wt79=3;S.wf79=1;const p=S.pr;S.pz={r:0};try{newRun()}catch(e){}S.pr=p;return {wt:S.wt79,wf:S.wf79,an:S.an.slice(0,3).join()}});
   add('v79 yeni koşuda wt79/wf79 korunur, Wi-Fi sıfırlanır',nr.wt===3&&nr.wf===1,JSON.stringify(nr));
   add('v79a sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3v) v79b + v79c: ayrı kasalar, para kutusu satırları, göç; güç düğmesi, ekrandaki ayar, prestij basılı tut + tavan, masaüstü ve 12 uygulama
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});
+  const k=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.rob=1;S.robOn=1;S.en=99;S.bw=0n;G.be79=0;let say='';const bb=bobBubble;bobBubble=(h)=>{say=String(h)};
+   const st=stakeOf('bobby',0);G.ci=0;const t0=openTrade('Bobby',1,0,COINS[0].p,1);const t1=openTrade('Bobby',1,0,COINS[0].p,1);bobBubble=bb;
+   S.bw=st*3n;const t2=openTrade('Bobby',1,0,COINS[0].p,1);const bwA=S.bw;if(t2)settle(t2,'time',1,COINS[0].p*2n);const bwB=S.bw;
+   S.cash=D(1000);ui();goal62();await W(100);const rows=n=>[...document.querySelectorAll('#v62c .wl79>div')].filter(e=>getComputedStyle(e).display!=='none').length;const r2=rows();
+   S.spc=1;goal62();const r3=rows();S.rob=0;S.spc=0;goal62();const r1=rows();S.rob=1;S.spc=1;goal62();
+   const bar=document.querySelector('#v62c .bw');const bt=bar?bar.innerText.trim():'x';
+   return {t0:!!t0,t1:!!t1,say:say.slice(0,8),t2:!!t2,bwA:String(bwA),bwB:String(bwB),st:String(st),r1,r2,r3,bt}});
+  add('v79 Bobby kasası: boşken işlem açmaz ve uyarır (45 sn\'de bir), dolunca açar; kâr Bobby kasasına yazılır',!k.t0&&!k.t1&&/Hav|Woof/.test(k.say)&&k.t2&&BigInt(k.bwB)>BigInt(k.bwA),JSON.stringify(k));
+  add('v79 para kutusu 1 / 2 / 3 satır; ince çubukta yazı yok',k.r1===0&&k.r2===1&&k.r3===2&&k.bt==='',JSON.stringify(k));
+  const rb=await w.evaluate(()=>{S.spc=1;S.rb=[{a:1,v:1,ci:0}];S.rw=0n;const rt={ci:0,K:genK(0,NPT(0),1,0),tl:[],tr:null,pl:0n};rOpen(0,rt,1);const e1=!rt.tr&&rt.empty===1;S.rw=D(100);rOpen(0,rt,1);const op=!!rt.tr,a=S.rw;rSettle(rt,2);return {e1,op,back:S.rw>a}});
+  add('v79 robotlar Otomasyon kasasıyla: boşsa bekler, sonuç kasaya yazılır',rb.e1&&rb.op&&rb.back,JSON.stringify(rb));
+  await w.evaluate(()=>{S.rob=1;S.spc=0;S.rb=[];S.open=COINS.map((c,i)=>i<1?1:0);S.cash=D(1000);S.bw=0n;delete S.wl79;save()});await w.reload();await w.waitForTimeout(1500);
+  const mg2=await w.evaluate(()=>({bw:String(S.bw),cash:String(S.cash),wl:S.wl79}));
+  await w.evaluate(()=>save());await w.reload();await w.waitForTimeout(1500);const mg4=await w.evaluate(()=>({bw:String(S.bw),cash:String(S.cash)}));
+  add('v79 kasa göçü (wl79): ana kasanın %10\'u Bobby\'ye bir kez; ikinci yüklemede değişmez',mg2.bw==='1000000'&&mg2.cash==='9000000'&&mg2.wl===1&&mg4.bw==='1000000'&&mg4.cash==='9000000',JSON.stringify([mg2,mg4]));
+  const bk=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.rob=1;S.cash=D(1000);S.bw=0n;ui();openApp79('bnk');await W(50);const el=$('#app79 .ab79');const r=[];
+   el.querySelector('[data-pc="10"]').click();el.querySelector('[data-go]').click();r.push(String(S.bw));el.querySelector('[data-pc="50"]').click();el.querySelector('[data-go]').click();r.push(String(S.bw));
+   el.querySelector('[data-pc="100"]').click();el.querySelector('[data-go]').click();r.push(String(S.cash));
+   el.querySelector('[data-bt="out"]').click();const i=el.querySelector('input');i.value='12a34567';i.dispatchEvent(new Event('input',{bubbles:true}));const iv=i.value;el.querySelector('[data-go]').click();r.push(iv,String(S.cash),String(S.bw));
+   i.value='25';i.dispatchEvent(new Event('input',{bubbles:true}));el.querySelector('[data-bt="in"]').click();return r});
+  add('v79 banka: %10 / %50 / Hepsi / elle (yalnız rakam, kasadan fazlası girilmez) BigInt doğru',bk.join()==='1000000,5500000,0,1000,10000000,0',JSON.stringify(bk));
+  const pw=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));closeApp79();const o=$('#os79');o.querySelector('#dsk79').hidden=true;S.fix=1;S.set.pw=1;G.st='ready';ui();await W(300);
+   const g=$('#gs79'),p=$('#png79'),sc=$('#screen').getBoundingClientRect(),gr=g.getBoundingClientRect(),pr=p.getBoundingClientRect();const inS=gr.left>=sc.left&&gr.right<=sc.right&&gr.top>=sc.top&&gr.bottom<=sc.bottom;
+   const left=pr.right<=gr.left+1;const room=[...document.querySelectorAll('#ic68 .ib68')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.dataset.ib68).join();g.click();const md=G.mod==='s';G.mod=null;renderMod();
+   const c0=getComputedStyle($('#pw79')).backgroundColor;G.st='active';$('#pw79').click();const dur=PW79();G.st='ready';$('#pw79').click();await W(50);const off=!PW79(),c1=getComputedStyle($('#pw79')).backgroundColor;
+   G.uin79=1;start();G.uin79=0;const st=G.st;$('#pw79').click();await W(1500);const on=PW79()&&deskOn79();
+   S.fix=0;S.set.pw=1;const sk=($('#catsay66')||{}).textContent;$('#pw79').click();const say=($('#catsay66')||{}).textContent;const nf=PW79();S.fix=1;
+   return {inS,left,room,md,c0,dur,off,c1,st,on,nf,say:(say||'').slice(0,12)}});
+  add('v79 açma kapama: yeşil / kırmızı, tur sırasında kapanmaz, kapalıyken Başla çalışmaz, açılınca masaüstü; onarılmadan çalışmaz',pw.c0==='rgb(31, 203, 143)'&&pw.dur&&pw.off&&pw.c1==='rgb(255, 90, 106)'&&pw.st==='ready'&&pw.on&&pw.nf&&/onaral|fix it/i.test(pw.say),JSON.stringify(pw));
+  add('v79 ayarlar ekranın sağ üstünde, ping hemen solunda; odada yalnız prestij düğmesi',pw.inS&&pw.left&&pw.md&&!/ach|set/.test(pw.room),JSON.stringify(pw));
+  const ds=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.rob=0;S.spc=0;S.cos.shop=0;goDesk79(0);await W(100);const n=document.querySelectorAll('#dsk79 .ic79').length,lk=[...document.querySelectorAll('#dsk79 .ic79.lk')].map(e=>e.dataset.ap79).join();
+   const bkh=$('#bk79').hidden;openApp79('bnk');const lockOpen=!$('#app79').hidden;S.rob=1;S.spc=1;S.cos.shop=1;const r=[];
+   for(const [k] of AP79){goDesk79(1);openApp79(k);await W(30);r.push(k==='trd'?!deskOn79()&&!appOn79():k==='shp'?!!G.treeOn&&$('#ptree').classList.contains('so79'):appOn79()===k);if(k==='shp'){const tt=document.querySelector('#ptree [data-ptab="tree"]');r.push(!tt||getComputedStyle(tt).display==='none');closeTree()}}
+   openApp79('dft');const bkv=!$('#bk79').hidden;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await W(30);const esc=deskOn79();
+   $('#bk79').click();goDesk79(1);openApp79('wx');$('#bk79').click();const back=deskOn79();
+   const cc=document.querySelector('#list .cc78');if(cc)cc.click();const toTrd=!deskOn79()&&!appOn79();
+   goDesk79(0);openApp79('trd');G.st='active';$('#bk79').click();const stay=!deskOn79();G.st='ready';
+   return {n,lk,bkh,lockOpen,r:r.join(),bkv,esc,back,toTrd,stay}});
+  add('v79 masaüstü: 12 simge (Bobby Bankası / Otomasyon / Pati Dükkânı kilitli), hepsi açılır, dükkânda ağaç yolu yok',ds.n===12&&ds.lk==='bnk,oto,shp'&&!ds.lockOpen&&!/false/.test(ds.r),JSON.stringify(ds));
+  add('v79 geri düğmesi ve Esc masaüstüne döner; coin kartı Trading\'i açar; tur sırasında Trading\'den çıkılmaz',ds.bkh&&ds.bkv&&ds.esc&&ds.back&&ds.toTrd&&ds.stay,JSON.stringify(ds));
+  const dt=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.ml79={};S.achN68=1;goDesk79(0);deskRender79();await W(50);const m=!!document.querySelector('#dsk79 [data-ap79="mail"] .bd79'),a=!!document.querySelector('#dsk79 [data-ap79="ach"] .bd79');openApp79('wx');bk79();const bd=$('#bk79 i').classList.contains('on');
+   openApp79('mail');await W(30);document.querySelectorAll('#app79 [data-ml]').forEach(b=>b.click());goDesk79(1);deskRender79();const m2=!!document.querySelector('#dsk79 [data-ap79="mail"] .bd79');S.achN68=0;
+   S.jk79=null;const js=new Set();for(let i=0;i<20;i++)js.add(jk79Next());return {m,a,bd,m2,jk:js.size,n:JK79.length}});
+  add('v79 sarı noktalar: Posta (okunmamış), Başarımlar ve geri düğmesi; çöp kutusu 20 şaka tekrarsız',dt.m&&dt.a&&dt.bd&&!dt.m2&&dt.jk===20&&dt.n===20,JSON.stringify(dt));
+  const cm=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.removeItem('trading-idle-foto');openApp79('cam');await W(150);for(let i=0;i<14;i++){$('#app79 [data-sh]').click()}
+   const F=JSON.parse(localStorage.getItem('trading-idle-foto')||'[]');const im=new Image();im.src=F[0].d;await new Promise(r=>{im.onload=r;im.onerror=r});const main=localStorage.getItem('trading-idle-save')||'';
+   localStorage.removeItem('trading-idle-foto');goDesk79(1);return {n:F.length,w:im.naturalWidth,h:im.naturalHeight,inMain:/data:image/.test(main)}});
+  add('v79 kamera: fotoğraf ayrı anahtarda (trading-idle-foto), en çok 12, 320×180; ana kayıt şişmez',cm.n===12&&cm.w===320&&cm.h===180&&!cm.inMain,JSON.stringify(cm));
+  const pc=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));goDesk79(0);closeApp79();$('#os79 #dsk79').hidden=true;S.pr=1;S.rp77=null;S.open=COINS.map((c,i)=>i<8?1:0);S.js=bit(0)|bit(5)|bit(6);S.ss=bit(5);G.st='ready';ui();icons68();await W(1100);
+   const b=document.querySelector('#ic68 [data-ib68="pc"]');const lab=b.querySelector('.pl79 small').textContent;const o=rpCap79();return {vis:getComputedStyle(b).display!=='none',lab,tot:o.tot,raw:o.raw,cap:o.cap}});
+  const pb=await w.$('#ic68 [data-ib68="pc"]');const bx=await pb.boundingBox();await w.mouse.move(bx.x+bx.width/2,bx.y+bx.height/2);await w.mouse.down();await w.waitForTimeout(90);await w.mouse.up();await w.waitForTimeout(80);
+  const tp=await w.evaluate(()=>({tap:document.querySelector('#ic68 [data-ib68="pc"]').classList.contains('tap79'),cf:!!$('#cf77'),tree:!!G.treeOn}));
+  await w.mouse.down();await w.waitForTimeout(1400);await w.mouse.up();const cf=await w.evaluate(()=>{const d=$('#cf77');const r=d?{h:d.querySelector('h3').textContent,v:d.querySelector('.cf77t b').textContent,ok:d.querySelector('[data-cf77="ok"]').textContent}:null;if(d)d.querySelector('[data-cf77="no"]').click();return r});
+  add('v79 prestij düğmesi: kısa tık → kırmızı "Basılı tut", hiçbir şey olmaz; 1,2 sn → onay penceresi, Pati düğmede ve pencerede aynı',pc.vis&&tp.tap&&!tp.cf&&!tp.tree&&cf&&/Prestije dön|Return to prestige/.test(cf.h)&&pc.lab.startsWith('+'+pc.tot)&&cf.v.startsWith('+'+pc.tot)&&cf.ok.endsWith('+'+pc.tot),JSON.stringify([pc,tp,cf]));
+  add('v79 prestij Pati\'si ikram Pati\'sinin %50\'sini geçmez',pc.tot<=pc.cap&&pc.cap>0&&(pc.raw<=pc.cap||pc.tot===pc.cap),JSON.stringify(pc));
+  const nr=await w.evaluate(()=>{S.ds79={intro:1,apps:{x:1}};S.ml79={r:{l1:1}};S.jk79={o:[1],p:0};S.bw=D(5);S.rw=D(5);const p=S.pr;try{newRun()}catch(e){}S.pr=p;return {ds:!!(S.ds79&&S.ds79.intro),ml:!!(S.ml79.r&&S.ml79.r.l1),jk:!!S.jk79,bw:String(S.bw),rw:String(S.rw)}});
+  add('v79 yeni koşu: ds79/ml79/jk79 korunur, kasalar sıfırlanır',nr.ds&&nr.ml&&nr.jk&&nr.bw==='0'&&nr.rw==='0',JSON.stringify(nr));
+  add('v79b/c sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){

@@ -88,6 +88,7 @@ function polTree(G, bank, r, base) {
 }
 /* politika ağaçları: koşu r başındaki birikim = önceki koşuların TİPİK Pati'si (v63 hedef tablosu 4.7.2: 85 / 220 / 420; ot1 hediye ayrı).
    POLBANK ortam değişkeniyle değiştirilebilir (ör. POLBANK=0,90,310,730). v63 formülü (patiOf) olan dosyada varsayılan ağaç POL, yoksa REF. */
+const KASAYOK = !!process.env.KASAYOK;
 const ESKI78 = !process.env.V78,   // v79: v78 kuralı kalktı, eski eşik (needU, saf bölümde ×1,5) geçerli; V78=1 eski v78 kuralını dener
   LEV78 = +(process.env.LEV78 || 1);   // LEV78: coin bitti sayılması için gereken kaldıraç seviyesi (1 = kaldıraç şart değil; v78 kararı)   // v78: 1 = eski eşik (needU) kuralıyla coin açılır
 const POLORD = (process.env.POLORD || '0,1,2').split(',').map(Number);   // dal önceliği (varsayılan Tüccar → Otomasyon → Kasa)
@@ -273,6 +274,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   const maxed = i => i >= 0 && st.open[i] && st.an[i] >= amax(i) && (G.COINS[i].boss || (st.cl[i] >= G.COINS[i].max && st.ll[i] >= lmaxOf(i)));
   const openN = nl => { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) };
   const chk78 = () => { if (ESKI78) return; for (let g = 0; g < 25; g++) { const nl = nextLocked(); if (nl >= 0 && maxed(nl - 1)) openN(nl); else break } };
+  // v79 §12.2: ayrı kasalar — ortalama oyuncu Bobby/robot kasasında 5× işlem payı tutar, yarıya inince doldurur, 10×'u aşınca fazlasını çeker
+  function wal(k, stake) { const tg = 5 * stake; st[k] = st[k] || 0; if (st[k] < tg / 2) { const a = Math.min(tg - st[k], Math.max(0, st.cash)); st.cash -= a; st[k] += a } else if (st[k] > 10 * stake) { st.cash += st[k] - tg; st[k] = tg } }
   function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
     const nl = nextLocked(); if (nl >= 0) { if (ESKI78 ? st.stp >= G.need(r, nl, e) : maxed(nl - 1)) openN(nl) }
     else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
@@ -293,15 +296,16 @@ function play(G, typeName, r, tree, maxH = 6) {
       let g = 0, n = 0, pnet = 0;
       const act = !(T.idle && st.auto) && !(T.att && G.rng() > T.att);   // v63: dikkat dışı tur: oyuncu işlem yapmaz (Bobby/robot sürer)
       if (act) { liqs += o.liq; if (o.liq) { st.liqP = 1; setback() } else if (o.tr.some(t => t.caught)) setback();
-        const a = adjTr(o, ci, 'p'); g = a.g * G.price[ci]; n = a.n * G.price[ci]; pnet = n; SRC.p += g; star(ci, o.tr, 'p');
+        st.w79 = (st.w79 || 0) + o.tr.filter(q => q.y > 0).length; const a = adjTr(o, ci, 'p'); g = a.g * G.price[ci]; n = a.n * G.price[ci]; pnet = n; SRC.p += g; star(ci, o.tr, 'p');
         if (G.COINS[ci].boss && a.n > 0) st.bossW++;
         if (e.skc) st.sk = pnet > 0 ? st.sk + 1 : 0 }
-      if (st.rob && !(T.bob && G.rng() > T.bob)) { const k = G.COINS[ci].cat, [d, f, er] = bobbyParams(G, ci, st.rlv[k], e.coach), bo = botRound(G, o.K, d, f, er, bLev(ci, k, st), false, G.BTM(st.rlv[k]), e.ins), b = adjTr(bo, ci, 'b'); g += b.g * G.price[ci]; n += b.n * G.price[ci]; SRC.b += b.g * G.price[ci]; star(ci, bo.tr, 'b') }
-      st.t += L; credit(g, n);
+      let bn = 0; if (st.rob && !KASAYOK) wal('bw', G.price[ci] * G.STK.bobby);
+      if (st.rob && !(T.bob && G.rng() > T.bob) && (KASAYOK || st.bw >= G.price[ci] * G.STK.bobby)) { const k = G.COINS[ci].cat, [d, f, er] = bobbyParams(G, ci, st.rlv[k], e.coach), bo = botRound(G, o.K, d, f, er, bLev(ci, k, st), false, G.BTM(st.rlv[k]), e.ins), b = adjTr(bo, ci, 'b'); g += b.g * G.price[ci]; n += b.n * G.price[ci]; bn = b.n * G.price[ci]; SRC.b += b.g * G.price[ci]; star(ci, bo.tr, 'b') }
+      st.t += L; credit(g, n); if (bn && !KASAYOK) { st.cash -= bn; st.bw = Math.max(0, st.bw + bn); wal('bw', G.price[ci] * G.STK.bobby) }
     }
     if (st.spc && st.rb.length) {
       st.rclock += L; const rl = 16 / spd(), rc = robotBest(st).ci;
-      while (st.rclock >= rl) { st.rclock -= rl; if (rc < 0) break; for (const R of st.rb) { const stake = G.price[rc] * G.STK.robot; if (st.cash < stake) continue; const K = G.genK(rc, G.VSEQ(rc)[Math.min(G.VSEQ(rc).length, st.cl[rc]) - 1], st.cl[rc], st.an[rc]); const bo = botRound(G, K, G.rD(R.a), G.rF(R.a), G.raErr(R.a) / 100, 2 ** (R.v - 1), false, G.RTM(R.a)), b = adjTr(bo, rc, 'r'); SRC.r += b.g * G.price[rc]; if (e.jr) star(rc, bo.tr, 'r'); credit(b.g * G.price[rc], b.n * G.price[rc]) } }
+      while (st.rclock >= rl) { st.rclock -= rl; if (rc < 0) break; for (const R of st.rb) { const stake = G.price[rc] * G.STK.robot; if (!KASAYOK) wal('rw', stake * st.rb.length); if (KASAYOK ? st.cash < stake : st.rw < stake) continue; const K = G.genK(rc, G.VSEQ(rc)[Math.min(G.VSEQ(rc).length, st.cl[rc]) - 1], st.cl[rc], st.an[rc]); const bo = botRound(G, K, G.rD(R.a), G.rF(R.a), G.raErr(R.a) / 100, 2 ** (R.v - 1), false, G.RTM(R.a)), b = adjTr(bo, rc, 'r'); SRC.r += b.g * G.price[rc]; if (e.jr) star(rc, bo.tr, 'r'); credit(b.g * G.price[rc], b.n * G.price[rc]); if (!KASAYOK) { const rn = b.n * G.price[rc]; st.cash -= rn; st.rw = Math.max(0, st.rw + rn) } } }
     }
   }
   // Pati (prestijde): yıldız değerleri + Jackpot Gücü × yıldız + ikram ödülü + başarımlar (her biri 2 × JPV[son katalog])
@@ -311,7 +315,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   let pati, pd;
   if (G.patiOf) { const o = G.patiOf(r, { pj, n: nj + ns, jpp: e.jpp, gm: 0, ach: nAch }); pati = o.tot; pd = { taban: o.base, katalog: o.cb, yildiz: o.ys !== undefined ? o.ys : pj + e.jpp * (nj + ns), yildizHam: pj + e.jpp * (nj + ns), basarim: nAch * o.a1 } }   // v63 saf formül
   else { const achP = nAch * 2 * G.JPV[r]; pati = r < 3 ? pj + e.jpp * (nj + ns) + G.PATI[r] + achP : pj + e.jpp * (nj + ns); pd = { taban: r < 3 ? G.PATI[r] : 0, katalog: 0, yildiz: pj + e.jpp * (nj + ns), yildizHam: pj + e.jpp * (nj + ns), basarim: r < 3 ? achP : 0 } }
-  return { unl, total: unl.food, rounds, liqs, buys, SRC, STAR, endT: st.t / 60, stars: { nj, ns, max: last + 1 }, pati, pd, pjc, ach, dth: st.dth };
+  const nOp = st.open.filter(Boolean).length, a79 = ((st.w79 || 0) >= 25 ? 1 : 0) + (nOp >= 5 ? 1 : 0) + (unl.food ? 2 : 0) + (nj >= 5 ? 1 : 0);   // v79 §7.4: 1. kademe sayısı (Tüccar, Koleksiyoncu, Yol Arkadaşı + Mutfak Şefi, Yıldız Avcısı)
+  return { unl, total: unl.food, rounds, liqs, buys, SRC, STAR, endT: st.t / 60, stars: { nj, ns, max: last + 1 }, pati, pd, pjc, ach, dth: st.dth, a79, w79: st.w79 || 0 };
 }
 
 /* aralıklar: coin i için (önceki açılış → bu açılış) dk; 'food' = boss → ikram alımı ('fuA' boss → ikram açılır, 'fuN' açılış → nakit yeter) */
@@ -335,7 +340,7 @@ function report(res, r, G) {
   const rep = grp(k => k !== 'food' && G.COINS[+k].cat < r), yeni = grp(k => k !== 'food' && G.COINS[+k].cat === r);
   const st = res.reduce((a, x) => { a.j += x.stars.nj; a.s += x.stars.ns; a.p += x.STAR.p; a.b += x.STAR.b; a.r += x.STAR.r; return a }, { j: 0, s: 0, p: 0, b: 0, r: 0 });
   const nn = res.length || 1, ach = ['temiz', 'boss', 'kol'].map(k => res.filter(x => x.ach[k]).length);
-  return { done, tot, med, avg, tekrar: rep, yeni, share: { oyuncu: Math.round(100 * src.p / ss), bobby: Math.round(100 * src.b / ss), robot: Math.round(100 * src.r / ss) }, liqs: median(res.map(x => x.liqs)),
+  return { a79: +(res.reduce((q, x) => q + (x.a79 || 0), 0) / res.length).toFixed(1), w79: median(res.map(x => x.w79 || 0)), done, tot, med, avg, tekrar: rep, yeni, share: { oyuncu: Math.round(100 * src.p / ss), bobby: Math.round(100 * src.b / ss), robot: Math.round(100 * src.r / ss) }, liqs: median(res.map(x => x.liqs)),
     yildiz: { sari: +(st.j / nn).toFixed(1), mavi: +(st.s / nn).toFixed(1), max: 5 * r + 5, sariOran: Math.round(100 * st.j / nn / (5 * r + 5)), maviOran: Math.round(100 * st.s / nn / (5 * r + 5)), kimden: { oyuncu: st.p, bobby: st.b, robot: st.r } }, pati: median(res.map(x => x.pati)), patiOrt: +(res.reduce((a, x) => a + x.pati, 0) / nn).toFixed(1), patiDokum: ['taban', 'katalog', 'yildiz', 'yildizHam', 'basarim'].reduce((o, k) => (o[k] = +(res.reduce((a, x) => a + x.pd[k], 0) / nn).toFixed(1), o), {}), yildizKat: [0, 1, 2, 3].map(k => +(res.reduce((a, x) => a + x.pjc[k], 0) / nn).toFixed(1)), basarim: { temiz: ach[0], boss: ach[1], kol: ach[2], n: nn }, tecrube: median(res.map(x => x.dth)) };
 }
 /* kalibrasyon hedefi (dk): koşu 1 her adım H; sonraki koşularda ilk kez oynanan katalog Y, önceki koşularda bitirilen T, ikram H */
@@ -365,7 +370,7 @@ if (require.main === module) {
       const res = runMany(file, seeds, ty, r, treeFor(G0, r), 8), rp = report(res, r, G0);
       out.sonuc[ty + '_r' + r] = rp;
       const nm = k => k === 'food' ? 'ikram' : k === 'fuA' ? '(açılış' : k === 'fuN' ? 'nakit)' : G0.COINS[+k].n.slice(0, 6);
-      console.log(`[${tag}] ${ty} · koşu ${r + 1} (Kat.1–${r + 1}): bitiren ${rp.done}/${seeds} · toplam ${f1(rp.tot)} dk · coin başına ort ${f1(rp.avg)} dk (tekrar ${f1(rp.tekrar)} / yeni ${f1(rp.yeni)}) · gelir payı ${JSON.stringify(rp.share)} · likidasyon ${rp.liqs}`);
+      console.log(`[${tag}] ${ty} · koşu ${r + 1} (Kat.1–${r + 1}): bitiren ${rp.done}/${seeds} · toplam ${f1(rp.tot)} dk · coin başına ort ${f1(rp.avg)} dk (tekrar ${f1(rp.tekrar)} / yeni ${f1(rp.yeni)}) · gelir payı ${JSON.stringify(rp.share)} · likidasyon ${rp.liqs} · başarım79 1. kademe ${rp.a79} (kârlı işlem ${rp.w79})`);
       console.log('   ' + Object.entries(rp.med).map(([k, v]) => nm(k) + ' ' + f1(v)).join(' | '));
       console.log(`   yıldız sarı ${rp.yildiz.sari}/${rp.yildiz.max} · mavi ${rp.yildiz.mavi}/${rp.yildiz.max} (kimden ${JSON.stringify(rp.yildiz.kimden)}) (%${rp.yildiz.sariOran}/%${rp.yildiz.maviOran}) · Pati ${rp.pati} (ort ${rp.patiOrt} ${JSON.stringify(rp.patiDokum)}) · yıldız Pati kataloğa göre ${JSON.stringify(rp.yildizKat)} · başarım ${JSON.stringify(rp.basarim)} · Tecrübe ${rp.tecrube}`);
     }
