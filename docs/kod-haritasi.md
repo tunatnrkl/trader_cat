@@ -411,3 +411,9 @@ Satır numarası yerine `grep -n` ile ara:
 - **v79e:** eğitim `cv79Start/cv79Buy` (`#cv79o .sp79`, `.pu79`), ikram kapağı `op79Open/op79Done/op79Close` (`#op79`, `OPN79`, `opened79()` = `S.op79===S.pr`), `#bigsack` yakalayıcı; katalog kâğıdı `dropNext69` sarmalı (`#dw68.b79`, `.shp79`), font `@font-face Caveat79` (base64).
 - **v79f final:** `fw79Start(done)` → `sk78Start` yerine. Dünya `WW×HH` (4W×4H), satırlar `rowTop(r)`, caddeler `avX`, `houses` (`on`, `dc` altın hücresi), `squares`. Altın ızgarası `gold/rmask` (GS=4) → `GC` kanvası; küre `g4/land` (128×64), `gpx` piksel eşlemesi. Parçacık havuzu `P` (≤2000, fps<30 → yarı). Aşama `toStage(n)`, kamera `camGo/VIEW`, kapanış `drawClose` (dağ `MT/MF`, ev `HC`). Test arayüzü `window.fw79` (`stage, phase, fed, frac3, frac4, fill, toStage, tapW, skip, ms`), `window.sk78` uyumlu. Madalya `med79UI/med79Draw` (`#md79`, `#mon` içinde).
 - Smoke: "3u" v79a, "3v" v79b+c, "3w" v79d+e, "3x" v79f (telefonda kare başına JS işi ≤33 ms).
+
+## v80 (2026-12-16) — belge `docs/tasarim/v80-tasarim.md`
+- `<style id="v80">` (v79 stilinden sonra): `#fc80` odak, `#op79.v80` kapak katmanı, `.dg79` sütun ızgara, `.tr80` çöp, `.fd80` klasör, `.nt80` not alanı, bildirim bekletme, kedi balonu katmanı.
+- "v80 BAŞLA … v80 SON" JS (v79 SON'dan sonra): göç (`wi80/dt80/nt80`), `FC80/fc80`, `calm80`, `wi80Intro`, `OPT80/guide80` + `op79Open` sarmalı, `DESK80/DGR80`, `deskRender79` (yeni), `APX79.dgr/not`, `tip80`, `DT80/dt80Start`, `bp68` sarmalı, `PTR80`, `room80`.
+- Kaynakta değişenler: `defS` (yeni alanlar), `tier79` (tanıtım öncesi 1), `png79`/modem görünürlüğü, masaüstüne gidiş kapıları (`dt80`), `playFinal` (zemin ölçüsü, altın paket, hayvan gelişi), v78 `playFinal` sarmalı (`room80`), `fw79Start` (ölçekli hayvanlar, `inView/autoF/spawn80`, HUD).
+

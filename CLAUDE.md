@@ -67,6 +67,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   Ayrı kasalar Bobby `S.bw` / robot `S.rw` (boşsa işlem yok); monitörde güç `#pw79`, dişli, **masaüstü + 12 uygulama** (`AP79`, `APX79`, `openApp79/goDesk79`), Prestij basılı tut 1,2 sn (Pati ≤ %50, `rpCap79`); kamera fotoğrafları `trading-idle-foto`.
   **16 başarım** `ACH79` (saf bölüm), ödül elle alınır (`ac79`, `.cl79`; `.pri70` kullanma: v70 sınıfı siler), eski ACH68 puan vermez. Kedi Volatilite eğitimi `cv79Start`, ikram kapağı `op79Open` (`S.op79`), kitap katalog kâğıdı (Caveat OFL gömülü `Caveat79`).
   **Büyük final** `fw79Start` (= `sk78Start`): sokak → mahalle → şehir → dünya küresi → kapanış "Herkes doydu."; madalya `S.med79` (`#md79`). Sim ~518 dk ortalama (8 saati aşıyor, kullanıcıya bildirildi).
+- **v80 (2026-12-16):** belge `docs/tasarim/v80-tasarim.md`, "v80 BAŞLA … v80 SON" JS + `<style id="v80">`, ekran `docs/tasarim/v80-ekran/`. Wi-Fi tanıtımı `wi80Intro` (`S.wi80`; öncesinde ping gizli, kademe 1), ping bozuk/kapalıyken gizli, Wi-Fi ilk seviye "Satın al".
+  Odak aracı `fc80/FC80` (+ `calm80`). İkram kapağı koyu + tarif + kılavuz (`guide80`), çıkış yok. Masaüstü sol üst, çöp sağ altta, **Diğer** klasörü (`DGR80`), Not Defteri yazılır (`S.nt80`), ipuçları kediye dokununca (`tip80`).
+  Masaüstü tanıtımı `dt80Start` (`S.dt80` 0/1/2; 2. işlemden sonra, geri düğmesi odaklı). Final: önce oda (altın paket) %40 → harita (`room80`), haritada imleçle/kendiliğinden besleme (`PTR80`, `autoF`, `spawn80`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -86,7 +89,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (224 kontrol, QUICK=1 ile ~180; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (235 kontrol, QUICK=1 ile ~180; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

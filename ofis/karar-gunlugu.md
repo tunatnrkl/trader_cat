@@ -210,3 +210,12 @@
 - Düzeltme: v79d'deki kısa ikram adları ("Süt" → "Milk") eski çeviriyi eziyordu; gerçek adlar kullanıldı. Gerçek tıklama testi artık başarım puanını kurulumda verir (puan elle alınıyor).
 - Düzeltme: masa fiziği kare başına en çok 4 adım (33 ms) atıyordu; kare 40–45 ms olan yavaş cihazda (başsız tarayıcı dahil) fizik ~%20 ağır çekim kalıyordu ve v69 zaman testleri sınırda düşüyordu. Üst sınır 6 adım (50 ms, `dt` sınırıyla aynı): 20 fps'te de gerçek zamanlı, 60 fps'te değişiklik yok.
 - Test düzeltmesi: v79c Posta testi her tıklamadan sonra listeyi yeniden bulur (yeniden çizim eski düğmeleri koparıyordu; piyasa haberi 1,5 sn'de gelirse yarış oluyordu).
+
+## 2026-12-16 — v80 (kullanıcı mesajı: Wi-Fi akışı, kapak odağı, masaüstü, final)
+- Wi-Fi Volatilite eğitiminden sonra kedi tanıtımıyla başlar; öncesinde ping gizli ve gecikme yok. Eski kayıtlar (eğitim görülmüş / Wi-Fi alınmış / prestij) tanıtımı görmüş sayılır.
+- Masaüstü ilk tamirde açılmaz; 2. işlemden sonra odaklı tanıtım. Bobby ve Otomasyon kilitli olduğu için tanıtımda atlanır.
+- "Pati Dükkânı düğmesi mamanın sağında": v79'da zaten kalkmıştı; kullanıcıya soruldu (eski önbellek olabilir).
+- Final: önce oda (altın paket) ekranın %40'ı dolana kadar, sonra harita. Hata: gizli zemin yüzünden kapasite 0 → oda aşaması anında bitiyordu; zemin ölçüsü düzeltildi.
+- Telefonda kedi balonu sağ panelin arkasında kalıyordu (v79'dan beri); konuşurken kedi katmanı öne alınır. Kapak/odak açıkken bildirimler bekler.
+- Denge değişmedi.
+
