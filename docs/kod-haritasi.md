@@ -398,3 +398,16 @@ Satır numarası yerine `grep -n` ile ara:
 - §4 `autoDrop68` yalnız `S.auto68=1`; `lay73` sarmalı (`!S.shop67` → `#right` gizli); `openShopAnim` sarmalı. §5 `ST78`, `pips78`, `card72` yeniden (`.cc78`).
 - §6 final sokak: `SK78`, `sk78Start(done)`, `playFinal`/`showEndText`/`resetAll` sarmalları, `window.sk78`.
 - Grafik (v78 dışı, yerinde): `sizeCv` DPR ölçeği, `tGrid78(K,tn,PW)`, `drawChart` ızgarası, ölçek `kf=1-0.9^(dt/16.67)`. Kilitler: `renderShop`, `#shop` onclick, `up68()`.
+
+## v79 (2026-12-16) — şartname `docs/v79-prompt.md`
+- JS "v79 BAŞLA … v79 SON" (v78 SON'dan sonra), `<style id="v79">` (v78 stilinden sonra). Saf bölüm: `ACH79` (16 başarım, `k` eşikler, `p` puanlar), v79a eşik ×1,5 / genlik −%25.
+- `KEEP79` = `newRun`'ın koruduğu alanlar (her aşama ekler). Yükleme öncesi ham kayıt `RAW0` (göçler `!/"alan"/.test(RAW0)` ile bir kez).
+- **v79a Wi-Fi:** `W79`, `tier79(ci)` (ping kademesi 1–8), `P79/ping79/png79` (gösterge `#png79`), `PD79/dly79/order79/fill79` (gecikmeli emir, gerçek tıklamada `#main.pd79`), `frz79`, kademe 8 `ce79/ceShow79/wat79`, modem `MD79/mdmG79/mdmDraw79/modem79` (`#mdm79`, 40 görünüm).
+- **v79b kasalar:** Bobby `S.bw`, robot `S.rw` (`openTrade` serbest dalı, `rOpen/rSettle`), `bobEmpty79` (45 sn), `wl79UI` (para kutusu satırları `r2/r3`), göç `wl79`.
+- **v79c monitör + masaüstü:** `#pw79` güç (`PW79/pwTog79`), `#os79` katman (`offIn79` ile `#screen` üstünde): `#dsk79`, `#app79`, `#bk79` geri, `#gs79` dişli, `#off79`. `AP79` 12 uygulama, `APL79` kilitler, `APX79[id]` = `{on,tick,click,draw}`, `openApp79/goDesk79/closeApp79`.
+  Uygulamalar: `bank79`, `MAIL79` (`LET79/BNT79/NWS79`, `S.ml79`), `WX79`, `DFT79` (`st79()` istatistik), `TRS79/JK79`, `NOT79`, `GALX79` (`gpx79/galScene79/gview79`), `CAM79` (`camShot79`, `trading-idle-foto`), `ACHX79b`.
+  Prestij tuşu `pcb76` yeniden (basılı tut 1,2 sn, `.pf79` dolum, kısa tık `.tap79`), `cf77` yeniden, `rpCap79()` = koşu Pati'sinin en çok %50'si.
+- **v79d başarımlar:** `ac79()` (`S.ac79={id:{t,c},n:{sayaçlar}}`), `acVal79/acTier79/achScan79/achReady79`, `KMB79`; sayaç kancaları `settle/buy/robEnd/foodFed/newRun`; `check68` kapalı (eski ACH68 puan vermez). Kart `achCard79`, madalya `medal79`, "Al" düğmesi `.cl79` (`.pri70` değil: v70 tek birincil kuralı sınıfı siler).
+- **v79e:** eğitim `cv79Start/cv79Buy` (`#cv79o .sp79`, `.pu79`), ikram kapağı `op79Open/op79Done/op79Close` (`#op79`, `OPN79`, `opened79()` = `S.op79===S.pr`), `#bigsack` yakalayıcı; katalog kâğıdı `dropNext69` sarmalı (`#dw68.b79`, `.shp79`), font `@font-face Caveat79` (base64).
+- **v79f final:** `fw79Start(done)` → `sk78Start` yerine. Dünya `WW×HH` (4W×4H), satırlar `rowTop(r)`, caddeler `avX`, `houses` (`on`, `dc` altın hücresi), `squares`. Altın ızgarası `gold/rmask` (GS=4) → `GC` kanvası; küre `g4/land` (128×64), `gpx` piksel eşlemesi. Parçacık havuzu `P` (≤2000, fps<30 → yarı). Aşama `toStage(n)`, kamera `camGo/VIEW`, kapanış `drawClose` (dağ `MT/MF`, ev `HC`). Test arayüzü `window.fw79` (`stage, phase, fed, frac3, frac4, fill, toStage, tapW, skip, ms`), `window.sk78` uyumlu. Madalya `med79UI/med79Draw` (`#md79`, `#mon` içinde).
+- Smoke: "3u" v79a, "3v" v79b+c, "3w" v79d+e, "3x" v79f (telefonda kare başına JS işi ≤33 ms).

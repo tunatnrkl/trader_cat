@@ -63,6 +63,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v78 (2026-12-15):** belge `docs/tasarim/v78-tasarim.md`, "v78 BAŞLA … v78 SON" JS + `<style id="v78">`, ekran `docs/tasarim/v78-ekran/`. Kestirme `ks10` 100/500 (`kst78`). Yükseltme sırası Volatilite ↔ Analiz dönüşümlü (kilit kartı), `VLM` 0,6/2/3,5, `ANM` 0,8/3/5.
   **Coin n+1 = coin n'nin tüm V+A seviyeleri** (`maxed78/upN78/upD78`, kaldıraç şart değil; eşik çubuğu yok, `#v62c.nob78`). Sağ panel mağaza kâğıdına kadar gizli, otomasyon kâğıdı yok. Kartlar `.cc78` (madalyon `.md78`, `pips78`; `.mx` değil `mx78`).
   Grafik `tGrid78` sabit zaman ızgarası + DPR kanvas. Final sokak `#sk78` (`sk78Start`, `window.sk78`). Sim `LEV78`/`ESKI78`; toplam ~234 dk.
+- **v79 (2026-12-16):** şartname `docs/v79-prompt.md`, belge `docs/tasarim/v79-tasarim.md`, "v79 BAŞLA … v79 SON" JS + `<style id="v79">`, ekran `docs/tasarim/v79-ekran/`. Eşik ×1,5, genlik −%25; **Wi-Fi** Analiz'in yerine (coin başına 8, ping kademesi `tier79`, gecikmeli emir `PD79`, kademe 8 bağlantı yok, modem `#mdm79`).
+  Ayrı kasalar Bobby `S.bw` / robot `S.rw` (boşsa işlem yok); monitörde güç `#pw79`, dişli, **masaüstü + 12 uygulama** (`AP79`, `APX79`, `openApp79/goDesk79`), Prestij basılı tut 1,2 sn (Pati ≤ %50, `rpCap79`); kamera fotoğrafları `trading-idle-foto`.
+  **16 başarım** `ACH79` (saf bölüm), ödül elle alınır (`ac79`, `.cl79`; `.pri70` kullanma: v70 sınıfı siler), eski ACH68 puan vermez. Kedi Volatilite eğitimi `cv79Start`, ikram kapağı `op79Open` (`S.op79`), kitap katalog kâğıdı (Caveat OFL gömülü `Caveat79`).
+  **Büyük final** `fw79Start` (= `sk78Start`): sokak → mahalle → şehir → dünya küresi → kapanış "Herkes doydu."; madalya `S.med79` (`#md79`). Sim ~518 dk ortalama (8 saati aşıyor, kullanıcıya bildirildi).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
@@ -82,7 +86,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (179 kontrol, QUICK=1 ile 137; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (224 kontrol, QUICK=1 ile ~180; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.
