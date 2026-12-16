@@ -194,3 +194,19 @@
 - Monitör: güç düğmesi, dişli, masaüstü + 12 uygulama (Trading, Bobby Bankası, Otomasyon, Başarımlar, Galeri, Pati Dükkânı, Posta, Hava, Defter, Kamera, Çöp Kutusu, Not Defteri). Oda kupası/ayar düğmesi kalktı (masaüstünde).
 - Prestij tuşu: basılı tut 1,2 sn → onay; yeniden başlatma Pati'si koşu Pati'sinin en çok %50'si (`rpCap79`).
 - Kamera fotoğrafları ayrı anahtar `trading-idle-foto` (en çok 12, 320×180 JPEG), ana kayıt büyümez.
+
+## 2026-12-16 — v79d + v79e (şartname §7–§10)
+- 16 başarım (`ACH79`, saf bölüm), ödül elle alınır (Başarımlar uygulaması, "Al · +X"); eski ACH68 artık puan vermez, `S.bp` korunur.
+- Puanlar: şartnamedeki 15/40/100/250 ölçeği ×0,18 ile ölçeklendi (3/7/18/46, 5/15/36, tek 36/46/55); toplam 989 ≈ 1,2 × dükkân toplamı (altın seri hariç 822). Bobby'nin Kumbarası eşikleri $1K/$1B/$1T/$1Qi.
+- Kedi Volatilite eğitimi: mağaza açılınca spot; para yetmezse kasanın tamamı alınır, yükseltme yine verilir (kartta gerçek fiyat).
+- İkram kapağı: su çevir, süt yukarı çek, ton halka + çevir, mama yırt; Enter adımları, RM tek dokunuş; açılmadan dökülmez. `S.op79` yeni koşuda sıfırlanır.
+- Katalog/mağaza kâğıdı: kapalı küçük kitap, Caveat (OFL, `docs/lisanslar/caveat-OFL.txt`) alt kümesi base64 gömülü, ağ isteği yok; sıcak hale RM'de sabit.
+
+## 2026-12-16 — v79f (şartname §11, §5.4)
+- Final sokağı (`sk78Start` → `fw79Start`) 4 aşamaya genişledi: sokak (zincir: doyan hayvan evine koşar, ev fışkırır) → mahalle ½ (büyük patlama, akıntılar) → şehir ¼ (altın nehirler, meydanda fıskiye, %85) → dünya (96×96 küre, %100 = başarım 16) → kapanış (dağ, gün batımı, kedi uyur, Bobby uzanır, "Herkes doydu.").
+- Ölçüm (masaüstü, başsız tarayıcı): tıklayarak ~1,5 dk, hiç tıklamadan ~2,2 dk + kapanış 10 sn. Her aşama tıklamasız da biter (kilitlenme yok).
+- Atla: kapanışa geçer, başarım verilmez; kapanışta ikinci Atla bitiş kartı. Yenilenirse kapanıştan (S.done). `S.st79.fed` ve `S.med79` (madalya, korunur) kayda yazılır.
+- Bitiş kartı başlığı madalyadan sonra "Bütün dünyayı doyurdun!".
+- Düzeltme: v79d'deki kısa ikram adları ("Süt" → "Milk") eski çeviriyi eziyordu; gerçek adlar kullanıldı. Gerçek tıklama testi artık başarım puanını kurulumda verir (puan elle alınıyor).
+- Düzeltme: masa fiziği kare başına en çok 4 adım (33 ms) atıyordu; kare 40–45 ms olan yavaş cihazda (başsız tarayıcı dahil) fizik ~%20 ağır çekim kalıyordu ve v69 zaman testleri sınırda düşüyordu. Üst sınır 6 adım (50 ms, `dt` sınırıyla aynı): 20 fps'te de gerçek zamanlı, 60 fps'te değişiklik yok.
+- Test düzeltmesi: v79c Posta testi her tıklamadan sonra listeyi yeniden bulur (yeniden çizim eski düğmeleri koparıyordu; piyasa haberi 1,5 sn'de gelirse yarış oluyordu).
