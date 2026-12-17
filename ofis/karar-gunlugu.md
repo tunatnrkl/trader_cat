@@ -277,3 +277,13 @@
 - Ekran çekerken bulundu: Ayarlar'daki "Altın kaplama" satırı "Görünüm" yerine "Oyun" sekmesine düşüyordu (`set68` sınıflandırması) → satır her çizimde Görünüm'e bağlanır.
 - Belgeler: `docs/tasarim/v81-tasarim.md`, CLAUDE.md v81 satırı, kod haritası v81 bölümü.
 - Denge değişmedi.
+
+## 2026-12-17 — v82a–d (hatalar, başarımlar, masaüstü, kamera, kedi tanıtımları)
+- Şartname `docs/v82-prompt.md` (kullanıcı: şartnameyi yaz, sorma, uygula). Zaman için a–d tek kayıtta.
+- §1.1 altın paket: hata birebir canlandırılamadı (masa/telefon/dikey, Kediye ver + sürükleme; paket 1,06 sn dökerken görünüyordu). Sağlam düzeltme: finalde paket dökme sırası bitene kadar gizlenmez.
+- §1.2 ikram ön animasyonu: v66 `treatDrop66` ikram açılınca `#tdrop66`'yı monitörün önünden düşürüyordu → yalnız listedeki satır parlar.
+- Başarımlar 4×4 kare gümüş kutucuk (`.g82`, `--t82`), açıklama `title`'da; masa 126 px, telefon 116 px, taşma yok.
+- Klasör odağı `.fz82` (yalnız bilgisayar içi kararır, dışına dokununca kapanır); silme onayı `ask82` (bilgisayar içinde, odak Vazgeç, Esc/Enter); klasör içindekilerle silinir.
+- Kamera: 8 filtre `S.set.cf82` (önizleme sabit örnek sahne), sağ altta galeri küçük resmi `.th82` → galeri son fotoğrafta açılır.
+- Kedi tanıtımları (fc80 + Volatilite eğitimi cv79): tek karartma, hedef + kedi delikli (`clip-path` evenodd), balon kedinin sol üstünde siyah #0B0B10 / sarı #FFC54D; hedefle çakışırsa yukarı/yana kayar.
+- Smoke 3y (v82): 15 kontrol, eski Trading-çöp testi onay kutusuna uyarlandı. Denge değişmedi.

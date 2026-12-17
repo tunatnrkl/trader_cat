@@ -713,7 +713,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.evaluate(()=>goDesk79(0));await W(200);
   const jk=await w.evaluate(()=>{const t=[];for(let i=0;i<30;i++){$('#dsk79 .tr81').click();t.push($('#catsay66').textContent)}return {n:new Set(t).size,rep:t.some((x,i)=>i&&x===t[i-1]),win:!!appOn79()}});
   await drag(await ctr('#dsk79 [data-it81="app"]'),await ctr('#dsk79 .tr81'));const ap=await w.evaluate(()=>({has:!!item81('app'),say:$('#catsay66').textContent}));
-  await drag(await ctr('#dsk79 [data-it81="trd"]'),await ctr('#dsk79 .tr81'));await W(900);const t1=await w.evaluate(()=>({has:has81('trd'),fc:FC80.on,st:FC80.step(),del:S.dk81.del.join()}));
+  await drag(await ctr('#dsk79 [data-it81="trd"]'),await ctr('#dsk79 .tr81'));await W(200);await w.click('#os79 .dc82 [data-dc82="y"]');await W(900);const t1=await w.evaluate(()=>({has:has81('trd'),fc:FC80.on,st:FC80.step(),del:S.dk81.del.join()}));
   const blk=await w.evaluate(()=>{const g=G.st;G.uin79=1;start();G.uin79=0;return G.st===g});
   await w.click('#dsk79 [data-it81="app"]');await W(300);const t2=await w.evaluate(()=>FC80.step());await w.click('#app79 [data-dl81="trd"]');await W(300);const t3=await w.evaluate(()=>FC80.step());await W(1700);
   const t4=await w.evaluate(()=>({st:FC80.step(),desk:deskOn79(),has:has81('trd'),nw:document.querySelector('#dsk79 [data-it81="trd"]').classList.contains('nw81')}));await w.click('#dsk79 [data-it81="trd"]');await W(300);
@@ -867,6 +867,48 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {tabs:!tb||tb.getBoundingClientRect().left>=bk.right-1,bkv:!$('#bk79').hidden,ovp:!(c.right<pw.left||c.left>pw.right||c.bottom<pw.top||c.top>pw.bottom),fs:parseFloat(getComputedStyle($('#v62c .cv')).fontSize)}});
   add('v81d telefonda: Trading sekmeleri geri düğmesinin sağında, LED bağlayıcı güç düğmesine değmez, bakiye orantılı büyük',t.tabs&&t.bkv&&!t.ovp&&t.fs>46,JSON.stringify(t));
   add('v81d telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3y) v82: başarım ızgarası 4×4 gümüş; ikram açılışında düşme yok; finalde paket dökme boyunca görünür; masaüstü klasör odağı + onay; kamera küçük resim + filtre; kedi balonlu tanıtım; final hayvan besleme + harita uzaklaşması
+ for(const tel of [0,1]){const w=await open(b,{q:'?nomenu',ctx:tel?{viewport:{width:844,height:390},deviceScaleFactor:1,isMobile:true,hasTouch:true}:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.fix=1;S.en=100;S.dt80=2;const D=ds79();D.intro=1;const A=ac79();ACH79.forEach((x,i)=>{A[x.id].t=Math.min(x.k.length,i%4);A[x.id].c=Math.min(A[x.id].t,i%3)});save();ui();try{bk79()}catch(e){}openApp79('ach')});await W(900);
+  const a=await w.evaluate(()=>{const l=document.querySelector('#app79 .al79'),c=[...l.querySelectorAll('.ac79')],cs=getComputedStyle(l).gridTemplateColumns.split(' ').length;
+   const rs=c.map(e=>{const r=e.getBoundingClientRect();return r.width/r.height});const bg=getComputedStyle(c[0]).backgroundImage;const m=bg.match(/rgb\((\d+), (\d+), (\d+)\)/g)||[];const lum=m.map(s=>s.match(/\d+/g).map(Number)).map(([r,g,b])=>(r+g+b)/3);
+   const ovf=c.filter(e=>e.scrollHeight>e.clientHeight+1).length,el=document.querySelector('#app79 .ap82');return {n:c.length,cs,rmin:Math.min(...rs),rmax:Math.max(...rs),lum:lum.length?Math.min(...lum):0,ovf,sc:el.scrollHeight>el.clientHeight+1,rows:new Set(c.map(e=>Math.round(e.getBoundingClientRect().top))).size}});
+  add('v82a başarımlar 4×4 kare gümüş kutucuk, taşma yok '+(tel?'telefon':'masa'),a.n===16&&a.cs===4&&a.rows===4&&a.rmin>.9&&a.rmax<1.1&&a.lum>150&&!a.ovf&&!a.sc,JSON.stringify(a));
+  if(!tel){await w.evaluate(()=>{localStorage.removeItem('trading-idle-foto');goDesk79(0);openApp79('cam')});await W(800);
+   await w.click('#app79 [data-f82="sp"]');await W(200);await w.click('#app79 [data-sh]');await W(600);
+   const px=async()=>w.evaluate(async()=>{const F=fotos79();const im=new Image();im.src=F[F.length-1].d;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data;let r=0,b=0,mx=0;for(let i=0;i<d.length;i+=4){r+=d[i];b+=d[i+2];mx=Math.max(mx,Math.abs(d[i]-d[i+1]),Math.abs(d[i+1]-d[i+2]))}const n=d.length/4;return {r:Math.round(r/n),b:Math.round(b/n),mx,th:!!document.querySelector('#app79 .th82'),n:F.length}});
+   const k1=await px();await w.click('#app79 [data-f82="bw"]');await W(150);await w.click('#app79 [data-sh]');await W(500);const k2=await px();
+   await w.click('#app79 .th82');await W(500);const k3=await w.evaluate(()=>({app:G.app79,gv:!!$('#gv79')}));
+   add('v82c kamera filtreli çeker (Sepya sıcak, Siyah-Beyaz gri), sağ altta küçük resim galeriyi açar',k1.th&&k1.r>k1.b+8&&k2.mx<=2&&k2.n===2&&k3.app==='gal'&&k3.gv,JSON.stringify([k1,k2,k3]));
+   await w.evaluate(()=>{try{const g=$('#gv79');if(g)g.remove()}catch(e){}goDesk79(0);closeApp79();S.set.cf82=0;save()})}
+  await w.evaluate(()=>{goDesk79(0);openApp79('d:dgr')});await W(500);
+  const f1=await w.evaluate(()=>({fz:!!$('#dsk79 .fz82'),fo:$('#os79').classList.contains('fo82'),fd:G.fd81,n:dk81().it.filter(i=>i.in==='dgr').length}));
+  {const o=await w.evaluate(()=>{const r=$('#os79').getBoundingClientRect();return [r.x+30,r.y+r.height*.5]});await w.mouse.click(o[0],o[1]);await W(300)}
+  const f2=await w.evaluate(()=>({fd:G.fd81,fz:!!$('#dsk79 .fz82')}));
+  add('v82b klasör açılınca yalnız bilgisayar içi kararır, dışına dokununca kapanır '+(tel?'telefon':'masa'),f1.fz&&f1.fo&&f1.fd==='dgr'&&f1.n>0&&!f2.fd&&!f2.fz,JSON.stringify([f1,f2]));
+  await w.evaluate(()=>ask82(['d:dgr']));await W(250);
+  const c1=await w.evaluate(()=>({dc:!!$('#os79 .dc82'),t:($('#os79 .dc82 p')||{}).textContent||'',foc:document.activeElement&&document.activeElement.dataset.dc82,inMon:(()=>{const a=$('#os79 .dc82').getBoundingClientRect(),m=$('#os79').getBoundingClientRect();return a.left>=m.left&&a.right<=m.right&&a.top>=m.top&&a.bottom<=m.bottom})()}));
+  await w.click('#os79 .dc82 [data-dc82="n"]');await W(200);const c2=await w.evaluate(()=>({dc:!!$('#os79 .dc82'),dgr:!!item81('d:dgr')}));
+  await w.evaluate(()=>ask82(['d:dgr']));await W(250);await w.click('#os79 .dc82 [data-dc82="y"]');await W(300);
+  const c3=await w.evaluate(()=>({dgr:!!item81('d:dgr'),inner:dk81().it.filter(i=>i.in==='dgr').length,dc:!!$('#os79 .dc82')}));
+  add('v82b silmede bilgisayar içinde «emin misin», Vazgeç korur, Sil klasörü içindekilerle siler '+(tel?'telefon':'masa'),c1.dc&&c1.foc==='n'&&c1.inMon&&/5/.test(c1.t)&&!c2.dc&&c2.dgr&&!c3.dgr&&c3.inner===0&&!c3.dc,JSON.stringify([c1,c2,c3]));
+  await w.evaluate(()=>{closeApp79&&closeApp79();S.cv79=0;S.shop67=1;S.shopOn=1;S.cash=10n**8n;save();ui();cv79Start()});await W(900);
+  const v1=await w.evaluate(()=>{const o=$('#cv79o .cb82');if(!o)return {none:1};const t=o.getBoundingClientRect(),c=$('#catw').getBoundingClientRect(),k=document.querySelector('#up68 .uc68[data-k="cup"]').getBoundingClientRect(),cs=getComputedStyle(o);
+   return {dx:Math.round(t.right-(c.left+c.width*.3)),dy:Math.round(t.bottom-(c.top+c.height*.12)),hit:!(t.right<k.left||t.left>k.right||t.bottom<k.top||t.top>k.bottom),bg:cs.backgroundColor,col:cs.color,h:getComputedStyle($('#catsay66')).visibility,dm:!!$('#cv79o .dm82')}});
+  add('v82d Volatilite eğitimi: kedinin sol üstünde siyah/sarı balon, karartma kart + kedi delikli '+(tel?'telefon':'masa'),!v1.none&&Math.abs(v1.dx)<=3&&Math.abs(v1.dy)<=3&&!v1.hit&&v1.bg==='rgb(11, 11, 16)'&&v1.col==='rgb(255, 197, 77)'&&v1.h==='hidden'&&v1.dm,JSON.stringify(v1));
+  {const r=await w.evaluate(()=>{const q=document.querySelector('#up68 .uc68[data-k="cup"] [data-u68]').getBoundingClientRect();return [q.left+q.width/2,q.top+q.height/2]});await w.mouse.click(r[0],r[1]);await W(400)}
+  const v2=await w.evaluate(()=>({o:!!$('#cv79o'),cv:S.cv79}));
+  await w.evaluate(()=>{S.wi80=0;wi80Intro()});await W(900);
+  const v3=await w.evaluate(()=>{const x=$('#fc80 .tx80');if(!x)return {none:1};const t=x.getBoundingClientRect(),c=$('#catw').getBoundingClientRect(),el=FC80.el(),r=el&&el.getBoundingClientRect(),cs=getComputedStyle(x);
+   return {dx:Math.round(t.right-(c.left+c.width*.3)),dy:Math.round(t.bottom-(c.top+c.height*.12)),hit:r?!(t.right<r.left||t.left>r.right||t.bottom<r.top||t.top>r.bottom):null,bg:cs.backgroundColor,col:cs.color,ct:$('#fc80').classList.contains('ct82')}});
+  add('v82d tanıtımlar (Wi-Fi): balon kedinin sol üstünde, siyah/sarı, hedefle çakışmaz '+(tel?'telefon':'masa'),!v2.o&&v2.cv===1&&!v3.none&&v3.ct&&Math.abs(v3.dx)<=3&&Math.abs(v3.dy)<=3&&v3.hit===false&&v3.bg==='rgb(11, 11, 16)'&&v3.col==='rgb(255, 197, 77)',JSON.stringify([v2,v3]));
+  await w.evaluate(()=>{try{for(let i=0;i<8&&FC80.on;i++)FC80.end()}catch(e){}S.wi80=2;save()});await W(300);
+  if(!tel){await w.evaluate(()=>{goDesk79(0);closeApp79();S.pr=0;S.open=COINS.map((_,i)=>i<5?1:0);S.fu=0;S.food=0;save();SD='';ui();window.__td=0;new MutationObserver(m=>m.forEach(x=>x.addedNodes.forEach(n=>{if(n.id==='tdrop66')window.__td++}))).observe(document.body,{childList:true,subtree:true});openFood();ui()});await W(1600);
+   const t=await w.evaluate(()=>({td:window.__td,fu:S.fu,food:S.food}));add('v82a ikram açılınca satın almadan ekrandan düşme animasyonu yok',t.td===0&&t.fu===1&&t.food===0,JSON.stringify(t));
+   await w.evaluate(()=>{S.pr=3;S.op79=3;S.fu=1;S.food=1;save();ui();sackIntro(true)});await W(1500);await w.evaluate(()=>{document.querySelector('#bigsack .it-givb').click()});await W(2600);
+   const p=await w.evaluate(()=>{const b=$('#bigsack'),r=b.getBoundingClientRect(),bw=$('#bowl').getBoundingClientRect();return {pour:!!G.pour,cls:b.className,w:r.width,h:r.height,d:Math.round(Math.hypot(r.x+r.width/2-(bw.x+bw.width/2),r.y+r.height/2-(bw.y+bw.height/2)))}});
+   add('v82a finalde altın paket dökme boyunca kabın üstünde görünür',p.pour&&/it-pour/.test(p.cls)&&p.w>20&&p.h>20&&p.d<200,JSON.stringify(p))}
+  add('v82 '+(tel?'telefon':'masa')+' konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
