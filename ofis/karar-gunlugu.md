@@ -238,3 +238,12 @@
 - Ekran koruyucu 60 sn hareketsizlikte, 120 sn sonra kendiliğinden kapanma; ayar "Ekran koruyucu" (`S.set.ss81`). Gizli klasör: 8 sn içinde kedi→Bobby→kedi→Bobby→lamba ipi.
 - Masaüstünden açılan Pati Dükkânı monitörün içinde. Tanıtım sırası: geri → Trading → Uygulamalar → Başarımlar → Posta → Dükkân → Diğer → çöp.
 - Denge değişmedi.
+
+## 2026-12-17 — v81c (kullanıcı: `docs/v81-prompt.md` §2.3, 2.4, 2.5 Oyunlar, §5)
+- Galeri: en üstte "Masaüstü Fotoğrafları" klasörü, kodla çizilen 8 duvar kâğıdı (Boğaz gecesi, Pencerede uyku, Parkta top, Yeşil mumlar, Galata akşamı, Boss gezegenleri, Altın mama [final sonrası], Gümüş fırça [varsayılan]).
+  Fotoğrafa dokununca menü: Aç / Masaüstü arka planı yap / Masaüstüne koy / Sil (onaylı). Fotoğraf galeriden masaüstüne sürüklenince pencere saydamlaşır, bırakılan hücreye dosya simgesi düşer (`f:` öğeleri); dosya masaüstünde görüntüleyicide açılır.
+- Kamera: dokununca sarı kutucuk (sürüklenir), teker / iki parmak / dikey kaydırıcıyla kutucuğun merkezine 1×–4× yumuşak yakınlaştırma (RM'de anında), Sıfırla.
+- Uygulamalar'a "Oyunlar" sekmesi: Mama Yağmuru, Bobby Koşusu, Yumak Eşleştirme, Lazer Kovalamaca. Oyunlar monitör penceresinde, 320×180 piksel tuval tam sayı ölçekte; ilk açılışta "Nasıl oynanır", duraklat, pencere/monitör kapanınca durur, rekor `S.mg81` (koşular arası korunur). Para, Pati, başarım vermez.
+- Telefonda Yumak 6×4 kartı 38 px çıkıyordu (şart ≥ 44): hücre 45 px'e büyütüldü, kedi şeridi daraldı.
+- Sınıf çakışmaları yakalandı: galeri başlığı `.gh81` (v81b sürükleme hayaleti) ve kamera `.cm81` (v81b sağ tık menüsü) yeniden adlandırıldı.
+- Denge değişmedi.

@@ -506,7 +506,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   add('v79 ayarlar ekranın sağ üstünde, ping hemen solunda; odada yalnız prestij düğmesi',pw.inS&&pw.left&&pw.md&&!/ach|set/.test(pw.room),JSON.stringify(pw));
   const ds=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.rob=0;S.spc=0;S.cos.shop=0;S.dk81.it=S.dk81.it.filter(i=>!['bnk','oto'].includes(i.k));goDesk79(0);await W(100);const n=document.querySelectorAll('#dsk79 .dg81 .ic81').length+document.querySelectorAll('#dsk79 .tr81').length,lk=[...document.querySelectorAll('#dsk79 .ic79.lk')].map(e=>e.dataset.ap79).join();
    const bkh=$('#bk79').hidden;openApp79('bnk');const lockOpen=!$('#app79').hidden;S.rob=1;S.spc=1;S.cos.shop=1;['bnk','oto'].forEach(k=>{if(!item81(k))S.dk81.it.push({k,x:-1,y:-1,in:null});S.dk81.got[k]=1});const r=[];
-   for(const [k] of AP79){if(k==='trs'||k==='sec')continue;goDesk79(1);openApp79(k);await W(30);r.push(k==='trd'?!deskOn79()&&!appOn79():k==='shp'?!!G.treeOn&&$('#ptree').classList.contains('so79'):k==='dgr'?deskOn79()&&G.fd81==='dgr':appOn79()===k);if(k==='shp'){const tt=document.querySelector('#ptree [data-ptab="tree"]');r.push(!tt||getComputedStyle(tt).display==='none');closeTree()}}
+   for(const [k] of AP79){if(k==='trs'||k==='sec'||MGK81.includes(k))continue;goDesk79(1);openApp79(k);await W(30);r.push(k==='trd'?!deskOn79()&&!appOn79():k==='shp'?!!G.treeOn&&$('#ptree').classList.contains('so79'):k==='dgr'?deskOn79()&&G.fd81==='dgr':appOn79()===k);if(k==='shp'){const tt=document.querySelector('#ptree [data-ptab="tree"]');r.push(!tt||getComputedStyle(tt).display==='none');closeTree()}}
    openApp79('dft');const bkv=!$('#bk79').hidden;document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await W(30);const esc=deskOn79();
    $('#bk79').click();goDesk79(1);openApp79('wx');$('#bk79').click();const back=deskOn79()&&!appOn79()&&G.fd81==='dgr';G.fd81=null;   /* v81: Diğer'deki uygulamadan geri → masaüstü, klasör penceresi açık */
    const cc=document.querySelector('#list .cc78');if(cc)cc.click();const toTrd=!deskOn79()&&!appOn79();
@@ -751,6 +751,55 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const tb=$('#os79 .tb81').getBoundingClientRect().height;return {rows:g.rows,bad,tb:Math.round(tb)}});
   add('v81 telefonda masaüstü 3 satır, simgeler ve görev çubuğu ekranın içinde',t.rows===3&&t.bad===0&&t.tb>=20&&t.tb<=30,JSON.stringify(t));
   add('v81b telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3z-c) v81c galeri (8 duvar kâğıdı, arka plan, sil, masaüstüne sürükle, fotoğraf dosyası), kamera (kutucuk, 2×, çekim, sıfırla), Oyunlar sekmesi, 4 mini oyun (aç, 5 sn oyna, rekor), telefonda kart ≥44
+ {const w=await open(b,{q:'?nomenu',lang:'tr',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.fix=1;S.dt80=2;S.wi80=1;ds79().intro=1;S.cash=D(500);ui();localStorage.setItem('trading-idle-foto','[]');goDesk79(0)});await W(400);
+  const d0=await w.evaluate(()=>{const dk=$('#dsk79');return {w:dk81().wall,bg:/data:image\/png/.test(dk.style.backgroundImage)}});
+  await w.evaluate(()=>openApp79('gal'));await W(250);await w.click('#app79 [data-wf81]');await W(250);
+  const wp=await w.evaluate(()=>({n:document.querySelectorAll('#app79 [data-wp81]').length,lk:[...document.querySelectorAll('#app79 [data-wp81].lk81')].map(b=>b.dataset.wp81).join(),cu:(document.querySelector('#app79 .cu81')||{}).dataset.wp81}));
+  await w.click('#app79 [data-wp81="4"]');await W(150);await w.click('#app79 [data-pm81="wall"]');await W(150);const bg1=await w.evaluate(()=>[dk81().wall,$('#dsk79').style.backgroundImage.length>1000].join());
+  add('v81c galeri: Masaüstü Fotoğrafları 8 hazır duvar kâğıdı (Altın mama final öncesi kilitli, varsayılan Gümüş fırça), arka plan yapılır',d0.bg&&wp.n===8&&wp.lk==='6'&&wp.cu==='7'&&bg1==='w4,true',JSON.stringify([d0,wp,bg1]));
+  await w.click('#app79 [data-gb81]');await W(150);
+  await w.evaluate(()=>goDesk79(0));await W(100);await w.evaluate(()=>openApp79('cam'));await W(400);
+  const cr=await w.evaluate(()=>{const r=$('#app79 .cv79 canvas').getBoundingClientRect();return [r.left,r.top,r.width,r.height]});
+  await w.mouse.click(cr[0]+cr[2]*.8,cr[1]+cr[3]*.75);await W(80);await w.mouse.move(cr[0]+cr[2]*.8,cr[1]+cr[3]*.75);for(let i=0;i<5;i++){await w.mouse.wheel(0,-100);await W(40)}await W(700);
+  const cm=await w.evaluate(()=>({b:G.cb81,z:+G.cz79.toFixed(2),tx:+G.tx81.toFixed(2),t:$('#app79 .zv81').textContent}));await w.click('#app79 [data-sh]');await W(200);const nf=await w.evaluate(()=>fotos79().length);
+  await w.click('#app79 [data-rz81]');await W(600);const rz=await w.evaluate(()=>[G.cb81,+G.cz79.toFixed(2)].join());
+  add('v81c kamera: dokununca sarı kutucuk, tekerle kutucuğa 2× yakınlaştırma, çekim galeriye, Sıfırla 1×',cm.b===1&&cm.z>=1.9&&cm.z<=2.1&&Math.abs(cm.tx-.8)<.03&&cm.t==='2,0×'&&nf===1&&rz==='0,1',JSON.stringify([cm,nf,rz]));
+  await w.evaluate(()=>{goDesk79(0);openApp79('gal')});await W(250);const t=await w.evaluate(()=>String(fotos79()[0].t));
+  await w.click('#app79 [data-gf="0"]');await W(150);const pmi=await w.evaluate(()=>[...document.querySelectorAll('#app79 .pm81 [data-pm81]')].map(b=>b.dataset.pm81).join());
+  await w.click('#app79 [data-pm81="wall"]');await W(150);const pw=await w.evaluate(()=>dk81().wall);
+  await w.evaluate(()=>{G.fd81=null});const tr=await w.evaluate(()=>{const r=$('#app79 [data-gf="0"]').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});const o=await w.evaluate(()=>{const r=$('#os79').getBoundingClientRect();return [r.left,r.top]});
+  await w.mouse.move(tr[0],tr[1]);await w.mouse.down();await w.mouse.move(tr[0]+30,tr[1]+10,{steps:3});const pk=await w.evaluate(()=>$('#app79').classList.contains('pk81')&&!$('#dsk79').hidden);
+  await w.mouse.move(o[0]+16+5*104+50,o[1]+16+3*96+40,{steps:8});await w.mouse.up();await W(200);const fi=await w.evaluate(t=>{const i=item81('f:p'+t);return i?[i.x,i.y,i.in].join():'yok'},t);
+  add('v81c galeri: fotoğrafa dokununca menü (aç, arka plan, masaüstüne, sil), arka plan fotoğraf olur, sürükleyince pencere saydamlaşır ve masaüstüne dosya simgesi düşer',pmi==='open,wall,desk,del'&&pw==='p:'+t&&pk&&fi==='5,3,',JSON.stringify([pmi,pw,pk,fi]));
+  await w.evaluate(()=>{goDesk79(0);G.fd81=null;rd81(1)});await W(200);await w.click(`#dsk79 [data-it81="f:p${t}"]`);await W(250);const pv=await w.evaluate(()=>!!$('#pv81 img')&&!appOn79());await w.keyboard.press('Escape');await W(100);
+  await w.evaluate(()=>openApp79('gal'));await W(250);await w.click('#app79 [data-gf="0"]');await W(120);await w.click('#app79 [data-pm81="del"]');await W(120);const cf=await w.evaluate(()=>$('#app79 .cf81 p').textContent);
+  await w.click('#app79 [data-cf81="n"]');await W(100);const n1=await w.evaluate(()=>fotos79().length);await w.click('#app79 [data-gf="0"]');await W(120);await w.click('#app79 [data-pm81="del"]');await W(120);await w.click('#app79 [data-cf81="y"]');await W(200);
+  const dl=await w.evaluate(t=>({n:fotos79().length,w:dk81().wall,it:!!item81('f:p'+t)}),t);
+  add('v81c fotoğraf dosyası açılınca görüntüleyici; silme onay ister (Vazgeç korur), silinince arka plan varsayılana döner, masaüstündeki dosya gider',pv&&cf==='Bu fotoğraf silinsin mi?'&&n1===1&&dl.n===0&&dl.w===''&&!dl.it,JSON.stringify([pv,cf,n1,dl]));
+  await w.evaluate(()=>{tierDl81=()=>1;goDesk79(0);openApp79('app')});await W(250);await w.click('#app79 [data-at81="o"]');await W(250);
+  const rows=await w.evaluate(()=>[...document.querySelectorAll('#app79 .ag81')].map(r=>r.dataset.ar81+':'+!!r.querySelector('canvas')+':'+!!r.querySelector('[data-dl81]')).join());
+  for(const k of ['mgr','mgk','mgy','mgl']){await w.click(`#app79 [data-dl81="${k}"]`);await W(60)}await W(1900);const ins=await w.evaluate(()=>[dk81().inst.join(),['mgr','mgk','mgy','mgl'].every(k=>document.querySelector(`#dsk79 .ic81.nw81[data-it81="${k}"]`))].join('|'));
+  add('v81c Uygulamalar "Oyunlar" sekmesi: 4 oyun (kapak, İndir), indirilince masaüstünde yeni çerçeveli',rows==='mgr:true:true,mgk:true:true,mgy:true:true,mgl:true:true'&&ins==='mgr,mgk,mgy,mgl|true',rows+' '+ins);
+  const res=[];for(const k of ['mgr','mgk','mgy','mgl']){await w.evaluate(k=>{goDesk79(0);openApp79(k)},k);await W(300);const how=await w.evaluate(()=>!!$('#app79 .mo81 .mw81'));await w.click('#app79 .mo81 .mbp81');await W(200);
+   const r=await w.evaluate(()=>{const q=$('#app79 .mc81 canvas').getBoundingClientRect();return [q.left,q.top,q.width,q.height]});
+   for(let i=0;i<8;i++){const x=r[0]+r[2]*(.25+.5*((i*37)%10)/10),y=r[1]+r[3]*(.35+.5*((i*53)%10)/10);if(k==='mgr'||k==='mgl')await w.mouse.move(x,y,{steps:3});else await w.mouse.click(x,y);await W(320)}
+   const s=await w.evaluate(()=>{const g=G.mg81;return {st:g.st,t:+g.t.toFixed(1)}});await w.evaluate(()=>goDesk79(0));await W(150);const pz=await w.evaluate(k=>G.mgo81[k].st,k);
+   await w.evaluate(k=>openApp79(k),k);await W(250);const ov=await w.evaluate(()=>G.mg81.ov);await w.click('#app79 .mo81 [data-mo81="res"]');await W(150);
+   await w.evaluate(()=>{const g=G.mg81;g.score=Math.max(g.score,12);mgOver81(g)});await W(250);const ov2=await w.evaluate(()=>[G.mg81.ov,!!$('#app79 .st81'),!!$('#app79 [data-mo81="new"]')].join());
+   res.push([k,how,s.st,s.t>=2,pz,ov,ov2].join(':'))}
+  const rec=await w.evaluate(()=>['mgr','mgk','mgy','mgl'].map(k=>{const R=S.mg81[k];return R.best>=12&&R.n===1&&R.h===1}).join());
+  add('v81c 4 oyun: ilk açılışta "Nasıl oynanır", oynanır, pencere kapanınca duraklar (Devam), bitişte "Yeni rekor!" + Tekrar, rekor S.mg81\'e yazılır',res.every(x=>/:true:(play|over):true:pause:pause:over,true,true$/.test(x))&&rec==='true,true,true,true',res.join(' ')+' '+rec);
+  const keep=await w.evaluate(()=>KEEP79.includes('mg81')&&KEEP79.includes('dk81'));const money=await w.evaluate(()=>S.cash===D(500)?'ok':String(S.cash));
+  add('v81c oyunlar ekonomiye dokunmaz (bakiye aynı), rekorlar koşular arası korunur',money==='ok'&&keep,money);
+  add('v81c sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ {const w=await open(b,{q:'?nomenu',lang:'tr',ctx:{viewport:{width:844,height:390},isMobile:true,hasTouch:true}});
+  const t=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.dt80=2;ds79().intro=1;const D=dk81();D.it.push({k:'mgy',x:-1,y:-1,in:null});goDesk79(0);await W(200);openApp79('mgy');await W(300);
+   const g=G.mg81;mgNew81(g);g.lv=3;MG81.mgy.level(g);g.ban=0;await W(200);const r=$('#app79 .mc81 canvas').getBoundingClientRect(),s=$('#screen').getBoundingClientRect();
+   return {card:+(r.width/320*45).toFixed(1),inside:r.left>=s.left-1&&r.right<=s.right+1&&r.top>=s.top-1&&r.bottom<=s.bottom+1,n:g.cards.length}});
+  add('v81c telefonda Yumak 6×4: kart ≥ 44 px, oyun ekranın içinde',t.card>=44&&t.inside&&t.n===24,JSON.stringify(t));
+  add('v81c telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
