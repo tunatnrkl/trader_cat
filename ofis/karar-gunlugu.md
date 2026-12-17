@@ -247,3 +247,13 @@
 - Telefonda Yumak 6×4 kartı 38 px çıkıyordu (şart ≥ 44): hücre 45 px'e büyütüldü, kedi şeridi daraldı.
 - Sınıf çakışmaları yakalandı: galeri başlığı `.gh81` (v81b sürükleme hayaleti) ve kamera `.cm81` (v81b sağ tık menüsü) yeniden adlandırıldı.
 - Denge değişmedi.
+
+## 2026-12-17 — v81d (kullanıcı: `docs/v81-prompt.md` §2.6, §3.1, §3.2, §4)
+- Dükkân kategorisi "Bilgisayar süsleri": Stickerlar + LED'ler. LED setleri Buz, Nane, Gün batımı, Lavanta, Kiraz, Altın (yalnız final sonrası) ve Özel LED (24 hazır renk + açıklık 42–64; soluk renk seçilemez).
+- **Fiyat kararı:** dükkânın birimi puan (`S.bp`, Pati değil). Şartname "set = bir sticker × 3, Özel = set × 2" diyor; referans orta fiyatlı Kedi sticker'ı 7 puan → **set 21 puan, Özel LED 42 puan**. LED'ler `COS`'a eklenmedi (kategori içi artan fiyat testi bozulmasın); sahiplik `S.cos.own.led_*`.
+- LED şeridi: çerçeveden 4 px dışarıda 3×3 nokta, ~14 px aralık, en çok 4 px hale (%25, lamba kapalıyken %35); telefonda ×1,7. Sağ alt çenede 22×12 gümüş bağlayıcı + ince kablo; tık = mod 1–5 (sabit / 5 sn / 2 sn / 0,5 sn / ~60 ms), 1 sn "Mod N". RM'de ya da "LED yanıp sönmesi" kapalıyken A ve B sabit. Kayıt `S.cos.led={set,a,b,mod}`, `S.cos.ledC={a,b}`, `S.set.ledbl` (vars. 1); tanımsız alanlar eski kayıtta sorunsuz.
+- Para paneli: bakiye 46 px altın (sığmazsa kendiliğinden küçülür, en uzun $999,99Sp sığar); Bobby satırı 16×16 yüz ikonu + mavi tutar, Otomasyon robot ikonu + yeşil; "Bobby" yazısı kalktı.
+- Lamba: sıcak #FFD58A yumuşak kenarlı koni (kaynakta %22 → masada %8), masada elips leke, lekedeki nesnelere %15 yumuşak gölge, monitörün sol kenarında ince sıcak yansıma; kapanırken 0,3 sn söner, açılınca 0,15 sn titrer (RM'de titremez).
+- Bobby Bankası / Otomasyon: gümüş fırça gövdeli cihaz — gömme koyu ekran (Bobby mavi, Otomasyon yeşil), mekanik %10/%25/%50/Hepsi tuşları, iki konumlu sürgü Yatır↔Çek, rakam tuşları (00, sil, üst sınır), geniş gümüş-beyaz Gönder. Davranış ve eski banka testi aynı.
+- v81b'den kalan hata: telefonda Trading sekmeleri geri düğmesinin altında kalıyordu (masada `.os` etiketi yer açıyordu, telefonda gizli) → geri düğmesi görünürken sekmelere sol boşluk.
+- Denge değişmedi.

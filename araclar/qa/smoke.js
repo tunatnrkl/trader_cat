@@ -742,9 +742,9 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   add('v81b-2 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 3z-b3) göç + telefon
  {const w=await open(b,{q:'?nomenu',lang:'tr'});
-  await w.evaluate(()=>{S.fix=1;S.dt80=2;S.rob=1;ds79().intro=1;ds79().apps={trd:1,ach:1};const j=JSON.parse(JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v));delete j.dk81;localStorage.setItem('trading-idle-save',JSON.stringify(j))});
+  await w.evaluate(()=>{S.fix=1;S.dt80=2;S.rob=1;ds79().intro=1;ds79().apps={trd:1,ach:1};const j=JSON.parse(JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v));delete j.dk81;localStorage.setItem('trading-idle-save',JSON.stringify(j));const si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='trading-idle-save')return;return si.call(this,k,v)}});
   await w.reload();await w.waitForTimeout(1200);
-  const m=await w.evaluate(()=>{const D=S.dk81;return {top:D.it.filter(i=>!i.in).map(i=>i.k).join(),dgr:D.it.filter(i=>i.in==='dgr').map(i=>i.k).join(),seen:D.seen.join(),got:!!D.got.bnk,oto:!!item81('oto')}});
+  const m=await w.evaluate(()=>{const D=S.dk81;return {top:D.it.filter(i=>!i.in).map(i=>i.k).join(),dgr:D.it.filter(i=>i.in==='dgr').map(i=>i.k).join(),seen:D.seen.join(),got:!!D.got.bnk,oto:!!item81('oto'),raw:(RAW0||'').length,rdk:/"dk81"/.test(RAW0||''),rob:S.rob,ap:JSON.stringify(ds79().apps)}});m.err=w.errs.slice(0,2).join('|');
   add('v81 göç: eski kayıtta masaüstü v80 düzeninden kurulur (Diğer\'in içi korunur), açılmış Bobby\'nin bankası yüklü, açılmış uygulamalar "yeni" sayılmaz',m.top==='trd,app,bnk,ach,mail,shp,d:dgr'&&m.dgr==='gal,cam,not,wx,dft'&&/ach/.test(m.seen)&&m.got&&!m.oto,JSON.stringify(m));await w.context().close()}
  {const w=await open(b,{q:'?nomenu',lang:'tr',ctx:{viewport:{width:844,height:390},isMobile:true,hasTouch:true}});
   const t=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.dt80=2;ds79().intro=1;goDesk79(0);await W(300);const g=gm81(),s=$('#screen').getBoundingClientRect();const bad=[...document.querySelectorAll('#dsk79 .ic81,#dsk79 .tr81,#os79 .tb81')].filter(e=>{const r=e.getBoundingClientRect();return r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1}).length;
@@ -800,6 +800,48 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    return {card:+(r.width/320*45).toFixed(1),inside:r.left>=s.left-1&&r.right<=s.right+1&&r.top>=s.top-1&&r.bottom<=s.bottom+1,n:g.cards.length}});
   add('v81c telefonda Yumak 6×4: kart ≥ 44 px, oyun ekranın içinde',t.card>=44&&t.inside&&t.n===24,JSON.stringify(t));
   add('v81c telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3z-d) v81d Bilgisayar süsleri (LED setleri, puanla, özel renk, bağlayıcı 5 mod, RM/ayar sabit), para paneli 46 px + ikonlu satırlar, lamba ışığı, gümüş banka cihazı, telefonda geri düğmesi/sekme
+ {const w=await open(b,{q:'?nomenu',lang:'tr',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.fix=1;S.dt80=2;S.wi80=1;ds79().intro=1;S.cos.shop=1;S.bp=100;S.over=0;delete S.cos.led;ui()});await W(300);
+  const sh=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));CTAB='stk';openTree(true,'shop');await W(200);const g=$('#ptree .ps-grid');
+   const r={lab:COSC.find(x=>x[0]==='stk')[1],h:[...g.querySelectorAll('.sg81h')].map(x=>x.textContent).join('/'),n:g.querySelectorAll('.ld81').length,pr:[...g.querySelectorAll('[data-led81b]')].map(x=>/(\d+)/.exec(x.textContent)[1]).join()};
+   g.querySelector('[data-led81b="buz"]').click();await W(200);r.bp=S.bp;r.led=JSON.stringify(S.cos.led);
+   $('#ptree [data-led81b="ozel"]').click();await W(200);r.bp2=S.bp;r.ed=!!$('#ptree .le81');r.sw=$('#ptree .le81 .lp81').children.length;const sl=$('#ptree [data-led81l]');r.lmax=+sl.max;r.lmin=+sl.min;
+   $('#ptree [data-led81c="210"]').click();$('#ptree [data-led81t="b"]').click();$('#ptree [data-led81c="30"]').click();$('#ptree [data-led81s]').click();await W(100);r.c=JSON.stringify(S.cos.ledC);r.cur=S.cos.led.set+':'+S.cos.led.a;
+   S.over=1;openTree(true,'shop');await W(150);r.gold=$('#ptree .ps-grid').querySelectorAll('.ld81').length;S.over=0;closeTree();return r});
+  add('v81d dükkân: "Bilgisayar süsleri" altında Stickerlar + LED\'ler, 5 set + Özel (Altın yalnız final sonrası), set 21 puan, Özel 42 puan; 24 renk + açıklık 42–64 (soluk yok)',
+   sh.lab==='Bilgisayar süsleri'&&sh.h==='Stickerlar/LED\'ler'&&sh.n===6&&sh.gold===7&&/^21,21,21,21,21,42$/.test(sh.pr)&&sh.bp===79&&sh.bp2===37&&/"set":"buz","a":"#5ED8F5","b":"#FFFFFF","mod":1/.test(sh.led)&&sh.ed&&sh.sw===24&&sh.lmin===42&&sh.lmax===64&&/"a":"#/.test(sh.c)&&sh.cur.startsWith('ozel:#'),JSON.stringify(sh));
+  const ld=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));led81(1);const cv=$('#led81'),cn=$('#lcx81'),m=$('#mon').getBoundingClientRect(),c=cn.getBoundingClientRect(),pw=$('#pw79').getBoundingClientRect();
+   const r={cv:!!cv,cn:!!cn,in:c.right<=m.right&&c.bottom<=m.bottom&&c.left>m.left+m.width/2&&c.top>m.bottom-80,ovp:!(c.right<pw.left||c.left>pw.right||c.bottom<pw.top||c.top>pw.bottom),w:Math.round(c.width)+'x'+Math.round(c.height)};
+   const ms=[];for(let i=0;i<5;i++){cn.click();ms.push(S.cos.led.mod)}r.ms=ms.join();r.lab=cn.querySelector('.lm81').textContent;r.vis=!cn.querySelector('.lm81').hidden;await W(1150);r.hid=cn.querySelector('.lm81').hidden;
+   S.cos.led.mod=3;led81(1);const ph=[];let okp=1;for(let i=0;i<7;i++){led81();const t=performance.now(),v=cv._s.split(',')[0];ph.push(v);if(v!==String(Math.floor(t/2000)%2))okp=0;await W(400)}r.sw=okp&&new Set(ph).size===2;
+   S.set.ledbl=0;await W(80);r.st=cv._s.split(',')[0];S.set.ledbl=1;S.cos.led.mod=1;led81(1);r.m1=cv._s.split(',')[0];
+   const x=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let lit=0;for(let i=3;i<x.length;i+=4)if(x[i]===255)lit++;r.lit=lit>50;return r});
+  add('v81d LED: şerit monitör çevresinde, sağ alt çenede 22×12 bağlayıcı (güç düğmesine değmez), tık = 5 mod döngüsü + 1 sn "Mod N", 3. mod 2 sn\'de değişir, ayar kapalıyken sabit',
+   ld.cv&&ld.cn&&ld.in&&!ld.ovp&&ld.w==='22x12'&&ld.ms==='2,3,4,5,1'&&ld.lab==='Mod 1'&&ld.vis&&ld.hid&&ld.sw&&ld.st==='-1'&&ld.m1==='-1'&&ld.lit,JSON.stringify(ld));
+  const mp=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.rob=1;S.spc=1;S.wl79=1;S.bw=D(1234);S.rw=0n;S.cash=BigInt('99999'+'0'.repeat(26));ui();wl79UI();await W(700);const c=$('#v62c .cv');
+   const rows=[...document.querySelectorAll('#v62c .wl79 [data-w]')].map(d=>d.dataset.w+':'+!!d.querySelector('canvas.fc81')+':'+getComputedStyle(d.querySelector('small')).display+':'+getComputedStyle(d.querySelector('b span')||d.querySelector('b')).color).join(' ');
+   const r={fs:parseFloat(getComputedStyle(c).fontSize),fit:c.scrollWidth<=c.clientWidth+1,rows};S.cash=D(1234);ui();await W(1600);r.fs2=parseFloat(getComputedStyle($('#v62c .cv')).fontSize);return r});
+  add('v81d para paneli: bakiye 46 px (en uzun değer sığar, küçülür), Bobby satırı yüz ikonu + mavi, Otomasyon robot ikonu + yeşil (boşsa kırmızı), "Bobby" yazısı yok',
+   mp.fs2===46&&mp.fit&&mp.fs<=46&&/bw:true:none:rgb\(94, 216, 245\)/.test(mp.rows)&&/rw:true:none:rgb\(255, 90, 106\)/.test(mp.rows),JSON.stringify(mp));
+  const lp=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const c=$('#room2 .lampc');const r={cls:c.classList.contains('lcn81'),inner:!!c.querySelector('i'),sp:!!$('#room2 .lsp81'),mr:!!$('#mon .mrf81'),on:getComputedStyle(c).opacity};
+   S.set.lamp=0;lampSync();await W(450);r.off=getComputedStyle($('#room2 .lampc')).opacity+'/'+getComputedStyle($('#room2 .lsp81')).opacity;S.set.lamp=1;lampSync();await W(450);r.on2=getComputedStyle($('#room2 .lampc')).opacity;return r});
+  add('v81d lamba ışığı: yumuşak koni + masada leke + monitör kenar yansıması; kapanınca söner (0,3 sn), açılınca geri gelir',lp.cls&&lp.inner&&lp.sp&&lp.mr&&lp.on==='1'&&lp.off==='0/0'&&lp.on2==='1',JSON.stringify(lp));
+  const bk=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.cash=D(1000);S.bw=0n;S.rw=0n;['bnk','oto'].forEach(k=>{if(!item81(k))S.dk81.it.push({k,x:-1,y:-1,in:null});S.dk81.got[k]=1});ui();goDesk79(0);openApp79('bnk');await W(150);const el=$('#app79 .ab79');
+   const r={dev:!!el.querySelector('.bd81.bb81 .bsc81'),keys:el.querySelectorAll('.pc81 .ky81[data-pc]').length+'/'+el.querySelectorAll('.np81 [data-np81]').length,col:getComputedStyle(el.querySelector('.bsc81 .cd79[data-c="w"] b')).color};
+   el.querySelector('[data-np81="2"]').click();el.querySelector('[data-np81="5"]').click();el.querySelector('[data-np81="0"]').click();el.querySelector('[data-np81="<"]').click();r.v=G.ba79;el.querySelector('[data-go]').click();await W(50);r.bw=String(S.bw/10000n);
+   ['9','9','9','9'].forEach(d=>el.querySelector('[data-np81="'+d+'"]').click());r.cl=G.ba79;el.querySelector('.sk81').click();await W(50);r.dir=G.bt79;el.querySelector('.sk81').click();
+   openApp79('oto');await W(150);r.oto=!!$('#app79 .ab79 .bd81.br81')&&getComputedStyle($('#app79 .bsc81 .cd79[data-c="w"] b')).color;
+   G.mod='s';try{set68()}catch(e){}r.set=!!($('#mb')&&$('#mb [data-set="ledbl"]'))||'nomb';closeApp79();return r});
+  add('v81d gümüş banka: gömme ekran (Bobby mavi, Otomasyon yeşil), %10/25/50/Hepsi tuşları, rakam tuşları (sil, üst sınır), sürgü Yatır↔Çek, Gönder çalışır',
+   bk.dev&&bk.keys==='4/12'&&bk.col==='rgb(94, 216, 245)'&&bk.v==='25'&&bk.bw==='25'&&bk.cl==='975'&&bk.dir==='out'&&bk.oto==='rgb(87, 227, 155)',JSON.stringify(bk));
+  add('v81d sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ {const w=await open(b,{q:'?nomenu',lang:'tr',ctx:{viewport:{width:844,height:390},isMobile:true,hasTouch:true}});
+  const t=await w.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));S.fix=1;S.dt80=2;ds79().intro=1;S.cos.own.led_nane=1;S.cos.led={set:'nane',a:'#57E39B',b:'#1FCB8F',mod:1};ui();goDesk79(0);await W(150);openApp79('trd');led81(1);await W(300);
+   const bk=$('#bk79').getBoundingClientRect(),tb=$('.osbar .tabs.on'),c=$('#lcx81').getBoundingClientRect(),pw=$('#pw79').getBoundingClientRect();
+   return {tabs:!tb||tb.getBoundingClientRect().left>=bk.right-1,bkv:!$('#bk79').hidden,ovp:!(c.right<pw.left||c.left>pw.right||c.bottom<pw.top||c.top>pw.bottom),fs:parseFloat(getComputedStyle($('#v62c .cv')).fontSize)}});
+  add('v81d telefonda: Trading sekmeleri geri düğmesinin sağında, LED bağlayıcı güç düğmesine değmez, bakiye orantılı büyük',t.tabs&&t.bkv&&!t.ovp&&t.fs>46,JSON.stringify(t));
+  add('v81d telefon sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
