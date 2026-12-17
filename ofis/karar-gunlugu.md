@@ -257,3 +257,16 @@
 - Bobby Bankası / Otomasyon: gümüş fırça gövdeli cihaz — gömme koyu ekran (Bobby mavi, Otomasyon yeşil), mekanik %10/%25/%50/Hepsi tuşları, iki konumlu sürgü Yatır↔Çek, rakam tuşları (00, sil, üst sınır), geniş gümüş-beyaz Gönder. Davranış ve eski banka testi aynı.
 - v81b'den kalan hata: telefonda Trading sekmeleri geri düğmesinin altında kalıyordu (masada `.os` etiketi yer açıyordu, telefonda gizli) → geri düğmesi görünürken sekmelere sol boşluk.
 - Denge değişmedi.
+
+## 2026-12-17 — v81e (kullanıcı: `docs/v81-prompt.md` §6 final, §6.8 Teşekkürler, §6.9 müzik, §6.10 altın)
+- Büyük final yeniden yazıldı (`fn81Start`, `sk78Start = fw79Start = fn81Start`): oda (%40) → pencereye yakınlaşma (`win81`) → 1 İstanbul sokağı (renkli cumbalı evler, simit arabası, martılar) → 2 mahalle (yamaç, Galata Kulesi, evlerden altın dere) → 3 Boğaz (gerçek kıyı çizgisi, köprüler, camiler, Kız Kulesi, vapurlar, 16 meydan) → 4 bulutlu uzaklaşma (~5 sn) → 5 dünya (eğik eksen, döndürülür) → kapanış "Herkes doydu." + "Teşekkürler.".
+- Harita verisi: Natural Earth (kamu malı, world-atlas 10m/50m) gömülü vektör (`GEO81`: İstanbul, Marmara, bölge, Türkiye; küre 512×256 RLE), ~19 KB. Ağ isteği yok.
+- Sanat pikseli tam sayı (`SC=round(2·dpr)`), kanvas devicePixelRatio ölçekli. Yiyecek yayı tam hedefe iner (parçacık başına yerçekimi). 45 sn takılan aşama kendiliğinden ilerler. RM: parçacık ≤ 400, küre dönmez, uzaklaşma 5 sabit kare.
+- Görsel düzeltmeler (ekran görüntüleriyle): uzaklaşmada dikdörtgen kenar → yumuşak oval geçiş; büyük altın elips küçüldü; kutup buzu ve deniz buzu dişli kenarlı (düz daire yok); küredeki altın kare/baklava yerine hücre başına rastgele hızla organik yayılır; küre kenarı camgöbeği değil koyu mavi (neon yok).
+- Teşekkürler ekranı (`crOpen81`): eski bitiş kartı yerine akan jenerik (28 px/sn, Hızlandır ×4, tekerlek/sürükle/ok tuşları, Geç); geliştiriciler Tuna Tanrıkulu, Hüseyin Bulut; Teşekkürler altında 20 yer tutucu çizgi (isimler sonra); oyun ekibi; oyuncunun yolculuğu (süre, işlem, en iyi kâr, coin, yıldız, beslenen, 4 koşu süresi); lisanslar. Sonda "Kedin seni bekliyor." + Odaya dön / Jeneriği tekrar izle.
+- Hata yakalandı: jenerik sonundaki `.end` sınıfı oyunun eski `.end{display:none}` kuralıyla çakışıp ekranı gizliyordu → `fin81`.
+- Odaya dön (`roomBack81`, `S.room81`): oda final sonrası açılır (monitör, masaüstü, madalya); yenilemede odaya dönülmüşse oda, değilse jenerik. Yeni alanlar `fin81`, `room81` (yoksa 0).
+- Müzik (`m81make`, `mus81`): ortak 8 ölçülük ana tema; oda 92, sokak/mahalle 104, Boğaz 104, uzaklaşma ritimsiz, dünya 80, kapanış 60, jenerik 112 BPM; kare/testere yok, lowpass ≤ 3,2 kHz (jenerik 5 kHz). Kapanış ve uzaklaşma sessiz çıkıyordu (−53 / −47 dB) → parça kazancı (`gm`) ile diğerleriyle aynı düzeye (~−41 dB). Denetim `araclar/qa/muzik81.js` (smoke tam modda çağırır).
+- Altın kaplama (`data-gold` + `S.set.gold81`, vars. açık): final bitince (madalya) gümüş değişkenler altına döner (monitör, paneller, düğmeler, v81d banka/LED bağlayıcı); yazı koyu kahve #3B2A12 (kontrast ≥ 4,5). Aç/kapa: Pati Dükkânı üstünde satır + Ayarlar.
+- Smoke: eski v79f final testleri (fw79) v81e'ye göre yeniden yazıldı (3x masa + telefon), v78/v80 final testleri yeni motora uyarlandı.
+- Denge değişmedi.
