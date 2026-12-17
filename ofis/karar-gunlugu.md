@@ -228,3 +228,13 @@
 - Kedi balonu kedinin sol üstünde, siyah zemin sarı yazı (`cb81`); odak balonları (`#fc80 .tx80`) da aynı renk.
 - Telefonda "Kurtarma turu" notunun 2. satırı ekran altında kesiliyordu (v80'de de vardı): yazı 34 → 27 px.
 - Denge değişmedi.
+
+## 2026-12-17 — v81b (kullanıcı: `docs/v81-prompt.md` §2.1, 2.2, 2.5 masaüstü)
+- Masaüstü ızgarası (`S.dk81`, `KEEP79`; eski kayıt `dkNew81` ile göçer): sürükle-bırak (yer değiştirme), kutu seçimi, sağ tık / basılı tut menüsü, yeniden adlandırma (16 harf), klasörler (iç içe klasör yok).
+- Çöp sağ altta, görev çubuğunun üstünde; sürükleyip silme, tıklayınca 4 kedi esprisi (art arda aynısı yok). Yalnız Uygulamalar silinmez. Trading silinirse kedi odakla yeniden yükletir (`tg81`); yüklenene kadar tur başlamaz.
+- Uygulamalar (mağaza): indirme süresi Wi-Fi kademesine bağlı, kademe 8'de indirme yok. Yeni uygulamada sarı çerçeve (açılınca kalkar), rozet açılınca kalkar, sağ üstte 3 sn bildirim.
+- Bobby Bankası ve Otomasyon artık hazır gelmez: açıldıklarında kedi odakla indirtir (`ik81`).
+- Görev çubuğu iç temada (uygulama adı solda, saat sağda). Açılış "TI-70" 1,5 sn, sonra her zaman Trading.
+- Ekran koruyucu 60 sn hareketsizlikte, 120 sn sonra kendiliğinden kapanma; ayar "Ekran koruyucu" (`S.set.ss81`). Gizli klasör: 8 sn içinde kedi→Bobby→kedi→Bobby→lamba ipi.
+- Masaüstünden açılan Pati Dükkânı monitörün içinde. Tanıtım sırası: geri → Trading → Uygulamalar → Başarımlar → Posta → Dükkân → Diğer → çöp.
+- Denge değişmedi.
