@@ -4671,7 +4671,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v80 · 8417891+ · 2026-12-17';
+const BUILD='v80 · d662e67+ · 2026-12-17';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -12125,7 +12125,7 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
  /* ---- aşama geçişleri ---- */
  let trn=null;   /* {from,to,t0,d} */
  const go=n=>{if(stage>=n)return;const was=stage;stage=n;st0=performance.now();save81(n);ptr.on=0;try{mus81(['','st','st','bo','cl','gl'][n])}catch(e){}
-  if(was>=1&&n<=4){trn={from:was,to:n,t0:st0,d:RMf?600:n<=3?2400:1500};if(n<=3&&!RMf){if(!SNAP)SNAP=cnv81(W,H);SNAP[1].clearRect(0,0,W,H);SNAP[1].drawImage(AC,0,0)}}
+  if(was>=1&&n<=4){trn={from:was,to:n,t0:st0,d:RMf?600:n===3&&was===2?1200:n<=3?2400:1500};   /* v84b: mahalle → İstanbul doğrudan (uzaklaşma yok) */if(n<=3&&!RMf){if(!SNAP)SNAP=cnv81(W,H);SNAP[1].clearRect(0,0,W,H);SNAP[1].drawImage(AC,0,0)}}
   fedS=0;lng=0;if(was>=1)intro=0;if(n<=3){np=0;hearts.length=0}
   if(n===2){/* v82: sokaktaki hayvanlar ve yığınlar aynı yere, ×4 küçük (minik çizim) */const mp=(X,Y)=>[W/2+(X-W/2)/4,H/2+(Y-H/2)/4],old=animals.splice(0);old.forEach(a=>{if(a.st==='gone')return;const[X,Y]=mp(a.x,a.y);if(!S2.water(X,Y))mini2(X,Y,a)});
    piles.forEach(p=>{const[X,Y]=mp(p.x,p.y);dep2(X,Y,1+Math.min(3,p.a/10))});piles.length=0;dep2(HM2[0],HM2[1]+1,homeFill>=1?9:5);for(let i=0;i<(RMf?100:300);i++){const[X,Y]=land2();mini2(X,Y);animals[animals.length-1].fi=1}}
@@ -12288,6 +12288,8 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
  const LB=cnv81(W,H),LMk=cnv81(W,H),PPD=S3.V.ppd,CEN=[null,C82,C82,{lon:S3.V.cx,lat:S3.V.cy}];
  const camAt=(z,to)=>{if(to===2)return C82;const f=Math.max(0,Math.min(1,(1/z-1/4)/(1-1/4))),B=CEN[3];return {lon:C82.lon+(B.lon-C82.lon)*f,lat:C82.lat+(B.lat-C82.lat)*f}};
  const lay=(cnv,zn,cn,z,cam,al)=>{if(al<=0)return;const s=z/zn,X=W/2+(cn.lon-cam.lon)*PPD*z,Y=H/2-(cn.lat-cam.lat)*PPD*LS81*z;x.globalAlpha=Math.min(1,al);x.drawImage(cnv,X-W*s/2,Y-H*s/2,W*s,H*s);x.globalAlpha=1};
+ function cutDraw(now,sc){const k=Math.max(0,Math.min(1,(now-trn.t0)/trn.d));zoomZ=1;x.setTransform(1,0,0,1,0,0);
+  if(k<.4){x.drawImage(SNAP[0],0,0);x.fillStyle=`rgba(255,250,240,${(sst(0,.4,k)).toFixed(3)})`}else{sc&&sc(now);x.fillStyle=`rgba(255,250,240,${(1-sst(.4,1,k)).toFixed(3)})`}x.fillRect(0,0,W,H)}   /* v84b: beyaz kısa geçiş */
  function zoomDraw(now,sc){const k=ez(Math.max(0,Math.min(1,(now-trn.t0)/trn.d))),zA=Z82[trn.from],zB=Z82[trn.to],z=zA*Math.pow(zB/zA,k),cam=camAt(z,trn.to);zoomZ=z;
   sc&&sc(now);LB[1].clearRect(0,0,W,H);LB[1].drawImage(AC,0,0);x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.fillStyle='#1A426C';x.fillRect(0,0,W,H);lay(LB[0],zB,CEN[trn.to],z,cam,1);
   const s=z/zA,f=0,t2=LMk[1];t2.globalCompositeOperation='source-over';t2.clearRect(0,0,W,H);t2.drawImage(SNAP[0],0,0);
@@ -12313,7 +12315,7 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
   try{step(now,dt);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
    if(phase==='close')drawClose(now);
    else{const sc=[null,scene1,scene2,scene3,scene4,scene5][stage];
-    if(trn&&trn.to<=3&&!RMf&&SNAP)zoomDraw(now,sc);
+    if(trn&&trn.to===3&&trn.from===2&&!RMf&&SNAP)cutDraw(now,sc);else if(trn&&trn.to<=3&&!RMf&&SNAP)zoomDraw(now,sc);
     /* v83: eski 1,1 sn iniş yerine §4.4 aşağı bakış (drawIntro) */
     else if(sc)sc(now);
     if(trn&&RMf){x.fillStyle='rgba(0,0,0,'+(1-Math.abs(1-2*Math.min(1,(now-trn.t0)/trn.d))).toFixed(2)+')';x.fillRect(0,0,W,H)}}

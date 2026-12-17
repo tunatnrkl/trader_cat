@@ -79,7 +79,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v83 (2026-12-17):** şartname `docs/v83-prompt.md` (10 tur), belge `docs/tasarim/v83-tasarim.md`, "v83 BAŞLA … v83 SON" JS + `<style id="v83">`, ekran `docs/tasarim/v83-ekran/`. Masaüstü tanıtımı 2. işlemde, oyun başı stili kedi balonları, masaüstü düz lacivert.
   **Final:** oda güneşli (`sun83`), pencereden çıkış (`win83`=`win81`, `WV83`, `#stage.wz83`, aşağı bakış `drawIntro`); sürekli mama (dokunma ekstra vermez), hayvan 360/1600/4200/3600; mahalle v81 ayrı evler (`mahalle83`); sahneler önceden `FIN83.prep()`; yükseliş `hAt` + 3 bulut katmanı + sis, küre `FC.GB`. Test `window.fn81` (`cloudsDir`, `grains`, `longest`…), smoke "3y-g".
 - **v84 (2026-12-17):** şartname `docs/v84-prompt.md`, belge `docs/tasarim/v84-tasarim.md`, ekran `docs/tasarim/v84-ekran/`. Kapanış = sokağın gün batımı aile fotoğrafı (`photo84`, `FC.PH`); dünyada mama yalnız karada (`LAND5/landN5/fillLand5`); küre `GRr=min(W·.22,H·.3)`;
-  mahalle = Boğaz hücre kuralı ×4 (`mahalle83` içinde `rdC/rdR/park3/col3`), Boğaz'a mahalle gömülü (`S3.mah`); MIP 0–1 kentsel yayılma; Teşekkürler kaydırması bırakma olayı kaybolsa da sürer. Smoke "3y-h".
+  mahalle = Boğaz hücre kuralı ×4 (`mahalle83` içinde `rdC/rdR/park3/col3`), Boğaz'a mahalle gömülü (`S3.mah`); MIP 0–1 kentsel yayılma; Teşekkürler kaydırması bırakma olayı kaybolsa da sürer. Smoke "3y-h". **v84b:** mahalle → İstanbul uzaklaşma yok, 1,2 sn beyaz geçiş (`cutDraw`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

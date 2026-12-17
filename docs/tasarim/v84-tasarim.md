@@ -13,3 +13,5 @@
 
 Ölçüm: mahalle ¼ – Boğaz renk farkı 12,3 (≤ 25), ev 765; denizde altın 0; başlangıç ~26 ms.
 Test arayüzü: `fn81.landOnly`, `GRr`, `photo`, `mahDiff`; `cr81.drag`.
+
+**v84b (kullanıcı):** mahalle → İstanbul arasındaki uzaklaşma (harita kamerası z 4→1) kalktı; mahalleden doğrudan İstanbul'a 1,2 sn beyaz geçiş (`cutDraw`). Sokak → mahalle uzaklaşması ve İstanbul → Türkiye/Avrupa → dünya yükselişi aynı.

@@ -941,7 +941,7 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.evaluate(()=>fn81.go(2));const z1=await smp();await W(3000);
   const m1=await w.evaluate(()=>({st:fn81.stage,mi:fn81.minis,hn:fn81.houses2n,blk:!!fn81.blk2,g:fn81.grains}));
   await w.evaluate(()=>fn81.go(3));const z2=await smp();await W(2500);const b3=await w.evaluate(()=>({st:fn81.stage,mi:fn81.minis}));
-  add('v83 harita uzaklaşması sokak→mahalle→Boğaz: z 16→4→1 tekdüze, köşeler dolu, ardışık karelerde renk farkı < 18',z1.mono&&z1.z0>12&&z1.z1===4&&z2.mono&&z2.z0>3&&z2.z1===1&&z1.c>0&&z2.c>0&&z1.j<18&&z2.j<18,JSON.stringify({z1,z2}));
+  add('v83 harita uzaklaşması sokak→mahalle z 16→4 tekdüze; (v84b) mahalle→İstanbul uzaklaşmasız kısa beyaz geçiş; köşeler dolu, ardışık karelerde renk farkı < 18',z1.mono&&z1.z0>12&&z1.z1===4&&z2.z0===1&&z2.z1===1&&z1.c>0&&z2.c>0&&z1.j<18&&z2.j<18,JSON.stringify({z1,z2}));
   add('v83 mahalle: v81 ayrı evler (≥ 200 ev, ortada sokak bloğu), saniyede ~240 mama, en az 300 minik hayvan (en çok 1600); Boğaz\'da 4200 hayvan noktası',m1.st===2&&m1.hn>=200&&m1.blk&&m1.mi>=300&&m1.mi<=1600&&m1.g>=180&&b3.st===3&&b3.mi===4200,JSON.stringify({m1,b3}));
   await w.evaluate(()=>fn81.go(4));
   const c4=await w.evaluate(async()=>{let neg=0,pos=0,lng=0,last=performance.now();while(fn81.stage===4){await new Promise(r=>requestAnimationFrame(r));const n=performance.now();lng=Math.max(lng,n-last);last=n;const d=fn81.cloudsDir;if(d<0)neg++;else if(d>0)pos++}return {neg,pos,fm:+fn81.fogMax.toFixed(2),sw:fn81.swapped,lg:+fn81.longest.toFixed(1),gap:Math.round(lng)}});

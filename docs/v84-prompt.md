@@ -96,4 +96,5 @@ Eski 3y-g testleri geçmeye devam eder.
 - **Tur 3 (F2/F4):** küre 180 → 135; 6 sn imleçle beslemede denizde altın 0, `fill(5)` sonrası 0. İlerleme kara hücresine göre (%98,5'te tam).
 - **Tur 4 (F6):** MIP 0–1'de kentsel yayılma; yükselişin başında Boğaz sahnesinin kenarı şehir dokusuna karışıyor (düz yeşil dikdörtgen yok).
 - **Tur 5 (F1/F7):** kapanış fotoğrafı: sokak + gün batımı tonu + 3 sıra oturan hayvan + ortada kedi, Bobby ve altın kap; yazı şeridi okunur; zzz kalktı.
+- **Tur 6 (v84b, kullanıcı):** mahalle → İstanbul uzaklaşması kalktı; mahalleden doğrudan İstanbul'a 1,2 sn kısa beyaz geçiş (`cutDraw`); sonra İstanbul → Türkiye/Avrupa → dünya yükselişi aynen.
 - Ölçüm: başlangıç ~26 ms, dünya kare çizimi ~6 ms, konsol temiz.
