@@ -307,3 +307,8 @@
 - Kullanıcı: "Herkes doydu" arkası değişsin; dünyada yalnız kara mamayla kaplansın; Teşekkürler elle kaydırınca duruyor; dünya daha uzaktan; ayrıntılı şartname yaz ve ona göre finali düzelt (örn. mahalle uzaklaşınca alakasız).
 - Şartname `docs/v84-prompt.md` (F1–F7). Mahalle Boğaz'ın hücre kuralıyla ×4 çizildi (v81 cepheden evler bırakıldı; kullanıcı mahallenin değişebileceğini söyledi). Teşekkürler hatası masaüstünde üretilemedi; kaybolan bırakma olayı benzetimiyle yeniden üretildi ve düzeltildi.
 - Smoke 3y-h (5 kontrol). Denge değişmedi.
+
+## 2026-12-17 — v85 final dört fotoğraf
+- Kullanıcı: mahalle İstanbul'a küçülünce alakasız; "1 mahalle, 2 uzaktan İstanbul, 3 Avrupa ve Türkiye, 4 dünya" olsun; İstanbul'da imlece çok daha fazla mama; dünya/Avrupa'da hayvan görünmesin; Teşekkürler elle kaydırınca hâlâ duruyor.
+- Yapılan: İstanbul'a mahalle gömme kaldırıldı; bulutlu yükseliş yerine oynanır "Avrupa ve Türkiye" haritası (`eu85`); 3→4→5 beyaz kesme; İstanbul imleç maması ~8× (0,04 sn, r 6–10); dünyada hayvan noktaları çizilmiyor; jenerik RM'de de kayar, touchend/blur bırakma; `BUILD` v85 (kullanıcı Ayarlar'dan sürümü görebilir).
+- Teşekkürler hatası headless'ta yine üretilemedi; olası neden hareket azaltılmış kipte hiç kaymaması (düzeltildi) ya da eski sürüm. Denge değişmedi.
