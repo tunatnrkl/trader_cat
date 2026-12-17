@@ -302,3 +302,8 @@
 - Sokakta ilk denemede hayvanlar kenarda yığıldı (mama yanlarına düşüyordu, yürüme 14 px/sn) → yarısı kapılardan çıkar, mama sokağa yayılır.
 - Yükselişte oval Boğaz lekesi → dikdörtgen yumuşak kenar; küreden sonra uzayda gri bulut → bulutlar küre diskine kırpıldı.
 - Smoke 3y-e (v82 final) yerine 3y-g (v83 final, 7 kontrol). Denge değişmedi.
+
+## 2026-12-17 — v84 oyun sonu düzeltmeleri
+- Kullanıcı: "Herkes doydu" arkası değişsin; dünyada yalnız kara mamayla kaplansın; Teşekkürler elle kaydırınca duruyor; dünya daha uzaktan; ayrıntılı şartname yaz ve ona göre finali düzelt (örn. mahalle uzaklaşınca alakasız).
+- Şartname `docs/v84-prompt.md` (F1–F7). Mahalle Boğaz'ın hücre kuralıyla ×4 çizildi (v81 cepheden evler bırakıldı; kullanıcı mahallenin değişebileceğini söyledi). Teşekkürler hatası masaüstünde üretilemedi; kaybolan bırakma olayı benzetimiyle yeniden üretildi ve düzeltildi.
+- Smoke 3y-h (5 kontrol). Denge değişmedi.

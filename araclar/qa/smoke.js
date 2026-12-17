@@ -950,6 +950,23 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const g=await w.evaluate(()=>({st:fn81.stage,mi:fn81.minis,fs:fn81.fedS}));
   add('v83 dünya: karada 3600 minik hayvan (v82: 360), mama altına gelince beslenir',g.st===5&&g.mi===3600&&g.fs>20,JSON.stringify(g));
   add('v83 final sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3y-h) v84 son düzeltmeler: yalnız kara doyar, dünya uzakta, mahalle = Boğaz ×4, kapanış fotoğrafı, Teşekkürler kaydırması takılmaz
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.pr=3;S.cat66=1;S.shop67=1;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;S.food=1;S.op79=3;econSync();ui();endGame();setTimeout(()=>sk78Start(false),300)});await W(2500);
+  const m=await w.evaluate(()=>({md:fn81.mahDiff,hn:fn81.houses2n,GRr:fn81.GRr,exp:Math.max(30,Math.round(Math.min(fn81.W*.22,fn81.H*.3)))}));
+  add('v84 mahalle = Boğaz hücre kuralı ×4 (¼ küçüğü Boğaz\'la ortalama renk farkı ≤ 25, ≥ 200 ev); dünya daha uzakta (GRr = min(W·0,22, H·0,30))',m.md<=25&&m.hn>=200&&m.GRr===m.exp,JSON.stringify(m));
+  await w.evaluate(()=>fn81.go(5));await W(1200);let sea=0;for(let i=0;i<20;i++){await w.mouse.move(700+i*12,430+(i%5)*12);await W(200);sea=Math.max(sea,await w.evaluate(()=>fn81.landOnly))}
+  const g1=await w.evaluate(()=>fn81.frac);await w.evaluate(()=>fn81.fill(5));await W(900);const g2=await w.evaluate(()=>({sea:fn81.landOnly,dny:fn81.dny}));
+  add('v84 dünya: mama yalnız karayı kaplar (denizde altın hiç yok), tamamlanınca da deniz boş',sea===0&&g1>0&&g2.sea===0&&g2.dny===1,JSON.stringify({sea,g1,g2}));
+  await W(5500);const ph=await w.evaluate(()=>{const c=$('#sk78 canvas'),s=document.createElement('canvas');s.width=4;s.height=4;const t=s.getContext('2d',{willReadFrequently:true});t.drawImage(c,0,0,4,4);const d=t.getImageData(0,0,4,4).data;let r=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];b+=d[i+2]}return {ph:fn81.phase,photo:fn81.photo,warm:r>b*1.15}});
+  add('v84 "Herkes doydu." arkasında sokağın gün batımı aile fotoğrafı (oda yerine; sıcak ton)',ph.ph==='close'&&ph.photo&&ph.warm,JSON.stringify(ph));
+  await w.evaluate(()=>{try{SK78.stop&&SK78.stop()}catch(e){}crOpen81()});await W(800);
+  const y=()=>w.evaluate(()=>cr81.y);const v=await w.evaluate(()=>{const r=$('#cr81 .crv81').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+  await w.mouse.move(...v);await w.mouse.wheel(0,200);await W(300);const a0=await y();await W(2600);const a1=await y();
+  await w.mouse.down();await w.mouse.move(v[0],v[1]-80,{steps:4});await w.mouse.up();await W(300);const b0=await y();await W(2600);const b1=await y();
+  await w.evaluate(()=>{const e=$('#cr81 .crv81'),r=e.getBoundingClientRect(),o={bubbles:true,pointerId:7,pointerType:'touch',clientX:r.left+50,clientY:r.top+200};e.dispatchEvent(new PointerEvent('pointerdown',o));e.dispatchEvent(new PointerEvent('pointermove',{...o,clientY:r.top+150}))});await W(300);const c0=await y();const dr=await w.evaluate(()=>cr81.drag);await W(3000);const c1=await y();
+  add('v84 Teşekkürler: tekerlek, sürükleme ve bırakma olayı kaybolan dokunmadan sonra kaydırma 3 sn içinde kendiliğinden sürer',a1>a0+5&&b1>b0+5&&dr&&c1>c0+5,JSON.stringify({a0,a1,b0,b1,dr,c0,c1}));
+  add('v84 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
