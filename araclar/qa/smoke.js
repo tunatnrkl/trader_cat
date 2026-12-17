@@ -628,6 +628,8 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   const o1=await w.evaluate(()=>({on:!!$('#op79'),v80:$('#op79').classList.contains('v80'),x:!!$('#op79 .ox79'),b:$('#op79 .oh79 b').textContent,s:$('#op79 .oh79 span').textContent,bg:getComputedStyle($('#op79')).backgroundColor,op:getComputedStyle($('#op79 .oh79')).opacity}));
   await w.keyboard.press('Enter');await w.keyboard.press('Enter');await W(900);const o2=await w.evaluate(()=>({on:!!$('#op79'),op:S.op79}));
   add('v80 İkram kapağı: her yer koyu, hareket adıyla söylenir ve tarif edilir; Esc ve dışarı tıklama kapatmaz, kapatma düğmesi yok; açınca kapanır',o1.on&&o1.v80&&!o1.x&&/Kapağı yukarı çek|Pull the lid up/.test(o1.b)&&o1.s.length>15&&/0\.88\)/.test(o1.bg)&&o1.op==='1'&&!o2.on&&o2.op===1,JSON.stringify({o1,o2}));
+  const pdk=await w.evaluate(()=>{S.pr=1;S.patiT=50;S.cos.shop=1;applyCos();const d=$('#pdukkan');return d?getComputedStyle(d).display:'none'});
+  add('v80 masada Pati Dükkânı düğmesi yok (prestijden sonra da)',pdk==='none',pdk);
   add('v80 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 3y-2) final: oda aşaması (altın paket, hayvanlar) %40'a kadar, sonra harita; haritada tıklamadan besleme; eski kayıt göçü
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);

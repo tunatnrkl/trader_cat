@@ -214,7 +214,7 @@
 ## 2026-12-16 — v80 (kullanıcı mesajı: Wi-Fi akışı, kapak odağı, masaüstü, final)
 - Wi-Fi Volatilite eğitiminden sonra kedi tanıtımıyla başlar; öncesinde ping gizli ve gecikme yok. Eski kayıtlar (eğitim görülmüş / Wi-Fi alınmış / prestij) tanıtımı görmüş sayılır.
 - Masaüstü ilk tamirde açılmaz; 2. işlemden sonra odaklı tanıtım. Bobby ve Otomasyon kilitli olduğu için tanıtımda atlanır.
-- "Pati Dükkânı düğmesi mamanın sağında": v79'da zaten kalkmıştı; kullanıcıya soruldu (eski önbellek olabilir).
+- "Pati Dükkânı düğmesi mamanın sağında": kullanıcı ekran görüntüsü gönderdi; eski `#pdukkan` (v61) idi. `applyCos` `display` stilini sıfırlayıp v68'in gizlemesini bozuyordu (prestijden sonra, ekran bozukken görünüyordu). Hep gizli yapıldı.
 - Final: önce oda (altın paket) ekranın %40'ı dolana kadar, sonra harita. Hata: gizli zemin yüzünden kapasite 0 → oda aşaması anında bitiyordu; zemin ölçüsü düzeltildi.
 - Telefonda kedi balonu sağ panelin arkasında kalıyordu (v79'dan beri); konuşurken kedi katmanı öne alınır. Kapak/odak açıkken bildirimler bekler.
 - Denge değişmedi.

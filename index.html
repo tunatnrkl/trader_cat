@@ -4194,7 +4194,7 @@ body.rm #fc80 .tx80.in80{animation:none}body.rm #fc80 .sp80{transition:none}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v80 · 3769137+ · 2026-12-16';
+const BUILD='v80 · 2f11fb7+ · 2026-12-16';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -6081,7 +6081,7 @@ function stkEdit(on){document.documentElement.classList.toggle('stkedit',!!on);l
 function applyCos(){const h=document.documentElement,eq=S.cos.eq;h.dataset.bg=eq.bg||'';h.dataset.th=eq.th||'';
  try{CH.cat.key='';BOB.key='';BOB.bk='';setBowl.k=-1;setBowl(BOWL.fill)}catch(e){}renderStk();
  const pcOn=!!(S.cos.shop||S.pr>0||S.patiT>0);let d=$('#pdukkan');if(pcOn&&!d){d=document.createElement('button');d.id='pdukkan';d.addEventListener('click',e=>{e.stopPropagation();openTree(true,S.cos.shop?'shop':'tree')});$('#scene').appendChild(d)}
- if(d){const t=PAWSVG+(S.cos.shop?'<span><b>'+L('PATİ DÜKKANI')+'</b><small>'+L('kıyafet · kap · sticker · renk')+'</small></span>':'<span><b>'+L('PRESTİJ MERKEZİ')+'</b><small>'+L('Pati Ağacı · Pati Dükkanı')+'</small></span>');if(d._t!==t){d._t=t;d.innerHTML=t}d.setAttribute('aria-label',S.cos.shop?L('PATİ DÜKKANI'):L('PRESTİJ MERKEZİ'));d.style.display=pcOn&&!S.over?'':'none'}}
+ if(d){const t=PAWSVG+(S.cos.shop?'<span><b>'+L('PATİ DÜKKANI')+'</b><small>'+L('kıyafet · kap · sticker · renk')+'</small></span>':'<span><b>'+L('PRESTİJ MERKEZİ')+'</b><small>'+L('Pati Ağacı · Pati Dükkanı')+'</small></span>');if(d._t!==t){d._t=t;d.innerHTML=t}d.setAttribute('aria-label',S.cos.shop?L('PATİ DÜKKANI'):L('PRESTİJ MERKEZİ'));d.style.display='none'}}   /* v80: masadaki Pati Dükkânı düğmesi kalktı (dükkân Prestij Merkezi / masaüstünden) */
 /* v62: v61'in 'boss coin açılınca +2 Pati' kuralı kaldırıldı (yıldızlar bu işi görüyor, 6.7) */
 /* ---- ağaç: konumlar ve etki metinleri ---- */
 const TP2={t1:[17,31],t2:[8,59],t3:[26,59],t4:[8,87],a1:[50,31],a2:[41,59],a3:[59,59],a4:[59,87],m1:[83,31],m2:[74,59],m4:[92,59],m3:[74,87]};

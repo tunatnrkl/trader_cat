@@ -10,7 +10,7 @@ Kaynak: kullanıcının 2026-12-16 tarihli mesajı (Wi-Fi akışı, ikram kapağ
 | Wi-Fi'nin ilk seviyesi "Satın al" | Wi-Fi kartı hiç Wi-Fi yokken "Satın al" yazar. |
 | Mağaza açılıp Volatilite eğitiminden sonra ping + kedi interneti anlatır | `wi80Intro` (`S.wi80`): `cv79` bittikten 3 sn sonra, ortam sakinken (`calm80`) iki adımlı odak: ping, sonra Wi-Fi kartı. İlk Wi-Fi'de kedi "Modem geldi!". |
 | İkram kapağında her yer kararsın, hareket söylensin, tarif edilsin, başka yere tıklanmasın | `#op79.v80`: koyu katman (%88), üstte hareket adı + tarif + "Klavyeyle: Enter", kanvasta kesik çizgili hareket kılavuzu (`guide80`: yay, yukarı ok, halka, yırtma çizgisi). Kapatma düğmesi kalktı, Esc kapatmaz, dışarı tıklama yutulur. Açıkken bildirimler bekler. |
-| Pati Dükkânı düğmesi mamanın sağından kalksın | Bu düğme v79'da kalkmıştı (`desk76` boş; yerine modem). Dükkân yalnız Prestij Merkezi ve masaüstünden açılır. |
+| Pati Dükkânı düğmesi mamanın sağından kalksın | Kullanıcının ekran görüntüsüyle bulundu: eski v61 düğmesi `#pdukkan`. v68 onu gizliyordu ama `applyCos` (koşu başı, prestijden sonra) satır içi stili sıfırlayıp yeniden gösteriyordu. Artık hep gizli; dükkân yalnız Prestij Merkezi ve masaüstünden açılır. |
 | Masaüstü gerçek bilgisayar gibi: simgeler sol üste dayalı, çöp sağ altta | `.dg79` sütun sütun dizilir (masa 4 satır, telefon 3), çöp `.tr80` sağ altta, saat yanında. |
 | "Diğer" klasörü: Galeri, Kamera, Not Defteri vs. | Masaüstü: Trading, Bobby Bankası, Otomasyon, Başarımlar, Posta, Pati Dükkânı, Diğer. Diğer: Galeri, Kamera, Not Defteri, Hava Durumu, Defter. Klasörden açılan uygulamada geri → klasör. |
 | Not defterine not alınabilsin | `APX79.not`: yazı alanı, en çok 2000 karakter, `S.nt80`'e kaydedilir; ipucu yok. |
