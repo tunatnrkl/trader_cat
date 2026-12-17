@@ -1,7 +1,17 @@
 # v81 şartnamesi — hatalar, büyük final, masaüstü, LED süsler, 4 mini oyun
 
 Tarih: 2026-12-16. Kaynak: kullanıcının ekran görüntüleri (final odası, final haritası, onarım ekranı) ve aynı günkü mesajı.
-Kullanıcının kararları: mini oyunlar kedi/Bobby temalı ve yalnız eğlence + rekor; jenerikte gerçek isimler; İstanbul tanınır ama piksel stilde; final sonrası altın kaplama kalıcı, ayardan açılıp kapanır.
+Kullanıcının kararları (1. tur): mini oyunlar kedi/Bobby temalı ve yalnız eğlence + rekor; jenerikte gerçek isimler; İstanbul tanınır ama piksel stilde; final sonrası altın kaplama kalıcı, ayardan açılıp kapanır.
+
+Kullanıcının kararları (2. tur, 2026-12-17):
+- Uygulamalar dışında her uygulama silinebilir, mağazadan geri indirilir. Trading silinirse kedi odakla zorla yeniden yükletir.
+- Oyunlar yalnız masaüstü açıkken oynanır (tur sırasında masaüstü zaten açılamaz).
+- Uygulamalar masaüstünde hazır gelir. Bobby Bankası ve Otomasyon hazır gelmez; mağazada açılınca kedi odakla yükletir.
+- LED'ler dükkândaki diğer ürünlerle aynı birimle alınır.
+- Final süresi şimdilik plandaki gibi; görüldükten sonra düzeltilir.
+- Kedi her konuştuğunda balon kedinin sol üstünde çıkar: siyah zemin, sarı yazı.
+- Masaüstüne eklenecekler: görev çubuğu (bilgisayarın iç temasında, gümüş şerit değil), bildirim, simgede indirme, ekran koruyucu + otomatik kapanma, açılış ekranı, gizli klasör, kutu seçimi.
+- Eklenmeyecekler: hesap makinesi, müzik çalar, Ayarlar uygulaması, geri al, masaüstü başarımları.
 
 Uygulama sırası ve kayıtlar: **v81a** hatalar → **v81b** masaüstü → **v81c** galeri, kamera, mağaza, 4 oyun → **v81d** LED + para paneli + lamba ışığı + Bobby Bankası → **v81e** büyük final + teşekkürler + müzikler + altın kaplama → **v81f** test, ekranlar, belgeler.
 Her aşama ayrı kayıt olur (`araclar/surum.sh`, smoke geçmeden kayıt yok).
@@ -49,37 +59,76 @@ Her aşama ayrı kayıt olur (`araclar/surum.sh`, smoke geçmeden kayıt yok).
   2. 2. işlem bittiği anda tanıtım "bekliyor" olarak işaretlenir. Bekleyen tanıtım varken Oto-tur bir sonraki turu başlatmaz, tanıtım bitince kaldığı yerden sürer.
   3. Tanıtım 10 sn içinde başlayamazsa geri düğmesi yine de görünür olur ve kedi "Masaüstümüz hazır, sol üstteki oka bas." der. Masaüstüne hiçbir durumda kilitli kalınmaz.
   4. Tanıtım yarıda kalan kayıt yeniden açılınca masaüstüne erişim yine çalışır.
+  5. Tanıtım v81 masaüstüne göre güncellenir: geri düğmesi → Trading → Uygulamalar → Başarımlar → Posta → Pati Dükkânı → Diğer → çöp kutusu ("Uygulamaları buraya sürükleyerek silersin") → Trading'e tıklat. Bobby Bankası ve Otomasyon henüz yüklü olmadığı için yoktur.
 - **Kabul:** Oto-tur açıkken 2. işlemden sonra en geç 3 sn içinde odak geri düğmesindedir. Smoke'ta bunun gerçek tıklama testi olur.
+
+### 1.5 Kedinin konuşma balonu (her yerde aynı)
+- Kedi her konuştuğunda (`catSay66`, ipuçları, şakalar, uyarılar) balon **kedinin sol üstünde** çıkar.
+  - Siyah zemin (#0B0B10), sarı yazı (#FFC54D), 13 px, en çok 2–3 satır, köşe yarıçapı 8. Kediye doğru küçük üçgen kuyruk.
+  - Ekrandan taşacaksa aşağı-sola kayar ama hep kedinin sol üstünde kalır; panellerin ve monitörün önünde görünür.
+- Odak tanıtımlarındaki (`fc80`) balonlar da aynı siyah-sarı stile geçer. Konumları odaklanan yerin yanında kalır (gösterilen yeri tarif etmek için), "Kedi" etiketi ve "Devam" düğmesi korunur (düğme sarı yazılı koyu).
+- **Kabul:** masa ve telefonda balon kedinin sol üst çeyreğinde, ekran içinde, okunur (kontrast ≥ 7:1).
 
 ---
 
 ## 2. Masaüstü (v81b)
 
 ### 2.1 Gerçek masaüstü davranışı
+- **Hazır gelen uygulamalar:** Trading, Uygulamalar, Başarımlar, Posta, Pati Dükkânı, Diğer klasörü (Galeri, Kamera, Not Defteri, Hava Durumu, Defter). Bobby Bankası ve Otomasyon hazır gelmez (bkz. §2.5).
 - **Izgara:** Simgeler sol üstten sütun sütun dizilir; 104×96 hücre (telefonda 3 satır). Kullanıcı simgeyi sürükleyip başka hücreye bırakabilir: en yakın boş hücreye oturur, doluysa yer değiştirir. Konumlar kayda yazılır.
 - **Sağ tık / uzun bas (0,5 sn) menüsü:**
   - Simgede: Aç, Yeniden adlandır, Sil (çöpe at).
   - Boş alanda: Yeni klasör, Simgeleri düzenle (varsayılan sıraya döner).
   - Menü gümüş, küçük, gölgesi hafif; dışarı tıklayınca kapanır.
+- **Kutu seçimi:** Boş alanda basılı tutup sürüklemek ince sarı çerçeveli seçim kutusu çizer. Kutunun değdiği simgeler seçilir (arkaları hafif sarı). Seçili simgeler birlikte taşınır, klasöre ya da çöpe atılır. Boş alana tek dokunuş seçimi kaldırır. Telefonda uzun bas → sürükle.
 - **Yeniden adlandır:** Simgenin altındaki ad yerinde düzenlenir. En çok 16 karakter; Enter kaydeder, Esc vazgeçer, boş ad kabul edilmez. Adı değişen uygulamanın pencere başlığı da yeni adı kullanır.
 - **Klasör:** "Yeni klasör" boş hücrede klasör açar ve adı hemen düzenlenir. Simgeyi klasörün üstüne bırakmak onu içine taşır (klasör kısa bir "yutma" hareketi yapar). Klasör penceresinden masaüstüne sürüklemek dışarı çıkarır.
   - Klasör içinde klasör yoktur (tek düzey).
   - Klasör silinince içindekiler masaüstüne döner.
   - "Diğer" klasörü bu sisteme taşınır: sıradan bir klasör olur, adı değişebilir.
-- **Yeni (hiç açılmamış) uygulama:** Simgesinin çevresinde 2 px altın (#FFC54D) çerçeve vardır, ilk açılışta kalkar. Yanıp sönmez.
+- **Yeni (hiç açılmamış) uygulama:** Simgesinin çevresinde 2 px sarı (#FFC54D) çerçeve vardır, ilk açılışta kalkar. Yanıp sönmez. İndirilip yeniden gelen uygulama da yeniden "yeni" sayılır.
+- **Bildirim rozeti:** Bildirimi olan uygulamanın sağ üstünde küçük sarı rozet olur (Posta'daki gibi). Uygulama açılınca rozet söner.
+- **Bildirim kutusu:** Yeni mektup, biten indirme gibi olaylarda ekranın sağ üstünde 3 sn'lik küçük kutu çıkar (uygulama simgesi + tek satır). Dokununca o uygulama açılır. Masaüstü kapalıyken (Trading açıkken) kutu çıkmaz, yalnız rozet kalır.
 - **Çöp kutusu:**
-  - Sağ altta sabittir, taşınamaz.
+  - Masaüstünün en sağ altında, görev çubuğunun hemen üstünde sabittir, taşınamaz.
   - Bir simge üstüne sürüklenince kapak açılır, bırakınca simge silinir ve kısa bir "düşme" animasyonu oynar. Silinen uygulama Uygulama Mağazası'ndan yeniden indirilir.
-  - **Silinemeyenler:** Trading (oyunun kendisi) ve Uygulama Mağazası. Bunlar çöpe bırakılınca simge yerine geri seker ve kedi kısa bir cümle söyler.
+  - **Silinemeyen:** Yalnız Uygulamalar (mağaza). Çöpe bırakılınca yerine geri seker, kedi: "Onu silersen hiçbir şeyi geri yükleyemeyiz."
+  - **Trading silinirse:** Simge çöpe düştükten hemen sonra kedi odak açar (v80 `fc80`), başka yere tıklanamaz:
+    1. "Eyvah, Trading gitti! Onsuz alım satım yapamayız. Hemen geri yükleyelim." → Uygulamalar simgesi odakta, tıklatır.
+    2. Mağazada Trading satırının "İndir" düğmesi odakta, tıklatır. İndirme Wi-Fi'den bağımsız 1,5 sn sürer.
+    3. Bitince Trading simgesi odakta: "Tamam, yerinde. Bir daha yapma." → tıklatır, Trading açılır.
+    Kesilirse (yenileme) açılışta yeniden başlar. Trading yokken tur başlamaz; Bobby ve robotlar arkada çalışmaya devam eder.
+  - **Diğer silinen uygulamalar:** Sessizce silinir; içindeki veri (Not Defteri notu, Başarımlar ilerlemesi, kasalar) kaybolmaz, uygulama geri yüklenince aynen gelir. Başarımlar ya da Bobby Bankası silinirken kedi yalnız uyarır ("Ödüller orada duruyor, bilmiş ol."), engellemez.
   - Çöpe **tıklamak** pencere açmaz. Kedi 4 şakadan birini rastgele söyler, arka arkaya aynı şaka gelmez:
     1. "Çöpü karıştırmak bana yakışmaz. Gerçi geçen hafta…"
     2. "O kutu boş. Ben kontrol ettim. İki kez."
     3. "Çöp kutusunu açarsan içindeki eski grafikler kaçar."
     4. "Orası Bobby'nin gizli kemik deposu. Bilmiyormuş gibi yap."
 - **Galeriden masaüstüne fotoğraf:** Galerideki fotoğraf masaüstüne sürüklenebilir (bkz. §2.3). Masaüstünde dosya simgesi olur: küçük önizleme, beyaz 2 px kenar, altta dosya adı (`foto-03.jpg` gibi). Çift tık/dokunuş tam ekran açar. Sil = yalnız masaüstündeki kopya gider, galeri aynı kalır.
+- **Görev çubuğu:** Ekranın altında 30 px yüksekliğinde, monitörün iç temasında (koyu lacivert, ekran zemininden bir ton açık, üst kenarda 1 px ince açık çizgi); gümüş şerit değil.
+  - Solda açık uygulamanın simgesi ve adı (masaüstündeyken "Masaüstü"), sağda saat (şimdiki `21:04` saati buraya taşınır).
+  - Ping ve dişli sağ üstte kalır, görev çubuğuna taşınmaz.
+  - Telefonda 26 px.
 - **Kayıt:** `S.dk81 = {v:1, it:[{k, ad, x, y, in}], dr:[klasörler], wall, seen:[], del:[], inst:[]}`.
   - `it` simgelerdir. `k` uygulama anahtarı ya da `f:<foto>` / `d:<klasör>`. `x, y` ızgara konumu. `in` bulunduğu klasör.
   - Göç: yoksa v80 düzeninden kurulur, Diğer'in içi korunur.
+
+### 2.1b Açılış ekranı, ekran koruyucu, otomatik kapanma
+- **Açılış:** Güç düğmesiyle bilgisayar açılınca 1,5 sn açılış ekranı görünür: koyu zemin, ortada "TI-70" yazısı, altında küçük pati simgesi ve ince dolan çubuk (RM'de 0,3 sn). Ardından **her zaman Trading** açılır, masaüstü değil. Sayfa yeniden yüklenince de Trading ile başlanır.
+- **Ekran koruyucu:** Bilgisayar açıkken 60 sn hiçbir girdi (tıklama, tuş, dokunma) olmazsa ve tur sürmüyorsa ekran koruyucu başlar: koyu zeminde coin ikonları yavaşça süzülür ve birbirinden seker, köşede küçük uyuyan kedi. Dokunmak ya da tuş kaldırır, kaldığı ekrana döner. RM'de tek sabit görüntü.
+  - Oto-tur açıkken turlar sürdüğü sürece başlamaz.
+  - Mini oyun duraklatılmış halde açıksa da başlar.
+- **Otomatik kapanma:** Ekran koruyucu 120 sn sürerse bilgisayar kendiliğinden kapanır (v79 güç kapalı durumu, kırmızı güç düğmesi). Oto-tur durur; Bobby ve robotlar arkada çalışmaya devam eder. Açınca açılış ekranı + Trading.
+- Ekran koruyucu ve kapanma ayardan kapatılabilir: Ayarlar → Oyun → "Ekran koruyucu" (varsayılan açık).
+
+### 2.1c Gizli klasör "Kedinin Sırları"
+- **Bulma:** 8 sn içinde sırasıyla kedi → Bobby → kedi → Bobby → lamba ipini çekmek. Oyunun olağan akışında kazara olmaz.
+- **Ödül:** Bulununca kedi "Sırrımı buldun. Kimseye söyleme." der ve masaüstünde altın çerçeveli "Kedinin Sırları" klasörü belirir (silinebilir, mağazada "Gizli" olarak geri gelir).
+- **İçerik (salt okunur):**
+  - Kedinin 5 günlük sayfası (komik, kısa: "Bugün Bobby yine kuyruğunu kovaladı. Ben grafiği kovaladım. Kim kazandı belli.")
+  - 3 piksel çizim (kedinin "sanat eserleri")
+  - "Bobby'nin kemik haritası" (çöp kutusu şakasına bağlanan bir şaka)
+- İpucu yok, Not Defteri ya da kedinin ipuçlarında anılmaz.
 
 ### 2.2 Pati Dükkânı masaüstünden açılınca
 - Bütün ekranı kaplayan Prestij Merkezi katmanı açılmaz. Dükkân **monitör ekranının içinde** bir uygulama penceresi olarak açılır.
@@ -108,15 +157,26 @@ Her aşama ayrı kayıt olur (`araclar/surum.sh`, smoke geçmeden kayıt yok).
 3. Deklanşör o anki yakınlaştırılmış görüntüyü kaydeder (320×180 JPEG, en çok 12, eskiler gibi).
 4. "Sıfırla" düğmesi 1×'e döner, kutucuğu kaldırır.
 
-### 2.5 Uygulama Mağazası (yeni uygulama, masaüstünde, silinemez)
+### 2.5 Uygulama Mağazası (yeni uygulama, masaüstünde hazır, silinemez)
 - **Adı:** "Uygulamalar". Simgesi: gümüş çanta üstünde pati.
+- **Bobby Bankası ve Otomasyon:** Hazır yüklü gelmez.
+  - Sağdaki mağazada Bobby açılınca (Bobby kartı alınınca) kedi odak açar: "Bobby'nin kasası için bankayı yükleyelim." Ardından sırayla:
+    1. Trading'in geri düğmesi
+    2. Uygulamalar
+    3. Bobby Bankası'nın "İndir" düğmesi
+    4. Yeni simge
+  - Her adım yalnız odaktaki yere tıklanarak geçilir. İndirme Wi-Fi'den bağımsız 1,5 sn sürer.
+  - Otomasyon için aynısı, Otomasyon Merkezi açılınca.
+  - Tur sürüyorsa tanıtım tur bitince başlar (bekleyen tanıtım, §1.4 ile aynı yöntem).
+  - Göç: Bobby/Otomasyon'u zaten açılmış eski kayıtlarda uygulama yüklü sayılır, tanıtım gösterilmez.
 - **İki sekme:**
   - **Yüklü:** Masaüstündeki her uygulama "Yüklü" etiketiyle görünür.
   - **Oyunlar:** 4 mini oyun (§5), her birinde kapak resmi, kısa tanıtım, boyut ve "İndir" düğmesi.
   - Silinmiş uygulamalar Yüklü sekmesinde "İndir" ile görünür.
 - **İndirme:**
   - Düğme ilerleme çubuğuna döner. Süre Wi-Fi ping kademesine bağlıdır: kademe 1 → 1,5 sn, kademe 7 → 6 sn. Kademe 8'de (bağlantı yok) indirme başlamaz, kedi "İnternet yok, önce Wi-Fi." der.
-  - Bitince simge masaüstünde ilk boş hücreye gelir, altın çerçeveli (yeni).
+  - İndirme sürerken simge masaüstünde ilk boş hücrede yarı saydam belirir ve altında ince ilerleme çubuğu dolar. Bitince tam görünür ve sarı çerçeveli (yeni) olur; açılınca çerçeve gider.
+  - Bitince bildirim kutusu çıkar ("Yumak Eşleştirme indirildi").
 - Kayıt: `S.dk81.inst` (indirilmiş oyunlar), `S.dk81.del` (silinmiş uygulamalar).
 
 ### 2.6 Bobby Bankası (ve Otomasyon kasası) yeni görünüm
@@ -377,6 +437,8 @@ Hepsi kodla üretilir (WebAudio, `m70make` altyapısı). Dosya eklenmez. Ses dü
 | `set.gold81` | `1` | altın kaplama (yalnız final sonrası etkili) |
 | `set.ledbl` | `1` | LED yanıp sönmesi |
 | `fin81` | `0` | final aşaması (yenilemede devam) |
+| `set.ss81` | `1` | ekran koruyucu + otomatik kapanma |
+| `sec81` | `0` | gizli klasör bulundu |
 
 Hepsi `KEEP79` listesine eklenir (koşular arasında korunur).
 
@@ -385,7 +447,12 @@ Hepsi `KEEP79` listesine eklenir (koşular arasında korunur).
 ## 8. Test ve kabul (v81f)
 - **Smoke'a yeni bölüm `3z`:**
   - Masaüstü tanıtımı Oto-tur açıkken başlar.
-  - Simge sürükle-bırak konumu kayda yazılır.
+  - Simge sürükle-bırak konumu kayda yazılır; kutu seçimiyle 3 simge birlikte taşınır.
+  - Trading silinince zorunlu yeniden yükleme akışı çalışır; Bobby açılınca banka yükleme akışı çalışır.
+  - Bildirim rozeti uygulama açılınca söner; indirme simgede ilerler, bitince sarı çerçeve, açılınca kalkar.
+  - Açılış ekranından sonra Trading açık; 60 sn hareketsizlikte ekran koruyucu, +120 sn'de kapanma (test hızlandırılmış zamanla).
+  - Gizli klasör kombinasyonu çalışır, yanlış sıra çalışmaz.
+  - Kedi balonu kedinin sol üstünde, siyah-sarı.
   - Yeniden adlandırma, klasöre taşıma, çöpe atma ve mağazadan geri indirme çalışır. Trading ile Uygulamalar silinmez.
   - Çöpe tıklamak pencere açmaz, şaka söylenir.
   - Galeri: sil ve arka plan; 8 hazır duvar kâğıdı.
