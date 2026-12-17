@@ -287,3 +287,11 @@
 - Kamera: 8 filtre `S.set.cf82` (önizleme sabit örnek sahne), sağ altta galeri küçük resmi `.th82` → galeri son fotoğrafta açılır.
 - Kedi tanıtımları (fc80 + Volatilite eğitimi cv79): tek karartma, hedef + kedi delikli (`clip-path` evenodd), balon kedinin sol üstünde siyah #0B0B10 / sarı #FFC54D; hedefle çakışırsa yukarı/yana kayar.
 - Smoke 3y (v82): 15 kontrol, eski Trading-çöp testi onay kutusuna uyarlandı. Denge değişmedi.
+
+## 2026-12-17 — v82e + v82f (final: hayvan besleme + harita uzaklaşması; ekranlar, belgeler)
+- Sokak: yalnız bizim ev dolar (beslenen hayvanla), 36 hayvan, doyan hayvan ekrandan çıkar, dokunuş 60 tane / imleç 0,15 sn'de 8; 40 beslenince mahalle.
+- Mahalle: hill81 yerine Boğaz haritasının ×4 kesiti (`mahalle82`). Merkez şartnamedeki Cihangir–Galata yerine 28,976/41,044 (Tarlabaşı–Dolapdere): sokak bloğu ×4'te ~3,7 km geniş, Cihangir merkezli olunca yarısı suya düşüyordu. Galata, Haliç, köprüler görünür.
+- Haliç Natural Earth 10 m kıyısında yokmuş (Boğaz sahnesinde de yoktu, Süleymaniye haliçin kuzeyine düşüyordu) → `HAL82` orta çizgi + genişlikle oyuldu; Boğaz da aynı suyu kullanır.
+- Harita kamerası: geçiş 2,4 sn, z logaritmik; ölçüm: z tekdüze, köşeler dolu, ortalama renk farkı ≤ 2 (sınır 18). Not: ilk ölçüm 40'larda çıktı, sebep ölçüm (64×36 örnekte ince desen + düşük kaliteli küçültme); yüksek kaliteli 16×9 ortalama ile doğrulandı. Geçişin ilk karesinde RAF zamanı go()'dan önce kaldığı için z 16'yı aşıyordu → k ≥ 0 sıkıştırıldı.
+- Dokunmadan süre ilk ölçümde 2,75 dk (mahalle 19 sn) → dokunmadan otomatik besleme ve hayvan gelişi yavaşlatıldı; ölçüm ~3,9 dk (v81 4,3).
+- Smoke 3y-e (v82 final, 5 kontrol); v81e testleri yeni davranışa uyarlandı. Denge değişmedi.

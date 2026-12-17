@@ -73,6 +73,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v81 (2026-12-17):** şartname `docs/v81-prompt.md`, belge `docs/tasarim/v81-tasarim.md`, "v81 BAŞLA … v81 SON" JS + `<style id="v81">`, ekran `docs/tasarim/v81-ekran/`. Masaüstü ızgarası `S.dk81` (sürükle, klasör, çöp, mağaza indirme, ekran koruyucu, gizli klasör), galeri/kamera, 4 mini oyun (`MG81`, rekor `S.mg81`, ödül yok),
   LED süsler (`S.cos.led`, 5 mod), para paneli 46 px, lamba ışığı, gümüş banka cihazı. **Büyük final** `fn81Start` (= `sk78Start`): oda → sokak → mahalle → Boğaz (gömülü Natural Earth `GEO81`) → bulutlu uzaklaşma → dünya → kapanış; aşama `S.fin81`, 35 sn'de kendiliğinden ilerler.
   Teşekkürler jeneriği `crOpen81` (isimler `CREDITS81`, şimdilik 20 "—"), Odaya dön `S.room81`, müzik `m81make/mus81` (denetim `muzik81.js`), altın kaplama `html[data-gold]` + `S.set.gold81`. Global `.end` sınıfını kullanma (eski `display:none` kuralı).
+- **v82 (2026-12-17):** şartname `docs/v82-prompt.md`, belge `docs/tasarim/v82-tasarim.md`, "v82 BAŞLA … v82 SON" JS + `<style id="v82">`, ekran `docs/tasarim/v82-ekran/`. Başarımlar 4×4 gümüş kare (`.g82`); ikram açılınca ekrandan düşme yok (`treatDrop66`); klasör odağı yalnız bilgisayar içi (`.fz82`), dışa dokununca kapanır; her silmede bilgisayar içinde onay `ask82`, klasör içeriğiyle silinir;
+  kamera 8 filtre `S.set.cf82` + sağ altta galeri küçük resmi `.th82`; kedili tanıtımlar (fc80 + cv79) kedinin sol üstünde siyah/sarı balon, hedef + kedi delikli karartma (`fcCat82`, `cvDim82`).
+  **Final:** yalnız bizim ev dolar (`homeFill`), sokakta 36 hayvan; mahalle = Boğaz haritasının ×4 kesiti (`mahalle82`, merkez `C82`, Haliç `HAL82` elle), kalıcı mama örtüsü + 160 minik hayvan; Boğaz 420, dünya 360 minik hayvan; geçişler harita kamerası (`zoomDraw`, z 16→4→1, fotoğraf küçülmesi yok). Dokunmadan ~3,9 dk.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

@@ -569,13 +569,13 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
   const go=async()=>{await w.evaluate(()=>{S.pr=3;S.cat66=1;S.shop67=1;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;S.food=1;S.op79=3;econSync();ui();endGame();setTimeout(()=>sk78Start(false),300)});await W(3200)};
   await go();const r=await w.evaluate(()=>{const c=$('#sk78 canvas').getBoundingClientRect();return [c.left,c.top,c.width,c.height]});for(let i=0;i<8;i++){await w.mouse.click(r[0]+r[2]*(.25+.07*i),r[1]+r[3]*.62);await W(400)}await W(9000);
-  const z=await w.evaluate(()=>{const c=$('#sk78 canvas');return {st:fn81.stage,fa:fn81.fedA,on:fn81.houses1.filter(o=>o.fill>0&&!o.me).length,hd:$('#sk78 .hd78 span').textContent,q:+(c.width/c.getBoundingClientRect().width).toFixed(2),SC:fn81.SC,cls:$('#sk78').className}});
-  add('v81e sokak: tıklanan mamayı yiyen hayvan doyar, evine koşar, ev altınla dolar; sayaç üstte; kanvas devicePixelRatio ölçekli, sanat pikseli tam sayı',z.st===1&&z.fa>=1&&z.on>=1&&/Beslenen|Fed/.test(z.hd)&&z.q>=.99&&Number.isInteger(z.SC)&&/fn81/.test(z.cls),JSON.stringify(z));
+  const z=await w.evaluate(()=>{const c=$('#sk78 canvas');return {st:fn81.stage,fa:fn81.fedA,hf:fn81.homeFill,hs:fn81.houseFills.filter(v=>v>0).length,hd:$('#sk78 .hd78 span').textContent,q:+(c.width/c.getBoundingClientRect().width).toFixed(2),SC:fn81.SC,cls:$('#sk78').className}});
+  add('v81e/v82 sokak: tıklanan mamayı yiyen hayvan doyar, yalnız bizim ev altınla dolar (diğer evler boş); sayaç üstte; kanvas devicePixelRatio ölçekli, sanat pikseli tam sayı',z.st===1&&z.fa>=1&&z.hf>0&&z.hs===0&&/Beslenen|Fed/.test(z.hd)&&z.q>=.99&&Number.isInteger(z.SC)&&/fn81/.test(z.cls),JSON.stringify(z));
   const s=[];const snap=async()=>s.push(await w.evaluate(()=>({st:fn81.stage,fed:Math.round(fn81.fed),fr:+fn81.frac.toFixed(3)})));
-  await w.evaluate(()=>fn81.go(2));await W(2200);await snap();const on0=await w.evaluate(()=>fn81.houses2.filter(o=>o.fill>0).length);await w.evaluate(()=>fn81.tap(fn81.W*.6,fn81.H*.4));await W(2500);const on1=await w.evaluate(()=>fn81.houses2.filter(o=>o.fill>0).length);
-  await w.evaluate(()=>fn81.go(3));await W(2200);await snap();const b3=await w.evaluate(()=>({fe:fn81.ferries.length,sq:fn81.squares.length,f:fn81.frac}));await w.evaluate(()=>{const q=fn81.squares[3];fn81.tap(q.x,q.y)});await W(3000);const f31=await w.evaluate(()=>fn81.frac);
+  await w.evaluate(()=>fn81.go(2));await W(2700);await snap();const on0=await w.evaluate(()=>fn81.cover);await w.evaluate(()=>fn81.tap(fn81.W*.35,fn81.H*.35));await W(2500);const on1=await w.evaluate(()=>fn81.cover);
+  await w.evaluate(()=>fn81.go(3));await W(2700);await snap();const b3=await w.evaluate(()=>({fe:fn81.ferries.length,sq:fn81.squares.length,f:fn81.frac}));await w.evaluate(()=>{const q=fn81.squares[3];fn81.tap(q.x,q.y)});await W(3000);const f31=await w.evaluate(()=>fn81.frac);
   await w.evaluate(()=>fn81.go(4));await W(2900);const z4=await w.evaluate(()=>({st:fn81.stage,zt:fn81.zt}));for(let i=0;i<40&&await w.evaluate(()=>fn81.stage)<5;i++)await W(250);await W(300);await snap();const g0=await w.evaluate(()=>({f:fn81.frac,rot:fn81.rot}));await W(1500);const g1=await w.evaluate(()=>({f:fn81.frac,rot:fn81.rot,fed:fn81.fed}));
-  add('v81e aşamalar: sokak → mahalle (patlama evleri doldurur) → Boğaz (gerçek kıyı, vapurlar, yağmur altın yayar) → bulutlu uzaklaşma (~5 sn, kendiliğinden) → dünya (döner, altın yayılır); sayaç artar',
+  add('v81e aşamalar: sokak → mahalle (patlama mama örtüsü yayar) → Boğaz (gerçek kıyı, vapurlar, yağmur altın yayar) → bulutlu uzaklaşma (~5 sn, kendiliğinden) → dünya (döner, altın yayılır); sayaç artar',
    s[0].st===2&&on1>on0&&s[1].st===3&&b3.fe>=3&&b3.sq===16&&f31>b3.f&&z4.st===4&&z4.zt>.1&&z4.zt<.6&&s[2].st===5&&g1.f>g0.f&&g1.rot!==g0.rot&&s[0].fed<s[1].fed&&s[1].fed<s[2].fed&&g1.fed>1e7,JSON.stringify({s,on0,on1,b3,f31,z4,g0,g1}));
   await w.evaluate(()=>fn81.fill(5));await W(2600);const d=await w.evaluate(()=>({dny:fn81.dny,ph:fn81.phase,ach:ac79().n.dny|0,t:ac79().dny.t,med:S.med79,fed:String(S.st79.fed),fin:S.fin81}));
   await W(7400);const tx=await w.evaluate(()=>({o:getComputedStyle($('#sk78 .ht79f')).opacity,s:getComputedStyle($('#sk78 .ht79f small')).opacity}));await W(4600);
@@ -909,6 +909,27 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const p=await w.evaluate(()=>{const b=$('#bigsack'),r=b.getBoundingClientRect(),bw=$('#bowl').getBoundingClientRect();return {pour:!!G.pour,cls:b.className,w:r.width,h:r.height,d:Math.round(Math.hypot(r.x+r.width/2-(bw.x+bw.width/2),r.y+r.height/2-(bw.y+bw.height/2)))}});
    add('v82a finalde altın paket dökme boyunca kabın üstünde görünür',p.pour&&/it-pour/.test(p.cls)&&p.w>20&&p.h>20&&p.d<200,JSON.stringify(p))}
   add('v82 '+(tel?'telefon':'masa')+' konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ // 3y-e) v82 final: sokakta yalnız bizim ev, daha çok hayvan; harita uzaklaşması (z tekdüze, köşeler dolu, sıçrama yok); mahallede örtü + minik hayvanlar; Boğaz 420, dünya 360 minik hayvan
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.pr=3;S.cat66=1;S.shop67=1;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;S.food=1;S.op79=3;econSync();ui();endGame();setTimeout(()=>sk78Start(false),300)});await W(3000);
+  const r=await w.evaluate(()=>{const c=$('#sk78 canvas').getBoundingClientRect();return [c.left,c.top,c.width,c.height]});for(let i=0;i<10;i++){await w.mouse.click(r[0]+r[2]*(.2+.06*i),r[1]+r[3]*.62);await W(300)}await W(7000);
+  const a=await w.evaluate(()=>({st:fn81.stage,fs:fn81.fedS,hf:fn81.homeFill,hs:fn81.houseFills.filter(v=>v>0).length,an:fn81.animals.length}));
+  add('v82e sokak: yalnız bizim ev dolar, diğer evler hiç dolmaz; hayvanlar 20\'den fazla olabilir (en çok 36)',a.st===1&&a.fs>=1&&a.hf>0&&a.hs===0&&a.an>12&&a.an<=36,JSON.stringify(a));
+  const smp=()=>w.evaluate(async()=>{const c=$('#sk78 canvas'),s=document.createElement('canvas');s.width=16;s.height=9;const t=s.getContext('2d',{willReadFrequently:true});t.imageSmoothingEnabled=true;t.imageSmoothingQuality='high';const o=[];let pv=null;const s2=document.createElement('canvas');s2.width=2;s2.height=2;const t2=s2.getContext('2d',{willReadFrequently:true});
+   for(let q=0;q<150;q++){t.drawImage(c,0,0,16,9);const d=t.getImageData(0,0,16,9).data;let av=[0,0,0];for(let i=0;i<d.length;i+=4){av[0]+=d[i];av[1]+=d[i+1];av[2]+=d[i+2]}av=av.map(v=>v/144);
+    const cw=c.width,ch=c.height;t2.clearRect(0,0,2,2);[[0,0],[cw-1,0],[0,ch-1],[cw-1,ch-1]].forEach(([X,Y],i)=>t2.drawImage(c,X,Y,1,1,i&1,i>>1,1,1));const cp=t2.getImageData(0,0,2,2).data,cor=[0,1,2,3].map(i=>cp[i*4+3]?cp[i*4]+cp[i*4+1]+cp[i*4+2]:0);
+    o.push({z:fn81.zoom,j:pv?Math.max(...av.map((v,i)=>Math.abs(v-pv[i]))):0,c:Math.min(...cor)});pv=av;await new Promise(r=>requestAnimationFrame(r))}
+   let mono=true;for(let i=1;i<o.length;i++)if(o[i].z>o[i-1].z+1e-6)mono=false;return {mono,z0:+o[0].z.toFixed(2),z1:+o[o.length-1].z.toFixed(2),j:+Math.max(...o.map(q=>q.j)).toFixed(1),c:Math.min(...o.map(q=>q.c))}});
+  await w.evaluate(()=>fn81.fill(1));const z1=await smp();await W(300);
+  const m0=await w.evaluate(()=>({st:fn81.stage,cov:fn81.cover,mi:fn81.minis}));for(let i=0;i<5;i++){await w.mouse.click(r[0]+r[2]*(.2+.12*i),r[1]+r[3]*.3);await W(250)}await W(5000);
+  const m1=await w.evaluate(()=>({cov:fn81.cover,mi:fn81.minis,fs:fn81.fedS,hs:fn81.houses2.length}));
+  await w.evaluate(()=>fn81.go(3));const z2=await smp();await W(2500);const b3=await w.evaluate(()=>({st:fn81.stage,mi:fn81.minis,fs:fn81.fedS}));
+  add('v82e harita uzaklaşması sokak→mahalle→Boğaz: z 16→4→1 tekdüze azalır, köşeler hiç boş değil, ardışık karelerde ortalama renk farkı < 18',z1.mono&&z1.z0>12&&z1.z1===4&&z2.mono&&z2.z0>3&&z2.z1===1&&z1.c>0&&z2.c>0&&z1.j<18&&z2.j<18,JSON.stringify({z1,z2}));
+  add('v82e mahalle: dokunma mama örtüsü yayar (evler dolmaz), minik hayvanlar örtüde beslenir (en çok 160); Boğaz\'da 420 minik hayvan',m0.st===2&&m1.cov>m0.cov&&m1.mi>=60&&m1.mi<=160&&m1.fs>0&&m1.hs===0&&b3.st===3&&b3.mi===420,JSON.stringify({m0,m1,b3}));
+  await w.evaluate(()=>fn81.go(4));for(let i=0;i<40&&await w.evaluate(()=>fn81.stage)<5;i++)await W(250);await W(800);await w.evaluate(()=>fn81.fill(5));await W(1200);
+  const g=await w.evaluate(()=>({st:fn81.stage,mi:fn81.minis,fs:fn81.fedS}));
+  add('v82e dünya: karada 360 minik hayvan, mama altına gelince beslenir',g.st===5&&g.mi===360&&g.fs>20,JSON.stringify(g));
+  add('v82e final sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){

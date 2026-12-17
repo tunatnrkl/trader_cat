@@ -428,3 +428,13 @@ Satır numarası yerine `grep -n` ile ara:
   - **v81e final:** `GEO81` (gömülü harita: küre RLE + 4 vektör LOD), `geo81/geoV81/gpath81`, sahne üreticileri `street81/hill81/strait81`, sprite `an81`, motor `fn81Start(done)` (= `sk78Start` = `fw79Start`; aşama `go(n)`, kayıt `S.fin81`; test arayüzü `window.fn81`, eski `window.sk78`), oda → pencere `win81` (`room80` sarmalı).
     Jenerik `CREDITS81/DEVS81/crStats81/crHTML81/crOpen81` (`window.cr81`), `roomBack81` (`S.room81`), `showEndText`/`playFinal` sarmalları. Müzik `TH81/MU81K/m81make/mus81/mus81bell` (`window.m81`). Altın `goldOk81/gold81` (`S.set.gold81`; `set68` ve `openTree` sarmalları).
 - Smoke: "3x" v81e final (masa + telefon), "3z-a…3z-d" v81a–d; ayrı süreç `araclar/qa/muzik81.js` (tam modda).
+
+## v82 (2026-12-17) — şartname `docs/v82-prompt.md`, belge `docs/tasarim/v82-tasarim.md`
+- `<style id="v82">` (v81 stilinden sonra): başarım ızgarası `.al79.g82` (`--t82`, `.ok82`), klasör karartması `.fz82` + `#os79.fo82`, silme onayı `.dc82`, kamera filtre şeridi `.fs82` + küçük resim `.th82`, tanıtım karartması `.dm82` / `.ct82` / balon `.tl82`, Volatilite eğitimi balonu `#cv79o .cb82`.
+- "v82 BAŞLA … v82 SON" JS (v81 SON'dan sonra):
+  - **a:** `treatDrop66` yeniden (yalnız satır parlar), `achFit82` + `ACHX79b.draw` sarmalı. `pourSeq`'te (yerinde) finalde paket gizlenmez.
+  - **b:** `fz82` (rd81 sarmalı), `del81` sarmalı (klasör içeriğiyle), `delInfo82/ask82` (onay; `dgEnd81` ve `cm81` "Sil" buraya gider).
+  - **c:** `FL82`, `cf82()`, `flt82`, `camRaw82` + `camShot79` sarmalı, `th82`, `fs82`, `fp82`; `APX79.cam.on/click` sarmalları (`S.set.cf82`).
+  - **d:** `rrp82/hit82`, `fcCat82` (fc80 `place()` içinden çağrılır), `cvDim82` + `cv79Start` sarmalı.
+  - **e (final):** `C82` (harita merkezi), `Z82` (z seviyeleri 16/4/1), `HAL82/halic82` (Haliç oyma; `strait81` de çağırır), `mahalle82(W,H)` (`hill81` yerine). `fn81Start` içinde yerinde: `fedS/homeFill/zoomZ/cov2/SNAP`, `stepAnimals` (sokak: ayrılma), mahalle `dep2/cvAt/food2/mini2/land2/stepM2` (`CV2/LD2/FB`, `HM2` bizim ev), `go()` (dönüşümler, `dot3`), `G5A/drawG5A` (dünya hayvanları), harita kamerası `LB/LMk/camAt/lay/zoomDraw`. Test: `fn81.zoom/fedS/cover/minis/homeFill/houseFills/mini5`.
+- Smoke: "3y) v82" (masa + telefon), "3y-e) v82 final".
