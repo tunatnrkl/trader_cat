@@ -4597,6 +4597,39 @@ body:has(#fc80.ct82) #catsay66{visibility:hidden}
 #stage.tel #cv79o .cb82{max-width:520px;font-size:22px;padding:18px 20px}
 body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 </style>
+<style id="v83">
+/* v83 (kullanıcı 12-17): kedinin bütün tanıtım ve konuşma balonları oyun başındaki balon (#sil .sb) gibi: lacivert zemin, altın çerçeve,
+   altın kalın başlık + açık lavanta metin, kedinin başının üstünde aşağı bakan kuyruk; karartmada kedi kendi siluetiyle aydınlık */
+.b83{box-sizing:border-box;max-width:400px;padding:12px 16px;border-radius:14px;background:rgba(11,16,36,.97);color:#F5F7FF;box-shadow:0 0 0 1.5px #FFB627,0 18px 40px rgba(0,0,0,.5);font:700 20px/1.3 var(--k-fr);text-align:left}
+.b83 .h83{display:block;color:#FFB627;font:700 20px/1.3 var(--k-fr)}
+.b83 .s83{display:block;margin-top:6px;color:#BAC5F2;font:700 16px/1.35 var(--k-fr)}
+.b83 .c83{display:block;margin-top:8px;color:#8E9AD0;font:500 14px/1.3 var(--k-fr)}
+.b83 .c83[hidden]{display:none}
+.b83 .t83{position:absolute;left:var(--tx83,24px);bottom:-18px;width:0;height:0;border:9px solid transparent;border-top-color:#FFB627;pointer-events:none}
+.b83.dn83 .t83{top:-18px;bottom:auto;border-top-color:transparent;border-bottom-color:#FFB627}
+.b83.nt83 .t83{display:none}
+#fc80.ct83 .tx80{background:rgba(11,16,36,.97);color:#F5F7FF;box-shadow:0 0 0 1.5px #FFB627,0 18px 40px rgba(0,0,0,.5);border-radius:14px;padding:12px 16px;max-width:400px}
+#fc80.ct83 .tx80::after{display:none}
+#fc80.ct83 .tx80 em,#fc80.ct83 .tx80>button{display:none}
+#fc80.ct83 .tx80 p{margin:0}
+#fc80.ct83 .tx80 small{color:#BAC5F2;font:700 15px/1.35 var(--k-fr)}
+#fc80.ct83 .dm82,#cv79o.ct83 .dm82{display:none}
+#fc80.ct83 .sp80,#cv79o.ct83 .sp79{box-shadow:0 0 0 2px #FFB627}
+#fc80 .cv83,#cv79o .cv83{position:absolute;left:0;top:0;pointer-events:none}
+#fc80.ct83[data-w="next"] .bk80{cursor:pointer}
+#cv79o.ct83 .cb82{background:rgba(11,16,36,.97);color:#F5F7FF;box-shadow:0 0 0 1.5px #FFB627,0 18px 40px rgba(0,0,0,.5);border-radius:14px;padding:12px 16px;max-width:400px}
+#cv79o.ct83 .cb82::after{display:none}
+#stage #catsay66.b83{width:max-content;max-width:360px;padding:12px 16px;border-radius:14px;background:rgba(11,16,36,.97);color:#F5F7FF;box-shadow:0 0 0 1.5px #FFB627,0 18px 40px rgba(0,0,0,.5)}
+#stage #catsay66.b83::after{display:none}
+#stage #catsay66.b83 .h83{font-size:18px}#stage #catsay66.b83 .s83{font-size:15px}
+#stage.tel .b83,#stage.tel #fc80.ct83 .tx80,#stage.tel #cv79o.ct83 .cb82{max-width:760px;padding:18px 22px}
+#stage.tel .b83 .h83{font-size:30px}#stage.tel .b83 .s83{font-size:24px}#stage.tel .b83 .c83{font-size:20px}#stage.tel #fc80.ct83 .tx80 small{font-size:22px}
+#stage.tel #catsay66.b83{max-width:560px}#stage.tel #catsay66.b83 .h83{font-size:32px}#stage.tel #catsay66.b83 .s83{font-size:26px}
+#stage.tel .b83 .t83{border-width:14px;bottom:-28px}#stage.tel .b83.dn83 .t83{top:-28px;bottom:auto}
+#stage #catsay66.b83 .h83{font-size:18px}#stage #catsay66.b83 .s83{font-size:15px}
+#stage.tel #fc80.ct83 .tx80 .h83,#stage.tel #cv79o.ct83 .cb82 .h83{font-size:36px}#stage.tel #fc80.ct83 .tx80 .s83,#stage.tel #cv79o.ct83 .cb82 .s83{font-size:28px}#stage.tel #fc80.ct83 .tx80 .c83{font-size:22px}
+#stage.tel #catsay66.b83 .h83{font-size:32px}#stage.tel #catsay66.b83 .s83{font-size:26px}
+</style>
 </head><body>
 <div id="stage"><div class="floor f1"></div><div class="floor f2"></div>
  <aside class="col" id="left">
@@ -4631,7 +4664,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v80 · 1849bf6+ · 2026-12-17';
+const BUILD='v80 · f47410b+ · 2026-12-17';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -12523,6 +12556,69 @@ function mahalle82(W,H){const[c,t]=cnv81(W,H),V={cx:C82.lon,cy:C82.lat,ppd:4*H/(
  const GW=Math.ceil(W/2),GH=Math.ceil(H/2),land=new Uint8Array(GW*GH);for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)if(!water(i*2+1,j*2+1))land[j*GW+i]=1;
  return {c,V,water,sea:water,houses:[],land,GW,GH}}
 /* ===================== v82 SON ===================== */
+/* ===================== v83 BAŞLA ===================== */
+/* v83 (kullanıcı 12-17): (a) masaüstü tanıtımı 2. işlemden hemen sonra açılır, takılı kalmaz; (b) kedinin bütün balonları oyun başındaki balon gibi
+   (lacivert, altın çerçeve, altın başlık + lavanta metin, kedinin başının üstünde kuyruk; karartmada kedi siluetiyle aydınlık, devam için her yere dokunulur);
+   (c) masaüstü arka planı ilk hali (düz lacivert, gümüş fırça yalnız seçilirse). */
+/* ---- v83b balon ---- */
+function split83(t){t=String(t||'').trim();const m=t.match(/^([\s\S]{3,90}?[^\d\s][.!?…:])\s+([\s\S]+)$/);return m?[m[1],m[2]]:[t,'']}
+function fill83(el,t){const[a,b]=split83(t);el.textContent='';const h=document.createElement('b');h.className='h83';h.textContent=a;el.appendChild(h);
+ if(b){el.appendChild(document.createTextNode(' '));const s=document.createElement('span');s.className='s83';s.textContent=b;el.appendChild(s)}el._t83=el.textContent}
+function tail83(box){let t=box.querySelector(':scope>.t83');if(!t){t=document.createElement('i');t.className='t83';box.appendChild(t)}return t}
+/* balon yeri (sahne birimi): kedinin başının üstünde ortalı; hedefle çakışırsa önce hedefin soluna, olmazsa hedefin üstüne */
+function pos83(box,W,H,q,r){const tel=$('#stage').classList.contains('tel'),tw=box.offsetWidth,th=box.offsetHeight,g=tel?32:20,ax=q.x+q.w*.5,ay=q.y+q.h*.06;
+ let L=ax-tw/2,T=ay-th-g;const cl=()=>{L=Math.max(8,Math.min(W-tw-8,L));T=Math.max(8,Math.min(H-th-8,T))};cl();
+ if(r&&hit82({x:L,y:T,w:tw,h:th},r)){const L2=r.x-tw-14;if(L2>=8&&L2+tw>q.x-tw*.6)L=L2;else{const T2=r.y-th-g;if(T2>=8)T=T2;else L=r.x+r.w+14}cl()}
+ const tl=ax>=L+14&&ax<=L+tw-14&&T+th<=ay&&ay-(T+th)<g+70;box.classList.toggle('nt83',!tl);box.classList.remove('dn83');
+ box.style.setProperty('--tx83',Math.round(Math.max(12,Math.min(tw-(tel?40:30),ax-L-(tel?14:9))))+'px');
+ box.style.left=Math.round(L)+'px';box.style.top=Math.round(T)+'px';box.style.right='auto';box.style.bottom='auto'}
+/* karartma: oyun başındaki gibi; hedef yuvarlak köşeli, kedi kendi siluetiyle açık */
+function dim83(o,r){let c=o.querySelector(':scope>.cv83');if(!c){c=document.createElement('canvas');c.className='cv83';c.setAttribute('aria-hidden','true');o.insertBefore(c,o.firstChild)}
+ const st=$('#stage'),W=st.offsetWidth,H=st.offsetHeight,k=Math.min(2,window.devicePixelRatio||1);if(c._w!==W||c._h!==H||c._k!==k){c._w=W;c._h=H;c._k=k;c.width=Math.round(W*k);c.height=Math.round(H*k);c.style.width=W+'px';c.style.height=H+'px'}
+ const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,W,H);x.fillStyle='rgba(10,8,16,.76)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='destination-out';x.imageSmoothingEnabled=false;
+ if(r){x.beginPath();if(x.roundRect)x.roundRect(r.x,r.y,r.w,r.h,12);else x.rect(r.x,r.y,r.w,r.h);x.fill()}
+ const cw=$('#catw');if(cw)cw.querySelectorAll('canvas').forEach(v=>{if(!v.getClientRects().length||!v.width)return;const q=st2l79(v);try{x.drawImage(v,q.x,q.y,q.w,q.h)}catch(e){}});
+ x.globalCompositeOperation='source-over'}
+function loop83(o,fn){if(o._l83)return;o._l83=1;let t0=0;const f=now=>{if(!document.body.contains(o))return;if(now-t0>=32||RM79()&&now-t0>=200){t0=now;try{fn()}catch(e){}}requestAnimationFrame(f)};requestAnimationFrame(f)}
+const catQ83=()=>{const cw=$('#catw');if(!cw||!cw.getClientRects().length||!cw.offsetWidth)return null;const q=st2l79(cw);return q.w<4?null:q};
+/* odak aracı (fc80): v82'nin siyah/sarı balonu yerine oyun başı balonu */
+fcCat82=function(d,tx,r,W,H){const q=catQ83();if(!q)return false;const st=$('#stage');if(q.x>st.offsetWidth||q.y>st.offsetHeight)return false;
+ d.classList.add('ct82','ct83');tx.classList.add('b83');const p=tx.querySelector('p');if(p&&p.textContent!==p._t83)fill83(p,p.textContent);
+ let c=tx.querySelector('.c83');if(!c){c=document.createElement('span');c.className='c83';c.textContent=L('Devam etmek için herhangi bir yere tıkla');tx.appendChild(c)}
+ c.hidden=!(d.dataset.w!=='click'||d._fb83);tail83(tx);pos83(tx,W,H,q,r);
+ if(!d._c83){d._c83=1;d._i83=-1;const go=()=>{if(!FC80.on||!(d.dataset.w!=='click'||d._fb83))return;if(performance.now()-(d._t83||0)<350)return;try{FC80.next()}catch(e){}};
+  d.querySelectorAll('.bk80').forEach(b=>b.addEventListener('click',go));tx.addEventListener('click',go);
+  loop83(d,()=>{const i=d.dataset.i;if(i!==d._i83){d._i83=i;d._t83=performance.now();d._m83=0;d._fb83=0}
+   const sp=d.querySelector('.sp80'),rr=sp&&sp.style.display!=='none'&&sp.style.width?{x:parseFloat(sp.style.left),y:parseFloat(sp.style.top),w:parseFloat(sp.style.width),h:parseFloat(sp.style.height)}:null;
+   /* hedefi tıklanacak adımda hedef 1,5 sn görünmezse balon "her yere dokun"a döner: tanıtım takılı kalmaz */
+   if(d.dataset.w==='click'&&!rr){if(d._dt83&&i==='0'){try{bk79()}catch(e){}if(deskOn79()){d._t83=0;try{FC80.next()}catch(e){}return}}if(!d._m83)d._m83=performance.now();else if(performance.now()-d._m83>1500)d._fb83=1}else d._m83=0;
+   dim83(d,rr)})}
+ return true};
+/* Volatilite eğitimi (cv79): aynı balon + siluet karartma */
+cvDim82=function(){const o=$('#cv79o');if(!o)return;const st=$('#stage'),W=st.offsetWidth,H=st.offsetHeight,c=document.querySelector('#up68 .uc68[data-k="cup"]');o.classList.add('ct82','ct83');
+ let tx=o.querySelector('.cb82');if(!tx){tx=document.createElement('div');tx.className='cb82';o.appendChild(tx)}tx.classList.add('b83');const msg=L('Bak, bu Volatilite. Grafiği sakinleştirir. Hadi ilkini birlikte alalım.');
+ if(tx._m!==msg){tx._m=msg;fill83(tx,msg)}tail83(tx);
+ const g=(e,p)=>{if(!e||!e.getClientRects().length||!e.offsetWidth)return null;const q=st2l79(e);return {x:q.x-p,y:q.y-p,w:q.w+2*p,h:q.h+2*p}};const r=g(c,8),q=catQ83();
+ if(!q){tx.style.display='none'}else{tx.style.display='';pos83(tx,W,H,q,r)}o._r83=r;loop83(o,()=>dim83(o,o._r83))};
+/* kedinin konuşma balonu (ipuçları, uyarılar): aynı görünüm, kedinin başının üstünde */
+cb81=function(){const b=$('#catsay66'),w=$('#catw'),p=$('#catp'),st=$('#stage');if(!b||!w||!p||!st)return;const pr=p.getBoundingClientRect(),k=pr.width/(p.offsetWidth||1)||1,wr=w.getBoundingClientRect(),sr=st.getBoundingClientRect();if(!wr.width)return;
+ const tel=st.classList.contains('tel'),ks=sr.width/(st.offsetWidth||1)||1,bw=b.offsetWidth*k,bh=b.offsetHeight*k,ax=wr.left+wr.width*.5,ay=wr.top+wr.height*.06,g=(tel?32:20)*ks;
+ let Lx=ax-bw/2,T=ay-bh-g;Lx=Math.max(sr.left+8*ks,Math.min(sr.right-bw-8*ks,Lx));T=Math.max(sr.top+8*ks,T);
+ b.style.right='auto';b.style.bottom='auto';b.style.left=Math.round((Lx-pr.left)/k)+'px';b.style.top=Math.round((T-pr.top)/k)+'px';
+ b.style.setProperty('--tx83',Math.round(Math.max(12,Math.min(b.offsetWidth-(tel?40:30),(ax-Lx)/k-(tel?14:9))))+'px');b.classList.toggle('nt83',!(ax>=Lx+14*ks&&ax<=Lx+bw-14*ks))};
+{const c0=catSay66;catSay66=function(t){const r=c0.apply(this,arguments);try{const b=$('#catsay66');if(b){b.classList.add('b83');fill83(b,b.textContent);tail83(b);cb81()}}catch(e){}return r}}
+/* ---- v83a masaüstü tanıtımı: 2. işlem kapanınca (açık pozisyon yokken) hemen; "Başla"ya basılırsa önce tanıtım ---- */
+const dtDue83=()=>(S.dt80|0)<1&&(st79().a.n|0)>=2&&!S.over&&!!S.fix&&PW79()&&!NOMENU&&!G.pt;
+const calm83=()=>{if(G.st!=='active')return calm80();const s=G.st;G.st='x';try{return calm80()}finally{G.st=s}};
+{let t0=0;setInterval(()=>{try{if(dtDue83()&&calm83()){if(!t0)t0=performance.now();if(performance.now()-t0>500){t0=0;dt80Start()}}else t0=0}catch(e){}},150)}
+{const s0=start;start=function(){try{if(dtDue83()&&G.st==='ready'&&calm80()){dt80Start();return}}catch(e){}return s0.apply(this,arguments)}}
+{const d0=dt80Start;dt80Start=function(){const k=(S.dt80|0)<1;const r=d0.apply(this,arguments);try{const d=$('#fc80');if(k&&d)d._dt83=1}catch(e){}return r}}
+/* ---- v83c masaüstü arka planı: seçilmemişse ilk hali (düz lacivert) ---- */
+{const w0=wall81;wall81=function(){try{const o=$('#os79'),dk=o&&o.querySelector('#dsk79');if(dk&&!dk81().wall){if(dk._w!=='-'){dk._w='-';dk.classList.remove('wp81');dk.style.backgroundImage=''}return}}catch(e){}return w0.apply(this,arguments)}}
+{const g0=APX79.gal&&APX79.gal.draw;if(g0)APX79.gal.draw=function(el){const r=g0.apply(this,arguments);try{if(!dk81().wall){const b=el.querySelector('[data-wp81="7"].cu81');if(b)b.classList.remove('cu81')}}catch(e){}return r}}
+Object.assign(I18N.en,{'Devam etmek için herhangi bir yere tıkla':'Click anywhere to continue'});
+/* ===================== v83 SON ===================== */
 
 /* ===================== v75 SON ===================== */
 </script></body></html>
