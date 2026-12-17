@@ -270,3 +270,10 @@
 - Altın kaplama (`data-gold` + `S.set.gold81`, vars. açık): final bitince (madalya) gümüş değişkenler altına döner (monitör, paneller, düğmeler, v81d banka/LED bağlayıcı); yazı koyu kahve #3B2A12 (kontrast ≥ 4,5). Aç/kapa: Pati Dükkânı üstünde satır + Ayarlar.
 - Smoke: eski v79f final testleri (fw79) v81e'ye göre yeniden yazıldı (3x masa + telefon), v78/v80 final testleri yeni motora uyarlandı.
 - Denge değişmedi.
+
+## 2026-12-17 — v81f (smoke, ekranlar, belgeler)
+- Ekranlar `docs/tasarim/v81-ekran/` (masa + telefon, 22'şer: oda/LED/para/lamba, masaüstü, galeri, kamera, oyunlar, banka, dükkân süsleri, finalin her aşaması, Teşekkürler, altın oda, ayarlar).
+- Final süresi ölçüldü: 45 sn yardım eşiğiyle dokunmadan ~4,5 dk (şartname ~4) → eşik 35 sn; yeniden ölçüm dokunmadan ~4,3 dk, oynayarak ~3,7 dk.
+- Ekran çekerken bulundu: Ayarlar'daki "Altın kaplama" satırı "Görünüm" yerine "Oyun" sekmesine düşüyordu (`set68` sınıflandırması) → satır her çizimde Görünüm'e bağlanır.
+- Belgeler: `docs/tasarim/v81-tasarim.md`, CLAUDE.md v81 satırı, kod haritası v81 bölümü.
+- Denge değişmedi.

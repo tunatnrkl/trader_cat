@@ -417,3 +417,14 @@ Satır numarası yerine `grep -n` ile ara:
 - "v80 BAŞLA … v80 SON" JS (v79 SON'dan sonra): göç (`wi80/dt80/nt80`), `FC80/fc80`, `calm80`, `wi80Intro`, `OPT80/guide80` + `op79Open` sarmalı, `DESK80/DGR80`, `deskRender79` (yeni), `APX79.dgr/not`, `tip80`, `DT80/dt80Start`, `bp68` sarmalı, `PTR80`, `room80`.
 - Kaynakta değişenler: `defS` (yeni alanlar), `tier79` (tanıtım öncesi 1), `png79`/modem görünürlüğü, masaüstüne gidiş kapıları (`dt80`), `playFinal` (zemin ölçüsü, altın paket, hayvan gelişi), v78 `playFinal` sarmalı (`room80`), `fw79Start` (ölçekli hayvanlar, `inView/autoF/spawn80`, HUD).
 
+
+## v81 (2026-12-17) — şartname `docs/v81-prompt.md`, belge `docs/tasarim/v81-tasarim.md`
+- `<style id="v81">` (v80 stilinden sonra): v81a balon, v81b masaüstü ızgarası/menü/çöp/görev çubuğu, v81c galeri/kamera/oyun kabuğu, v81d para paneli, lamba, LED şeridi + bağlayıcı, dükkân "Bilgisayar süsleri", gümüş banka cihazı; v81e jenerik `#cr81`, final yazısı, altın kaplama `html[data-gold]` değişken setleri.
+- "v81 BAŞLA … v81 SON" JS (v80 SON'dan sonra), bölüm başlıkları `/* ---- v81x §… ---- */`:
+  - **v81a:** `cb81` (kedi balonu sol üstte), `G.hold81` (2. işlemden sonra masaüstü tanıtımı beklerken Oto-tur bekler).
+  - **v81b masaüstü:** kayıt `S.dk81` (`dk81()`, göç `dkNew81`), `rd81` çizim, `dgStart81/dgMove81/dgEnd81` sürükle, `bxStart81…` kutu seçimi, `cm81` menü, `rn81` ad, `newF81` klasör, `del81/joke81` çöp, `tg81` Trading yeniden yükleme, `apps81/dl81/dlTick81` mağaza indirme, `tb81` görev çubuğu, `ss81/aoff81` ekran koruyucu, `sq81/sec81` gizli klasör, `ik81` Bobby/Oto kurulum odağı.
+  - **v81c:** oyun kabuğu `MG81` (`mgOn81/mgNew81/mgLoop81/mgOver81`, rekor `S.mg81`; anahtarlar `mgr/mgk/mgy/mgl`), galeri `wall81/wpx81/photo81/gdrag81`, kamera `cvw81` (kutucuk + 1×–4×).
+  - **v81d:** banka cihazı (`APX79.bnk` görünümü), `fc81` ikonlar + `fitCash81` (bakiye sığdırma; `cashShow62` de çağırır), `lamp81/shad81/mref81` lamba, `LEDS81/ledShop81/strip81/led81` LED (kayıt `S.cos.led`, `S.cos.ledC`; ayar `S.set.ledbl`).
+  - **v81e final:** `GEO81` (gömülü harita: küre RLE + 4 vektör LOD), `geo81/geoV81/gpath81`, sahne üreticileri `street81/hill81/strait81`, sprite `an81`, motor `fn81Start(done)` (= `sk78Start` = `fw79Start`; aşama `go(n)`, kayıt `S.fin81`; test arayüzü `window.fn81`, eski `window.sk78`), oda → pencere `win81` (`room80` sarmalı).
+    Jenerik `CREDITS81/DEVS81/crStats81/crHTML81/crOpen81` (`window.cr81`), `roomBack81` (`S.room81`), `showEndText`/`playFinal` sarmalları. Müzik `TH81/MU81K/m81make/mus81/mus81bell` (`window.m81`). Altın `goldOk81/gold81` (`S.set.gold81`; `set68` ve `openTree` sarmalları).
+- Smoke: "3x" v81e final (masa + telefon), "3z-a…3z-d" v81a–d; ayrı süreç `araclar/qa/muzik81.js` (tam modda).

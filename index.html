@@ -4551,7 +4551,7 @@ html[data-gold] .sg81>button[role="radio"]{color:#6B4C12}html[data-gold] .sg81>b
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v80 · d50368d+ · 2026-12-17';
+const BUILD='v80 · afe91b2+ · 2026-12-17';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -12012,8 +12012,8 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
     for(const d of dots){d.w-=dt;if(d.w<=0||Math.hypot(d.tx-d.x,d.ty-d.y)<1){d.w=R(1,4);let k=0;do{d.tx=d.x+R(-14,14);d.ty=d.y+R(-10,10);k++}while(S3.water(d.tx,d.ty)&&k<6)}const dx=d.tx-d.x,dy=d.ty-d.y,L3=Math.hypot(dx,dy)||1;if(!S3.water(d.x+dx/L3,d.y+dy/L3)){d.x+=dx/L3*Math.min(L3,6*dt);d.y+=dy/L3*Math.min(L3,6*dt)}}}
    if(stage===4){zt+=dt/ZD;for(const c of clouds){if(live){const k=Math.max(0,1-Math.hypot(c.px-ptr.x,c.py-ptr.y)/40);c.ox+=(c.px-ptr.x)*k*dt*3;c.oy+=(c.py-ptr.y)*k*dt*3}}if(zt>=1)go(5)}
    if(stage===5&&!dny&&!drag&&!RMf)rot+=dt*.22}
-  /* yardım: bir aşama 45 sn'yi geçerse kendiliğinden ilerler (oyuncu bırakmışsa da final biter) */
-  if(phase==='play'&&!trn&&el>45){aT-=dt;if(aT<=0){aT=stage===5?.5:.18;
+  /* yardım: bir aşama 35 sn'yi geçerse kendiliğinden ilerler (oyuncu bırakmışsa da final biter) */
+  if(phase==='play'&&!trn&&el>35){aT-=dt;if(aT<=0){aT=stage===5?.5:.18;
    if(stage===1){const h=S1.houses.find(o=>!o.me&&!o.fill&&!o.tg);if(h)fillHouse(h,now)}
    else if(stage===2){const h=S2.houses.filter(o=>!o.fill);if(h.length)fillH2(h[Math.floor(Math.random()*h.length)],now)}
    else if(stage===3){let X,Y,k=0;do{X=R(0,W);Y=R(0,H);k++}while(S3.water(X,Y)&&k<20);dep3(X,Y,16,1)}
@@ -12256,7 +12256,7 @@ const goldOk81=()=>!!(S.med79||(S.over&&S.done));
 function gold81(){goldDef81();const on=goldOk81()&&S.set.gold81!==0;document.documentElement.toggleAttribute('data-gold',on);return on}
 gold81();
 {const s0=set68;set68=function(){goldDef81();const r=s0.apply(this,arguments);try{gold81();const mb=$('#mb');if(G.mod==='s'&&mb&&goldOk81()&&!mb.querySelector('[data-set="gold81"]')){const p=mb.querySelector('[data-set="ledbl"]')||mb.querySelector('[data-set="ss81"]'),row=p&&p.closest('.it');
-  if(row){const d=document.createElement('div');d.className='it';d.dataset.st68='g';d.innerHTML=`<span>${L('Altın kaplama')}</span><button class="pbtn ${S.set.gold81!==0?'on':''}" data-set="gold81">${S.set.gold81!==0?L('AÇIK'):L('KAPALI')}</button>`;row.after(d);if(row.style.display==='none')d.style.display='none'}}}catch(e){}return r}}
+  if(row){const d=document.createElement('div');d.className='it';d.dataset.st68='g';d.innerHTML=`<span>${L('Altın kaplama')}</span><button class="pbtn ${S.set.gold81!==0?'on':''}" data-set="gold81">${S.set.gold81!==0?L('AÇIK'):L('KAPALI')}</button>`;row.after(d)}}const gr=mb&&mb.querySelector('[data-set="gold81"]'),gi=gr&&gr.closest('.it');if(gi){gi.dataset.st68='g';if(G.st68==='g')gi.style.removeProperty('display');else gi.style.setProperty('display','none','important')}}catch(e){}return r}}
 {const o0=openTree;openTree=function(){const r=o0.apply(this,arguments);try{const g=$('#ptree .ps-grid');if(g&&goldOk81()&&!g.querySelector('.gd81')){const d=document.createElement('div');d.className='ps-it gd81';const on=S.set.gold81!==0;
   d.innerHTML=`<i class="gp81"></i><b>${L('Altın kaplama')}</b><button type="button" class="ps-b ${on?'use':''}" data-gold81="1" aria-pressed="${on}">${on?L('AÇIK'):L('KAPALI')}</button>`;g.prepend(d)}}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ptree [data-gold81]');if(!b)return;e.stopPropagation();S.set.gold81=S.set.gold81===0?1:0;save();const on=S.set.gold81!==0;gold81();b.classList.toggle('use',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?L('AÇIK'):L('KAPALI');try{sfx2('click')}catch(er){}},true);

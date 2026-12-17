@@ -70,6 +70,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v80 (2026-12-16):** belge `docs/tasarim/v80-tasarim.md`, "v80 BAŞLA … v80 SON" JS + `<style id="v80">`, ekran `docs/tasarim/v80-ekran/`. Wi-Fi tanıtımı `wi80Intro` (`S.wi80`; öncesinde ping gizli, kademe 1), ping bozuk/kapalıyken gizli, Wi-Fi ilk seviye "Satın al".
   Odak aracı `fc80/FC80` (+ `calm80`). İkram kapağı koyu + tarif + kılavuz (`guide80`), çıkış yok. Masaüstü sol üst, çöp sağ altta, **Diğer** klasörü (`DGR80`), Not Defteri yazılır (`S.nt80`), ipuçları kediye dokununca (`tip80`).
   Masaüstü tanıtımı `dt80Start` (`S.dt80` 0/1/2; 2. işlemden sonra, geri düğmesi odaklı). Final: önce oda (altın paket) %40 → harita (`room80`), haritada imleçle/kendiliğinden besleme (`PTR80`, `autoF`, `spawn80`).
+- **v81 (2026-12-17):** şartname `docs/v81-prompt.md`, belge `docs/tasarim/v81-tasarim.md`, "v81 BAŞLA … v81 SON" JS + `<style id="v81">`, ekran `docs/tasarim/v81-ekran/`. Masaüstü ızgarası `S.dk81` (sürükle, klasör, çöp, mağaza indirme, ekran koruyucu, gizli klasör), galeri/kamera, 4 mini oyun (`MG81`, rekor `S.mg81`, ödül yok),
+  LED süsler (`S.cos.led`, 5 mod), para paneli 46 px, lamba ışığı, gümüş banka cihazı. **Büyük final** `fn81Start` (= `sk78Start`): oda → sokak → mahalle → Boğaz (gömülü Natural Earth `GEO81`) → bulutlu uzaklaşma → dünya → kapanış; aşama `S.fin81`, 35 sn'de kendiliğinden ilerler.
+  Teşekkürler jeneriği `crOpen81` (isimler `CREDITS81`, şimdilik 20 "—"), Odaya dön `S.room81`, müzik `m81make/mus81` (denetim `muzik81.js`), altın kaplama `html[data-gold]` + `S.set.gold81`. Global `.end` sınıfını kullanma (eski `display:none` kuralı).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar
