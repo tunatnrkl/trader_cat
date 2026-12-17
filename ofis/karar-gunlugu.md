@@ -219,3 +219,12 @@
 - Telefonda kedi balonu sağ panelin arkasında kalıyordu (v79'dan beri); konuşurken kedi katmanı öne alınır. Kapak/odak açıkken bildirimler bekler.
 - Denge değişmedi.
 
+
+## 2026-12-17 — v81a (kullanıcı: `docs/v81-prompt.md` "bu promtu uygula", hatalar)
+- Final odası: kedi ve Bobby `FK(4)` ile 4× çiziliyordu, odadaki boylarının ~1,5 katıydı. Ölçek artık `#catw` genişliğinden (`PK`). Mama yığını ekranın en altından yükselir.
+- Duvar posteri ve raf telefonda para panelinin altına giriyordu; `room62` telefonda 62 px aşağı (masa: yer değişmedi, aralık 33 px; telefon 14 px).
+- **Masaüstü tanıtımı açılmıyordu (kök neden):** `dt80Start` için `calm80()` 1,2 sn kesintisiz doğru olmalı; `G.st==='active'` iken yanlış. Oto-tur açıkken tur biter bitmez yeni tur başlıyor, 1,2 sn hiç sakin kalmıyordu. Ölçüm: aynı kayıtla v80'de 45 sn bekleyişte tanıtım yok, v81'de ~14 sn'de açıldı.
+  Çözüm: 2. işlemden sonra tanıtım bitene kadar Oto-tur bekletilir (`G.hold81`; oyuncunun kendi başlatması geçer). Güvenlik: sakin geçen 15 sn'de yine açılamazsa tanıtım atlanır, kedi "sol üstteki oka bas" der.
+- Kedi balonu kedinin sol üstünde, siyah zemin sarı yazı (`cb81`); odak balonları (`#fc80 .tx80`) da aynı renk.
+- Telefonda "Kurtarma turu" notunun 2. satırı ekran altında kesiliyordu (v80'de de vardı): yazı 34 → 27 px.
+- Denge değişmedi.

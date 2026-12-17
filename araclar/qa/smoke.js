@@ -647,6 +647,24 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.reload();await w.waitForTimeout(1200);
   const m=await w.evaluate(()=>({wi:S.wi80,dt:S.dt80,nt:typeof S.nt80,png:getComputedStyle($('#png79')).display}));
   add('v80 göç: eski kayıtta Wi-Fi tanıtımı ve masaüstü tanıtımı görülmüş sayılır, ping görünür, not boş',m.wi===1&&m.dt===2&&m.nt==='string'&&m.png!=='none',JSON.stringify(m));await w.context().close()}
+ // 3z-a) v81a: final odasında kedi/Bobby odadaki boyda, poster + raf aşağıda (para panelinden ayrı), masaüstü tanıtımı Oto-tur açıkken de gelir, kedi balonu sol üstte siyah/sarı
+ for(const [vn,ctx] of [['1600',{viewport:{width:1600,height:900}}],['844',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}]]){const w=await open(b,{q:'?nomenu',ctx});
+  const g=await w.evaluate(()=>{S.fix=0;S.cat66=0;S.shop67=0;ui();const r=e=>e.getBoundingClientRect();const ps=[...document.querySelectorAll('#room .a')].find(e=>e.querySelector('svg'));const c=$('#cashp');const cb=Math.max(r(c).bottom,...[...c.querySelectorAll('*')].map(k=>r(k).bottom));return {gap:ps?Math.round(r(ps).top-cb):-999}});
+  await w.evaluate(()=>{S.fix=1;ui();catSay66('Masaüstümüz hazır, sol üstteki oka bas.')});await w.waitForTimeout(400);
+  const cb=await w.evaluate(()=>{const a=$('#catsay66').getBoundingClientRect(),c=$('#catw').getBoundingClientRect(),cs=getComputedStyle($('#catsay66'));return {bg:cs.backgroundColor,col:cs.color,tl:a.right<=c.left+c.width*.5&&a.bottom<=c.top+c.height*.3,in:a.left>=0&&a.top>=0}});
+  add('v81 poster + raf para panelinin altında kalır ('+vn+'), kedi balonu kedinin sol üstünde, siyah zemin sarı yazı',g.gap>=6&&cb.bg==='rgb(11, 11, 16)'&&cb.col==='rgb(255, 197, 77)'&&cb.tl&&cb.in,JSON.stringify({g,cb}));await w.context().close()}
+ {let w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});const W=ms=>w.waitForTimeout(ms);
+  await w.evaluate(()=>{S.fix=1;S.introDone=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.cv79=1;S.wi80=1;S.vt66=1;S.in76=1;S.dt80=0;S.cash=D(500);S.auto=1;S.autoOn=1;st79().a.n=2;save()});
+  await w.goto(w.url().replace('?nomenu',''));await W(1500);await w.evaluate(()=>{try{menuHide()}catch(e){}});await W(600);await w.evaluate(()=>{SIL.steps.length=0;silNext()});
+  const t0=Date.now();let r=null;while(Date.now()-t0<25000){await W(400);r=await w.evaluate(()=>{if(SIL.cur&&!FC80.on){SIL.steps.length=0;silNext()}return {fc:FC80.on,dt:S.dt80,st:G.st}});if(r.fc||r.dt>=1)break}
+  const tx=await w.evaluate(()=>{const e=$('#fc80 .tx80');if(!e)return null;const cs=getComputedStyle(e);return cs.backgroundColor+'|'+cs.color});
+  add('v81 masaüstü tanıtımı 2. işlemden sonra Oto-tur açıkken de başlar (Oto-tur bekletilir); odak balonu siyah/sarı',(r.fc||r.dt>=1)&&tx==='rgb(11, 11, 16)|rgb(255, 197, 77)',JSON.stringify({r,tx,s:Math.round((Date.now()-t0)/100)/10}));
+  add('v81a sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});
+  await w.evaluate(()=>{S.fix=1;S.pr=3;S.cat66=1;S.shop67=1;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;S.food=1;S.op79=3;econSync();ui()});await w.waitForTimeout(300);
+  const cw=await w.evaluate(()=>$('#catw').getBoundingClientRect().width);await w.evaluate(()=>endGame());await w.waitForTimeout(3500);
+  const pk=await w.evaluate(()=>window.__fin&&window.__fin.PK);
+  add('v81 final odasında kedi ve Bobby odadaki boyunda çizilir',pk>0&&Math.abs(pk*64-cw)<cw*.12,JSON.stringify({pk,cw}));await w.context().close()}
  // 4) ekran boyutları x dil: taşma + çevrilmemiş metin + ekran görüntüsü
  const VP=[['1440x900',{viewport:{width:1440,height:900}}],['1024x640',{viewport:{width:1024,height:640}}],['844x390',{viewport:{width:844,height:390},isMobile:true,hasTouch:true}],['667x375',{viewport:{width:667,height:375},isMobile:true,hasTouch:true}]];
  for(const [n,ctx] of (process.env.QUICK?[]:VP))for(const lang of ['tr','en']){
