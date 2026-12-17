@@ -76,6 +76,8 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v82 (2026-12-17):** şartname `docs/v82-prompt.md`, belge `docs/tasarim/v82-tasarim.md`, "v82 BAŞLA … v82 SON" JS + `<style id="v82">`, ekran `docs/tasarim/v82-ekran/`. Başarımlar 4×4 gümüş kare (`.g82`); ikram açılınca ekrandan düşme yok (`treatDrop66`); klasör odağı yalnız bilgisayar içi (`.fz82`), dışa dokununca kapanır; her silmede bilgisayar içinde onay `ask82`, klasör içeriğiyle silinir;
   kamera 8 filtre `S.set.cf82` + sağ altta galeri küçük resmi `.th82`; kedili tanıtımlar (fc80 + cv79) kedinin sol üstünde siyah/sarı balon, hedef + kedi delikli karartma (`fcCat82`, `cvDim82`).
   **Final:** yalnız bizim ev dolar (`homeFill`), sokakta 36 hayvan; mahalle = Boğaz haritasının ×4 kesiti (`mahalle82`, merkez `C82`, Haliç `HAL82` elle), kalıcı mama örtüsü + 160 minik hayvan; Boğaz 420, dünya 360 minik hayvan; geçişler harita kamerası (`zoomDraw`, z 16→4→1, fotoğraf küçülmesi yok). Dokunmadan ~3,9 dk.
+- **v83 (2026-12-17):** şartname `docs/v83-prompt.md` (10 tur), belge `docs/tasarim/v83-tasarim.md`, "v83 BAŞLA … v83 SON" JS + `<style id="v83">`, ekran `docs/tasarim/v83-ekran/`. Masaüstü tanıtımı 2. işlemde, oyun başı stili kedi balonları, masaüstü düz lacivert.
+  **Final:** oda güneşli (`sun83`), pencereden çıkış (`win83`=`win81`, `WV83`, `#stage.wz83`, aşağı bakış `drawIntro`); sürekli mama (dokunma ekstra vermez), hayvan 360/1600/4200/3600; mahalle v81 ayrı evler (`mahalle83`); sahneler önceden `FIN83.prep()`; yükseliş `hAt` + 3 bulut katmanı + sis, küre `FC.GB`. Test `window.fn81` (`cloudsDir`, `grains`, `longest`…), smoke "3y-g".
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## Değişmez kurallar

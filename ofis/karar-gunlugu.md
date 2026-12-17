@@ -295,3 +295,10 @@
 - Harita kamerası: geçiş 2,4 sn, z logaritmik; ölçüm: z tekdüze, köşeler dolu, ortalama renk farkı ≤ 2 (sınır 18). Not: ilk ölçüm 40'larda çıktı, sebep ölçüm (64×36 örnekte ince desen + düşük kaliteli küçültme); yüksek kaliteli 16×9 ortalama ile doğrulandı. Geçişin ilk karesinde RAF zamanı go()'dan önce kaldığı için z 16'yı aşıyordu → k ≥ 0 sıkıştırıldı.
 - Dokunmadan süre ilk ölçümde 2,75 dk (mahalle 19 sn) → dokunmadan otomatik besleme ve hayvan gelişi yavaşlatıldı; ölçüm ~3,9 dk (v81 4,3).
 - Smoke 3y-e (v82 final, 5 kontrol); v81e testleri yeni davranışa uyarlandı. Denge değişmedi.
+
+## 2026-12-17 — v83 final animasyonu
+- Kullanıcı: dokununca ekstra mama yok, sürekli bol mama; hayvan en az 10×; eski (v81) ayrı evli mahalle; bulutlar toz/sis gibi ve doğru yönde, kamera aralarından geçsin; İstanbul→dünya takılmasın; pencereye yakınlaşıp dışarı çıkış; final havası güneşli; önce şartname, en az 8 tur deneme.
+- Şartname `docs/v83-prompt.md` 10 turda prototiplerle ölçülerek yazıldı, sonra uygulandı. Hayvan 36/160/420/360 → 360/1600/4200/3600 (minikler Uint32 tampon, büyükler ayna önbelleği).
+- Sokakta ilk denemede hayvanlar kenarda yığıldı (mama yanlarına düşüyordu, yürüme 14 px/sn) → yarısı kapılardan çıkar, mama sokağa yayılır.
+- Yükselişte oval Boğaz lekesi → dikdörtgen yumuşak kenar; küreden sonra uzayda gri bulut → bulutlar küre diskine kırpıldı.
+- Smoke 3y-e (v82 final) yerine 3y-g (v83 final, 7 kontrol). Denge değişmedi.
