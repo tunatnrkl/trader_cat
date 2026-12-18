@@ -172,15 +172,151 @@
 - Dükkân + Başarımlar birlikte, 1. katalog bitince Prestij Merkezi'nden (5 Pati); kupa simgesi o zamana kadar gizli. Prestij tuşu yalnız S.pr ≥ 1.
 - Prestij Merkezi'ne dön (basılı tut → onay penceresi): coin 2/10/50 (Kat. 4 için 250 varsayıldı), jackpot (sarı) 1/5/25 (125), süper (mavi) 2×; aynı prestij seviyesinde her coin/yıldız bir kez (`S.rp77`, yeni alan, varsayılan yok). Normal ikram prestiji eski formülle öder (denge simi değişmedi; dönüş isteğe bağlı ek Pati). Yedek `yedek/index.pre77.html`.
 
-## 2026-12-14 — v78 (kullanıcı istekleri)
-- Kestirme (`ks10`) 100 / 500 Pati; Sv 2 = 4. koşudan itibaren Katalog 2 de bitmiş başlar. 500, 1. katalog bitiminde kazanılan Pati ile alınamaz (kullanıcının isteği).
-- Kural değişti: Volatilite önce. Volatilite Sv n, Analiz Sv n−1 ister (v68'den beri her Volatilite Analiz Sv 2 istiyordu). Oyun ve sim (`araclar/denge/sim.js` aday listesi) aynı kural.
-- Denge (oturumun tek büyük değişikliği): ilk coin (Pebble) fiyatları Volatilite 6/15/30 (v78b; ilk hali 6/20/22), Analiz 8/10/30 $; diğer coinler v74 oranında. Kullanıcı örneği (Analiz 2 = 30) ile sim ortalama 1. koşu 0/8; ayrıntı `docs/tasarim/v78-tasarim.md`. Yedek `yedek/index-v77.html`.
-- Sim 8 tohum (v77 → v78): ortalama koşu 1 8/8 102,1 dk → 7/8 93,7 dk; koşu 2 61,7 → 59,7; koşu 3 69,7 → 71,8; koşu 4 104,0 → 104,6. İyi oyuncu hepsi 8/8 (30,1 / 27,0 / 34,3 / 38,5 dk). Bir tohumda ortalama oyuncu Analiz 1 + Volatilite 1 ile takılıyor; kullanıcıya bildirildi.
-- Mağaza kartı tıklanmadan sağ panel (yükseltmeler dahil) gizli; ayrı otomasyon kâğıdı kalktı, mağaza açılınca otomasyon açılır.
-- Coin kutucukları piksel plaka, piksel yıldızlar, daha derin sert iç gölge (renk/boyut/gümüş çerçeve/siyah tepsi aynı). Bitiş: altın mama dökülür, sonra kuş bakışı piksel sokakta 10 sokak hayvanı beslenir (`street78`), sonra eski bitiş yazısı.
-- Ekran görüntüsü alınamadı (bu ortamda tarayıcı yok); smoke koşulamadı, yeni v78 testi `araclar/qa/smoke.js` içinde. jsdom ile kontrol: fiyatlar, kilit, gizleme, Kestirme, sokak oyunu baştan sona (10/10 → bitiş yazısı).
-- Kayıt v53, yeni kalıcı alan yok. Yeni `!important` yok (gizleme mevcut `imp68` ile).
-- v78b: kullanıcı Volatilite 2 ile 3 arasındaki 2 $ farkı sordu. Ölçüm: takılmanın sebebi Analiz 2 fiyatı; Volatilite 3 yalnız süreyi uzatıyor. Volatilite 6/15/30 (yaklaşık 2 kat merdiven), sim ortalama 1. koşu 7/8.
-- v78b: 2. coin (Ember) yalnız Pebble'ın bütün seviyeleri alınınca açılır, aşama barı ve Sıradaki barı o sırada gizli (kullanıcı isteği). Grafik titremesinin nedeni: örnek noktaları her karede kayıyordu; sabit ızgara + dönüm noktaları. Tuval ≥2×. Kullanıcı yayını onayladı.
-- v78b sim (8 tohum, ortalama): koşu 1 81,4 dk 8/8 (Ember 9 → 18 dk), koşu 2 63,0, koşu 3 79,0, koşu 4 95,8; iyi 31,6/26,1/34,3/36,9; hepsi 8/8.
+## 2026-12-15 — v78 (kullanıcı istekleri)
+- Kestirme 100/500 Pati. Yükseltme sırası Volatilite → Analiz dönüşümlü ($6/$8/$20/$30 Pebble'da); 3. seviyeler 3,5×/5× (ilk coin ~16 dk yerine 33 dk olmasın).
+- Coin n+1 = coin n'nin tüm Volatilite + Analiz seviyeleri (kaldıraç şart değil: risk seçimi; şart olsa ilk coin ~33 dk). Eşik çubuğu kalktı.
+- Sağ panel mağaza kâğıdına kadar tamamen gizli; otomasyon kâğıdı kalktı. Coin kartları yeniden (madalyon, nokta grupları). Grafik sabit zaman ızgarası (titreme) + yüksek çözünürlük.
+- Final: altın mama dökme + oynanabilir sokak (hayvanları besle, ev taşar). Denge: toplam ~338 → ~234 dk (sim 6 tohum). Kayıt v53, yeni alan yok.
+
+## 2026-12-16 — v79a (şartname docs/v79-prompt.md §1–§3, §12)
+- Coin açılışı: v78 "önceki coinin tüm V+A seviyeleri" kuralı kalktı; eski eşik (needU) ×1,5 (`UTHK79`), kalibrasyon yok (kullanıcı "1,5 kat deneyelim").
+- Grafik genliği −%25 (`AMP79`, ratioAt = 1 + 0,75·(eski − 1); oyuncu, Bobby, robot hepsi); yıldız eşikleri `JPT` ×0,75 (yıldız oranı aynı kalsın diye). runJackpotTests eşikleri buna göre.
+- Analiz → Wi-Fi: coin başına 8 seviye, ortak numara 8i+1…8i+8, fiyat coin × 0,15/0,25/0,4/0,6/0,9/1,3/1,8/2,5 (`WFM79`); sıra V1 → W1–3 → V2 → W4–6 → V3 → W7–8 (`vOK79/wOK79`), boss yalnız Wi-Fi. Kötü haber sistemi kalktı (`newsGen` boş).
+- Ping kademesi t = min(8, 1 + ⌈(8(i+1) − W)/2⌉), W = açık coinlerdeki Wi-Fi toplamı; gecikme yalnız oyuncunun #main düğmesine gerçek dokunuşunda (tasfiye, tur sonu, oto satış, Bobby/robot gecikmez). Kademe 6–7 donma, 8 bağlantı hatası.
+- Sapma (kayıt): şartname "kademe 8'de açılmamış coinin açma düğmesi" diyor; oyunda coinler eşikle kendiliğinden açılıyor, açma düğmesi yok → kademe 8 yalnız Başla/Al/Sat'ı kilitler (pencere + kedi). Kedi "ekran geç tepki" cümlesi mağaza açıldıktan sonra (önce Wi-Fi alınamaz).
+- Masa: desk76 (mini dükkân + başarım kâğıdı) yerine modem (40 görünüm); dükkân/başarımlar v79c masaüstü uygulamalarına taşınacak, o zamana dek Prestij Merkezi'nden.
+- Sim: v78 kuralı varsayılan kapalı (`V78=1` ile denenir); ping gecikmesi tepkiye eklenir, donma ortalama gecikmeye katılır, kademe 8 coin oynanmaz; ortalama oyuncu en yüksek açık coinde kademe ≥ 4 (iyi ≥ 3) olunca parası yettiğinde önce Wi-Fi alır (yoksa diğer alımlar sürer — biriktirme kuralı ilk denemede Ember adımını 300 dk'ya çıkardı).
+- Sonuç (8 tohum): ortalama 127,7 / 140,0 / 110,8 / 139,3 = ~518 dk (8,6 sa; v78 ~234) · iyi 52,2 / 47,3 / 58,6 / 71,1 = ~229 dk. Duvarlar: Nova 51,5 (koşu 1), Zenith 24,2 (koşu 2), Titan 17,7 (koşu 1). 8 saati geçiyor → kullanıcıya uyarı; sayılar onaysız değiştirilmedi. Yedek `yedek/index.pre79.html`, `yedek/sim.pre79.js`.
+
+## 2026-12-16 — v79b + v79c (şartname §4–§6)
+- Ayrı kasalar: Bobby `S.bw`, robotlar `S.rw`; boş kasada işlem açılmaz (Bobby 45 sn'de bir uyarır, robot "KASA BOŞ"). Göç `wl79` bir kez: eski kayıtta kasalar 5× stake ile başlar.
+- Sim (kasalı, 8 tohum): koşu 1–4 ort. 120,3 / 141,9 / 115,2 / 141,1 dk, toplam ~518 dk (8,6 sa). 8 saati aşıyor; şartname §12.3 gereği sayılar değiştirilmedi, kullanıcıya bildirilecek.
+- Monitör: güç düğmesi, dişli, masaüstü + 12 uygulama (Trading, Bobby Bankası, Otomasyon, Başarımlar, Galeri, Pati Dükkânı, Posta, Hava, Defter, Kamera, Çöp Kutusu, Not Defteri). Oda kupası/ayar düğmesi kalktı (masaüstünde).
+- Prestij tuşu: basılı tut 1,2 sn → onay; yeniden başlatma Pati'si koşu Pati'sinin en çok %50'si (`rpCap79`).
+- Kamera fotoğrafları ayrı anahtar `trading-idle-foto` (en çok 12, 320×180 JPEG), ana kayıt büyümez.
+
+## 2026-12-16 — v79d + v79e (şartname §7–§10)
+- 16 başarım (`ACH79`, saf bölüm), ödül elle alınır (Başarımlar uygulaması, "Al · +X"); eski ACH68 artık puan vermez, `S.bp` korunur.
+- Puanlar: şartnamedeki 15/40/100/250 ölçeği ×0,18 ile ölçeklendi (3/7/18/46, 5/15/36, tek 36/46/55); toplam 989 ≈ 1,2 × dükkân toplamı (altın seri hariç 822). Bobby'nin Kumbarası eşikleri $1K/$1B/$1T/$1Qi.
+- Kedi Volatilite eğitimi: mağaza açılınca spot; para yetmezse kasanın tamamı alınır, yükseltme yine verilir (kartta gerçek fiyat).
+- İkram kapağı: su çevir, süt yukarı çek, ton halka + çevir, mama yırt; Enter adımları, RM tek dokunuş; açılmadan dökülmez. `S.op79` yeni koşuda sıfırlanır.
+- Katalog/mağaza kâğıdı: kapalı küçük kitap, Caveat (OFL, `docs/lisanslar/caveat-OFL.txt`) alt kümesi base64 gömülü, ağ isteği yok; sıcak hale RM'de sabit.
+
+## 2026-12-16 — v79f (şartname §11, §5.4)
+- Final sokağı (`sk78Start` → `fw79Start`) 4 aşamaya genişledi: sokak (zincir: doyan hayvan evine koşar, ev fışkırır) → mahalle ½ (büyük patlama, akıntılar) → şehir ¼ (altın nehirler, meydanda fıskiye, %85) → dünya (96×96 küre, %100 = başarım 16) → kapanış (dağ, gün batımı, kedi uyur, Bobby uzanır, "Herkes doydu.").
+- Ölçüm (masaüstü, başsız tarayıcı): tıklayarak ~1,5 dk, hiç tıklamadan ~2,2 dk + kapanış 10 sn. Her aşama tıklamasız da biter (kilitlenme yok).
+- Atla: kapanışa geçer, başarım verilmez; kapanışta ikinci Atla bitiş kartı. Yenilenirse kapanıştan (S.done). `S.st79.fed` ve `S.med79` (madalya, korunur) kayda yazılır.
+- Bitiş kartı başlığı madalyadan sonra "Bütün dünyayı doyurdun!".
+- Düzeltme: v79d'deki kısa ikram adları ("Süt" → "Milk") eski çeviriyi eziyordu; gerçek adlar kullanıldı. Gerçek tıklama testi artık başarım puanını kurulumda verir (puan elle alınıyor).
+- Düzeltme: masa fiziği kare başına en çok 4 adım (33 ms) atıyordu; kare 40–45 ms olan yavaş cihazda (başsız tarayıcı dahil) fizik ~%20 ağır çekim kalıyordu ve v69 zaman testleri sınırda düşüyordu. Üst sınır 6 adım (50 ms, `dt` sınırıyla aynı): 20 fps'te de gerçek zamanlı, 60 fps'te değişiklik yok.
+- Test düzeltmesi: v79c Posta testi her tıklamadan sonra listeyi yeniden bulur (yeniden çizim eski düğmeleri koparıyordu; piyasa haberi 1,5 sn'de gelirse yarış oluyordu).
+
+## 2026-12-16 — v80 (kullanıcı mesajı: Wi-Fi akışı, kapak odağı, masaüstü, final)
+- Wi-Fi Volatilite eğitiminden sonra kedi tanıtımıyla başlar; öncesinde ping gizli ve gecikme yok. Eski kayıtlar (eğitim görülmüş / Wi-Fi alınmış / prestij) tanıtımı görmüş sayılır.
+- Masaüstü ilk tamirde açılmaz; 2. işlemden sonra odaklı tanıtım. Bobby ve Otomasyon kilitli olduğu için tanıtımda atlanır.
+- "Pati Dükkânı düğmesi mamanın sağında": kullanıcı ekran görüntüsü gönderdi; eski `#pdukkan` (v61) idi. `applyCos` `display` stilini sıfırlayıp v68'in gizlemesini bozuyordu (prestijden sonra, ekran bozukken görünüyordu). Hep gizli yapıldı.
+- Final: önce oda (altın paket) ekranın %40'ı dolana kadar, sonra harita. Hata: gizli zemin yüzünden kapasite 0 → oda aşaması anında bitiyordu; zemin ölçüsü düzeltildi.
+- Telefonda kedi balonu sağ panelin arkasında kalıyordu (v79'dan beri); konuşurken kedi katmanı öne alınır. Kapak/odak açıkken bildirimler bekler.
+- Denge değişmedi.
+
+
+## 2026-12-17 — v81a (kullanıcı: `docs/v81-prompt.md` "bu promtu uygula", hatalar)
+- Final odası: kedi ve Bobby `FK(4)` ile 4× çiziliyordu, odadaki boylarının ~1,5 katıydı. Ölçek artık `#catw` genişliğinden (`PK`). Mama yığını ekranın en altından yükselir.
+- Duvar posteri ve raf telefonda para panelinin altına giriyordu; `room62` telefonda 62 px aşağı (masa: yer değişmedi, aralık 33 px; telefon 14 px).
+- **Masaüstü tanıtımı açılmıyordu (kök neden):** `dt80Start` için `calm80()` 1,2 sn kesintisiz doğru olmalı; `G.st==='active'` iken yanlış. Oto-tur açıkken tur biter bitmez yeni tur başlıyor, 1,2 sn hiç sakin kalmıyordu. Ölçüm: aynı kayıtla v80'de 45 sn bekleyişte tanıtım yok, v81'de ~14 sn'de açıldı.
+  Çözüm: 2. işlemden sonra tanıtım bitene kadar Oto-tur bekletilir (`G.hold81`; oyuncunun kendi başlatması geçer). Güvenlik: sakin geçen 15 sn'de yine açılamazsa tanıtım atlanır, kedi "sol üstteki oka bas" der.
+- Kedi balonu kedinin sol üstünde, siyah zemin sarı yazı (`cb81`); odak balonları (`#fc80 .tx80`) da aynı renk.
+- Telefonda "Kurtarma turu" notunun 2. satırı ekran altında kesiliyordu (v80'de de vardı): yazı 34 → 27 px.
+- Denge değişmedi.
+
+## 2026-12-17 — v81b (kullanıcı: `docs/v81-prompt.md` §2.1, 2.2, 2.5 masaüstü)
+- Masaüstü ızgarası (`S.dk81`, `KEEP79`; eski kayıt `dkNew81` ile göçer): sürükle-bırak (yer değiştirme), kutu seçimi, sağ tık / basılı tut menüsü, yeniden adlandırma (16 harf), klasörler (iç içe klasör yok).
+- Çöp sağ altta, görev çubuğunun üstünde; sürükleyip silme, tıklayınca 4 kedi esprisi (art arda aynısı yok). Yalnız Uygulamalar silinmez. Trading silinirse kedi odakla yeniden yükletir (`tg81`); yüklenene kadar tur başlamaz.
+- Uygulamalar (mağaza): indirme süresi Wi-Fi kademesine bağlı, kademe 8'de indirme yok. Yeni uygulamada sarı çerçeve (açılınca kalkar), rozet açılınca kalkar, sağ üstte 3 sn bildirim.
+- Bobby Bankası ve Otomasyon artık hazır gelmez: açıldıklarında kedi odakla indirtir (`ik81`).
+- Görev çubuğu iç temada (uygulama adı solda, saat sağda). Açılış "TI-70" 1,5 sn, sonra her zaman Trading.
+- Ekran koruyucu 60 sn hareketsizlikte, 120 sn sonra kendiliğinden kapanma; ayar "Ekran koruyucu" (`S.set.ss81`). Gizli klasör: 8 sn içinde kedi→Bobby→kedi→Bobby→lamba ipi.
+- Masaüstünden açılan Pati Dükkânı monitörün içinde. Tanıtım sırası: geri → Trading → Uygulamalar → Başarımlar → Posta → Dükkân → Diğer → çöp.
+- Denge değişmedi.
+
+## 2026-12-17 — v81c (kullanıcı: `docs/v81-prompt.md` §2.3, 2.4, 2.5 Oyunlar, §5)
+- Galeri: en üstte "Masaüstü Fotoğrafları" klasörü, kodla çizilen 8 duvar kâğıdı (Boğaz gecesi, Pencerede uyku, Parkta top, Yeşil mumlar, Galata akşamı, Boss gezegenleri, Altın mama [final sonrası], Gümüş fırça [varsayılan]).
+  Fotoğrafa dokununca menü: Aç / Masaüstü arka planı yap / Masaüstüne koy / Sil (onaylı). Fotoğraf galeriden masaüstüne sürüklenince pencere saydamlaşır, bırakılan hücreye dosya simgesi düşer (`f:` öğeleri); dosya masaüstünde görüntüleyicide açılır.
+- Kamera: dokununca sarı kutucuk (sürüklenir), teker / iki parmak / dikey kaydırıcıyla kutucuğun merkezine 1×–4× yumuşak yakınlaştırma (RM'de anında), Sıfırla.
+- Uygulamalar'a "Oyunlar" sekmesi: Mama Yağmuru, Bobby Koşusu, Yumak Eşleştirme, Lazer Kovalamaca. Oyunlar monitör penceresinde, 320×180 piksel tuval tam sayı ölçekte; ilk açılışta "Nasıl oynanır", duraklat, pencere/monitör kapanınca durur, rekor `S.mg81` (koşular arası korunur). Para, Pati, başarım vermez.
+- Telefonda Yumak 6×4 kartı 38 px çıkıyordu (şart ≥ 44): hücre 45 px'e büyütüldü, kedi şeridi daraldı.
+- Sınıf çakışmaları yakalandı: galeri başlığı `.gh81` (v81b sürükleme hayaleti) ve kamera `.cm81` (v81b sağ tık menüsü) yeniden adlandırıldı.
+- Denge değişmedi.
+
+## 2026-12-17 — v81d (kullanıcı: `docs/v81-prompt.md` §2.6, §3.1, §3.2, §4)
+- Dükkân kategorisi "Bilgisayar süsleri": Stickerlar + LED'ler. LED setleri Buz, Nane, Gün batımı, Lavanta, Kiraz, Altın (yalnız final sonrası) ve Özel LED (24 hazır renk + açıklık 42–64; soluk renk seçilemez).
+- **Fiyat kararı:** dükkânın birimi puan (`S.bp`, Pati değil). Şartname "set = bir sticker × 3, Özel = set × 2" diyor; referans orta fiyatlı Kedi sticker'ı 7 puan → **set 21 puan, Özel LED 42 puan**. LED'ler `COS`'a eklenmedi (kategori içi artan fiyat testi bozulmasın); sahiplik `S.cos.own.led_*`.
+- LED şeridi: çerçeveden 4 px dışarıda 3×3 nokta, ~14 px aralık, en çok 4 px hale (%25, lamba kapalıyken %35); telefonda ×1,7. Sağ alt çenede 22×12 gümüş bağlayıcı + ince kablo; tık = mod 1–5 (sabit / 5 sn / 2 sn / 0,5 sn / ~60 ms), 1 sn "Mod N". RM'de ya da "LED yanıp sönmesi" kapalıyken A ve B sabit. Kayıt `S.cos.led={set,a,b,mod}`, `S.cos.ledC={a,b}`, `S.set.ledbl` (vars. 1); tanımsız alanlar eski kayıtta sorunsuz.
+- Para paneli: bakiye 46 px altın (sığmazsa kendiliğinden küçülür, en uzun $999,99Sp sığar); Bobby satırı 16×16 yüz ikonu + mavi tutar, Otomasyon robot ikonu + yeşil; "Bobby" yazısı kalktı.
+- Lamba: sıcak #FFD58A yumuşak kenarlı koni (kaynakta %22 → masada %8), masada elips leke, lekedeki nesnelere %15 yumuşak gölge, monitörün sol kenarında ince sıcak yansıma; kapanırken 0,3 sn söner, açılınca 0,15 sn titrer (RM'de titremez).
+- Bobby Bankası / Otomasyon: gümüş fırça gövdeli cihaz — gömme koyu ekran (Bobby mavi, Otomasyon yeşil), mekanik %10/%25/%50/Hepsi tuşları, iki konumlu sürgü Yatır↔Çek, rakam tuşları (00, sil, üst sınır), geniş gümüş-beyaz Gönder. Davranış ve eski banka testi aynı.
+- v81b'den kalan hata: telefonda Trading sekmeleri geri düğmesinin altında kalıyordu (masada `.os` etiketi yer açıyordu, telefonda gizli) → geri düğmesi görünürken sekmelere sol boşluk.
+- Denge değişmedi.
+
+## 2026-12-17 — v81e (kullanıcı: `docs/v81-prompt.md` §6 final, §6.8 Teşekkürler, §6.9 müzik, §6.10 altın)
+- Büyük final yeniden yazıldı (`fn81Start`, `sk78Start = fw79Start = fn81Start`): oda (%40) → pencereye yakınlaşma (`win81`) → 1 İstanbul sokağı (renkli cumbalı evler, simit arabası, martılar) → 2 mahalle (yamaç, Galata Kulesi, evlerden altın dere) → 3 Boğaz (gerçek kıyı çizgisi, köprüler, camiler, Kız Kulesi, vapurlar, 16 meydan) → 4 bulutlu uzaklaşma (~5 sn) → 5 dünya (eğik eksen, döndürülür) → kapanış "Herkes doydu." + "Teşekkürler.".
+- Harita verisi: Natural Earth (kamu malı, world-atlas 10m/50m) gömülü vektör (`GEO81`: İstanbul, Marmara, bölge, Türkiye; küre 512×256 RLE), ~19 KB. Ağ isteği yok.
+- Sanat pikseli tam sayı (`SC=round(2·dpr)`), kanvas devicePixelRatio ölçekli. Yiyecek yayı tam hedefe iner (parçacık başına yerçekimi). 45 sn takılan aşama kendiliğinden ilerler. RM: parçacık ≤ 400, küre dönmez, uzaklaşma 5 sabit kare.
+- Görsel düzeltmeler (ekran görüntüleriyle): uzaklaşmada dikdörtgen kenar → yumuşak oval geçiş; büyük altın elips küçüldü; kutup buzu ve deniz buzu dişli kenarlı (düz daire yok); küredeki altın kare/baklava yerine hücre başına rastgele hızla organik yayılır; küre kenarı camgöbeği değil koyu mavi (neon yok).
+- Teşekkürler ekranı (`crOpen81`): eski bitiş kartı yerine akan jenerik (28 px/sn, Hızlandır ×4, tekerlek/sürükle/ok tuşları, Geç); geliştiriciler Tuna Tanrıkulu, Hüseyin Bulut; Teşekkürler altında 20 yer tutucu çizgi (isimler sonra); oyun ekibi; oyuncunun yolculuğu (süre, işlem, en iyi kâr, coin, yıldız, beslenen, 4 koşu süresi); lisanslar. Sonda "Kedin seni bekliyor." + Odaya dön / Jeneriği tekrar izle.
+- Hata yakalandı: jenerik sonundaki `.end` sınıfı oyunun eski `.end{display:none}` kuralıyla çakışıp ekranı gizliyordu → `fin81`.
+- Odaya dön (`roomBack81`, `S.room81`): oda final sonrası açılır (monitör, masaüstü, madalya); yenilemede odaya dönülmüşse oda, değilse jenerik. Yeni alanlar `fin81`, `room81` (yoksa 0).
+- Müzik (`m81make`, `mus81`): ortak 8 ölçülük ana tema; oda 92, sokak/mahalle 104, Boğaz 104, uzaklaşma ritimsiz, dünya 80, kapanış 60, jenerik 112 BPM; kare/testere yok, lowpass ≤ 3,2 kHz (jenerik 5 kHz). Kapanış ve uzaklaşma sessiz çıkıyordu (−53 / −47 dB) → parça kazancı (`gm`) ile diğerleriyle aynı düzeye (~−41 dB). Denetim `araclar/qa/muzik81.js` (smoke tam modda çağırır).
+- Altın kaplama (`data-gold` + `S.set.gold81`, vars. açık): final bitince (madalya) gümüş değişkenler altına döner (monitör, paneller, düğmeler, v81d banka/LED bağlayıcı); yazı koyu kahve #3B2A12 (kontrast ≥ 4,5). Aç/kapa: Pati Dükkânı üstünde satır + Ayarlar.
+- Smoke: eski v79f final testleri (fw79) v81e'ye göre yeniden yazıldı (3x masa + telefon), v78/v80 final testleri yeni motora uyarlandı.
+- Denge değişmedi.
+
+## 2026-12-17 — v81f (smoke, ekranlar, belgeler)
+- Ekranlar `docs/tasarim/v81-ekran/` (masa + telefon, 22'şer: oda/LED/para/lamba, masaüstü, galeri, kamera, oyunlar, banka, dükkân süsleri, finalin her aşaması, Teşekkürler, altın oda, ayarlar).
+- Final süresi ölçüldü: 45 sn yardım eşiğiyle dokunmadan ~4,5 dk (şartname ~4) → eşik 35 sn; yeniden ölçüm dokunmadan ~4,3 dk, oynayarak ~3,7 dk.
+- Ekran çekerken bulundu: Ayarlar'daki "Altın kaplama" satırı "Görünüm" yerine "Oyun" sekmesine düşüyordu (`set68` sınıflandırması) → satır her çizimde Görünüm'e bağlanır.
+- Belgeler: `docs/tasarim/v81-tasarim.md`, CLAUDE.md v81 satırı, kod haritası v81 bölümü.
+- Denge değişmedi.
+
+## 2026-12-17 — v82a–d (hatalar, başarımlar, masaüstü, kamera, kedi tanıtımları)
+- Şartname `docs/v82-prompt.md` (kullanıcı: şartnameyi yaz, sorma, uygula). Zaman için a–d tek kayıtta.
+- §1.1 altın paket: hata birebir canlandırılamadı (masa/telefon/dikey, Kediye ver + sürükleme; paket 1,06 sn dökerken görünüyordu). Sağlam düzeltme: finalde paket dökme sırası bitene kadar gizlenmez.
+- §1.2 ikram ön animasyonu: v66 `treatDrop66` ikram açılınca `#tdrop66`'yı monitörün önünden düşürüyordu → yalnız listedeki satır parlar.
+- Başarımlar 4×4 kare gümüş kutucuk (`.g82`, `--t82`), açıklama `title`'da; masa 126 px, telefon 116 px, taşma yok.
+- Klasör odağı `.fz82` (yalnız bilgisayar içi kararır, dışına dokununca kapanır); silme onayı `ask82` (bilgisayar içinde, odak Vazgeç, Esc/Enter); klasör içindekilerle silinir.
+- Kamera: 8 filtre `S.set.cf82` (önizleme sabit örnek sahne), sağ altta galeri küçük resmi `.th82` → galeri son fotoğrafta açılır.
+- Kedi tanıtımları (fc80 + Volatilite eğitimi cv79): tek karartma, hedef + kedi delikli (`clip-path` evenodd), balon kedinin sol üstünde siyah #0B0B10 / sarı #FFC54D; hedefle çakışırsa yukarı/yana kayar.
+- Smoke 3y (v82): 15 kontrol, eski Trading-çöp testi onay kutusuna uyarlandı. Denge değişmedi.
+
+## 2026-12-17 — v82e + v82f (final: hayvan besleme + harita uzaklaşması; ekranlar, belgeler)
+- Sokak: yalnız bizim ev dolar (beslenen hayvanla), 36 hayvan, doyan hayvan ekrandan çıkar, dokunuş 60 tane / imleç 0,15 sn'de 8; 40 beslenince mahalle.
+- Mahalle: hill81 yerine Boğaz haritasının ×4 kesiti (`mahalle82`). Merkez şartnamedeki Cihangir–Galata yerine 28,976/41,044 (Tarlabaşı–Dolapdere): sokak bloğu ×4'te ~3,7 km geniş, Cihangir merkezli olunca yarısı suya düşüyordu. Galata, Haliç, köprüler görünür.
+- Haliç Natural Earth 10 m kıyısında yokmuş (Boğaz sahnesinde de yoktu, Süleymaniye haliçin kuzeyine düşüyordu) → `HAL82` orta çizgi + genişlikle oyuldu; Boğaz da aynı suyu kullanır.
+- Harita kamerası: geçiş 2,4 sn, z logaritmik; ölçüm: z tekdüze, köşeler dolu, ortalama renk farkı ≤ 2 (sınır 18). Not: ilk ölçüm 40'larda çıktı, sebep ölçüm (64×36 örnekte ince desen + düşük kaliteli küçültme); yüksek kaliteli 16×9 ortalama ile doğrulandı. Geçişin ilk karesinde RAF zamanı go()'dan önce kaldığı için z 16'yı aşıyordu → k ≥ 0 sıkıştırıldı.
+- Dokunmadan süre ilk ölçümde 2,75 dk (mahalle 19 sn) → dokunmadan otomatik besleme ve hayvan gelişi yavaşlatıldı; ölçüm ~3,9 dk (v81 4,3).
+- Smoke 3y-e (v82 final, 5 kontrol); v81e testleri yeni davranışa uyarlandı. Denge değişmedi.
+
+## 2026-12-17 — v83 final animasyonu
+- Kullanıcı: dokununca ekstra mama yok, sürekli bol mama; hayvan en az 10×; eski (v81) ayrı evli mahalle; bulutlar toz/sis gibi ve doğru yönde, kamera aralarından geçsin; İstanbul→dünya takılmasın; pencereye yakınlaşıp dışarı çıkış; final havası güneşli; önce şartname, en az 8 tur deneme.
+- Şartname `docs/v83-prompt.md` 10 turda prototiplerle ölçülerek yazıldı, sonra uygulandı. Hayvan 36/160/420/360 → 360/1600/4200/3600 (minikler Uint32 tampon, büyükler ayna önbelleği).
+- Sokakta ilk denemede hayvanlar kenarda yığıldı (mama yanlarına düşüyordu, yürüme 14 px/sn) → yarısı kapılardan çıkar, mama sokağa yayılır.
+- Yükselişte oval Boğaz lekesi → dikdörtgen yumuşak kenar; küreden sonra uzayda gri bulut → bulutlar küre diskine kırpıldı.
+- Smoke 3y-e (v82 final) yerine 3y-g (v83 final, 7 kontrol). Denge değişmedi.
+
+## 2026-12-17 — v84 oyun sonu düzeltmeleri
+- Kullanıcı: "Herkes doydu" arkası değişsin; dünyada yalnız kara mamayla kaplansın; Teşekkürler elle kaydırınca duruyor; dünya daha uzaktan; ayrıntılı şartname yaz ve ona göre finali düzelt (örn. mahalle uzaklaşınca alakasız).
+- Şartname `docs/v84-prompt.md` (F1–F7). Mahalle Boğaz'ın hücre kuralıyla ×4 çizildi (v81 cepheden evler bırakıldı; kullanıcı mahallenin değişebileceğini söyledi). Teşekkürler hatası masaüstünde üretilemedi; kaybolan bırakma olayı benzetimiyle yeniden üretildi ve düzeltildi.
+- Smoke 3y-h (5 kontrol). Denge değişmedi.
+
+## 2026-12-17 — v85 final dört fotoğraf
+- Kullanıcı: mahalle İstanbul'a küçülünce alakasız; "1 mahalle, 2 uzaktan İstanbul, 3 Avrupa ve Türkiye, 4 dünya" olsun; İstanbul'da imlece çok daha fazla mama; dünya/Avrupa'da hayvan görünmesin; Teşekkürler elle kaydırınca hâlâ duruyor.
+- Yapılan: İstanbul'a mahalle gömme kaldırıldı; bulutlu yükseliş yerine oynanır "Avrupa ve Türkiye" haritası (`eu85`); 3→4→5 beyaz kesme; İstanbul imleç maması ~8× (0,04 sn, r 6–10); dünyada hayvan noktaları çizilmiyor; jenerik RM'de de kayar, touchend/blur bırakma; `BUILD` v85 (kullanıcı Ayarlar'dan sürümü görebilir).
+- Teşekkürler hatası headless'ta yine üretilemedi; olası neden hareket azaltılmış kipte hiç kaymaması (düzeltildi) ya da eski sürüm. Denge değişmedi.
+
+## 2026-12-18 — v86 final animasyonu
+- Kullanıcı "uygula bu promtu" (docs/v86-prompt.md, 5. taslak). Yakın İstanbul aşaması kaldırıldı; 4 fotoğraf, beyaz kesme, "…doydu!" levhası, halkalar, kepçe, imleçle yoğun dökme, dünya eylemsizlik, Atla kilidi.
+- Karar: aşama-2 ölü kodu şimdilik silinmedi (risk/getiri); kapanış fotoğrafı canlandırma (göz kırpma, kuyruk, güneş) ve muzik81.js eklemeleri ertelendi. "1. foto = sokak" varsayımı kullanıcıya soruldu. Denge ve kayıt değişmedi.
+
+## 2026-12-18 — a1 (v87): final ekleri + kesintisiz uzaklaşma
+- Kullanıcı: şartnamenin adı a1; ekler (jenerik kayması, kedi konuşması, el yazısı Teşekkürler, kararma + iki seçenek) a1'in sonuna eklendi ve uygulandı.
+- Beyaz kesmeler kamera uzaklaşmasıyla değiştirildi (RM'de kesme kalır). Mahalle ara katmanı, katlanma ve küre bükme ertelendi (görsel risk/süre); denge değişmedi.

@@ -391,3 +391,50 @@ Satır numarası yerine `grep -n` ile ara:
 - `lay73` sarmalı: mağaza kapalıyken `#right` yüksekliği = `#up68` + 10, yükseklik geçişi 1,1 sn. `openShopAnim` yeniden: `body.rv77s` + `--i77` sırası.
 - `renderSide` sarmalı: yeni görünen tepsi (k>0) `G.an77[k]` zamanı, `.tr72.in77` + `--d77` (yeniden çizimde kaldığı yerden).
 - `CU77/JK77`, `rp77()` (ödenmemiş coin/yıldız, `S.rp77={pr,c,j,s}`), `cf77()` onay penceresi `#cf77`; `restart76` artık `cf77`'yi açar. `icons68` sarmalı: Prestij tuşu `S.pr≥1`, kupa `S.cos.shop`.
+
+## v78 (2026-12-15)
+- JS "v78 BAŞLA … v78 SON" (v77 SON'dan sonra), `<style id="v78">` (v77 stilinden sonra). Saf bölüm: `ANM/VLM`, `ks10.c`.
+- §1 `kst78()` + `newRun` sarmalı (Kestirme). §3 `upN78/upD78/maxed78`, `checkOpen` yeniden (coin = önceki coin bitti; ikram `needF`), `stageNeed` coin için 1n, `goal62` sarmalı (`nob78`), `upBuy68` sarmalı.
+- §4 `autoDrop68` yalnız `S.auto68=1`; `lay73` sarmalı (`!S.shop67` → `#right` gizli); `openShopAnim` sarmalı. §5 `ST78`, `pips78`, `card72` yeniden (`.cc78`).
+- §6 final sokak: `SK78`, `sk78Start(done)`, `playFinal`/`showEndText`/`resetAll` sarmalları, `window.sk78`.
+- Grafik (v78 dışı, yerinde): `sizeCv` DPR ölçeği, `tGrid78(K,tn,PW)`, `drawChart` ızgarası, ölçek `kf=1-0.9^(dt/16.67)`. Kilitler: `renderShop`, `#shop` onclick, `up68()`.
+
+## v79 (2026-12-16) — şartname `docs/v79-prompt.md`
+- JS "v79 BAŞLA … v79 SON" (v78 SON'dan sonra), `<style id="v79">` (v78 stilinden sonra). Saf bölüm: `ACH79` (16 başarım, `k` eşikler, `p` puanlar), v79a eşik ×1,5 / genlik −%25.
+- `KEEP79` = `newRun`'ın koruduğu alanlar (her aşama ekler). Yükleme öncesi ham kayıt `RAW0` (göçler `!/"alan"/.test(RAW0)` ile bir kez).
+- **v79a Wi-Fi:** `W79`, `tier79(ci)` (ping kademesi 1–8), `P79/ping79/png79` (gösterge `#png79`), `PD79/dly79/order79/fill79` (gecikmeli emir, gerçek tıklamada `#main.pd79`), `frz79`, kademe 8 `ce79/ceShow79/wat79`, modem `MD79/mdmG79/mdmDraw79/modem79` (`#mdm79`, 40 görünüm).
+- **v79b kasalar:** Bobby `S.bw`, robot `S.rw` (`openTrade` serbest dalı, `rOpen/rSettle`), `bobEmpty79` (45 sn), `wl79UI` (para kutusu satırları `r2/r3`), göç `wl79`.
+- **v79c monitör + masaüstü:** `#pw79` güç (`PW79/pwTog79`), `#os79` katman (`offIn79` ile `#screen` üstünde): `#dsk79`, `#app79`, `#bk79` geri, `#gs79` dişli, `#off79`. `AP79` 12 uygulama, `APL79` kilitler, `APX79[id]` = `{on,tick,click,draw}`, `openApp79/goDesk79/closeApp79`.
+  Uygulamalar: `bank79`, `MAIL79` (`LET79/BNT79/NWS79`, `S.ml79`), `WX79`, `DFT79` (`st79()` istatistik), `TRS79/JK79`, `NOT79`, `GALX79` (`gpx79/galScene79/gview79`), `CAM79` (`camShot79`, `trading-idle-foto`), `ACHX79b`.
+  Prestij tuşu `pcb76` yeniden (basılı tut 1,2 sn, `.pf79` dolum, kısa tık `.tap79`), `cf77` yeniden, `rpCap79()` = koşu Pati'sinin en çok %50'si.
+- **v79d başarımlar:** `ac79()` (`S.ac79={id:{t,c},n:{sayaçlar}}`), `acVal79/acTier79/achScan79/achReady79`, `KMB79`; sayaç kancaları `settle/buy/robEnd/foodFed/newRun`; `check68` kapalı (eski ACH68 puan vermez). Kart `achCard79`, madalya `medal79`, "Al" düğmesi `.cl79` (`.pri70` değil: v70 tek birincil kuralı sınıfı siler).
+- **v79e:** eğitim `cv79Start/cv79Buy` (`#cv79o .sp79`, `.pu79`), ikram kapağı `op79Open/op79Done/op79Close` (`#op79`, `OPN79`, `opened79()` = `S.op79===S.pr`), `#bigsack` yakalayıcı; katalog kâğıdı `dropNext69` sarmalı (`#dw68.b79`, `.shp79`), font `@font-face Caveat79` (base64).
+- **v79f final:** `fw79Start(done)` → `sk78Start` yerine. Dünya `WW×HH` (4W×4H), satırlar `rowTop(r)`, caddeler `avX`, `houses` (`on`, `dc` altın hücresi), `squares`. Altın ızgarası `gold/rmask` (GS=4) → `GC` kanvası; küre `g4/land` (128×64), `gpx` piksel eşlemesi. Parçacık havuzu `P` (≤2000, fps<30 → yarı). Aşama `toStage(n)`, kamera `camGo/VIEW`, kapanış `drawClose` (dağ `MT/MF`, ev `HC`). Test arayüzü `window.fw79` (`stage, phase, fed, frac3, frac4, fill, toStage, tapW, skip, ms`), `window.sk78` uyumlu. Madalya `med79UI/med79Draw` (`#md79`, `#mon` içinde).
+- Smoke: "3u" v79a, "3v" v79b+c, "3w" v79d+e, "3x" v79f (telefonda kare başına JS işi ≤33 ms).
+
+## v80 (2026-12-16) — belge `docs/tasarim/v80-tasarim.md`
+- `<style id="v80">` (v79 stilinden sonra): `#fc80` odak, `#op79.v80` kapak katmanı, `.dg79` sütun ızgara, `.tr80` çöp, `.fd80` klasör, `.nt80` not alanı, bildirim bekletme, kedi balonu katmanı.
+- "v80 BAŞLA … v80 SON" JS (v79 SON'dan sonra): göç (`wi80/dt80/nt80`), `FC80/fc80`, `calm80`, `wi80Intro`, `OPT80/guide80` + `op79Open` sarmalı, `DESK80/DGR80`, `deskRender79` (yeni), `APX79.dgr/not`, `tip80`, `DT80/dt80Start`, `bp68` sarmalı, `PTR80`, `room80`.
+- Kaynakta değişenler: `defS` (yeni alanlar), `tier79` (tanıtım öncesi 1), `png79`/modem görünürlüğü, masaüstüne gidiş kapıları (`dt80`), `playFinal` (zemin ölçüsü, altın paket, hayvan gelişi), v78 `playFinal` sarmalı (`room80`), `fw79Start` (ölçekli hayvanlar, `inView/autoF/spawn80`, HUD).
+
+
+## v81 (2026-12-17) — şartname `docs/v81-prompt.md`, belge `docs/tasarim/v81-tasarim.md`
+- `<style id="v81">` (v80 stilinden sonra): v81a balon, v81b masaüstü ızgarası/menü/çöp/görev çubuğu, v81c galeri/kamera/oyun kabuğu, v81d para paneli, lamba, LED şeridi + bağlayıcı, dükkân "Bilgisayar süsleri", gümüş banka cihazı; v81e jenerik `#cr81`, final yazısı, altın kaplama `html[data-gold]` değişken setleri.
+- "v81 BAŞLA … v81 SON" JS (v80 SON'dan sonra), bölüm başlıkları `/* ---- v81x §… ---- */`:
+  - **v81a:** `cb81` (kedi balonu sol üstte), `G.hold81` (2. işlemden sonra masaüstü tanıtımı beklerken Oto-tur bekler).
+  - **v81b masaüstü:** kayıt `S.dk81` (`dk81()`, göç `dkNew81`), `rd81` çizim, `dgStart81/dgMove81/dgEnd81` sürükle, `bxStart81…` kutu seçimi, `cm81` menü, `rn81` ad, `newF81` klasör, `del81/joke81` çöp, `tg81` Trading yeniden yükleme, `apps81/dl81/dlTick81` mağaza indirme, `tb81` görev çubuğu, `ss81/aoff81` ekran koruyucu, `sq81/sec81` gizli klasör, `ik81` Bobby/Oto kurulum odağı.
+  - **v81c:** oyun kabuğu `MG81` (`mgOn81/mgNew81/mgLoop81/mgOver81`, rekor `S.mg81`; anahtarlar `mgr/mgk/mgy/mgl`), galeri `wall81/wpx81/photo81/gdrag81`, kamera `cvw81` (kutucuk + 1×–4×).
+  - **v81d:** banka cihazı (`APX79.bnk` görünümü), `fc81` ikonlar + `fitCash81` (bakiye sığdırma; `cashShow62` de çağırır), `lamp81/shad81/mref81` lamba, `LEDS81/ledShop81/strip81/led81` LED (kayıt `S.cos.led`, `S.cos.ledC`; ayar `S.set.ledbl`).
+  - **v81e final:** `GEO81` (gömülü harita: küre RLE + 4 vektör LOD), `geo81/geoV81/gpath81`, sahne üreticileri `street81/hill81/strait81`, sprite `an81`, motor `fn81Start(done)` (= `sk78Start` = `fw79Start`; aşama `go(n)`, kayıt `S.fin81`; test arayüzü `window.fn81`, eski `window.sk78`), oda → pencere `win81` (`room80` sarmalı).
+    Jenerik `CREDITS81/DEVS81/crStats81/crHTML81/crOpen81` (`window.cr81`), `roomBack81` (`S.room81`), `showEndText`/`playFinal` sarmalları. Müzik `TH81/MU81K/m81make/mus81/mus81bell` (`window.m81`). Altın `goldOk81/gold81` (`S.set.gold81`; `set68` ve `openTree` sarmalları).
+- Smoke: "3x" v81e final (masa + telefon), "3z-a…3z-d" v81a–d; ayrı süreç `araclar/qa/muzik81.js` (tam modda).
+
+## v82 (2026-12-17) — şartname `docs/v82-prompt.md`, belge `docs/tasarim/v82-tasarim.md`
+- `<style id="v82">` (v81 stilinden sonra): başarım ızgarası `.al79.g82` (`--t82`, `.ok82`), klasör karartması `.fz82` + `#os79.fo82`, silme onayı `.dc82`, kamera filtre şeridi `.fs82` + küçük resim `.th82`, tanıtım karartması `.dm82` / `.ct82` / balon `.tl82`, Volatilite eğitimi balonu `#cv79o .cb82`.
+- "v82 BAŞLA … v82 SON" JS (v81 SON'dan sonra):
+  - **a:** `treatDrop66` yeniden (yalnız satır parlar), `achFit82` + `ACHX79b.draw` sarmalı. `pourSeq`'te (yerinde) finalde paket gizlenmez.
+  - **b:** `fz82` (rd81 sarmalı), `del81` sarmalı (klasör içeriğiyle), `delInfo82/ask82` (onay; `dgEnd81` ve `cm81` "Sil" buraya gider).
+  - **c:** `FL82`, `cf82()`, `flt82`, `camRaw82` + `camShot79` sarmalı, `th82`, `fs82`, `fp82`; `APX79.cam.on/click` sarmalları (`S.set.cf82`).
+  - **d:** `rrp82/hit82`, `fcCat82` (fc80 `place()` içinden çağrılır), `cvDim82` + `cv79Start` sarmalı.
+  - **e (final):** `C82` (harita merkezi), `Z82` (z seviyeleri 16/4/1), `HAL82/halic82` (Haliç oyma; `strait81` de çağırır), `mahalle82(W,H)` (`hill81` yerine). `fn81Start` içinde yerinde: `fedS/homeFill/zoomZ/cov2/SNAP`, `stepAnimals` (sokak: ayrılma), mahalle `dep2/cvAt/food2/mini2/land2/stepM2` (`CV2/LD2/FB`, `HM2` bizim ev), `go()` (dönüşümler, `dot3`), `G5A/drawG5A` (dünya hayvanları), harita kamerası `LB/LMk/camAt/lay/zoomDraw`. Test: `fn81.zoom/fedS/cover/minis/homeFill/houseFills/mini5`.
+- Smoke: "3y) v82" (masa + telefon), "3y-e) v82 final".
