@@ -263,3 +263,35 @@ Her adımdan sonra film şeridine bakılır. Bir adım başarısızsa sonraki ad
 - Bükülmede `setTransform` sonrası `setTransform(1,0,0,1,0,0)` ile sıfırlanır; HUD çizimi kaymaz.
 - HUD sayacı `span`'dır. Yeni DOM öğelerinde `span` kullanılmaz. Global `.end` yok, yeni CSS'te `!important` yok.
 - `imageSmoothingEnabled` her çizimden sonra eski değerine döner. Yoksa sahnenin piksel sanatı bulanıklaşır.
+
+---
+
+## Ek (kullanıcı, 2026-12-18) — a1'in sonuna eklenen minik promptlar
+
+### E1. Jenerik kaydırması
+- **Sorun:** Jenerik yukarı kayarken fareyle kaydırılınca kayma duruyor.
+- **İstenen:** Fareyle (tekerlek veya sürükleme) ve dokunarak yapılan her kaydırmadan sonra jenerik en geç 1,5 sn içinde kendiliğinden kaymaya devam eder.
+- Bırakma olayı hiç gelmese de (pencere dışı, sekme değişimi, sürükleme yarıda kalırsa) kayma takılmaz. Tuşa basılı tutulmadığı her an otomatik kayma yeniden başlar.
+- Jenerik sona ulaşınca durur. Geri kaydırılırsa yine devam eder.
+
+### E2. Kedinin balkon konuşması
+"Herkes doydu." fotoğrafından sonra kamera bizim evin balkonuna yakınlaşır.
+- **Sahne:** Kedi balkonda, yanında Bobby. Aşağıda doyan hayvanlardan bir kalabalık kediye bakar, kalpler uçuşur.
+- **Konuşma:** Kedi kısa, komik, diktatörvari bir konuşma yapar. Konuşma balonla, daktilo efektiyle, satır satır ilerler.
+- **Gönderme:** Konuşma bugünün siyasetine, özellikle Türkiye gündemine **incecik** göndermeler içerir (ekonomi, enflasyon, balkon konuşması geleneği gibi). Hiçbir gerçek kişi adı, parti adı ya da hakaret yoktur; mizah kedinin kendisiyle ilgilidir.
+- **Etkileşim:** Tıklamak satırı tamamlar ya da sonrakine geçer. Atla konuşmayı atlar.
+- **Hareket azaltılmış kipte:** daktilo ve zıplama yoktur.
+- **Çeviri:** TR ve EN metin vardır.
+
+### E3. Son ekran
+Konuşma bitince her şey kaybolur, ekranda yalnız el yazısıyla (Caveat) "Teşekkürler." kalır.
+1. Ardından ekran kararır.
+2. Sonra iki seçenek belirir: **Odaya dön** ve **Ana ekrana dön**.
+3. Jeneriği izlemek için küçük bir bağlantı da bulunur.
+
+Sayfa yenilenirse, odaya dönülmemişse bu son ekran açılır.
+
+### E4. Mama poşeti
+İstanbul, Avrupa ve Türkiye ve dünya haritalarında imleç üstündeki mama poşeti kalkar (a1'in en başındaki cümle).
+
+**Uygulama sırası:** önce E1–E4 (küçük, bağımsız), sonra a1 §16 sırası.

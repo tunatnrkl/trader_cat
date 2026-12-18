@@ -316,3 +316,7 @@
 ## 2026-12-18 — v86 final animasyonu
 - Kullanıcı "uygula bu promtu" (docs/v86-prompt.md, 5. taslak). Yakın İstanbul aşaması kaldırıldı; 4 fotoğraf, beyaz kesme, "…doydu!" levhası, halkalar, kepçe, imleçle yoğun dökme, dünya eylemsizlik, Atla kilidi.
 - Karar: aşama-2 ölü kodu şimdilik silinmedi (risk/getiri); kapanış fotoğrafı canlandırma (göz kırpma, kuyruk, güneş) ve muzik81.js eklemeleri ertelendi. "1. foto = sokak" varsayımı kullanıcıya soruldu. Denge ve kayıt değişmedi.
+
+## 2026-12-18 — a1 (v87): final ekleri + kesintisiz uzaklaşma
+- Kullanıcı: şartnamenin adı a1; ekler (jenerik kayması, kedi konuşması, el yazısı Teşekkürler, kararma + iki seçenek) a1'in sonuna eklendi ve uygulandı.
+- Beyaz kesmeler kamera uzaklaşmasıyla değiştirildi (RM'de kesme kalır). Mahalle ara katmanı, katlanma ve küre bükme ertelendi (görsel risk/süre); denge değişmedi.
