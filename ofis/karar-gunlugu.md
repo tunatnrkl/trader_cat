@@ -312,3 +312,7 @@
 - Kullanıcı: mahalle İstanbul'a küçülünce alakasız; "1 mahalle, 2 uzaktan İstanbul, 3 Avrupa ve Türkiye, 4 dünya" olsun; İstanbul'da imlece çok daha fazla mama; dünya/Avrupa'da hayvan görünmesin; Teşekkürler elle kaydırınca hâlâ duruyor.
 - Yapılan: İstanbul'a mahalle gömme kaldırıldı; bulutlu yükseliş yerine oynanır "Avrupa ve Türkiye" haritası (`eu85`); 3→4→5 beyaz kesme; İstanbul imleç maması ~8× (0,04 sn, r 6–10); dünyada hayvan noktaları çizilmiyor; jenerik RM'de de kayar, touchend/blur bırakma; `BUILD` v85 (kullanıcı Ayarlar'dan sürümü görebilir).
 - Teşekkürler hatası headless'ta yine üretilemedi; olası neden hareket azaltılmış kipte hiç kaymaması (düzeltildi) ya da eski sürüm. Denge değişmedi.
+
+## 2026-12-18 — v86 final animasyonu
+- Kullanıcı "uygula bu promtu" (docs/v86-prompt.md, 5. taslak). Yakın İstanbul aşaması kaldırıldı; 4 fotoğraf, beyaz kesme, "…doydu!" levhası, halkalar, kepçe, imleçle yoğun dökme, dünya eylemsizlik, Atla kilidi.
+- Karar: aşama-2 ölü kodu şimdilik silinmedi (risk/getiri); kapanış fotoğrafı canlandırma (göz kırpma, kuyruk, güneş) ve muzik81.js eklemeleri ertelendi. "1. foto = sokak" varsayımı kullanıcıya soruldu. Denge ve kayıt değişmedi.
