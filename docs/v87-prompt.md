@@ -1,5 +1,7 @@
 # v87 şartnamesi — mekânlar arası "harita küçülmesi" geçişi
 
+> **Not (2026-12-18):** Kullanıcı bu tur yalnız mekânlar arası geçişleri istedi. Uygulanacak kapsam `docs/v87-direktif.md`. Bu dosyadaki cetvel, etiketler, ses, altın sürekliliği ve ev işareti bölümleri sonraya ertelendi.
+
 Kullanıcı isteği: mekânlar arası geçişler, harita küçülüyormuş gibi bir animasyon olsun. Beyaz kesme ve önceki taslaktaki albüm fikri iptal edildi.
 
 ## 0. Neden daha önce kötü göründü, bu kez neden düzgün olacak
