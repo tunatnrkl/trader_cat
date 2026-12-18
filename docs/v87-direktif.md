@@ -1,5 +1,7 @@
 # v87 direktif — mekânlar arası geçişler
 
+> **Not:** Bu direktif yerini `docs/v87-prompt.md` (son hâl, 2026-12-18) şartnamesine bıraktı.
+
 ## Kapsam
 Bu turda yalnız iki şey yapılacak:
 - mekânlar arası geçişler,
