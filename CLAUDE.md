@@ -91,8 +91,8 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **a2:** kod yazma; mevcut şartnameyi (adı verilen ya da son yazılan) koda bağla, ölç, kabul ölçütü + test + sıra ekle, aynı dosyada güncelle. Skill: `.claude/skills/a2`.
 - **ö1:** kod yazma; adı verilen ya da son şartnameyi en fazla 100 kelimeyle özetle. Skill: `.claude/skills/o1`.
 - **a3:** kod yazma; uzunluk sınırı olmayan, eksiksiz tam şartname (genelde a2'nin üstüne). Skill: `.claude/skills/a3`.
-- **k1 (kombo):** g1 → maddeleri değerlendir/seç → a1 → a1 değerlendirmesi → a2 → a3 → final değerlendirmesi → `surum.sh` ile GitHub. Kod yazmaz. Skill: `.claude/skills/k1`.
-- İkisinde de "uygula" denmeden uygulanmaz. Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
+- **k1 (kombo):** "k1" demek tüm zincir, uygulama dahil: g1 → g1'i değerlendir → a1 → a1'i değerlendir → a2 → a3 (a2'ye göre) → oyuna uygula → `surum.sh` ile GitHub. Skill: `.claude/skills/k1`.
+- a1/a2/a3'te "uygula" denmeden uygulanmaz; k1 istisnadır (zincir uygulamayı içerir). Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
 
 ## Değişmez kurallar
 - **Kayıt:** localStorage anahtarı `trading-idle-save`, sürüm alanı `v` (`defS()`). Kaydı bozmak yasak. Yeni alan eklenirse eski kayıt varsayılan değerle yüklenmeli (`loadSave` migrasyon bloğu).

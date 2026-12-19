@@ -1,20 +1,19 @@
 ---
 name: k1
-description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo — sırayla g1 analizi, maddeleri değerlendirip seçme, seçilene a1, a1'i değerlendirme, a2, a3, a3'ü değerlendirme ve GitHub'a kayıt. Kod yazmaz.
+description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, baştan sona uygulayarak çalışır — g1 → g1'i değerlendir → a1 → a1'i değerlendir → a2 → a3 (a2'ye göre) → a3'ü oyuna uygula → GitHub'a yayınla.
 ---
-# k1 — kombo (g1 → seçim → a1 → değerlendirme → a2 → a3 → değerlendirme → GitHub)
+# k1 — kombo (kullanıcı "k1" dediğinde uygulama dahil tüm zincir yürür)
 
-Kod yazma. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu verildiyse g1'i o konuya odakla.
+Ek "uygula" beklenmez. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu varsa g1 ona odaklanır.
 
-1. **g1:** oyunu analiz et, `docs/v89-prompt.md` kurallarıyla madde listesi yaz (`docs/g1/AAAA-AA-GG.md`).
-   g1 skill'i yoksa aynı kuralları elle uygula.
-2. **Değerlendir ve seç:** her maddeye "Al / Sonra / Çıkar" + bir cümle gerekçe (etki, emek, risk, tasarım sınırı).
-   Birbirine bağlı ve tek sürümde yapılabilir bir paket seç. Kararı g1 dosyasının sonuna yaz.
-3. **a1:** seçilen paket için en sade şartname (`a1` skill'i) → `docs/vNN-prompt.md`.
-4. **a1'i değerlendir:** eksik, çelişki, aşırı kapsam, ölçülemeyen madde, kural ihlali (kayıt, BigInt, tasarım). Düzelt; kısa "Değerlendirme" notu ekle.
-5. **a2:** aynı dosyayı ayrıntılandır (`a2` skill'i): kod yerleri, ölçüm, kabul, test, sıra.
-6. **a3:** aynı dosyaya sınırsız tam şartname (`a3` skill'i).
-7. **a3'ü değerlendir (final):** a1–a2 ile tutarlılık, eksik test/kabul, kural ihlali, uygulanabilirlik; düzelt, "Final değerlendirme" notu ekle.
-8. **GitHub'da yayınla:** g1 dosyası + şartnameyi tek `araclar/surum.sh` ile geliştirme dalına kaydet ve gönder (PR yok).
-9. Kullanıcıya: dosya yolları, seçilen/çıkarılan maddeler, ö1 tarzı ≤100 kelime özet, commit kimliği.
-10. Kullanıcı "uygula" demeden uygulama.
+1. **g1:** `docs/v89-prompt.md` kurallarıyla analiz et, `docs/g1/AAAA-AA-GG.md` yaz (skill yoksa kuralları elle uygula).
+2. **g1'i değerlendir:** her maddeye Al / Sonra / Çıkar + gerekçe; tek sürüme sığan paketi seç, kararı g1 dosyasına yaz.
+3. **a1:** seçilen paketi uygula; önce en sade şartname (`docs/vNN-prompt.md`).
+4. **a1'i değerlendir:** eksik, çelişki, kural ihlali; düzelt.
+5. **a2:** a1 şartnamesini ayrıntılandır (kod yeri, ölçüm, kabul, test, sıra) ve uygula.
+6. **a3:** a2'ye göre sınırsız tam şartname yaz (a1'e göre değil); yeni güncellemeleri ekle.
+7. **a3'ü oyuna uygula:** `index.html`, `BUILD` +1, yedek, smoke tam geçmeli.
+8. **GitHub'da yayınla:** `araclar/surum.sh` ile geliştirme dalına (PR yok, main yok).
+9. Kullanıcıya: seçilen/çıkarılan maddeler, ö1 tarzı ≤100 kelime özet, commit kimliği.
+
+Sınırlar: değişmez kurallar (kayıt, BigInt, tasarım yapısı) geçerli; oturumda en fazla bir büyük denge değişikliği; smoke geçmezse kayıt yok, nedenini söyle.
