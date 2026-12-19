@@ -85,6 +85,11 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **a1 / v87 (2026-12-18):** şartname `docs/a1-prompt.md`, belge `docs/tasarim/a1/a1-tasarim.md`. Mama poşeti imleci kalktı; "Herkes doydu" sonrası kedi balkon konuşması (`SPL87`, `.sp87`), kararan ekranda el yazısı "Teşekkürler." + Odaya dön / Ana ekrana dön / Jenerik (`#en87`, `end87`); jenerik bekçisi. Geçişler beyaz kesme yerine **kesintisiz uzaklaşma** (`zmPlan/zoomDraw87`, `wijk87`, ara Marmara katmanları `FC.Z34`, `eu85(W,H,V)`, `urb87`, `gold87`, `proj87`); RM'de krem kesme (`trn.kind`). Test `fn81.zoomN/zoomPlan/trnKind`.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
+## "a1" / "a2" ile başlayan mesaj (kullanıcı, 2026-12-19)
+- **a1:** kod yazma; konu için derin düşünülmüş, en sade yeni şartname yaz (`docs/vNN-prompt.md`). Skill: `.claude/skills/a1`.
+- **a2:** kod yazma; mevcut şartnameyi (adı verilen ya da son yazılan) koda bağla, ölç, kabul ölçütü + test + sıra ekle, aynı dosyada güncelle. Skill: `.claude/skills/a2`.
+- İkisinde de "uygula" denmeden uygulanmaz. Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
+
 ## Değişmez kurallar
 - **Kayıt:** localStorage anahtarı `trading-idle-save`, sürüm alanı `v` (`defS()`). Kaydı bozmak yasak. Yeni alan eklenirse eski kayıt varsayılan değerle yüklenmeli (`loadSave` migrasyon bloğu).
 - **Para BigInt:** 1 $ = 10000 birim (`D()`, `P()`, `cp()`). Para hesabında float kullanma.
