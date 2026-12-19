@@ -1,4 +1,4 @@
-# a2 — oyun sonu düzeltmeleri + fiyatlar (2026-12-19)
+# v88 — oyun sonu düzeltmeleri + fiyatlar (2026-12-19)
 
 Kapsam: final (pencere, sokak → İstanbul, balkon, jenerik), Wi-Fi ×2, fiyat gözden geçirme, genel tarama.
 Değişmez: kayıt anahtarı/biçimi, BigInt para, tek işlem formülü, monitör/masa ölçüleri, RM'de sade geçişler.
