@@ -325,3 +325,7 @@
 - Kullanıcı: Wi-Fi her coinde ×2, Bobby kaldıracı bir seviye daha (en yüksek 4x → 8x), balkon konuşması kalksın, jenerik kendiliğinden açılsın ve kaydırınca durmasın.
 - Sim (6 tohum, ortalama oyuncu): v87 517 dk → Wi-Fi ×2 + Bobby 8x 687 dk (koşu 1 Nova 52 → ~190 dk duvar; eşik kalibrasyonu çözemedi, darboğaz Wi-Fi merdiveni).
 - Karar: Wi-Fi ×2 her coinde, yalnız Kat.1'in ilk iki coini (Ember, Nova) eski fiyatta → toplam ~582 dk (185/128/120/148), UTH/ITEMP değişmedi. Nova 52, Zenith 40 dk (v87'de de 52/43).
+
+## 2026-12-19 — v90 (k1: g1 → a1 → a2 → a3)
+- Denge: `WFK89` Wi-Fi coin çarpanı, `HATC` .5 → .4, `UTH[2]` Vortex 4280 → 3000, Nebula 16700 → 12000. Sim 6 tohum: 582 → 567 dk, iyi 251 → 240, Zenith 40 → 25.
+- Teşhis: sim sütunu açılma süresi; Nova duvarı Ember evresinde erken nakit ($100'a ~20 dk). Wi-Fi/eşik/Ember fiyatı çözmedi; sim `cash0` okumuyor → sonraki iş.

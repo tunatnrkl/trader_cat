@@ -258,3 +258,6 @@ Notlar:
 | Bobby en yüksek kaldıraç `BMAXR` | 3 (4x) | 4 (8x), yeni seviye `rlcost` formülüyle |
 | Sim toplam (6 tohum) | 517 dk | ~582 dk (185 / 128 / 120 / 148) |
 Diğer fiyatlar (Volatilite `VLM`, kaldıraç `levC`, katalog, ikram `ITEMP`, otomasyon) değişmedi: sim süresi zaten hedefin üst yarısında.
+
+## v90 (2026-12-19)
+Ayrıntı ve varyant tablosu: `docs/v90-prompt.md` (a2). Seçilen: `WFK89` + `HATC` .4 + `UTH[2]` Vortex/Nebula. Ortalama 567 dk (koşu 180/130/113/146), iyi 240 dk.
