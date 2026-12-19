@@ -250,3 +250,11 @@ Notlar:
 - Koşu 2–4 eşikleri `--kalibre r 8 9 8 2.5` (final 11) ile yeniden; ikram `ITEMP` 7M / 7,5T / 6,2Qi / 2,2Sp. Koşu 1'de kalibrasyon eşikleri ~0'a itti ama süre düşmedi (darboğaz yükseltme parası): elle: yalnız Ember 382 → 72 (ilk açılış 33 → 9 dk); Nova eşiği 831 → 250 bile süreyi değiştirmedi (Nova ~40 dk: Ember yükseltmelerinin toplamı ~32 × P, çoğu Kaldıraç). Koşu 2 Hatıra Ember 994 → 300 (Hatıra eşiği yeni coinden düşük kalsın).
 - Sim (8 tohum) ortalama: 102,1 / 61,5 / 77,2 / 97,4 = ~338 dk (v73: 57,1 / 70,7 / 91,7 / 110,6 = 330,1). İyi oyuncu: 30,0 / 25,0 / 34,7 / 39,0 = 128,7 dk (v73 140,2). Toplam süre aynı düzeyde; 1. koşu uzadı, 2–4 kısaldı. 1. koşuyu kısaltmanın yolu: Katalog 1 Kaldıraç oranını düşürmek (kullanıcıya soruldu).
 
+
+## v88 (2026-12-19): Wi-Fi ×2, Bobby 8x
+| | v87 | v88 |
+|---|---|---|
+| Wi-Fi `WFM79` (coin fiyatının ‰) | 150…2500 | 300…5000 (Kat.1 ilk iki coin eski) |
+| Bobby en yüksek kaldıraç `BMAXR` | 3 (4x) | 4 (8x), yeni seviye `rlcost` formülüyle |
+| Sim toplam (6 tohum) | 517 dk | ~582 dk (185 / 128 / 120 / 148) |
+Diğer fiyatlar (Volatilite `VLM`, kaldıraç `levC`, katalog, ikram `ITEMP`, otomasyon) değişmedi: sim süresi zaten hedefin üst yarısında.

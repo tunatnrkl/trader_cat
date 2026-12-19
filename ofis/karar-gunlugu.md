@@ -320,3 +320,8 @@
 ## 2026-12-18 — a1 (v87): final ekleri + kesintisiz uzaklaşma
 - Kullanıcı: şartnamenin adı a1; ekler (jenerik kayması, kedi konuşması, el yazısı Teşekkürler, kararma + iki seçenek) a1'in sonuna eklendi ve uygulandı.
 - Beyaz kesmeler kamera uzaklaşmasıyla değiştirildi (RM'de kesme kalır). Mahalle ara katmanı, katlanma ve küre bükme ertelendi (görsel risk/süre); denge değişmedi.
+
+## 2026-12-19 — v88: final düzeltmeleri + fiyatlar
+- Kullanıcı: Wi-Fi her coinde ×2, Bobby kaldıracı bir seviye daha (en yüksek 4x → 8x), balkon konuşması kalksın, jenerik kendiliğinden açılsın ve kaydırınca durmasın.
+- Sim (6 tohum, ortalama oyuncu): v87 517 dk → Wi-Fi ×2 + Bobby 8x 687 dk (koşu 1 Nova 52 → ~190 dk duvar; eşik kalibrasyonu çözemedi, darboğaz Wi-Fi merdiveni).
+- Karar: Wi-Fi ×2 her coinde, yalnız Kat.1'in ilk iki coini (Ember, Nova) eski fiyatta → toplam ~582 dk (185/128/120/148), UTH/ITEMP değişmedi. Nova 52, Zenith 40 dk (v87'de de 52/43).
