@@ -261,3 +261,6 @@ Diğer fiyatlar (Volatilite `VLM`, kaldıraç `levC`, katalog, ikram `ITEMP`, ot
 
 ## v90 (2026-12-19)
 Ayrıntı ve varyant tablosu: `docs/v90-prompt.md` (a2). Seçilen: `WFK89` + `HATC` .4 + `UTH[2]` Vortex/Nebula. Ortalama 567 dk (koşu 180/130/113/146), iyi 240 dk.
+
+## v91 (2026-12-20)
+`LVK90` Pebble kaldıracı ½. 12 tohum: 561 → 508 dk (123 / 119 / 123 / 142), iyi 237,5. Ayrıntı `docs/v91-prompt.md`.

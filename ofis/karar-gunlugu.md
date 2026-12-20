@@ -329,3 +329,7 @@
 ## 2026-12-19 — v90 (k1: g1 → a1 → a2 → a3)
 - Denge: `WFK89` Wi-Fi coin çarpanı, `HATC` .5 → .4, `UTH[2]` Vortex 4280 → 3000, Nebula 16700 → 12000. Sim 6 tohum: 582 → 567 dk, iyi 251 → 240, Zenith 40 → 25.
 - Teşhis: sim sütunu açılma süresi; Nova duvarı Ember evresinde erken nakit ($100'a ~20 dk). Wi-Fi/eşik/Ember fiyatı çözmedi; sim `cash0` okumuyor → sonraki iş.
+
+## 2026-12-20 — v91 (k1)
+- Denge: `LVK90` Pebble kaldıracı ½ fiyat. Sim 12 tohum 561 → 508 dk, iyi 237,6 → 237,5. ¼ denendi (koşu 2–3 bozuldu).
+- Ders: 6 tohum tek coin evresinde iki tepeli (Titan 19–71); karar 12 tohumla.
