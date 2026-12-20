@@ -4,7 +4,7 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 ---
 # k1 — kombo (kullanıcı "k1" dediğinde uygulama dahil tüm zincir yürür)
 
-Ek "uygula" beklenmez. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu varsa g1 ona odaklanır.
+**Sıra kesindir (kullanıcı 12-20):** her adımın belgesi yazılmadan sonraki adıma geçilmez; a3 bitmeden `index.html`'e dokunulmaz (deneme bile yok; sim denemeleri yalnız scratchpad kopyasında). Ek "uygula" beklenmez. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu varsa g1 ona odaklanır.
 
 1. **g1:** `docs/v89-prompt.md` kurallarıyla analiz et, `docs/g1/AAAA-AA-GG.md` yaz (skill yoksa kuralları elle uygula).
 2. **g1'i değerlendir:** her maddeye Al / Sonra / Çıkar + gerekçe; tek sürüme sığan paketi seç, kararı g1 dosyasına yaz.

@@ -4707,7 +4707,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v91 · d96f366+ · 2026-12-20';
+const BUILD='v92 · 23b120b+ · 2026-12-20';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -10999,6 +10999,16 @@ addEventListener('keydown',e=>{const t=e.target;if(t&&t.tagName==='TEXTAREA'&&t.
 TIP79.splice(TIP79.findIndex(t=>/Kamerayla/.test(t[0]))+1,0,['Not Defteri\'ne kendi notlarını yazabilirsin; Diğer klasöründe.',()=>(S.dt80|0)>=2]);
 TIP79.forEach(t=>{if(/Esc tuşu/.test(t[0]))t[1]=()=>(S.dt80|0)>=2});
 TIP79.push(['Bana dokunursan bir ipucu daha söylerim.',()=>true]);
+/* ===== v92 BAŞLA: koşu 1 rehberi — Ember'e para yetmezken kedi bir kez ucuz Pebble kaldıracını önerir (docs/v92-prompt.md) ===== */
+const LT92='Ember\'e para yetmiyor mu? Pebble\'ı seç; Yükseltmeler\'deki 2x kaldıraç ucuz, kazancın ikiye katlanır.',TP92='Pebble\'da kaldıraç ucuz: 2x kazancını ikiye katlar.';
+TIP79.splice(1,0,[TP92,()=>(S.pr|0)===0&&(S.ll[0]|0)<=1]);
+function lt92ok(){try{if(S.lt92||(S.pr|0)!==0||S.over||!S.fix||!S.shop67||!S.open[1]||(S.ll[0]|0)>1)return false;if(S.cash>=COINS[1].p||S.cash<levC(COINS[0],1))return false;
+ if($('#fc80')||$('#cv79')||$('#op79')||$('#sk78')||$('#rsum')||document.querySelector('#catsay66.on'))return false;return true}catch(e){return false}}
+function lt92(){if(!lt92ok())return;S.lt92=1;save();catSay66(L(LT92))}
+setInterval(lt92,4000);
+Object.assign(I18N.en,{[LT92]:'Not enough for Ember? Select Pebble; 2x leverage in Upgrades is cheap and doubles your profit.',[TP92]:'Leverage is cheap on Pebble: 2x doubles your profit.'});
+window.lt92={ok:lt92ok,run:lt92};
+/* ===== v92 SON ===== */
 function tip80(){const ok=TIP79.filter(t=>{try{return t[1]()}catch(e){return false}});if(!ok.length)return;G.tp80=((G.tp80|0)+1)%ok.length;try{catSay66(L(ok[G.tp80][0]))}catch(e){}}
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('#catw');if(!w||S.over||G.drag||!S.fix||FC80.on||$('#op79'))return;if(typeof groomOn69==='function'&&groomOn69())return;
  const n=performance.now();if(n<(G.tp80t||0))return;G.tp80t=n+600;tip80()});

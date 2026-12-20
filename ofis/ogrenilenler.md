@@ -23,3 +23,4 @@
 - "Biraz incelsin" = ölçünün yaklaşık yarısı kadar değişim; uç değere gitme (telefon çerçevesi 48 → 16 fazlaydı, 30 doğru).
 - Kullanıcının beğendiği bir ekranı (Prestij) "tasarım değişsin" genel isteğiyle baştan kurma; değişiklik istenen yeri değiştir (katalog yapısı), sorulmayanı yalnız renk/boyutla iyileştir.
 - 6 tohumlu sim tek coin evresinde iki tepeli çıkabiliyor (Titan 19–71 dk) → denge kararı 12 tohumla verilir → kesin (v91)
+- k1'de g1/şartname yazılmadan koda geçildi, kullanıcı 'kuralları çiğniyorsun' dedi → k1 sırası kesin: g1 → değerlendirme → a1 → değerlendirme → a2 → a3 → uygula → yayın; a3'ten önce index.html'e dokunma → kesin (12-20)

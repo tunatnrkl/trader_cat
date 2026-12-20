@@ -333,3 +333,7 @@
 ## 2026-12-20 — v91 (k1)
 - Denge: `LVK90` Pebble kaldıracı ½ fiyat. Sim 12 tohum 561 → 508 dk, iyi 237,6 → 237,5. ¼ denendi (koşu 2–3 bozuldu).
 - Ders: 6 tohum tek coin evresinde iki tepeli (Titan 19–71); karar 12 tohumla.
+
+## 2026-12-20 — v92 (k1, tur 2)
+- Denge dışı (oturumda 2 denge değişikliği yapıldı). Koşu 1 kaldıraç ipucu: kedi bir kez, koşullu; `TIP79` notu.
+- Kullanıcı uyarısı: k1'de g1/şartname öncesi koda geçilmişti → geri alındı, sıra baştan uygulandı; kural k1 skill'ine yazıldı.

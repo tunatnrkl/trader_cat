@@ -359,6 +359,12 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const rt=R($('#right')),mo=R($('#mon')),ct=R($('#catc'));return {cv:!!cv,rv:getComputedStyle($('#right')).visibility,right:!!g&&!hit(g,rt),mon:!!g&&!hit(g,mo),cat:!!g&&ct.left<g.right&&g.left<ct.right,h:g?Math.round(g.height/(innerWidth/1600)):0}});
   add('v73 oda penceresi kedinin arkasında, sağdaki mağaza paneline ve monitöre değmez, kısa (≤ 300)',wn.cv&&wn.rv==='visible'&&wn.right&&wn.mon&&wn.cat&&wn.h<=300,JSON.stringify(wn));
   add('v72 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+// v92: koşu 1 kaldıraç ipucu (bir kez, koşullar, TR/EN)
+ {for(const lg of ['tr','en']){const w=await open(b,{q:'?nomenu&lang='+lg,ctx:{viewport:{width:1600,height:900}}});
+  const r=await w.evaluate(async()=>{S.fix=1;S.pr=0;S.lt92=0;S.shop67=1;S.open[1]=1;S.ll[0]=1;S.cash=D(40);const a=lt92.ok();lt92.run();await new Promise(r=>setTimeout(r,400));const t=($('#catsay66.on')||{}).textContent||'';const once=!lt92.ok();S.lt92=0;
+   const neg=[()=>{S.cash=D(500)},()=>{S.ll[0]=2},()=>{S.pr=1},()=>{S.shop67=0},()=>{S.cash=D(10)}].every(f=>{const k={c:S.cash,l:S.ll[0],p:S.pr,s:S.shop67};f();const v=lt92.ok();S.cash=k.c;S.ll[0]=k.l;S.pr=k.p;S.shop67=k.s;return !v});
+   return {a,once,neg,t:t.slice(0,24),tip:TIP79.some(x=>/Pebble/.test(x[0])&&x[1]())}});
+  add('v92 kaldıraç ipucu ('+lg+'): koşulda bir kez, olumsuz koşullar, metin, ipucu notu',r.a&&r.once&&r.neg&&r.tip&&(lg==='tr'?/^Ember'e para/.test(r.t):/^Not enough for Ember/.test(r.t))&&w.errs.length===0,JSON.stringify(r));await w.context().close()}}
 // 3s) v73: gümüş metal, mağaza sağda, fiyatlar, büyüteç, Bobby yazısı, besleme çizgisi, pencere + hava, prestij metal, forma ölçüsü, hakem penaltısı
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
   await w.evaluate(()=>{S.fix=1;S.cash=D(5e6);for(let i=0;i<4;i++)S.open[i]=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.auto68=1;G.ci=1;renderSide.k68='';ui()});await w.waitForTimeout(900);
