@@ -365,6 +365,33 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
    const neg=[()=>{S.cash=D(500)},()=>{S.ll[0]=2},()=>{S.pr=1},()=>{S.shop67=0},()=>{S.cash=D(10)}].every(f=>{const k={c:S.cash,l:S.ll[0],p:S.pr,s:S.shop67};f();const v=lt92.ok();S.cash=k.c;S.ll[0]=k.l;S.pr=k.p;S.shop67=k.s;return !v});
    return {a,once,neg,t:t.slice(0,24),tip:TIP79.some(x=>/Pebble/.test(x[0])&&x[1]())}});
   add('v92 kaldıraç ipucu ('+lg+'): koşulda bir kez, olumsuz koşullar, metin, ipucu notu',r.a&&r.once&&r.neg&&r.tip&&(lg==='tr'?/^Ember'e para/.test(r.t):/^Not enough for Ember/.test(r.t))&&w.errs.length===0,JSON.stringify(r));await w.context().close()}}
+// v94: 12 küçük iyileştirme (kayıt, hata kaydı, dokunma, klavye, yedek, efekt sesi, ipucu, Hatıra damgası, koşu geçmişi, Bobby kumbara, rekor, TR/EN)
+ {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1600,height:900}}});
+  const r=await w.evaluate(async()=>{const P=Storage.prototype,o=P.setItem;let n=0,fail=0;P.setItem=function(k,v){if(k===KEY){n++;if(fail)throw new Error('QuotaExceededError')}return o.apply(this,arguments)};
+   Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'));const vis=n;dispatchEvent(new Event('pagehide'));const ph=n-vis;delete document.hidden;
+   localStorage.removeItem('trading-idle-hata');fail=1;G.kf94=0;save();fail=0;P.setItem=o;const log=JSON.parse(localStorage.getItem('trading-idle-hata')||'[]').some(x=>/^save:/.test(x.m));
+   v94.tick();const cs=[...document.querySelectorAll('#list .cc72')],kb=cs.length>0&&cs.every(x=>x.tabIndex===0&&x.getAttribute('role')==='button');
+   G.mod='s';renderMod();const eb=$('#mb [data-set="evol"]');const e0=ev94();eb&&eb.click();const ev=!!eb&&e0===1&&ev94()===.25&&S.set.evol===0;S.set.evol=3;evApply94();
+   const s=v94.exp(),bad=!v94.imp('{bozuk')&&localStorage.getItem(KEY)===s,good=v94.imp(s)&&localStorage.getItem(KEY)===s;window.__ns94=0;G.mod=null;renderMod();
+   const tips=TIP79.filter(x=>/Hatıra|basılı tut|yıldızını|Volatilite yükseltince/.test(x[0])).length;
+   S.pr=1;v94.tick();const hm=!!document.querySelector('#list .th72[data-kh="0"] .hm94');
+   S.rob=1;S.bw=0n;try{renderSide()}catch(e){}await new Promise(r=>setTimeout(r,1000));v94.tick();const pb1=!!$('#pb94')&&!$('#pb94').hidden;S.bw=D(1e9);v94.tick();const pb2=$('#pb94').hidden;
+   S.bt94=D(2);const tr={open:true,w:'Sen',b:D(10),lv:1,st:D(10),free:false};G.curU=D(20);settle(tr,'manual');const rec=S.bt94===tr.pl&&tr.pl>D(2);
+   S.runs=[{r:0,ms:7200000,pts:101,stars:{j:4,s:4}},{r:1,ms:2820000,pts:277}];S.patiT=300;S.pati=300;econSync();openTree(true);v94.tick();const rh=document.querySelectorAll('#ptree .rh94 > div').length;
+   return {vis,ph,log,kf:!!G.kf94,kb,ev,bad,good,tips,hm,pb1,pb2,rec,rh}});
+  add('v94 kayıt: gizlenince + pagehide kaydeder; kayıt hatası hata kaydına + uyarı',r.vis===1&&r.ph===1&&r.log&&r.kf,JSON.stringify(r));
+  add('v94 klavye kartları, efekt sesi 4 kademe, kayıt kopyala/yükle (bozuk reddedilir)',r.kb&&r.ev&&r.bad&&r.good,JSON.stringify(r));
+  add('v94 ipuçları 4, Hatıra damgası, Bobby kumbara işareti, rekor işlem, koşu geçmişi',r.tips===4&&r.hm&&r.pb1&&r.pb2&&r.rec&&r.rh===2,JSON.stringify(r));
+  const ex=await w.evaluate(()=>{save();const x='{"v":53,"cash":"1n","dis":1}';localStorage.setItem(KEY,x);dispatchEvent(new Event('pagehide'));const keep=localStorage.getItem(KEY)===x;save();dispatchEvent(new Event('pagehide'));return {keep,own:localStorage.getItem(KEY)===window.__sv94}});
+  add('v94 gizlenme/kapanma kaydı dışarıdan yazılan kaydı ezmez (göç testleri, başka sekme, kayıt yükleme)',ex.keep&&ex.own,JSON.stringify(ex));
+  add('v94 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+ {const w=await open(b,{q:'?nomenu&lang=en',ctx:{viewport:{width:844,height:390}}});
+  const r=await w.evaluate(async()=>{const hit=id=>{const e=document.getElementById(id),q=e.getBoundingClientRect(),cx=q.x+q.width/2,cy=q.y+q.height/2;return [[-12,0],[12,0],[0,-12],[0,12]].every(([x,y])=>{const t=document.elementFromPoint(cx+x,cy+y);return t===e||e.contains(t)})};
+   const h=['pw79','gs79','rh69'].map(hit);const wait=t=>new Promise(r=>setTimeout(r,t));
+   const scan=()=>{const tr=[];const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let x;while(x=tw.nextNode()){const s=x.nodeValue.trim(),e=x.parentElement;if(s&&s!=='Türkçe'&&/[ğüşıöçĞÜŞİÖÇ]/.test(s)&&e&&e.offsetParent!==null)tr.push(s.slice(0,30))}return tr};
+   let t=scan();G.mod='s';renderMod();await wait(500);t=t.concat(scan());G.mod=null;renderMod();S.pr=1;S.runs=[{r:0,ms:7200000,pts:101,stars:{j:4,s:4}}];S.patiT=300;S.pati=300;econSync();openTree(true);v94.tick();await wait(500);t=t.concat(scan());
+   return {h,tr:[...new Set(t)].slice(0,8)}});
+  add('v94 telefon: güç/dişli/askı dokunma alanı ±12 px; EN ana ekran/Ayarlar/Prestij Türkçe kalıntı yok',r.h.every(Boolean)&&r.tr.length===0&&w.errs.length===0,JSON.stringify(r));await w.context().close()}
 // 3s) v73: gümüş metal, mağaza sağda, fiyatlar, büyüteç, Bobby yazısı, besleme çizgisi, pencere + hava, prestij metal, forma ölçüsü, hakem penaltısı
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
   await w.evaluate(()=>{S.fix=1;S.cash=D(5e6);for(let i=0;i<4;i++)S.open[i]=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.auto68=1;G.ci=1;renderSide.k68='';ui()});await w.waitForTimeout(900);

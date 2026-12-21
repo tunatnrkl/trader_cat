@@ -29,3 +29,7 @@
 - Sim çıktısı medyandır; bitirmeyen tohumu bulmak için runMany'ye geçici log eklenmiş scratchpad kopyası yeterli (sim.js'e dokunmadan) → v93
 - k1'de tek maddelik paket (v91–v93) kullanıcıya 'hiçbir şey eklememişsin' dedirtti → k1 paketi en az 10 madde, 10 ayrı konu; denge en çok 1 → kural (12-21)
 - Kullanıcı 12-21: 'fiyatlarla oynama artık, farklı şeylerle ilgilen' → k1/g1'de fiyat/eşik/denge maddesi yok; oynanış, görsel, ses, rehber, içerik
+- Ayarlar çevirisi çizimden sonra uygulanıyor; EN taraması hemen yapılırsa sahte Türkçe kalıntı görünür → 0,5 sn bekle (v94)
+- Canvas öğeler (`.lamp66`) `::after` almaz; dokunma alanı için sarmalayıcı ya da başka bir tetik gerekir (v94)
+- Prestij Merkezi telefon düzeninde `.k1side` yok; sağ sütuna eklenen içerik telefonda ayrıca düşünülmeli (v94)
+- Sayfa kapanırken kaydetmek (pagehide), dışarıdan yazılmış kaydı (test, başka sekme) ezer → yalnız son yazdığın kayıt depoda duruyorsa yaz (v94)

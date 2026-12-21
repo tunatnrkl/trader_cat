@@ -4707,7 +4707,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v93 · 1c8c65d+ · 2026-12-21';
+const BUILD='v94 · 05b46e0+ · 2026-12-21';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -5303,13 +5303,13 @@ const RAW0=(()=>{try{return localStorage.getItem('trading-idle-save')}catch(e){r
    S.cl=S.cl.map((v,i)=>Math.min(COINS[i].max,v||1));
    S.lc=S.cash}}catch(e){}})();
 let E=econ(0,{}),TMOFF=false;   /* v60: koşunun ekonomi düzeltmeleri (prestij + Pati Ağacı); testlerde TMOFF */
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v))}catch(e){}};
+const save=()=>{if(window.__ns94)return;try{const j=JSON.stringify(S,(k,v)=>typeof v==='bigint'?v+'n':v);localStorage.setItem(KEY,j);window.__sv94=j}catch(e){try{hataYaz('save: '+(e&&e.message||e))}catch(_){}if(!G.kf94){G.kf94=1;setTimeout(()=>{const m=L('Kayıt yapılamadı; depolama dolu olabilir.');try{catSay66(m)}catch(_){try{toast(m,1)}catch(__){}}},50)}}};   /* v94: hata kaydı + bir kez uyarı; __ns94 = kayıt yükleme sırasında yazma */
 const VSEQ=i=>i%5===4?[64]:[64,32,16,8];   /* v67b: kataloğun 1. coini 64→32→16→8 (yeni 64 seviyesi), diğerleri aynı */const NPT=i=>{const q=VSEQ(i);return q[Math.min(q.length,S.cl[i]||1)-1]};
 const G={st:'ready',ci:0,cat:0,unl:-1,mod:'',im:0,fx:'',K:[],ev:[],pts:[],tl:[],rbp:null,pt:null,lev:1,p0:0n,curU:0n,cur:0,tn:0,gt:0,last:0,sp:1,y0:null,y1:null,raf:0,tm:0,at:0,msg:'',rp:0n,trades:0,bpl:0n,bn:0,drag:null,drink:null,bobS:'idle',bobU:0};
 function toast(t,bad){const d=document.createElement('div');d.textContent=t;if(bad)d.style.cssText='background:#ff5a6e;color:#fff;border-color:#7d1423';$('#toast').appendChild(d);setTimeout(()=>d.remove(),bad?1600:2800)}
 /* ---------- ödül sınıfları: A küçük, B önemli, C kilometre taşı. Hiçbiri etkileşimi engellemez. ---------- */
 let AC=null;
-function tone(f,d,t,v,dl){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||'square';o.frequency.value=f;g.gain.setValueAtTime(v||.04,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+function tone(f,d,t,v,dl){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||'square';o.frequency.value=f;g.gain.setValueAtTime((v||.04)*(typeof ev94==='function'?ev94():1),s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
 function sfx(tier){if(!S.set.snd)return;if(tier==='A')tone(720,.06,'square',.03);else if(tier==='B'){[523,659,784].forEach((f,i)=>tone(f,.14,'triangle',.05,i*.09))}else if(tier==='C'){[392,523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.06,i*.11))}else if(tier==='X')tone(160,.12,'sawtooth',.04)}
 function banner(t,sub){let c=$('#bn');if(!c){c=document.createElement('div');c.id='bn';document.body.appendChild(c)}if([...c.children].some(x=>x._t===t))return;const d=document.createElement('div');d.className='bn';d._t=t;d.innerHTML='<b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'');c.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function milestone(t,sub){const d=document.createElement('div');d.className='ms';d.innerHTML='<b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'');document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -6093,7 +6093,7 @@ function updSTabs(){const t=$('#stabs');if(!t)return;t.classList.toggle('on',!!S
    v49: SES EFEKTLERİ — açılış, bilgisayar açılışı, kedi, mama alma/dökme, ödül, köpek (Ayarlar > Ses efektleri)
    ===================================================================== */
 const SX={ctx:null,out:null};
-function sxCtx(){if(!S.set.snd)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!SX.ctx){SX.ctx=new AC();SX.out=SX.ctx.createGain();SX.out.gain.value=.35;SX.out.connect(SX.ctx.destination)}if(SX.ctx.state==='suspended')SX.ctx.resume();return SX.ctx}
+function sxCtx(){if(!S.set.snd)return null;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!SX.ctx){SX.ctx=new AC();SX.out=SX.ctx.createGain();SX.out.gain.value=.35*(typeof ev94==='function'?ev94():1);SX.out.connect(SX.ctx.destination)}if(SX.ctx.state==='suspended')SX.ctx.resume();return SX.ctx}
 function sxTone(f,t,d,type,vol,f2){const c=SX.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(SX.out);o.start(t);o.stop(t+d+.03)}
 function sxNoise(t,d,vol,type,fq){const c=SX.ctx,n=c.createBufferSource(),len=Math.max(1,Math.floor(c.sampleRate*d)),bf=c.createBuffer(1,len,c.sampleRate),a=bf.getChannelData(0);for(let i=0;i<len;i++)a[i]=Math.random()*2-1;n.buffer=bf;const f=c.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=fq||1500;const g=c.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);n.connect(f);f.connect(g);g.connect(SX.out);n.start(t);n.stop(t+d+.03)}
 function sfx2(k){const c=sxCtx();if(!c)return;const t=c.currentTime+.01;
@@ -11009,6 +11009,96 @@ setInterval(lt92,4000);
 Object.assign(I18N.en,{[LT92]:'Not enough for Ember? Select Pebble; 2x leverage in Upgrades is cheap and doubles your profit.',[TP92]:'Leverage is cheap on Pebble: 2x doubles your profit.'});
 window.lt92={ok:lt92ok,run:lt92};
 /* ===== v92 SON ===== */
+/* ===== v94 BAŞLA: 12 küçük iyileştirme (docs/v94-prompt.md) — kayıt kalıcılığı, hata kaydı, dokunma alanı, klavye, kayıt yedeği, efekt sesi, ipuçları, Hatıra damgası, koşu geçmişi, Bobby kumbara, rekor işlem, TR/EN ===== */
+{const st=document.createElement('style');st.id='v94';st.textContent=`
+#pw79::after{content:'';position:absolute;inset:-24px}
+#pw79{z-index:7}
+#gs79::after{content:'';position:absolute;inset:-18px}
+#rh69::after{content:'';position:absolute;inset:-12px -16px}
+#stage #list .cc72:focus-visible,#stage #shop .sc:focus-visible,#stage #list .cc72:focus,#stage #shop .sc:focus{outline:2px solid #FFC54D;outline-offset:2px}
+#stage #list .cc72:focus:not(:focus-visible),#stage #shop .sc:focus:not(:focus-visible){outline:none}
+#stage #list .th72{position:relative}
+#stage #list .th72 .hm94{position:absolute;top:4px;right:6px;font:normal 700 10px/1 Inter,sans-serif;letter-spacing:.02em;padding:3px 6px;border-radius:6px;color:#fff;background:color-mix(in srgb,var(--kc,#5B8CFF) 55%,#10141C);pointer-events:none}
+#pb94{position:absolute;width:36px;height:27px;z-index:3;pointer-events:none}
+#pb94 svg{display:block;width:36px;height:27px}
+#pb94[hidden]{display:none}
+#ptree .k1side .rh94{margin-top:12px;padding:12px 16px;border-radius:10px;background:linear-gradient(180deg,#F4F6F9,#DCE1E8);color:#1A2230;font:normal 500 13px/1.35 Inter,sans-serif}
+#ptree .k1side .rh94 b{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+#ptree .k1side .rh94 div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px solid rgba(26,34,48,.12);font-variant-numeric:tabular-nums}
+#ptree .k1side .rh94 div:first-of-type{border-top:0}
+#mb .it94 textarea{width:100%;min-height:64px;margin-top:6px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#10141C;color:#E8ECF2;font:12px/1.3 monospace;padding:6px;box-sizing:border-box;resize:vertical}
+#mb .it94{flex-wrap:wrap}
+#mb .bt94{display:flex;gap:6px}
+`;document.head.appendChild(st)}
+/* 6 — efekt sesi */
+const EV94=[.25,.5,.75,1],EVT94=['%25','%50','%75','%100'];
+function ev94(){const v=S&&S.set&&S.set.evol;return EV94[v==null?3:Math.max(0,Math.min(3,v|0))]}
+function evApply94(){try{if(SX&&SX.out)SX.out.gain.value=.35*ev94()}catch(e){}}
+/* 1 — gizlenince / kapanırken kaydet; kalıcı depolama iste */
+/* başka biri (başka sekme, test, kayıt yükleme) kaydı değiştirdiyse ezme: son yazdığımızla aynıysa ya da hiç yazmadıysak kaydet */
+try{if(window.__sv94===undefined)window.__sv94=localStorage.getItem(KEY)}catch(e){}
+function hideSave94(){try{const cur=localStorage.getItem(KEY);if(cur!==null&&cur!==window.__sv94)return}catch(e){}save()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hideSave94()});
+addEventListener('pagehide',hideSave94);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+/* 5 — kayıt yedeği: kopyala / yükle (biçim aynen) */
+function exp94(){save();return localStorage.getItem(KEY)||''}
+function imp94(txt){txt=String(txt||'').trim();let o=null;try{o=JSON.parse(txt)}catch(e){}
+ if(!o||typeof o!=='object'||Array.isArray(o)||typeof o.v!=='number'||!('cash' in o))return false;
+ try{const old=localStorage.getItem(KEY);if(old)localStorage.setItem('trading-idle-save-yedek94',old)}catch(e){}
+ window.__ns94=1;try{localStorage.setItem(KEY,txt)}catch(e){window.__ns94=0;hataYaz('import: '+e.message);return false}return true}
+/* Ayarlar satırları: Efekt sesi + Kayıt */
+function setRow94(mb){if(mb.querySelector('[data-set="evol"]'))return;const g=mb.querySelector('[data-set="mgap"]')||mb.querySelector('[data-set="mvol"]')||mb.querySelector('[data-set="snd"]'),row=g&&g.closest('.it');if(!row)return;
+ const a=document.createElement('div'),b=document.createElement('div');a.className='it';b.className='it it94';
+ const v=S.set.evol==null?3:S.set.evol|0;a.innerHTML=`<span>${L('Efekt sesi')}</span><button class="pbtn on" data-set="evol">${EVT94[v]}</button>`;
+ b.innerHTML=`<span>${L('Kayıt')}</span><span class="bt94"><button class="pbtn" data-set="ex94">${L('Kopyala')}</button><button class="pbtn" data-set="im94">${L('Yükle')}</button></span>`;
+ row.after(a);a.after(b);[a,b].forEach(e=>{e.dataset.st68='o';if('o'===G.st68)e.style.removeProperty('display');else e.style.setProperty('display','none','important')})}
+{const s0=set68;set68=function(){const r=s0.apply(this,arguments);try{const mb=$('#mb');if(G.mod==='s'&&mb)setRow94(mb)}catch(e){}return r}}
+function box94(row,val,ro){let t=row.querySelector('textarea');if(!t){t=document.createElement('textarea');row.appendChild(t)}t.value=val||'';t.placeholder=L('Kayıt metnini buraya yapıştır');t.readOnly=!!ro;
+ let go=row.querySelector('[data-set="im94go"]');if(!ro&&!go){go=document.createElement('button');go.className='pbtn on';go.dataset.set='im94go';go.textContent=L('Yükle');row.appendChild(go)}if(ro&&go)go.remove();return t}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mb [data-set]');if(!t)return;const k=t.dataset.set;if(!['evol','ex94','im94','im94go'].includes(k))return;
+ e.stopImmediatePropagation();e.preventDefault();const row=t.closest('.it94');
+ if(k==='evol'){S.set.evol=((S.set.evol==null?3:S.set.evol|0)+1)%4;t.textContent=EVT94[S.set.evol];evApply94();save();try{sfx('A')}catch(_){}return}
+ if(k==='ex94'){const s=exp94();const done=()=>toast(L('Kayıt kopyalandı'));try{navigator.clipboard.writeText(s).then(done,()=>{const b=box94(row,s,1);b.select()})}catch(_){const b=box94(row,s,1);b.select()}return}
+ if(k==='im94'){box94(row,'',0).focus();return}
+ if(k==='im94go'){const b=row&&row.querySelector('textarea');if(b&&imp94(b.value)){location.reload()}else toast(L('Kayıt metni geçersiz'),1)}},true);
+/* 4 — klavye: kartlar Tab ile seçilir, Enter/Space = tıklama */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const a=document.activeElement;if(!a||!a.matches||!a.matches('#list .cc72,#shop .sc'))return;e.preventDefault();a.click()});
+/* 10 — Bobby kumbara işareti (10×8 piksel ×2) */
+const PB94=['..X...XXXX..','.XpX.XppppX.','.XppXppwwppX','XXpppppppppX','XppKpppppppX','XXpppppppppX','.XpppppppppX','..XXpXXXpXX.','...XX...XX..'];
+function pbSvg94(){let r='';PB94.forEach((row,y)=>[...row].forEach((c,x)=>{if(c!=='.')r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c==='X'||c==='K'?'#2E3D49':c==='w'?'#FFD3E1':'#FF8FB1'}"/>`}));return `<svg viewBox="0 0 12 9" shape-rendering="crispEdges">${r}</svg>`}
+function bobby94(){const d=$('#dogc');let b=$('#pb94');if(!d||!d.parentElement)return;const show=!!S.rob&&getComputedStyle(d).display!=='none'&&(S.bw||0n)<stakeOf('bobby',G.ci);
+ if(!b){if(!show)return;b=document.createElement('div');b.id='pb94';b.setAttribute('role','img');b.innerHTML=pbSvg94();d.parentElement.appendChild(b)}
+ b.setAttribute('aria-label',L('Bobby\'nin kumbarası boş'));b.title=L('Bobby\'nin kumbarası boş');b.hidden=!show;
+ if(show){b.style.left=Math.round(d.offsetLeft+d.offsetWidth*.8)+'px';b.style.top=Math.round(d.offsetTop+d.offsetHeight*.42)+'px'}}
+/* 9 — koşu geçmişi (Prestij Merkezi) */
+function dur94(ms){const m=Math.max(0,Math.round((ms||0)/60000)),h=Math.floor(m/60);return h?h+' '+L('sa')+' '+(m%60)+' '+L('dk'):m+' '+L('dk')}
+function runs94(){const sd=document.querySelector('#ptree .k1side');if(!sd)return;const rs=(S.runs||[]).slice(-4),n=String(rs.length)+':'+(S.runs||[]).length;let c=sd.querySelector('.rh94');
+ if(!rs.length){if(c)c.remove();return}if(c&&c.dataset.n===n&&c.dataset.l===LANG)return;if(!c){c=document.createElement('div');c.className='rh94';sd.appendChild(c)}c.dataset.n=n;c.dataset.l=LANG;
+ c.innerHTML=`<b>${L('Koşu geçmişi')}</b>`+rs.map(x=>{const st=x.stars?((x.stars.j|0)+(x.stars.s|0)):null;return `<div><span>${L('Koşu')} ${(x.r|0)+1}</span><span>${dur94(x.ms)}</span><span>${x.pts|0} ${L('Pati')}</span><span>${st==null?'—':'★'+st}</span></div>`}).join('')}
+/* 8 — Hatıra damgası, 4 — tabindex */
+function tick94(){try{document.querySelectorAll('#list .cc72:not([tabindex]),#shop .sc:not([tabindex])').forEach(e=>{e.tabIndex=0;e.setAttribute('role','button')});
+ document.querySelectorAll('#list .th72[data-kh]').forEach(h=>{const k=+h.dataset.kh,on=k<(S.pr|0);let m=h.querySelector('.hm94');if(on&&!m){m=document.createElement('em');m.className='hm94';h.appendChild(m)}if(m){if(on){if(m.textContent!==L('Hatıra'))m.textContent=L('Hatıra')}else m.remove()}});
+ bobby94();runs94()}catch(e){}}
+setInterval(tick94,700);
+/* 11 — rekor işlem */
+KEEP79.push('bt94');
+{const s0=settle;settle=function(tr){const was=tr&&tr.open&&tr.w==='Sen'&&!tr.free;const r=s0.apply(this,arguments);try{if(was&&!tr.open&&typeof tr.pl==='bigint'&&tr.pl>0n){const old=typeof S.bt94==='bigint'?S.bt94:0n;
+  if(tr.pl>old){S.bt94=tr.pl;save();const n=performance.now();if(old>=D(1)&&n-(G.bt94t||-1e9)>30000){G.bt94t=n;toast(L('Yeni rekor işlem')+': +$'+cp(tr.pl))}}}}catch(e){}return r}}
+{const rs0=runSummary;runSummary=function(){const r=rs0.apply(this,arguments);try{const f=document.querySelector('#rsum .f-not');if(f&&typeof S.bt94==='bigint'&&S.bt94>0n&&!f.querySelector('.n94'))f.insertAdjacentHTML('beforeend',`<small>${L('Rekor işlem')}</small><b class="n94">+$${cp(S.bt94)}</b>`)}catch(e){}return r}}
+/* 7 — ipuçları */
+TIP79.push(['Bu katalog Hatıra: önceki koşuda bitirdin, coinleri ucuz ve hızlı açılır.',()=>(S.pr|0)>=1],['Prestij tuşuna basılı tutarsan bu koşuyu aynı prestijde baştan başlatırsın.',()=>(S.pr|0)>=1],
+ ['Bir işlemde büyük kâr yaparsan coinin sarı ve mavi yıldızını alırsın; yıldızlar Pati getirir.',()=>true],['Volatilite yükseltince grafik sakinleşir; dip ve tepeyi yakalamak kolaylaşır.',()=>true]);
+/* 12 — İngilizce */
+Object.assign(I18N.en,{'Kayıt yapılamadı; depolama dolu olabilir.':"Couldn't save; storage may be full.",'Efekt sesi':'Effects volume','Kayıt':'Save','Yükle':'Load','Kayıt kopyalandı':'Save copied',
+ 'Kayıt metnini buraya yapıştır':'Paste your save text here','Kayıt metni geçersiz':'Save text is invalid',
+ 'Bu katalog Hatıra: önceki koşuda bitirdin, coinleri ucuz ve hızlı açılır.':'This catalog is a Memory: you finished it last run, so its coins are cheap and open fast.',
+ 'Prestij tuşuna basılı tutarsan bu koşuyu aynı prestijde baştan başlatırsın.':'Hold the Prestige button to restart this run at the same prestige.',
+ 'Bir işlemde büyük kâr yaparsan coinin sarı ve mavi yıldızını alırsın; yıldızlar Pati getirir.':"Make a big profit in one trade to earn a coin's yellow and blue stars; stars bring Paws.",
+ 'Volatilite yükseltince grafik sakinleşir; dip ve tepeyi yakalamak kolaylaşır.':'Upgrading Volatility calms the chart; dips and peaks get easier to catch.',
+ 'Hatıra':'Memory','Koşu geçmişi':'Run history','Rekor işlem':'Record trade','Yeni rekor işlem':'New record trade',"Bobby'nin kumbarası boş":"Bobby's piggy bank is empty"});
+window.v94={tick:tick94,ev:ev94,bt:()=>S.bt94,exp:exp94,imp:imp94,runs:runs94,bobby:bobby94};
+/* ===== v94 SON ===== */
 function tip80(){const ok=TIP79.filter(t=>{try{return t[1]()}catch(e){return false}});if(!ok.length)return;G.tp80=((G.tp80|0)+1)%ok.length;try{catSay66(L(ok[G.tp80][0]))}catch(e){}}
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('#catw');if(!w||S.over||G.drag||!S.fix||FC80.on||$('#op79'))return;if(typeof groomOn69==='function'&&groomOn69())return;
  const n=performance.now();if(n<(G.tp80t||0))return;G.tp80t=n+600;tip80()});

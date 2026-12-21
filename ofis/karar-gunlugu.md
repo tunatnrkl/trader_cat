@@ -342,3 +342,7 @@
 - Hatıra paketi: `UTH` koşu 2–4 Hatıra hücreleri ×0,6 + `HATC` 0,3. 6 aday 12 tohumla ölçüldü (tablo `docs/v93-prompt.md`). Seçilen 476 dk, hepsi bitirir.
 - Koşu 2'de bitirmeyen tohum 6: likidasyon 24, eşik kaynaklı değil; yeni değerlerle bitiriyor.
 - Kendini geliştir (kullanıcı): `.claude/skills/g1` oluşturuldu, k1 skill'ine dersler eklendi.
+
+## 2026-12-21 — v94 (k1, tur 5: yeni kural ≥ 10 konu, fiyat yok)
+- 12 madde, 12 konu: kayıt kalıcılığı, hata kaydı, dokunma alanı, klavye, kayıt yedeği, efekt sesi, ipucu, Hatıra damgası, koşu geçmişi, Bobby kumbara, rekor işlem, TR/EN taraması.
+- Sapmalar: lamba (canvas) hariç; koşu geçmişi telefonda yok; dokunma 40 yerine 24–36 px (monitör kenarı).
