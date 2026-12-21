@@ -96,6 +96,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **ö1:** kod yazma; adı verilen ya da son şartnameyi en fazla 100 kelimeyle özetle. Skill: `.claude/skills/o1`.
 - **a3:** kod yazma; uzunluk sınırı olmayan, eksiksiz tam şartname (genelde a2'nin üstüne). Skill: `.claude/skills/a3`.
 - **k1 (kombo):** "k1" demek tüm zincir, uygulama dahil: g1 → g1'i değerlendir → a1 → a1'i değerlendir → a2 → a3 (a2'ye göre) → oyuna uygula → `surum.sh` ile GitHub. Skill: `.claude/skills/k1`.
+- **k1 paketi (kullanıcı 12-21):** g1'den en az 10 madde uygulanır, 10'u da ayrı konu; oturumda en çok bir denge maddesi, diğerleri denge dışı (rehber, görsel, ses, mobil, erişilebilirlik, Prestij, final, hata kaydı, test, TR/EN, performans…).
 - a1/a2/a3'te "uygula" denmeden uygulanmaz; k1 istisnadır (zincir uygulamayı içerir). Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
 
 ## Değişmez kurallar

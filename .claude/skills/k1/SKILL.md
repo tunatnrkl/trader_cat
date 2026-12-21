@@ -7,7 +7,7 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 **Sıra kesindir (kullanıcı 12-20):** her adımın belgesi yazılmadan sonraki adıma geçilmez; a3 bitmeden `index.html`'e dokunulmaz (deneme bile yok; sim denemeleri yalnız scratchpad kopyasında). Ek "uygula" beklenmez. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu varsa g1 ona odaklanır.
 
 1. **g1:** `.claude/skills/g1/SKILL.md` ile analiz et, `docs/g1/AAAA-AA-GG.md` yaz. Önce baz sim'i (12 tohum, scratchpad kopyası) arka planda başlat; beklerken okuma/belge işini yap.
-2. **g1'i değerlendir:** her maddeye Al / Sonra / Çıkar + gerekçe; tek sürüme sığan paketi seç, kararı g1 dosyasına yaz.
+2. **g1'i değerlendir:** her maddeye Al / Sonra / Çıkar + gerekçe; kararı g1 dosyasına yaz. **Paket en az 10 madde, 10'u da ayrı konu** (kullanıcı 12-21: "hiçbir şey eklememişsin"): ör. denge, ilk 10 dk/rehber, görsel süs, ses, mobil, erişilebilirlik, Prestij Merkezi, final, kod sağlığı/hata kaydı, test, TR/EN, performans. Oturumda en çok bir denge maddesi; kalan 9+ denge dışı. Aynı konudan iki madde tek sayılır.
 3. **a1:** seçilen paketi uygula; önce en sade şartname (`docs/vNN-prompt.md`).
 4. **a1'i değerlendir:** eksik, çelişki, kural ihlali; düzelt.
 5. **a2:** a1 şartnamesini ayrıntılandır (kod yeri, ölçüm, kabul, test, sıra) ve uygula.

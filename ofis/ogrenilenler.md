@@ -27,3 +27,4 @@
 - Eşik (UTH) tek başına darboğaz değil: Hatıra eşiği ×0,6 yalnız darboğazı sonraki yeni coine kaydırdı (Cosmos 4 → 12 dk); eşik ve yükseltme parası (`HATC`) birlikte ölçülür → v93
 - k1'de adayları scratchpad kopyalarında paralel sim et (3 aday ≈ 6 dk); baz sim'i g1 başında başlat, beklerken belge yaz → v93
 - Sim çıktısı medyandır; bitirmeyen tohumu bulmak için runMany'ye geçici log eklenmiş scratchpad kopyası yeterli (sim.js'e dokunmadan) → v93
+- k1'de tek maddelik paket (v91–v93) kullanıcıya 'hiçbir şey eklememişsin' dedirtti → k1 paketi en az 10 madde, 10 ayrı konu; denge en çok 1 → kural (12-21)
