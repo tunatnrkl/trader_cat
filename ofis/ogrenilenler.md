@@ -24,3 +24,6 @@
 - Kullanıcının beğendiği bir ekranı (Prestij) "tasarım değişsin" genel isteğiyle baştan kurma; değişiklik istenen yeri değiştir (katalog yapısı), sorulmayanı yalnız renk/boyutla iyileştir.
 - 6 tohumlu sim tek coin evresinde iki tepeli çıkabiliyor (Titan 19–71 dk) → denge kararı 12 tohumla verilir → kesin (v91)
 - k1'de g1/şartname yazılmadan koda geçildi, kullanıcı 'kuralları çiğniyorsun' dedi → k1 sırası kesin: g1 → değerlendirme → a1 → değerlendirme → a2 → a3 → uygula → yayın; a3'ten önce index.html'e dokunma → kesin (12-20)
+- Eşik (UTH) tek başına darboğaz değil: Hatıra eşiği ×0,6 yalnız darboğazı sonraki yeni coine kaydırdı (Cosmos 4 → 12 dk); eşik ve yükseltme parası (`HATC`) birlikte ölçülür → v93
+- k1'de adayları scratchpad kopyalarında paralel sim et (3 aday ≈ 6 dk); baz sim'i g1 başında başlat, beklerken belge yaz → v93
+- Sim çıktısı medyandır; bitirmeyen tohumu bulmak için runMany'ye geçici log eklenmiş scratchpad kopyası yeterli (sim.js'e dokunmadan) → v93

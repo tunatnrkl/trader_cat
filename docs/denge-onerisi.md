@@ -264,3 +264,6 @@ Ayrıntı ve varyant tablosu: `docs/v90-prompt.md` (a2). Seçilen: `WFK89` + `HA
 
 ## v91 (2026-12-20)
 `LVK90` Pebble kaldıracı ½. 12 tohum: 561 → 508 dk (123 / 119 / 123 / 142), iyi 237,5. Ayrıntı `docs/v91-prompt.md`.
+
+## v93 (2026-12-21)
+Hatıra: `UTH` r2–r4 `cat<r` ×0,6 + `HATC` 0,3. 12 tohum: 507,5 → 476,2 dk (123,2 / 119,3 / 107,7 / 126,0), tekrar 2,9 / 3,7 / 3,6, iyi 225,9. Yalnız eşik 489,9, yalnız HATC .25 499,1. Ayrıntı `docs/v93-prompt.md`.

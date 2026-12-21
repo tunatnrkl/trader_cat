@@ -6,7 +6,7 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 
 **Sıra kesindir (kullanıcı 12-20):** her adımın belgesi yazılmadan sonraki adıma geçilmez; a3 bitmeden `index.html`'e dokunulmaz (deneme bile yok; sim denemeleri yalnız scratchpad kopyasında). Ek "uygula" beklenmez. Her adımın çıktısı bir sonrakinin girdisidir. Mesajda konu varsa g1 ona odaklanır.
 
-1. **g1:** `docs/v89-prompt.md` kurallarıyla analiz et, `docs/g1/AAAA-AA-GG.md` yaz (skill yoksa kuralları elle uygula).
+1. **g1:** `.claude/skills/g1/SKILL.md` ile analiz et, `docs/g1/AAAA-AA-GG.md` yaz. Önce baz sim'i (12 tohum, scratchpad kopyası) arka planda başlat; beklerken okuma/belge işini yap.
 2. **g1'i değerlendir:** her maddeye Al / Sonra / Çıkar + gerekçe; tek sürüme sığan paketi seç, kararı g1 dosyasına yaz.
 3. **a1:** seçilen paketi uygula; önce en sade şartname (`docs/vNN-prompt.md`).
 4. **a1'i değerlendir:** eksik, çelişki, kural ihlali; düzelt.
@@ -15,5 +15,7 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 7. **a3'ü oyuna uygula:** `index.html`, `BUILD` +1, yedek, smoke tam geçmeli.
 8. **GitHub'da yayınla:** `araclar/surum.sh` ile geliştirme dalına (PR yok, main yok).
 9. Kullanıcıya: seçilen/çıkarılan maddeler, ö1 tarzı ≤100 kelime özet, commit kimliği.
+
+Dersler (tur 1–3): denge kararı 12 tohumla; sim sütunu açılış süresidir; deneme hep scratchpad kopyasında, birden çok aday paralel sim; kabul ölçütüne sayı yaz.
 
 Sınırlar: değişmez kurallar (kayıt, BigInt, tasarım yapısı) geçerli; oturumda en fazla bir büyük denge değişikliği; smoke geçmezse kayıt yok, nedenini söyle.

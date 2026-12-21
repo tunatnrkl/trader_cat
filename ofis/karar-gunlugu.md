@@ -337,3 +337,8 @@
 ## 2026-12-20 — v92 (k1, tur 2)
 - Denge dışı (oturumda 2 denge değişikliği yapıldı). Koşu 1 kaldıraç ipucu: kedi bir kez, koşullu; `TIP79` notu.
 - Kullanıcı uyarısı: k1'de g1/şartname öncesi koda geçilmişti → geri alındı, sıra baştan uygulandı; kural k1 skill'ine yazıldı.
+
+## 2026-12-21 — v93 (k1, tur 4, yeni oturum: tek denge hakkı)
+- Hatıra paketi: `UTH` koşu 2–4 Hatıra hücreleri ×0,6 + `HATC` 0,3. 6 aday 12 tohumla ölçüldü (tablo `docs/v93-prompt.md`). Seçilen 476 dk, hepsi bitirir.
+- Koşu 2'de bitirmeyen tohum 6: likidasyon 24, eşik kaynaklı değil; yeni değerlerle bitiriyor.
+- Kendini geliştir (kullanıcı): `.claude/skills/g1` oluşturuldu, k1 skill'ine dersler eklendi.

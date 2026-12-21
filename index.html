@@ -4707,7 +4707,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v92 · 23b120b+ · 2026-12-20';
+const BUILD='v93 · 1c8c65d+ · 2026-12-21';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4945,9 +4945,9 @@ const TMCAP=4;
    hedef coin başına 8 dk; 5 seed × 9 tur). 100'ün altı: o coinde darboğaz aşama kârı değil, yeni coine girecek nakit. */
 const UTH=[   /* v74 (2026-12-11): yükseltme fiyatı = coin fiyatı × sabit oran ile koşu 2–4 yeniden kalibre (koşu 1: yalnız Ember 382 → 72; kalibrasyon diğer eşikleri ~0'a itti ama süre düşmedi, darboğaz yükseltme parası; koşu 2 Hatıra Ember 994 → 300); v66 (2026-12-03): yumuşama + gB/gN + koşu başı nakitle yeniden kalibre; v64 (2026-12-02): yeni coin 8 dk, Hatıra (tekrar) coin 2,5 dk, ikram 9 dk / final 11 dk — sim --kalibre r 9 H 8 2.5 */
  [0,72,831,1650,1600,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
- [0,300,1570,1410,1010,548,325,2690,5220,6440,300,300,300,300,300,300,300,300,300,300],
- [0,2240,4430,306,2530,299,550,2150,418,1860,1380,3000,12000,1960,14400,300,300,300,300,300],
- [0,2870,4740,3190,3540,415,1560,4390,1500,4880,509,1740,5350,1520,5630,2360,8340,7590,13200,8880]];
+ [0,180,942,846,606,548,325,2690,5220,6440,300,300,300,300,300,300,300,300,300,300],
+ [0,1344,2658,184,1518,179,330,1290,251,1116,1380,3000,12000,1960,14400,300,300,300,300,300],
+ [0,1722,2844,1914,2124,249,936,2634,900,2928,305,1044,3210,912,3378,2360,8340,7590,13200,8880]];
 const UFD=[0,0,0,0];   /* v64: ikram boss açılınca hemen görünür (aşama eşiği yok); süre ITEMP fiyatıyla ayarlı. Eski: [129,449,1480,2710] */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
 const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*(e&&e.soft?e.soft:1)*UTHK79*100))/10000n;   /* v79: eşik ×1,5 */
@@ -4958,7 +4958,7 @@ const SOFT={t0:600,k:.08,min:.35},softK=sec=>Math.max(SOFT.min,1-SOFT.k*Math.max
 const ITEMP=[P('7M'),P('7.5T'),P('6.2Qi'),P('2.2Sp')];   /* v74 sim: 7.49T / 6.20Qi / 2.16Sp (koşu 1 aynı).  v66 sim: 6.80M / 7.87T / 9.08Qi / 2.63Sp → yuvarlandı. v64: sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
 const itemP=r=>ITEMP[Math.max(0,Math.min(3,r|0))];
 /* v64 HATIRA: önceki koşuda bitirilen kataloglarda yükseltmeler ×HATC ve koşu maliyet çarpanı (cf) yok; eşikler UTH'de ayrı kalibre */
-const HATC=.4;   /* v90: .5 → .4 (Hatıra coini hızlansın) */
+const HATC=.3;   /* v90: .5 → .4; v93: .4 → .3 + Hatıra eşikleri (UTH koşu 2–4, cat<r) ×0,6 — sim 12 tohum 507 → 476 dk */
 /* ks11 Sabır: ikram eşiği seviye başına −%10 */
 const needF=(r,e)=>itemP(r)*BigInt(Math.round(UFD[r]*(e&&e.fd?1-.1*e.fd:1)*100))/10000n;
 const ACH79=[{id:'trd',k:[25,150,600,2000],p:[3,7,18,46]},{id:'tim',k:[50,150,400,1000],p:[3,7,18,46]},{id:'yld',k:[5,10,15,20],p:[3,7,18,46]},{id:'mav',k:[1,2,3,4],p:[3,7,18,46]},{id:'kol',k:[5,10,15,20],p:[3,7,18,46]},{id:'yol',k:[1,2,3,4],p:[3,7,18,46]},{id:'sef',k:[1,2,3,4],p:[3,7,18,46]},{id:'kmb',k:[1,2,3,4],p:[3,7,18,46]},{id:'cok',k:[1,5,20],p:[5,15,36]},{id:'rbt',k:[1,10,50],p:[5,15,36]},{id:'hiz',k:[1,2,3],p:[5,15,36]},{id:'fot',k:[1],p:[36]},{id:'tsf',k:[1],p:[46]},{id:'klr',k:[1],p:[46]},{id:'knt',k:[1],p:[46]},{id:'dny',k:[1],p:[55]}];   /* v79 §7: 16 başarım, kademe eşikleri k, puan p (toplam ≈ 1,2 × dükkân) */

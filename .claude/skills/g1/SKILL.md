@@ -1,0 +1,13 @@
+---
+name: g1
+description: Kullanıcının mesajı "g1" ile başladığında kullan. Kod yazmadan oyunu ölçerek analiz eder; düzeltilmesi gereken ve düzeltilebilecek yerleri puanlı, madde başı ≤50 kelimelik listeyle docs/g1/ altına yazar.
+---
+# g1 — oyun analizi (şartname: `docs/v89-prompt.md`)
+1. Kod yazma. Oku: CLAUDE.md, son `docs/g1/*.md` (önceki karar tablosu), son şartname, `ofis/oyuncu-geri-bildirimi.md`, `ofis/ogrenilenler.md`.
+2. Ölç (tahmin yok): sim **12 tohum** (`node araclar/denge/sim.js <kopya> 12 etiket`, index.html'in scratchpad kopyasıyla); gerekirse QUICK smoke, v62-ekran, Playwright ilk 10 dk, kod sağlığı sayıları.
+   Sim sütunu = o coinin **açılış** süresi; "X coini yavaş" çoğu zaman bir önceki coinin evresidir.
+3. Mercekler: tempo, ilk 10 dk, çekirdek döngü, Bobby/robot, prestij, final, görsel, mobil, performans, kayıt, TR/EN, RM, ses, kod/test.
+4. Madde: "N. [Gerekli|Olabilir] Başlık — kanıt · yer · öneri · emek S/M/L · risk", en fazla 50 kelime; Gerekli önce, puan = etki × yaygınlık ÷ emek.
+5. Oturum kuralı: bu oturumda denge değişikliği yapıldıysa denge maddesi "Sonra"; yeni oturumun ilk k1'i bekleyen denge maddesini alabilir.
+6. Kullanıcının geri aldığı kararları önerme; glow/neon/emoji yok; kayıt/BigInt/calculateTradeResult kuralları bozulmaz.
+7. Çıktı `docs/g1/AAAA-AA-GG[b].md` (ölçüm özeti + liste); kullanıcıya ilk 5 madde + yol. k1 içinde değerlendirme tablosu aynı dosyaya eklenir.
