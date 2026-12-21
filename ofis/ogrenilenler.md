@@ -33,3 +33,8 @@
 - Canvas öğeler (`.lamp66`) `::after` almaz; dokunma alanı için sarmalayıcı ya da başka bir tetik gerekir (v94)
 - Prestij Merkezi telefon düzeninde `.k1side` yok; sağ sütuna eklenen içerik telefonda ayrıca düşünülmeli (v94)
 - Sayfa kapanırken kaydetmek (pagehide), dışarıdan yazılmış kaydı (test, başka sekme) ezer → yalnız son yazdığın kayıt depoda duruyorsa yaz (v94)
+
+## 2026-12-21 (v95)
+- Pati/ağaç ölçeği değişince sim `POLBANK` (politika bankası) de değişmeli; yoksa ağaç simde eski kalır.
+- Koşu 2 ve 3 süresi ağacın ilk seviyelerine (Kendi Emeğin, Usta Kaldıraç) çok duyarlı; tek tek aday dene, 24 tohumla doğrula (12 tohumda bir bitirmeyen tohum medyanı 30 dk oynatıyor).
+- Göç eklerken eski göç smoke testlerini yeni bayrakla (`pm95:1`) yalıt; yoksa eski beklenen sayılar bozulur.

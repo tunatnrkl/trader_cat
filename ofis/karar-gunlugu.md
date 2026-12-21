@@ -346,3 +346,9 @@
 ## 2026-12-21 — v94 (k1, tur 5: yeni kural ≥ 10 konu, fiyat yok)
 - 12 madde, 12 konu: kayıt kalıcılığı, hata kaydı, dokunma alanı, klavye, kayıt yedeği, efekt sesi, ipucu, Hatıra damgası, koşu geçmişi, Bobby kumbara, rekor işlem, TR/EN taraması.
 - Sapmalar: lamba (canvas) hariç; koşu geçmişi telefonda yok; dokunma 40 yerine 24–36 px (monitör kenarı).
+
+## 2026-12-21 — v95 (k1, tur 6: Prestij Merkezi; Pati ölçeği kullanıcı isteği)
+- Kullanıcı: Stop-Loss / Take Profit gibi "saçma" düğümler gitsin; Pati ≈ 10 / 75 / 500 / 3500. "Fiyat yok" kuralına kullanıcının kendi isteğiyle istisna (yalnız Pati + ağaç fiyatı + dükkân açma Pati'si; coin/yükseltme/eşik aynı).
+- 15 madde, 15 konu. Otomatik satış düğümleri yerine elle oyun düğümleri (Sabırlı Eller, Mavi Vurgun, Açılış Primi).
+- Sim (12 tohum): 476 → ~488 dk; koşu 2 +12–18 dk (ilk prestij 10 Pati ile ağaç küçük). Usta Kaldıraç 60 → 15 olmazsa koşu 3 +20 dk. Pati 10 / 75 / ~500 / ~3500.
+- Göç `pm95`: eski oyuncunun Pati'si yeni ölçeğe, ağaç iade.

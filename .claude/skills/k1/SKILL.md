@@ -16,6 +16,6 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 8. **GitHub'da yayınla:** `araclar/surum.sh` ile geliştirme dalına (PR yok, main yok).
 9. Kullanıcıya: seçilen/çıkarılan maddeler, ö1 tarzı ≤100 kelime özet, commit kimliği.
 
-Dersler (tur 1–3): denge kararı 12 tohumla; sim sütunu açılış süresidir; deneme hep scratchpad kopyasında, birden çok aday paralel sim; kabul ölçütüne sayı yaz.
+Dersler (tur 1–6): kullanıcı mesajında açıkça sayı verirse (ör. Pati ölçeği) "fiyat yok" kuralına yalnız o konu için istisna, gerisi yasak; ölçek değişince sim `POLBANK` ve eski smoke beklentileri de güncellenir; denge kararı 12 tohumla; sim sütunu açılış süresidir; deneme hep scratchpad kopyasında, birden çok aday paralel sim; kabul ölçütüne sayı yaz.
 
 Sınırlar: değişmez kurallar (kayıt, BigInt, tasarım yapısı) geçerli; oturumda en fazla bir büyük denge değişikliği; smoke geçmezse kayıt yok, nedenini söyle.
