@@ -38,3 +38,7 @@
 - Pati/ağaç ölçeği değişince sim `POLBANK` (politika bankası) de değişmeli; yoksa ağaç simde eski kalır.
 - Koşu 2 ve 3 süresi ağacın ilk seviyelerine (Kendi Emeğin, Usta Kaldıraç) çok duyarlı; tek tek aday dene, 24 tohumla doğrula (12 tohumda bir bitirmeyen tohum medyanı 30 dk oynatıyor).
 - Göç eklerken eski göç smoke testlerini yeni bayrakla (`pm95:1`) yalıt; yoksa eski beklenen sayılar bozulur.
+
+- 2026-12-21 (v96): Pati'yi biraz artırmak bile sim ağaç politikasını değiştirir (bankada +2 → iki yeni düğüm) ve koşu süresini ciddi bozabilir. Pati değişince önce `polTree` çıktısını karşılaştır, sonra 24 tohum koşu 2 sim.
+- 2026-12-21: kullanıcı g1'in yalnız hata/cila listesi olmasını "tembellik" sayıyor. g1 = yeni fikir önce (`yenilik` skill).
+- Masaüstü `#os79` `#scene` içinde; `#mon` içine eklenen açılır kutular onun arkasında kalır.

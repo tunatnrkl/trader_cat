@@ -92,7 +92,7 @@ const KASAYOK = !!process.env.KASAYOK;
 const ESKI78 = !process.env.V78,   // v79: v78 kuralı kalktı, eski eşik (needU, saf bölümde ×1,5) geçerli; V78=1 eski v78 kuralını dener
   LEV78 = +(process.env.LEV78 || 1);   // LEV78: coin bitti sayılması için gereken kaldıraç seviyesi (1 = kaldıraç şart değil; v78 kararı)   // v78: 1 = eski eşik (needU) kuralıyla coin açılır
 const POLORD = (process.env.POLORD || '0,1,2').split(',').map(Number);   // dal önceliği (varsayılan Tüccar → Otomasyon → Kasa)
-const POLBANK = (process.env.POLBANK || '0,10,85,585').split(',').map(Number);
+const POLBANK = (process.env.POLBANK || '0,10,87,587').split(',').map(Number);
 const treeFor = (G, r) => process.env.AGAC === 'ref' || (!G.patiOf && process.env.AGAC !== 'pol') ? REF[r] : polTree(G, POLBANK[r], r).tree;
 const BUY_OVH = 2, INTRO = 75, MC = 50;
 

@@ -4707,7 +4707,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v95 · 4bd51cd+ · 2026-12-21';
+const BUILD='v96 · e6c50f9+ · 2026-12-21';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4887,8 +4887,8 @@ const jpVal=(ci,s)=>JPV[COINS[ci].cat]*(s?2:1)*(COINS[ci].boss?2:1);
    finalde tabanı ezemez (sim: sınırsızken final koşusunda ~790 yıldız Pati'si).
    o = {pj: yıldız Pati'si (sarı+mavi, boss ödülü dahil), n: yıldız sayısı, jpp: Jackpot Gücü/yıldız, gm: Gurme Mama, ach: başarım sayısı} */
 const CATB=r=>{let s=0;for(let k=1;k<=r+1;k++)s+=(k===r+1?10:5)*k;return s},ACHP=r=>10*(r+1),YCAPK=.35,YCAP=r=>Math.round(YCAPK*(PATI[Math.min(3,r)]+CATB(r)));
-const PSC=[.1,.27,1.07,5.7];   /* v95: Pati ölçeği (kullanıcı 12-21: koşu 1 ≈ 10, 2 ≈ 75, 3 ≈ 500, final ≈ 3500); ham toplam × PSC[koşu]. sim 12 tohum: 10 / 75 / ~500 / ~3500 */
-const patiOf=(r,o)=>{const base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r),yr=(o.pj|0)+(o.jpp|0)*(o.n|0),ycap=YCAP(r),ys=Math.min(ycap,yr);const raw=base+cb+ys+(o.gm|0)+(o.ach|0)*a1;return {base,cb,a1,yr,ycap,ys,raw,k:PSC[Math.min(3,r)],tot:Math.max(1,Math.round(raw*PSC[Math.min(3,r)]))}};
+const PSC=[.1,.27,1.07,5.7],P1R=[10,15];   /* v96: koşu 1 Pati'si her zaman 10..15 (kullanıcı 12-21); PSC[0] .12 denendi: sim koşu 2 +18 dk (ağaç politikası tc11+ot2), .1'de kaldı */    /* v95: Pati ölçeği (kullanıcı 12-21: koşu 1 ≈ 10, 2 ≈ 75, 3 ≈ 500, final ≈ 3500); ham toplam × PSC[koşu]. sim 12 tohum: 10 / 75 / ~500 / ~3500 */
+const patiOf=(r,o)=>{const base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r),yr=(o.pj|0)+(o.jpp|0)*(o.n|0),ycap=YCAP(r),ys=Math.min(ycap,yr);const raw=base+cb+ys+(o.gm|0)+(o.ach|0)*a1;return {base,cb,a1,yr,ycap,ys,raw,k:PSC[Math.min(3,r)],tot:r===0?Math.min(P1R[1],Math.max(P1R[0],Math.round(raw*PSC[0]))):Math.max(1,Math.round(raw*PSC[Math.min(3,r)]))}};
 /* v62 PATİ AĞACI (Scritchy yapısı): br 0 Tüccar, 1 Otomasyon, 2 Kasa, 3 Tecrübe (satın alınmaz, sarsıntıyla açılır).
    c = seviye başına Pati; q = ebeveyn (alınmış olmalı); n/en ad, d/de açıklama. Bütün etkiler yeni koşu başında uygulanır (econ). */
 const TREE=[
@@ -8248,7 +8248,7 @@ function pzRows67(pz){const it=itemOf(pz.r),r=pz.r|0,cb=pz.cb|0,a1=pz.achP|0,coi
  if(pz.stars.pj)rows.push([L('SARI YILDIZ'),coinN(pz.stars.j),pz.stars.pj|0]);if(pz.stars.ps)rows.push([L('MAVİ YILDIZ'),coinN(pz.stars.s),pz.stars.ps|0]); /* E2: 0 satır basılmaz */if(pz.jp)rows.push([L('JACKPOT GÜCÜ'),'',pz.jp|0]);if(pz.gm)rows.push([L('GURME MAMA'),'',pz.gm|0]);
  [['liq','TEMİZ KOŞU'],['boss','BOSS AVCISI'],['col','TAM KOLEKSİYON']].forEach(([k,n])=>{if((pz.ach||[]).includes(k))rows.push([L(n),L('başarım'),a1])});
  if(pz.mig)rows.push([L('YENİ ÖLÇEK'),'',pz.mig-(pz.base|0)]);
- {const d=(pz.tot|0)-rows.reduce((s,x)=>s+x[2],0);if(d)rows.push([L(d<0?'YILDIZ TAVANI':'DİĞER'),'',d])}
+ {const d=(pz.tot|0)-rows.reduce((s,x)=>s+x[2],0);if(d)rows.push([L((pz.r|0)===0&&d>0&&pz.tot===P1R[0]?'KOŞU 1 GARANTİSİ':(pz.r|0)===0&&d<0&&pz.tot===P1R[1]?'KOŞU 1 TAVANI':d<0?'YILDIZ TAVANI':'DİĞER'),'',d])}
  return rows}
 runSummary=function(){const pz=S.pz;if(!pz)return;layersOff();let o=$('#rsum');if(!o){o=document.createElement('div');o.id='rsum';$('#stage').appendChild(o)}o.classList.add('r63');
  const it=itemOf(pz.r),r=pz.r|0,cb=pz.cb|0,a1=pz.achP|0,coinN=n=>n+' '+L('coin');
@@ -11148,6 +11148,98 @@ Object.assign(I18N.en,{'Sabırlı Eller':'Patient Hands','Mavi Vurgun':'Blue Sco
  'Her turdaki ilk işleminin kârı artar.':'The first trade you make each round earns more.'});
 window.v95={pm95,full95,PSC};
 /* ===== v95 SON ===== */
+/* ===== v96 BAŞLA: Prestij Merkezi — koşu 1 Pati 10..15, rehber, klavye, final Sıfırla (docs/v96-prompt.md) ===== */
+{const st=document.createElement('style');st.id='v96';st.textContent=`#ptree .pv95 .pr96{margin-left:6px;font-size:.85em;opacity:.8}
+#ptree .nd67.rc96{position:relative}
+#ptree .nd67 .rc96t{position:absolute;left:50%;top:-9px;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#FFC54D;color:#1E1300;font:700 11px/1.3 var(--font);white-space:nowrap;pointer-events:none}
+#stage.tel #ptree .nd67 .rc96t{font-size:16px;top:-14px}
+#ptree .ng97b{display:inline-block;margin-left:12px;padding:3px 10px;border-radius:6px;background:#2B2350;color:#E8DCFF;font:700 14px/1.3 var(--font);vertical-align:middle}
+#stage.tel #ptree .ng97b{font-size:22px;padding:4px 14px}
+#en87 .sm97{margin:-8px 0 0;max-width:90%;text-align:center;color:#9AA3BF;font:600 16px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .6s ease 3.2s}
+#en87.go87 .sm97{opacity:1}
+#en87.now87 .sm97{transition:none}
+@media (prefers-reduced-motion:reduce){#en87 .sm97{transition-duration:.01s}}
+#stage.tel #en87 .sm97{font-size:20px}
+#en87 .cf97{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(520px,90%);text-align:center;color:#E6E9F0;font:500 16px/1.45 Inter,system-ui,sans-serif}
+#en87 .cf97 div{display:flex;gap:12px}
+#stage.tel #en87 .cf97{font-size:20px}
+.mp97{position:absolute;left:34px;top:4px;z-index:300;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;background:#141A33;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.mp97 button{min-height:40px;padding:0 16px;border:0;border-radius:8px;cursor:pointer;background:#1C2340;color:#E6E9F0;font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.mp97 button.pr{background:#FFC54D;color:#2A1D08}
+.mp97 button:focus-visible{outline:2px solid #FFE7A8;outline-offset:2px}
+#stage.tel .mp97 button{min-height:52px;font-size:20px}`;document.head.appendChild(st)}
+/* §3 göç pm96: koşu 1'de 10'dan az Pati alan kayda fark bir kez */
+function pm96(){if(S.pm96)return -1;S.pm96=1;let add=0;try{(Array.isArray(S.runs)?S.runs:[]).forEach(x=>{if(x&&(x.r|0)===0&&(x.pts|0)<P1R[0]){add+=P1R[0]-(x.pts|0);x.pts=P1R[0]}});
+ if(S.pz&&typeof S.pz==='object'&&(S.pz.r|0)===0&&(S.pz.tot|0)<P1R[0])S.pz.tot=P1R[0];
+ if(add){S.pati=(S.pati|0)+add;S.patiT=(S.patiT|0)+add;setTimeout(()=>{try{notify62(L('Koşu 1 garantisi'),'+'+add+' '+L('Pati'),'i')}catch(e){}},4200)}save()}
+ catch(e){try{hataYaz('pm96: '+(e&&e.message||e))}catch(_){}}return add}
+pm96();
+{const nr=newRun;newRun=function(){const r=nr.apply(this,arguments);S.pm96=1;return r}}
+{const ra=resetAll;resetAll=function(){const r=ra.apply(this,arguments);S.pm96=1;save();return r}}
+/* §4 rozet: ilk prestijde ağaç boşken iki kök önerilir */
+const rc96=()=>(S.pr|0)<=1&&!S.over&&tPaid()===0&&(S.runs||[]).length<=1&&(S.runs||[]).length+(S.pz?1:0)>=1;
+{const n0=nd67;nd67=function(n){let h=n0.apply(this,arguments);try{if((n.id==='tc2'||n.id==='ks1')&&rc96())h=h.replace('class="nd67 ','class="nd67 rc96 ').replace(/<\/button>$/,`<b class="rc96t">${L('Önerilen')}</b></button>`)}catch(e){}return h}}
+/* §4 önizleme aralığı + final odası düğmeleri + Yeni Oyun+ etiketi */
+G.cf96=0;G.cf97=0;
+{const th=treeHTML;treeHTML=function(){let h=th.apply(this,arguments);try{
+ if((S.pr|0)===0)h=h.replace(/(<span class="pv95">[^]*?<\/b>[^<]*)<\/span>/,`$1<small class="pr96">(${P1R[0]}–${P1R[1]})</small></span>`);
+ if(S.over&&S.room81&&PTAB!=='shop'){const rs=tPaid()>0?`<button class="pc-go sec" data-rsp96="1">${G.cf96?L('Emin misin?')+' '+L('Sıfırla')+' · +'+tPaid():L('Sıfırla')}</button>`:'';
+  h=h.replace(L('Son koşu: ağaç değişmez'),L('Yeni Oyun+ öncesi ağacını kur')).replace('<button class="pc-go sec" data-tclose="1">',`${rs}<button class="pc-go" data-ng97="1">${G.cf97?L('Emin misin?')+' '+L('Başla'):L('Yeni Oyun+')}</button><button class="pc-go sec" data-tclose="1">`)}
+ if((S.ng97|0)>0)h=h.replace(/(<b class="sign65">[^<]*<\/b>)/,`$1<span class="ng97b">${L('Yeni Oyun+')} ${S.ng97|0}</span>`)}catch(e){}return h}}
+function r96(){if(!(S.over&&S.room81))return 0;const back=tPaid();TREE.filter(buyable).forEach(n=>{if(n.id==='ot1'&&S.tree.g1)S.tree.ot1=1;else delete S.tree[n.id]});S.pati=(S.pati|0)+back;econSync();save();return back}
+const down96=()=>{try{if(S.set.snd)[784,659,523].forEach((f,i)=>tone(f,.12,'sine',.05,i*.1))}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+ if(t.closest('#ptree [data-rspy]'))down96();
+ if(t.closest('#ptree [data-rsp96]')){e.stopPropagation();e.preventDefault();if(!G.cf96){G.cf96=1;clearTimeout(G.cf96t);G.cf96t=setTimeout(()=>{G.cf96=0;try{if($('#ptree'))openTree(true)}catch(er){}},3000);openTree(true);return}
+  G.cf96=0;const k=r96();down96();if(k)toast(L('Sıfırlandı')+' · +'+k+' '+L('Pati'));openTree(true);return}
+ if(t.closest('#ptree [data-ng97]')){e.stopPropagation();e.preventDefault();if(!G.cf97){G.cf97=1;clearTimeout(G.cf97t);G.cf97t=setTimeout(()=>{G.cf97=0;try{if($('#ptree'))openTree(true)}catch(er){}},3000);openTree(true);return}
+  G.cf97=0;try{closeTree()}catch(er){}ng97();return}},true);
+/* §4 ok tuşları: düğümden düğüme */
+document.addEventListener('keydown',e=>{const k=e.key;if(!/^Arrow(Left|Right|Up|Down)$/.test(k))return;const a=document.activeElement;if(!a||!a.matches||!a.matches('#ptree [data-tn2]'))return;
+ const r0=a.getBoundingClientRect(),x0=r0.left+r0.width/2,y0=r0.top+r0.height/2,h=k==='ArrowLeft'||k==='ArrowRight',sg=k==='ArrowLeft'||k==='ArrowUp'?-1:1;let best=null,bd=1e18;
+ document.querySelectorAll('#ptree [data-tn2]').forEach(b=>{if(b===a||!b.offsetParent)return;const r=b.getBoundingClientRect(),dx=r.left+r.width/2-x0,dy=r.top+r.height/2-y0,m=h?dx*sg:dy*sg;if(m<=2)return;const d=h?dx*dx+dy*dy*4:dy*dy+dx*dx*4;if(d<bd){bd=d;best=b}});
+ if(best){e.preventDefault();best.focus()}});
+Object.assign(I18N.en,{'KOŞU 1 GARANTİSİ':'RUN 1 GUARANTEE','KOŞU 1 TAVANI':'RUN 1 CAP','Koşu 1 garantisi':'Run 1 guarantee','Önerilen':'Suggested','Emin misin?':'Sure?','Başla':'Start',
+ 'Yeni Oyun+ öncesi ağacını kur':'Build your tree before New Game+','Sıfırlandı':'Reset'});
+window.v96={pm96,r96,rc96,P1R};
+/* ===== v96 SON ===== */
+/* ===== v97 BAŞLA: Final — Yeni Oyun+, özet, tekrar izleme (docs/v97-prompt.md) ===== */
+KEEP79.push('ng97','tp97');
+function ng97(){try{roomBack81()}catch(e){}const n=(S.ng97|0)+1;S.runs=[];S.pz=0;S.fin81=0;S.pfin=0;S.pr=-1;newRun();S.ng97=n;S.room81=0;save();try{ui()}catch(e){}
+ setTimeout(()=>{try{notify62(L('Yeni Oyun+ başladı'),L('Ağaç, Pati ve kozmetik seninle'),'i')}catch(e){}},600);return n}
+const fmT97=ms=>{const m=Math.round((ms||0)/60000),en=LANG==='en';return m>=60?Math.floor(m/60)+(en?' h ':' sa ')+(m%60)+(en?' min':' dk'):m+(en?' min':' dk')};
+function sum97(){let fed=0;try{fed=Math.round(st79().fed||0)}catch(e){}const loc=LANG==='en'?'en-US':'tr-TR';
+ let t=L('Beslenen')+': '+fed.toLocaleString(loc)+' · '+L('Toplam süre')+': '+fmT97(S.ptm);if(S.pfin)t+=' · '+L("Final Pati'si")+': +'+(S.pfin|0).toLocaleString(loc);if((S.ng97|0)>0)t+=' · '+L('Yeni Oyun+')+' '+(S.ng97|0);return t}
+{const e0=end87;end87=function(instant){const r=e0.apply(this,arguments);try{const c=$('#en87');if(!c)return r;const ty=c.querySelector('.ty87'),ch=c.querySelector('.ch87');
+ if(ty)ty.insertAdjacentHTML('afterend',`<p class="sm97">${sum97()}</p>`);
+ const mb=ch&&ch.querySelector('[data-en87="menu"]');if(mb)mb.insertAdjacentHTML('afterend',`<button type="button" class="b87" data-ng97e="1">${L('Yeni Oyun+')}</button>`);
+ const now=instant||RM79();setTimeout(()=>{try{const b=$('#en87 .pr87');if(b&&!$('#en87 .cf97'))b.focus({preventScroll:true})}catch(e){}},now?0:3700);
+ if(!now&&S.set.snd)[392,494,587].forEach((f,i)=>{try{tone(f,.5,'sine',.04,.6+i*.35)}catch(e){}})}catch(e){}return r}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let b;
+ if(b=t.closest('#en87 [data-ng97e]')){e.stopPropagation();const c=$('#en87'),ch=c&&c.querySelector('.ch87');if(!ch)return;ch.style.display='none';
+  ch.insertAdjacentHTML('afterend',`<div class="cf97"><p>${L('Yeni Oyun+? Ağaç, Pati, kozmetik ve madalya kalır. Koşu 1\'den başlarsın.')}</p><div><button type="button" class="b87 pr87" data-ng97y="1">${L('Başla')}</button><button type="button" class="b87" data-ng97n="1">${L('Vazgeç')}</button></div></div>`);
+  try{c.querySelector('[data-ng97y]').focus({preventScroll:true})}catch(er){}return}
+ if(b=t.closest('#en87 [data-ng97n]')){e.stopPropagation();const c=$('#en87');c.querySelector('.cf97').remove();const ch=c.querySelector('.ch87');ch.style.display='';try{ch.querySelector('[data-ng97e]').focus({preventScroll:true})}catch(er){}return}
+ if(b=t.closest('#en87 [data-ng97y]')){e.stopPropagation();ng97();return}
+ if(t.closest('#md79')){e.stopPropagation();e.stopImmediatePropagation();mp97();return}
+ if(b=t.closest('.mp97 [data-rp97]')){e.stopPropagation();mp97(0);rp97();return}
+ if(t.closest('.mp97 [data-x97]')){e.stopPropagation();mp97(0);return}
+ if($('.mp97')&&!t.closest('.mp97'))mp97(0)},true);
+function mp97(on){let p=$('.mp97');if(on===0||p){if(p)p.remove();return}const m=$('#scene')||$('#mon'),md=$('#md79');if(!m)return;p=document.createElement('div');p.className='mp97';p.setAttribute('role','dialog');
+ if(md){const r=m.getBoundingClientRect(),k=m.offsetWidth/Math.max(1,r.width),q=md.getBoundingClientRect();p.style.left=Math.round((q.right-r.left)*k+8)+'px';p.style.top=Math.round((q.top-r.top)*k)+'px'}
+ p.innerHTML=`<button type="button" class="pr" data-rp97="1">${L('Finali tekrar izle')}</button><button type="button" data-x97="1">${L('Kapat')}</button>`;m.appendChild(p);try{p.firstChild.focus({preventScroll:true})}catch(e){}}
+function rp97(){if(!S.over||!S.med79)return false;try{if(SK78.on)return false}catch(e){}S.fin81=0;save();sk78Start(false);return true}
+{const rb=roomBack81;roomBack81=function(){const r=rb.apply(this,arguments);try{if(!S.tp97&&S.over){S.tp97=1;save();setTimeout(()=>{try{catSay66(L("Madalyaya dokun: finali yeniden izle. Prestij Merkezi'nde Yeni Oyun+ var."))}catch(e){}},1200)}}catch(e){}return r}}
+{const s0=sk78Start;sk78Start=function(){try{return s0.apply(this,arguments)}catch(e){try{hataYaz('final: '+(e&&e.message||e))}catch(_){}try{SK78.on=0}catch(_){}try{end87(true)}catch(_){}}}}
+Object.assign(I18N.en,{'Yeni Oyun+':'New Game+','Yeni Oyun+ başladı':'New Game+ started','Ağaç, Pati ve kozmetik seninle':'Your tree, Paws and cosmetics stay with you',
+ 'Yeni Oyun+? Ağaç, Pati, kozmetik ve madalya kalır. Koşu 1\'den başlarsın.':'New Game+? Your tree, Paws, cosmetics and medal stay. You start again from run 1.',
+ 'Beslenen':'Fed','Finali tekrar izle':'Watch the finale again',"Madalyaya dokun: finali yeniden izle. Prestij Merkezi'nde Yeni Oyun+ var.":'Tap the medal to watch the finale again. New Game+ is in the Prestige Center.'});
+/* final odasında sağ üst düğme "Prestije dön +N Pati" yerine "Prestij Merkezi" (basılı tutma zaten kapalı) */
+{const pb=pcb76;pcb76=function(){const r=pb.apply(this,arguments);try{const b=document.querySelector('#ic68 [data-ib68="pc"]');if(b&&S.over){const t=b.querySelector('.pl79 b'),m=b.querySelector('.pl79 small'),h=b.querySelector('.ht79');
+ if(t&&t.textContent!==L('Prestij Merkezi'))t.textContent=L('Prestij Merkezi');if(m&&m.textContent)m.textContent='';if(h)h.style.display='none';b.title=L('Prestij Merkezi');b.setAttribute('aria-label',L('Prestij Merkezi'))}
+ else if(b&&b.title===L('Prestij Merkezi')){const t=b.querySelector('.pl79 b'),h=b.querySelector('.ht79');if(t)t.textContent=L('Prestije dön');if(h)h.style.display='';b.title=L('Basılı tut');b.setAttribute('aria-label',L('Prestije dön'))}}catch(e){}return r}}
+window.v97={ng97,rp97,sum97,mp97};
+/* ===== v97 SON ===== */
 function tip80(){const ok=TIP79.filter(t=>{try{return t[1]()}catch(e){return false}});if(!ok.length)return;G.tp80=((G.tp80|0)+1)%ok.length;try{catSay66(L(ok[G.tp80][0]))}catch(e){}}
 document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('#catw');if(!w||S.over||G.drag||!S.fix||FC80.on||$('#op79'))return;if(typeof groomOn69==='function'&&groomOn69())return;
  const n=performance.now();if(n<(G.tp80t||0))return;G.tp80t=n+600;tip80()});

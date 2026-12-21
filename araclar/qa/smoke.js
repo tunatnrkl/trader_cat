@@ -420,6 +420,34 @@ const TR=/[çğıöşüÇĞİÖŞÜ]/;
   await w.reload();await w.waitForTimeout(1200);const c=await w.evaluate(()=>({pati:S.pati,pts:S.runs.map(x=>x.pts).join(',')}));
   add('v95 göç: Pati yeni ölçeğe (10+75+6 = 91, dükkân −1), ağaç iade + sıfır (hediye, Tecrübe kalır), ikinci yüklemede tekrar etmez',a.pati===90&&a.patiT===91&&a.pts==='10,75'&&a.tree==='g1,ot1,tx1'&&a.pm===1&&c.pati===90&&c.pts==='10,75',JSON.stringify([a,c]));
   add('v95 göç sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
+// v96: koşu 1 Pati 10..15, göç, fiş satırı, önizleme aralığı, rozet, ok tuşu; v97: final özeti, Yeni Oyun+, tekrar izleme, final Sıfırla
+ {const w=await open(b,{q:'?nomenu&lang=tr',ctx:{viewport:{width:1600,height:900}}});
+  const r=await w.evaluate(async()=>{const W=t=>new Promise(r=>setTimeout(r,t)),o={};
+   o.pt=[patiOf(0,{}).tot,patiOf(0,{pj:26}).tot,patiOf(0,{pj:26,ach:4}).tot,patiOf(0,{pj:999,ach:9,gm:99}).tot].join(',');
+   S.pm96=0;S.runs=[{r:0,pts:8}];const p0=S.pati|0;o.mig=[v96.pm96(),S.pati-p0,S.runs[0].pts,v96.pm96()].join(',');
+   {const pz={r:0,base:8,cb:1,stars:{j:0,s:0,pj:0,ps:0},ach:[],achP:1,tot:10};const rw=pzRows67(pz);o.row=rw.reduce((s,x)=>s+x[2],0)===10&&rw.some(x=>x[0]==='KOŞU 1 GARANTİSİ')}
+   S.runs=[];S.pr=0;S.pz=0;S.over=0;S.tree={};PTAB='tree';openTree(true);await W(300);const pv=document.querySelector('#ptree .pv95');o.pv=!!pv&&/\(10–15\)/.test(pv.textContent);
+   o.rc0=document.querySelectorAll('#ptree .rc96').length;
+   S.runs=[{r:0,pts:12}];S.pr=1;openTree(true);await W(100);o.rc1=document.querySelectorAll('#ptree .rc96').length;
+   const nd=document.querySelector('#ptree [data-tn2="tc2"]');nd.focus();nd.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));o.key=document.activeElement!==nd&&!!document.activeElement.dataset.tn2;
+   closeTree();return o});
+  add('v96 koşu 1 Pati 10..15 (patiOf kelepçe), göç pm96 farkı bir kez verir, fiş "KOŞU 1 GARANTİSİ" toplamı tutar',r.pt==='10,10,14,15'&&r.mig==='2,2,10,-1'&&r.row,JSON.stringify(r));
+  add('v96 önizleme (10–15), ilk prestijde 2 "Önerilen" rozet (öncesinde yok), ok tuşu düğüm değiştirir',r.pv&&r.rc0===0&&r.rc1===2&&r.key,JSON.stringify(r));
+  await w.evaluate(()=>{S.pr=3;S.cat66=1;S.shop67=1;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;S.food=1;S.op79=3;S.tree={tc2:2};econSync();ui();endGame()});await w.waitForTimeout(600);
+  const q=await w.evaluate(async()=>{const W=t=>new Promise(r=>setTimeout(r,t)),o={};try{if(SK78.on&&SK78.stop)SK78.stop()}catch(e){}SK78.on=0;S.med79=1;st79().fed=1234;end87(true);await W(200);
+   const sm=document.querySelector('#en87 .sm97');o.sum=!!sm&&/Beslenen: 1\.234/.test(sm.textContent)&&/Final Pati'si/.test(sm.textContent);o.ngb=!!document.querySelector('#en87 [data-ng97e]');
+   o.focus=document.activeElement&&document.activeElement.classList.contains('pr87');
+   document.querySelector('#en87 [data-ng97e]').click();await W(50);o.cf=!!document.querySelector('#en87 .cf97');document.querySelector('#en87 [data-ng97n]').click();
+   document.querySelector('#en87 [data-en87="room"]').click();await W(1500);o.tp=S.tp97===1;
+   const p0=S.pati;o.mp=(mp97(),!!document.querySelector('.mp97'));mp97(0);o.rp=v97.rp97();await W(800);o.on=SK78.on===1;try{fn81.go(5)}catch(e){}await W(1500);o.dp=S.pati-p0;try{roomBack81()}catch(e){}await W(300);
+   openTree(true);await W(300);const pb=[...document.querySelectorAll('#ptree .pc-f button')].map(x=>x.dataset.rsp96?'r':x.dataset.ng97?'n':'');o.fb=pb.join('');
+   document.querySelector('#ptree [data-rsp96]').click();await W(30);document.querySelector('#ptree [data-rsp96]').click();await W(50);o.rsp=Object.keys(S.tree).filter(k=>k!=='ot1'&&k!=='g1'&&!/^tx/.test(k)).length===0;
+   const pt=S.pati;document.querySelector('#ptree [data-ng97]').click();await W(30);document.querySelector('#ptree [data-ng97]').click();await W(800);
+   o.ng=S.pr===0&&!S.over&&S.ng97===1&&S.med79===1&&S.runs.length===0&&S.pati===pt&&!document.querySelector('#en87,#cr81');
+   const p2=S.pati;S.pr=3;for(let i=0;i<20;i++)S.open[i]=1;S.fu=1;econSync();endGame();await W(200);o.again=S.pati>p2&&S.runs.length===1;try{if(SK78.on&&SK78.stop)SK78.stop()}catch(e){}return o});
+  add('v97 son ekran: özet (beslenen, süre, final Pati), Yeni Oyun+ düğmesi + onay, odak ilk düğmede; odaya dönüşte ipucu bir kez',q.sum&&q.ngb&&q.focus&&q.cf&&q.tp,JSON.stringify(q));
+  add('v97 madalya kutusu, finali tekrar izle başlar ve Pati vermez; final odada Sıfırla + Yeni Oyun+ (ağaç/Pati/madalya kalır, koşu 1), yeni finalde Pati yine gelir',q.mp&&q.rp&&q.on&&q.dp===0&&q.fb.includes('r')&&q.fb.includes('n')&&q.rsp&&q.ng&&q.again,JSON.stringify(q));
+  add('v96/v97 sayfasında konsol hatası yok',w.errs.length===0,w.errs.slice(0,3).join(' | '));await w.context().close()}
 // 3s) v73: gümüş metal, mağaza sağda, fiyatlar, büyüteç, Bobby yazısı, besleme çizgisi, pencere + hava, prestij metal, forma ölçüsü, hakem penaltısı
  {const w=await open(b,{q:'?nomenu',ctx:{viewport:{width:1920,height:1080}}});
   await w.evaluate(()=>{S.fix=1;S.cash=D(5e6);for(let i=0;i<4;i++)S.open[i]=1;S.cat66=1;S.shop67=1;S.shopOn=1;S.auto68=1;G.ci=1;renderSide.k68='';ui()});await w.waitForTimeout(900);

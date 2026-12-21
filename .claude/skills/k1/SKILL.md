@@ -19,3 +19,6 @@ description: Kullanıcının mesajı "k1" ile başladığında kullan. Kombo, ba
 Dersler (tur 1–6): kullanıcı mesajında açıkça sayı verirse (ör. Pati ölçeği) "fiyat yok" kuralına yalnız o konu için istisna, gerisi yasak; ölçek değişince sim `POLBANK` ve eski smoke beklentileri de güncellenir; denge kararı 12 tohumla; sim sütunu açılış süresidir; deneme hep scratchpad kopyasında, birden çok aday paralel sim; kabul ölçütüne sayı yaz.
 
 Sınırlar: değişmez kurallar (kayıt, BigInt, tasarım yapısı) geçerli; oturumda en fazla bir büyük denge değişikliği; smoke geçmezse kayıt yok, nedenini söyle.
+
+## Yenilik kuralı (kullanıcı 12-21)
+- g1 adımında `.claude/skills/yenilik/SKILL.md` uygulanır: k1 paketinin en az yarısı oyunda bugün olmayan yeni özellik, en az 1 büyük fikir (M/L). Hata/cila/test/TR-EN "bakım"dır, konu sayısına girmez.

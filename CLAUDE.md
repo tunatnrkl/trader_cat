@@ -92,6 +92,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v95 (2026-12-21, k1, Prestij Merkezi; Pati ölçeği kullanıcı isteğiyle):** şartname `docs/v95-prompt.md`, g1 `docs/g1/2026-12-21c.md`, "v95 BAŞLA … v95 SON" JS + `<style id="v95">`. Stop-Loss/Hedef Satış/Kâr Kilidi kalktı (`econ` `stop/tp/lk` hep false, `#tpob` çıkmaz);
   aynı yuvalarda **Sabırlı Eller** `tc7` (≥5 sn +%15/sv, `gL`), **Mavi Vurgun** `tc9` (mavi çizgi +%30, `gS`), **Açılış Primi** `tc12` (turun ilk işlemi +%20/sv, `gO`) — `tmod` sarmalayıcı. **Pati ölçeği** `PSC=[.1,.27,1.07,5.7]` (`patiOf` ham × PSC; ≈ 10/75/500/3500), `pzCalc` satırları ve `rp77` de ölçekli;
   ağaç toplamı 1547 → 1059 (Usta Kaldıraç 15), `SHOPP=1`; göç `pm95` (runs.pts ölçeklenir, ağaç iade + sıfır, hediye/Tecrübe kalır); önizleme `.pv95` "Prestijde ≈ N Pati", `aria-label` ad · Sv · Pati, alım tonu + dal kapanış notası, final sonrası odada ağaç alınır + "Tam ağaç" `.full95`. Sim `POLBANK` 0,10,85,585; toplam ~488 dk.
+- **v96 + v97 (2026-12-21, iki k1 birlikte):** şartname `docs/v96-prompt.md`, `docs/v97-prompt.md`; g1 `docs/g1/2026-12-21d.md` (Prestij), `2026-12-21e.md` (final); "v96 BAŞLA … v97 SON" JS + `<style id="v96">`.
+  **Koşu 1 Pati'si her zaman 10..15** (kullanıcı kuralı): saf `P1R=[10,15]`, `patiOf` r=0 kelepçe (PSC[0] 0,1; 0,12 sim'de koşu 2'yi +18 dk uzattı). Göç `pm96`, fiş "KOŞU 1 GARANTİSİ/TAVANI", önizleme "(10–15)", ilk prestijde "Önerilen" rozeti (`rc96`, tc2/ks1), ağaçta ok tuşları, sıfırlama sesi, final odada Sıfırla (`r96`, `[data-rsp96]`).
+  **Yeni Oyun+** `ng97()` (son ekran `[data-ng97e]` + onay `.cf97`, Prestij `[data-ng97]` iki adım; ağaç/Pati/kozmetik/madalya kalır, `runs=[]`, `S.ng97` sayaç, başlıkta `.ng97b`), son ekran özeti `.sm97`, odak + akor, madalya kutusu `.mp97` → `rp97()` finali tekrar izle (Pati yok), odaya dönüş ipucu `S.tp97`, `sk78Start` hata koruması. Test `window.v96/v97`, smoke "v96"/"v97". Sim `POLBANK` 0,10,87,587.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## "a1" / "a2" ile başlayan mesaj (kullanıcı, 2026-12-19)
@@ -101,6 +104,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **a3:** kod yazma; uzunluk sınırı olmayan, eksiksiz tam şartname (genelde a2'nin üstüne). Skill: `.claude/skills/a3`.
 - **k1 (kombo):** "k1" demek tüm zincir, uygulama dahil: g1 → g1'i değerlendir → a1 → a1'i değerlendir → a2 → a3 (a2'ye göre) → oyuna uygula → `surum.sh` ile GitHub. Skill: `.claude/skills/k1`.
 - **k1 paketi (kullanıcı 12-21):** g1'den en az 10 madde uygulanır, 10'u da ayrı konu; **fiyat/eşik/denge maddesi yok** (kullanıcı 12-21: "fiyatlarla oynama artık"; yeniden izin verene kadar), hepsi oynanış/görsel/ses/rehber vb. (rehber, görsel, ses, mobil, erişilebilirlik, Prestij, final, hata kaydı, test, TR/EN, performans…).
+- **Yenilik (kullanıcı 12-21):** g1/k1 tembel olmaz — `.claude/skills/yenilik` her g1'de: listenin en az yarısı yeni özellik, en az 3 büyük fikir; hata/cila "bakım" sayılır.
 - a1/a2/a3'te "uygula" denmeden uygulanmaz; k1 istisnadır (zincir uygulamayı içerir). Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
 
 ## Değişmez kurallar

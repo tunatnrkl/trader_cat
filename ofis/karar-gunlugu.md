@@ -352,3 +352,8 @@
 - 15 madde, 15 konu. Otomatik satış düğümleri yerine elle oyun düğümleri (Sabırlı Eller, Mavi Vurgun, Açılış Primi).
 - Sim (12 tohum): 476 → ~488 dk; koşu 2 +12–18 dk (ilk prestij 10 Pati ile ağaç küçük). Usta Kaldıraç 60 → 15 olmazsa koşu 3 +20 dk. Pati 10 / 75 / ~500 / ~3500.
 - Göç `pm95`: eski oyuncunun Pati'si yeni ölçeğe, ağaç iade.
+
+## 2026-12-21 — v96 + v97 (iki k1 birlikte: Prestij + final)
+- Kullanıcı: koşu 1 Pati'si en az 10, en çok 15; diğer her şey serbest. Karar: `patiOf` r=0 kelepçesi `P1R=[10,15]`. PSC[0] 0,12 denendi → sim koşu 2 136,6 → 154,7 dk (24 tohum), geri alındı.
+- Final: Yeni Oyun+ (ağaç/Pati/kozmetik/madalya kalır), son ekran özeti, finali tekrar izleme, odaya dönüş ipucu, hata koruması.
+- Kullanıcı: "hata ayıkla demiyorum, yenilikçi ol" → `.claude/skills/yenilik` eklendi, g1/k1'e bağlandı (listenin en az yarısı yeni özellik, en az 3 büyük fikir).
