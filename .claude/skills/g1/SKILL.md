@@ -9,6 +9,6 @@ description: Kullanıcının mesajı "g1" ile başladığında kullan. Kod yazma
 3. Mercekler: tempo, ilk 10 dk, çekirdek döngü, Bobby/robot, prestij, final, görsel, mobil, performans, kayıt, TR/EN, RM, ses, kod/test.
 4. **k1 için:** liste en az 15 madde ve en az 10 ayrı konu (mercek) içerir; k1 paketi bunlardan ≥ 10 ayrı konuyu alır (kullanıcı 12-21). Her konuda S emekli, bir sürüme sığan en az bir madde bulunur.
 5. Madde: "N. [Gerekli|Olabilir] Başlık — kanıt · yer · öneri · emek S/M/L · risk", en fazla 50 kelime; Gerekli önce, puan = etki × yaygınlık ÷ emek.
-6. Oturum kuralı: bu oturumda denge değişikliği yapıldıysa denge maddesi "Sonra"; yeni oturumun ilk k1'i bekleyen denge maddesini alabilir.
+6. **Fiyat/eşik/denge önerisi yazma** (kullanıcı 12-21, yeniden izin verene kadar). Sim yalnız oynanış değişikliğinin süreyi bozmadığını doğrulamak için koşulur. Yeni oynanış, görsel süs, ses, rehber, Prestij Merkezi içeriği, final, mobil, erişilebilirlik, kod/test öne çıkar.
 7. Kullanıcının geri aldığı kararları önerme; glow/neon/emoji yok; kayıt/BigInt/calculateTradeResult kuralları bozulmaz.
 8. Çıktı `docs/g1/AAAA-AA-GG[b].md` (ölçüm özeti + liste); kullanıcıya ilk 5 madde + yol. k1 içinde değerlendirme tablosu aynı dosyaya eklenir.

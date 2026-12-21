@@ -28,3 +28,4 @@
 - k1'de adayları scratchpad kopyalarında paralel sim et (3 aday ≈ 6 dk); baz sim'i g1 başında başlat, beklerken belge yaz → v93
 - Sim çıktısı medyandır; bitirmeyen tohumu bulmak için runMany'ye geçici log eklenmiş scratchpad kopyası yeterli (sim.js'e dokunmadan) → v93
 - k1'de tek maddelik paket (v91–v93) kullanıcıya 'hiçbir şey eklememişsin' dedirtti → k1 paketi en az 10 madde, 10 ayrı konu; denge en çok 1 → kural (12-21)
+- Kullanıcı 12-21: 'fiyatlarla oynama artık, farklı şeylerle ilgilen' → k1/g1'de fiyat/eşik/denge maddesi yok; oynanış, görsel, ses, rehber, içerik
