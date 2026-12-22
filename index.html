@@ -4682,7 +4682,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v103 · ea9060a+ · 2026-12-22';
+const BUILD='v104 · 7c90658+ · 2026-12-22';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4804,11 +4804,12 @@ function crashEv(K,ev){if(!K.crash)return ev.sort((x,y)=>x.t-y.t);const tc=K.cra
    Bobby kendi sermayesiyle (nakitten bağımsız) BOBS kadar küçük pozisyonla çalışır; kâr/zarar oyuncunun nakdine yansır.
    GİZLİ sapma payı: boss coinde Lv1 %29 → Lv2 %24 → Lv3 %17,5 → ... → Lv10 %14; katalog içinde her önceki coin yarısı.
    Bu değerler arayüzde ASLA gösterilmez. */
-const ROBD=[.49,.46,.43,.40,.37,.34,.31,.28,.25,.22,.21,.20,.19,.18,.17,.16,.15,.14,.13,.12],ROBF=[.25,.30,.35,.40,.45,.50,.55,.60,.68,.75,.76,.77,.78,.79,.80,.81,.82,.83,.84,.85],BOBS=.04;
-const BMAXL=[10,10,10,10],BMAXR=[4,4,4,4];   /* v88: Bobby kaldıracı en fazla 8x (kullanıcı 12-19) */   /* v60: her katalogda 10 seviye, kaldıraç en fazla 4x (eski 4. katalog 40 seviye / 1024x ekonomiyi tek başına yutuyordu) */
+/* v104: her seviye bir öncekinden ×1,2–1,8 güçlü (eskiden 2–3 boş, 4 ve 9 sıçramalıydı); işlem sayısı kesirli, kalan pay şansla */
+const ROBD=[.44,.42,.40,.38,.355,.33,.305,.28,.25,.22,.21,.20,.19,.18,.17,.16,.15,.14,.13,.12],ROBF=[.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,.76,.77,.78,.79,.80,.81,.82,.83,.84,.85],BOBS=.04;
+const BMAXL=[10,10,10,10],BMAXR=[5,5,5,5];   /* v104: Bobby kaldıracı 1x..16x (kullanıcı 12-22; tam eğitimli Bobby ≈ iyi oyuncu) */   /* v60: her katalogda 10 seviye, kaldıraç en fazla 4x (eski 4. katalog 40 seviye / 1024x ekonomiyi tek başına yutuyordu) */
 /* Bobby/robot işlem planı: düşüşlerin f oranı kadarını, eşit aralıkla seçer; gecikme d; hata e: yarısı atlanır, yarısı rastgele zamanda */
 function botPlan(K,d,f,e,mx){const T=K.T,L=K.length-1,lows=[];for(let i=1;i<L;i++)if(K[i]<K[i-1])lows.push(i);const ev=[];if(!lows.length)return ev;
- const m=Math.max(1,Math.min(mx||1e9,Math.round(f*lows.length))),k=lows.length/m,off=Math.random()*k;
+ const m=Math.max(1,Math.floor(Math.min(mx||1e9,f*lows.length)+Math.random())),k=lows.length/m,off=Math.random()*k;
  for(let j=0;j<m;j++){const i=lows[Math.min(lows.length-1,Math.floor(off+j*k))];let tb=Math.min(15,T[i]+d*(T[i+1]-T[i])),ts=15;if(i+1<=L-1)ts=Math.min(15,T[i+1]+d*(T[i+2]-T[i+1]));
   if(Math.random()<e){if(Math.random()<.5)continue;tb=Math.random()*15}ev.push([tb,Math.min(15,Math.max(ts,tb+.05))])}return ev}
 const mkErr=(n,end)=>{const a=[29,24,17.5];for(let i=3;i<n;i++)a.push(17.5*Math.pow(end/17.5,(i-2)/(n-3)));return a};
@@ -4823,9 +4824,9 @@ function RMP(u){const x=Number(u),o=OLDP.map(Number),n=COINS.map(c=>Number(c.p0)
  const v=x>=o[o.length-1]?x*n[n.length-1]/o[o.length-1]:n[i]*Math.pow(n[i+1]/n[i],Math.log(x/o[i])/Math.log(o[i+1]/o[i])),b=BigInt(Math.round(v)),s=b.toString();if(s.length<=2)return b;const m=10n**BigInt(s.length-2);return b/m*m}
 const sig2=n=>{const s=n.toString();if(s.length<=2)return n;const m=10n**BigInt(s.length-2);return n/m*m};
 /* v60: Bobby seviye fiyatı: kataloğun 3. coini ×2 → boss ×4 arası geometrik (Kat.1: 2.4K → 800K, eskisiyle aynı) */
-const RC=[0,1,2,3].map(k=>Array.from({length:BMAXL[k]-1},(_,i)=>{const a=Number(COINS[5*k+2].p)*3.2,z=Number(COINS[5*k+4].p)*6.4;return i===0?sig2(BigInt(Math.round(a))):sig2(BigInt(Math.round(a*Math.pow(z/a,i/8))))}));
+const RC=[0,1,2,3].map(k=>Array.from({length:BMAXL[k]-1},(_,i)=>{const a=Number(COINS[5*k+2].p)*3.2,z=Number(COINS[5*k+4].p)*4.5;return i===0?sig2(BigInt(Math.round(a))):sig2(BigInt(Math.round(a*Math.pow(z/a,i/8))))}));
 /* v60: Bobby kaldıracı (2x,4x): kataloğun 2. coini ×10 → boss ×4 arası geometrik (2x ilk, 4x ortası) */
-const rlcost=(k,rk)=>{const a=Number(COINS[5*k+1].p)*16,z=Number(COINS[5*k+4].p)*6.4;return sig2(BigInt(Math.round(a*Math.pow(z/a,(rk-1)/2)))*(typeof CFK==='bigint'?CFK:1000n)/1000n)};
+const rlcost=(k,rk)=>{const a=Number(COINS[5*k+1].p)*16,z=Number(COINS[5*k+4].p)*4.5;return sig2(BigInt(Math.round(a*Math.pow(z/a,(rk-1)/3)))*(typeof CFK==='bigint'?CFK:1000n)/1000n)};
 /* v14 ürünleri: Bilgisayar Sv.2 (2. katalog ortası), Süper PC (3. katalog başı), robotlar */
 const PC2P=RMP(P('1.5M'));let SPCP=COINS[7].p*160n/100n;/* v76: ×2 → ×1 (sim: robotlar kendini ödemiyordu) */   /* v60: Otomasyon Merkezi = Omega ×2 (2. katalog ortası): robotlar artık 2. katalogdan itibaren oyunda */
 /* v60: robot ekleme Helios ×2, sonraki her robot öncekinin +%8'i (kullanıcı kararı zinciri korunur); doğruluk Omega ×2 → 4. boss arası geometrik;
@@ -4848,9 +4849,9 @@ const EB=[20,28,40,56,80,115,165,235,340,500],CB=[60,90,135,200,300,450,700,1100
    Prestij seviyesi başına kazanç +%15, zarar −%15; telafi: mağaza fiyatları +%15 ve eşikler sim ile ayarlı (coin başına ~8 dk).
    ===================================================================== */
 /* v60: tur başına en fazla işlem (çalkantılı grafikte botlar sınırsız işlem yapıp oyuncuyu ezmesin): Bobby seviye 1→10: 1→7, robot doğruluk 1→10: 2→8 */
-const BTM=l=>1+Math.floor(l*.6),RTM=a=>2+Math.floor(a*.6);
-/* v62 (D8): boss coinde Bobby'nin kaldıracı en çok 2x (oyuncuda boss kaldıracı yok; Bobby'nin boss turlarından gelen payı oyuncunun işlemlerini önemsizleştiriyordu) */
-const BLEV=(ci,lv)=>COINS[ci].boss?Math.min(2,lv):lv;
+const BTM=l=>1+(l-1)*2/3,RTM=a=>2+Math.floor(a*.6);
+/* v104: boss'ta 1x/2x/2x/3x/3x; 5x denendi, oyuncu oynamasa daha kârlı oluyordu. v62 (D8): boss coinde Bobby'nin kaldıracı en çok 2x (oyuncuda boss kaldıracı yok; Bobby'nin boss turlarından gelen payı oyuncunun işlemlerini önemsizleştiriyordu) */
+const BLEV=(ci,lv)=>COINS[ci].boss?Math.round(1+Math.log2(lv)/2):lv;
 const STK={player:1,bobby:.5,robot:.4},RVMAX=3,PRG=.15,PATI=[65,180,300,385];   /* v63: PATI = prestij tabanı (koşu 1..4; 4. = final, dükkan için). sim 2026-12-01: tipik 87/225/428/445 */
 /* v62 YILDIZLAR: tek işlemin HAM hareketi (satış/alış − 1, kaldıraçsız) eşiği geçerse coinin koşu başına sarı (jackpot) / mavi (süper) yıldızı.
    JPT[ci]=[sarı, mavi]: kataloğun 1. coini +%25/+%75, 2.–4. coin +%50/+%150, boss +%25/+%50. JPV[katalog] = sarı yıldızın Pati değeri (mavi 2×, boss 2×). */
@@ -4909,7 +4910,7 @@ const TREE=[
  {id:'tx6',br:3,tx:6,n:'Gazi',en:'Veteran',c:[0],d:'Likidasyonda pozisyonunun %10\'u sana geri döner.',de:'On liquidation, 10% of your position comes back to you.'}];
 /* econ(koşu, ağaç): prestij telafisi (g,l,cf) + ağaç etkileri. Tecrübe tr.tx1..tx6 olarak ağaçta tutulur. Ağaç kâr çarpanları tmod'da ×4 tavanlı. */
 function econ(pr,tr){const lv=id=>(tr&&tr[id])|0;pr=pr|0;
- return {pr,g:1+PRG*pr,l:Math.max(.4,1-PRG*pr),cf:1+PRG*pr,gB:pr===0?.5:1,gN:pr>=1?.6:1,gP:1+.1*lv('tc2'),gQ:.15*lv('tc4'),skc:.1*lv('tc5'),gJ:.2*lv('tc6'),col:.01*lv('ks6'),gX:lv('tx1')?1.1:1,
+ return {pr,g:1+PRG*pr,l:Math.max(.4,1-PRG*pr),cf:1+PRG*pr,gB:1,gN:pr>=1?.6:1,gP:1+.1*lv('tc2'),gQ:.15*lv('tc4'),skc:.1*lv('tc5'),gJ:.2*lv('tc6'),col:.01*lv('ks6'),gX:lv('tx1')?1.1:1,
   stop:false,lmax:lv('tc8')?5:4,ll0:lv('tc1'),cl0:lv('tc3'),tp:false,radar:lv('tc10'),lk:false,gL:.15*lv('tc7'),gS:.3*lv('tc9'),gO:.2*lv('tc12'),
   lP:(1-.05*lv('tc11'))*(lv('tx5')?.95:1),lB:lv('tx5')?.95:1,lq:lv('tx6')?.1:0,
   bob0:lv('ot1')>0,bob1:lv('ot2'),auto0:lv('ot3')>0,al0:lv('ot3')>=2?2:1,dr:1-.25*lv('ot4'),asi:lv('ot5')>0,
@@ -4931,7 +4932,7 @@ const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].
 const SOFT={t0:900,k:.07,min:.35},softK=sec=>Math.max(SOFT.min,1-SOFT.k*Math.max(0,(sec-SOFT.t0)/60));
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
 /* v64 İKRAM fiyatı: zaman bütçeli (ortalama oyuncu boss açılışından ikrama 9 dk, final 11 dk; sim --kalibre ile). İkram boss açılınca hemen görünür (UFD 0). */
-const ITEMP=[P('22M'),P('21T'),P('19Qi'),P('14Sp')];   /* v74 sim: 7.49T / 6.20Qi / 2.16Sp (koşu 1 aynı).  v66 sim: 6.80M / 7.87T / 9.08Qi / 2.63Sp → yuvarlandı. v64: sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
+const ITEMP=[P('16M'),P('21T'),P('19Qi'),P('14Sp')];   /* v74 sim: 7.49T / 6.20Qi / 2.16Sp (koşu 1 aynı).  v66 sim: 6.80M / 7.87T / 9.08Qi / 2.63Sp → yuvarlandı. v64: sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
 const itemP=r=>ITEMP[Math.max(0,Math.min(3,r|0))];
 /* v64 HATIRA: önceki koşuda bitirilen kataloglarda yükseltmeler ×HATC ve koşu maliyet çarpanı (cf) yok; eşikler UTH'de ayrı kalibre */
 const HATC=.3;   /* v90: .5 → .4; v93: .4 → .3 + Hatıra eşikleri (UTH koşu 2–4, cat<r) ×0,6 — sim 12 tohum 507 → 476 dk */
@@ -5402,7 +5403,7 @@ function renderShop(){const ci=G.ci,c=COINS[ci],k=G.cat,act=G.st==='active',cl=S
  const sy=$('#shop').scrollTop;$('#shopc').innerHTML=h;$('#shop').scrollTop=sy;fitPass();
  if(G.fx){const el=$('#shop [data-k="'+G.fx+'"]');G.fx='';if(el){el.classList.add('flash','hop');for(let i=0;i<10;i++){const s=document.createElement('i');s.className='sp2';s.style.cssText=`left:${10+Math.random()*80}%;top:${10+Math.random()*70}%;--dx:${(Math.random()-.5)*80}px;--dy:${-20-Math.random()*50}px`;el.appendChild(s)}setTimeout(()=>{el.classList.remove('flash','hop');el.querySelectorAll('.sp2').forEach(n=>n.remove())},300)}}}
 $('#shop').onclick=e=>{if(e.target.closest('[data-bobc]')){S.set.bobC=S.set.bobC?0:1;save();SH='';ui();return}if(e.target.closest('[data-feed]')){feed(e);return}
- const t=e.target.closest('[data-a]');if(!t)return;   /* v33: kart gövdesine tıklamak satın almaz; yalnız buton */if(t.dataset.dis){nope(t);return}const a=t.dataset.a,ci=G.ci,c=COINS[ci],k=G.cat,key=(t.closest('.sc')||{dataset:{}}).dataset.k||'';let tier='',t1='',t2='';
+ const t=e.target.closest('[data-a]');if(!t)return;   /* v33: kart gövdesine tıklamak satın almaz; yalnız buton */if(t.dataset.dis){nope(t);return}const a=t.dataset.a,ci=G.ci,c=COINS[ci],k=G.cat,key=(t.closest('.sc,[data-k]')||{dataset:{}}).dataset.k||'';let tier='',t1='',t2='';
  if(a==='aup68'){const an=S.an[ci]|0;if(G.st!=='active'&&an<AMAX&&wOK79(c,S.cl[ci],an)&&pay(c.ac[an],c.n+' Wi-Fi Sv'+(8*ci+an+1))){S.an[ci]=an+1;tier=an+1===AMAX?'B':'A';t1=c.n+' Wi-Fi Sv'+(8*ci+an+1)}}
  else if(a==='cup'){if(G.st!=='active'&&S.cl[ci]<c.max&&vOK79(c,S.cl[ci],S.an[ci]|0)&&pay(c.costs[S.cl[ci]-1],c.n+' Coin Lv'+(S.cl[ci]+1))){S.cl[ci]++;tier=S.cl[ci]===c.max?'B':'A';t1=c.n+' maksimum seviye'}}
  else if(a==='lup'){if(G.st!=='active'&&S.ll[ci]<LMAX(ci)&&pay(levC(c,S.ll[ci]),c.n+' Kaldıraç '+Math.pow(2,S.ll[ci])+'x')){S.ll[ci]++;G.lev=Math.pow(2,S.ll[ci]-1);tier=S.ll[ci]===LMAX(ci)?'B':'A';t1=c.n+' kaldıraç '+Math.pow(2,S.ll[ci]-1)+'x'}}
@@ -6677,7 +6678,7 @@ $('#mb').addEventListener('click',e=>{const f=e.target.closest('[data-fs]');if(f
 {const pay0=pay;pay=function(v,t){const r=pay0.apply(this,arguments);if(r)buzz(15);return r}}
 Object.assign(I18N.en,{'Altın Çuval':'Golden Sack','Mama Çuvalı':'Food Sack','DOYDU':'FED','SÜRÜKLE':'DRAG','MAMA ÇUVALI AÇILDI':'FOOD SACK UNLOCKED','ALTIN ÇUVAL AÇILDI':'GOLDEN SACK UNLOCKED','ROBOTLAR':'ROBOTS','Tam ekran':'Fullscreen','Titreşim':'Vibration','Tam ekran açılamadı':'Could not enter fullscreen'});
 
-function cvLoop(now){requestAnimationFrame(cvLoop);if(document.hidden||S.view==='auto')return;sizeCv();drawChart(now);hud()}
+function cvLoop(now){requestAnimationFrame(cvLoop);if(document.hidden||S.view==='auto'||(window.fn81&&SK78.on&&fn81.stage>=1&&!fn81.intro))return;sizeCv();drawChart(now);hud()}
 requestAnimationFrame(cvLoop);
 setInterval(()=>{if(!document.hidden&&!S.over&&!PAUSED)S.ptm=(S.ptm||0)+1000},1000);
 document.fonts&&document.fonts.ready&&document.fonts.ready.then(()=>{SD=SH='';ui()});
@@ -6846,7 +6847,7 @@ startPerks=function(fresh){if(fresh){S.cash=D(E.cash0);S.lc=S.cash}
  if(E.spc0)S.spc=1;
  if(E.rb0&&S.spc&&!S.rb.length){S.rci=0;S.rb.push({ci:0,a:Math.min(10,E.ra0),v:1,h:[]})}};
 
-/* Bobby: boss coinde kaldıraç en çok 2x (saf bölüm BLEV) */
+/* Bobby: boss coinde kaldıraç saf bölümdeki BLEV ile */
 botStep=function(){while(G.ev.length&&G.ev[0].t<=G.tn){const e=G.ev.shift();if(!bobOn())continue;
  if(e.k==='b'){if(!G.rbp){const ct=COINS[G.ci],u=priceU(e.t),ll=BLEV(G.ci,Math.pow(2,S.rl[ct.cat]-1)),t=openTrade('R',ll,e.t,u,ll);if(t){G.rbp=t;setBob('work')}}}else if(G.rbp)settle(G.rbp,'bot',e.t,priceU(e.t))}};
 /* ---------- v62 genişletilmiş ağaç (36 + 6 düğüm): yeni düğümlerin oyun mantığı ---------- */
@@ -7155,7 +7156,7 @@ function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  _v62rs(k);out.ok=Object.values(out).every(v=>v===true);console.table(out);return out}
 function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;
-  ok('İkram fiyatı zaman bütçeli tablo (v103: 22M / 21T / 19Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='22M'&&cp(itemP(1))==='21T'&&cp(itemP(2))==='19Qi'&&UFD.every(v=>v===0));
+  ok('İkram fiyatı zaman bütçeli tablo (v104: 16M / 21T / 19Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='16M'&&cp(itemP(1))==='21T'&&cp(itemP(2))==='19Qi'&&UFD.every(v=>v===0));
   ok('4. koşu ikramı $14Sp (v103)',itemP(3)===P('14Sp')&&cp(itemP(3))==='14Sp');
   ok('Ağaç: en az 3 dal, en az 40 düğüm, her düğümün TR/EN adı ve açıklaması, ebeveynler geçerli',new Set(TREE.filter(n=>!n.tx).map(n=>n.br)).size>=3&&TREE.length>=40&&TREE.every(n=>n.n&&n.en&&n.d&&n.de&&(!n.q||TREE.some(x=>x.id===n.q)))&&TREE.filter(n=>!n.tx).every(n=>TIC2[n.id]&&TP62[n.id]));
   ok('İkramlar: Su, Süt, Ton Balığı, Altın Mama',ITEMS.map(x=>x.n).join()==='Taze Su,Süt,Ton Balığı,Altın Mama');
@@ -13105,6 +13106,7 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
   if(trn){/* meydan geçişin ilk anında yaşamaya devam eder */if(trn.from===1&&ML&&now-trn.t0<trn.d*.4){stepAnimals(dt,now);stepParts(dt,1);stepHearts(dt)}return}
   if(!trn)for(let i=ring86.length-1;i>=0;i--){ring86[i].t+=dt;if(ring86[i].t>.9)ring86.splice(i,1)}SKB.classList.toggle('off86',phase==='play'&&(el<2||!!fin86));
   if(phase==='play'){const live=!fin86&&ptr.on&&now-ptr.t<5000;autoT-=dt;if(fin86){fin86.t+=dt;if(fin86.t>=F86.doneT){go(fin86.to);return}}
+   if(stage===3&&!RMf&&el>.8){const a=[...(FC.Z34||[]).map(z=>z.f),FC.Z0B,EU&&EU.c].filter(Boolean),i=Math.floor((el-.8)/.35);if(i<a.length&&WM104!==i){WM104=i;WT104=WT104||cnv81(16,9);WT104[1].drawImage(a[i],0,0,16,9)}}
    if(stage===1)step1(now,dt,el,live);
    if(stage===3){for(const f of ferries){const l=Math.hypot(f.bx-f.ax,f.by-f.ay)||1;f.u+=f.d*f.v*dt/l;if(f.u>1||f.u<0){f.u=cl1(f.u);f.d=-f.d;dep3(f.u>.5?f.bx:f.ax,f.u>.5?f.by:f.ay,16,1)}f.x=f.ax+(f.bx-f.ax)*f.u;f.y=f.ay+(f.by-f.ay)*f.u}
     sqT-=dt;if(sqT<=0){sqT=F86.plaza;const q=S3.squares.find(s=>!s.on);if(q){q.on=1;q.r=Math.max(q.r||0,4);try{sfx86('blup')}catch(e){}}}for(const q of S3.squares)if(q.on){q.r=Math.min(40,q.r+dt*2.2);dep3(q.x,q.y,q.r,1);if(RND()<(RMf?.2:.5))pAdd(q.x+R(-2,2),q.y,R(-16,16),R(-16,16),R(30,60),R(.4,.8),0,0,.8)}
@@ -13152,7 +13154,7 @@ function fn81Start(done){if(SK78.on)return;const end=$('#end');if(!end)return;SK
  box.addEventListener('click',e=>e.stopPropagation());SKB.addEventListener('click',e=>{e.stopPropagation();skip()});
  function tap(X,Y){/* dokunma yalnız yön verir: ek tane yok */const now=performance.now();if(phase!=='play')return;ptr={on:1,x:X,y:Y,t:now};if(stage===1&&!trn)petAt(X,Y,now)}
  /* ---- kare ---- */
- const SCN=[null,scene1,null,scene3,sceneEU,scene5];
+ let WM104=-1,WT104=null;const SCN=[null,scene1,null,scene3,sceneEU,scene5];
  function frame(now){raf=requestAnimationFrame(frame);if(!SK78.on||!box.isConnected){cancelAnimationFrame(raf);return}if(endShown||document.getElementById('cr81')||document.getElementById('nt102')){last=now;return}const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;const w0=performance.now();
   try{x=x0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.imageSmoothingEnabled=false;if(intro&&phase==='play'){if(drawIntro(now)){intro=0;st0=st1=now}else return}
    step(now,dt);if(phase==='close')drawClose(now);else if(trn)zm?zoomDraw(now,SCN[stage]):fadeDraw(now,SCN[stage]);else SCN[stage](now);
@@ -14052,6 +14054,158 @@ setInterval(()=>{try{const b=$('#catsay66');if(b&&b.classList.contains('on')&&!d
 @media (prefers-reduced-motion:reduce){#app79 .sw103 i{transition:none}}
 `;document.head.appendChild(st)}
 /* ===================== v103 SON ===================== */
+
+/* ===================== v104 BAŞLA: katalog ve sağ panel yeniden (docs/tasarim/v104-tasarim.md). Fiyat, eşik, kayıt alanı değişmez ===================== */
+/* tek dil: basılabilir ya da seçili olan = açık gümüş plaka; gerisi koyu gömme. Simgeler solda ve sağda aynı (dalga, Wi-Fi, şimşek). */
+const IC104=(p,w)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${w||2.2}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const G104={wave:IC104('<path d="M2 12c2.5-8 5-8 7 0s4.500 8 6.500 0 4-6 6.500-1"/>',2.4),wifi:IC104('<path d="M3 9.500a13 13 0 0 1 18 0"/><path d="M6.500 13.500a8 8 0 0 1 11 0"/><circle cx="12" cy="18" r="1.300" fill="currentColor"/>',2.4),bolt:IC104('<path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/>'),
+ rlup:IC104('<path d="M6 12l6-6 6 6M6 18.500l6-6 6 6"/>',2.4),en:IC104('<rect x="2.500" y="7" width="16" height="10" rx="2.500"/><path d="M21.500 10.500v3M6 10.500v3M9.500 10.500v3"/>'),bup:IC104('<path d="M8.500 11.800l3.300-3.300a2.700 2.700 0 1 1 4.400-1.700 2.700 2.700 0 1 1-1.700 4.400l-3.300 3.300a2.700 2.700 0 1 1-4.400 1.700 2.700 2.700 0 1 1 1.700-4.400z"/>',2),
+ cpup:IC104('<path d="M9 7 7.500 3.500h9L15 7M9 7h6c4 3.500 5 7 5 9.500 0 2.500-1.500 4-4 4H8c-2.500 0-4-1.500-4-4C4 14 5 10.500 9 7z"/>',2),au:IC104('<path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5"/>'),aup:IC104('<circle cx="12" cy="12.500" r="8"/><path d="M12 8v4.500l3 2"/>'),
+ tc:IC104('<path d="M6.500 3h11M6.500 21h11M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/>',2),spc:IC104('<rect x="5" y="8" width="14" height="11" rx="2.500"/><path d="M12 8V4M9 13v1.500M15 13v1.500M2.500 12v3M21.500 12v3"/>'),lock:SVG68.lock};
+G104.rlev=G104.bolt;
+/* ---- sol: coin kartı. Üst satır ad · fiyat, alt satır üç yükseltmenin değeri; yıldızlar madalyonun altında ---- */
+function pips104(i){const c=COINS[i],a=Math.min(AMAX,(S.an||[])[i]|0),g=(ic,v,nm,z,mx)=>`<span class="g78${z?' z':''}${mx?' m':''}" title="${L(nm)}">${ic}<b>${v}</b></span>`,w=g(G104.wifi,a?8*i+a:'—','Wi-Fi',!a,a>=AMAX);
+ if(c.boss)return w;const v=Math.min(c.max-1,S.cl[i]-1),l=Math.min(LMAX(i),S.ll[i]);
+ return g(G104.wave,v+'/'+(c.max-1),'Volatilite',!v,v>=c.max-1)+w+g(G104.bolt,Math.pow(2,l-1)+'x','Kaldıraç',l<2,l>=LMAX(i))}
+{const c0=card72;card72=function(i,nl){let h=c0.apply(this,arguments);if(!S.open[i]){if(i===nl&&S.fix)h=h.replace(/<span class="nx78">(.*?)<\/span>/,'<span class="nx78 pr72">$1</span>');return h}
+  const st=(h.match(/<span class="st78">.*?<\/i><\/span>/)||[''])[0],p=(h.match(/<span class="p78">(.*?<\/span>)(.*?)<\/span>/)||[0,'',''])
+  return h.replace(st,p[1]).replace(p[0],'').replace('</span></span><span class="bd78">','</span>'+st+'</span><span class="bd78">').replace(/<span class="u78">.*<\/span><\/span><\/div>$/,`<span class="u78">${pips104(i)}${p[2].replace(/<em class="h78".*?<\/em>/,'')}</span></span></div>`)}}
+/* ---- sağ: mağaza listesi. Kaynak eski kartlar (#shopc, gizli); burada yalnız çizilir, düğmeler aynı data-a ile çalışır ---- */
+const cap104=t=>L(String(t||'').trim()).replace(/\S+/g,w=>w===w.toLocaleUpperCase(LANG==='en'?'en':'tr')&&!/\d/.test(w)?w.split('-').map(x=>x.charAt(0)+x.slice(1).toLocaleLowerCase(LANG==='en'?'en':'tr')).join('-'):w);
+const seg104=s=>{if(!s)return '';const n=s.children.length;if(!n)return '';const f=s.querySelectorAll('.f').length;return `<i class="sb104" style="--n:${n}"><u style="width:calc(${+(f/n*100).toFixed(2)}% - 1px)"></u></i>`};
+const ctl104=el=>{let h='';if(!el)return h;const s=el.querySelector('.sw');if(s)h+=`<button type="button" class="sw104${s.classList.contains('on')?' on':''}" data-a="${s.dataset.a}" role="switch" aria-checked="${s.classList.contains('on')}" aria-label="${esc(s.textContent.trim())}"><i></i></button>`;
+ const g=el.querySelector('.go[data-a]');if(g){const no=!!g.dataset.dis,t=(g.querySelector('.n')||g).textContent.trim();h+=`<button type="button" class="b104 ${no?'no':'ok'}" data-a="${g.dataset.a}"${no?' data-dis="1"':''}>${esc(t)}</button>`}
+ const m=el.querySelector('.mx');if(m&&!g)h+=`<em class="mx104">${esc(cap104(m.textContent))}</em>`;return h};
+const row104=(k,n,sub,sg,ctl,tip)=>`<div class="rw104" data-k="${k}"${tip?` data-tip="${esc(tip)}"`:''}><span class="ic104">${G104[k]||G104.bolt}</span><span class="mi104"><b>${esc(n)}</b>${sub?`<small>${esc(sub)}</small>`:''}${sg||''}</span>${ctl}</div>`;
+function shop104(){const sh=$('#shop'),sc=$('#shopc');if(!sh||!sc)return;let o=$('#sh104');if(!o){o=document.createElement('div');o.id='sh104';sh.insertBefore(o,sc)}
+ o.hidden=S.view==='auto'&&!!S.spc;const P=[[],[],[],[]],T=['','','',''];let q=-1;
+ for(const n of sc.children){if(n.classList.contains('shd')){q=Math.min(3,q+1);T[q]=cap104(n.textContent.replace(/[▾▸]/g,''));continue}if(q>0&&n.classList.contains('sc'))P[q].push(n)}
+ const out=[],sl=(t,n)=>`<div class="lk104" aria-label="${esc(t)}: ${L('Kilitli')}"><b>${esc(t)}</b><span>${SVG68.lock.repeat(n)}</span></div>`;
+ const body=n=>{const k=n.dataset.k,b=cap104((n.querySelector('.sm b')||{}).textContent),s0=L(((n.querySelector('.st')||{}).textContent||'').trim()).split(' · ')[0].split(' / ')[0],st=/\d/.test(s0)&&k!=='tc'?s0:'';return row104(k,b,st,seg104(n.querySelector('.sg')),ctl104(n),n.dataset.tip||(n.querySelector('.info')||{dataset:{}}).dataset.tip||'')};
+ for(let g=1;g<4;g++){const a=P[g],op=a.filter(n=>!n.classList.contains('lk')),lk=a.length-op.length;if(!a.length&&!(g===1&&S.rob))continue;
+  if(!op.length&&!(g===1&&S.rob)){out.push(sl(g===1?'Bobby':T[g],lk));continue}
+  let h='';
+  if(g===1){const b=op.find(n=>n.dataset.k==='rb');
+   if(b){const im=b.querySelector('.si img');h+=`<div class="hd104" data-k="rb"><button type="button" class="nm104"${S.rob?` data-bobc="1" aria-expanded="${!S.set.bobC}"`:''}><span class="av104">${im?`<img src="${im.src}" alt="">`:''}</span><span class="mi104"><b>Bobby</b><small>${esc(L(((b.querySelector('.st')||{}).textContent||'').trim()))}</small></span></button>${ctl104(b.querySelector('.bh'))}</div>`;
+    if(!S.set.bobC)[...b.querySelectorAll('.br')].forEach((r,j)=>{if(r.classList.contains('en')){h+=`<div class="rw104" data-k="en" data-feed="1" data-tip="${esc(r.dataset.tip||'')}"><span class="ic104">${G104.en}</span><span class="mi104"><b>${esc(cap104(r.querySelector('small').textContent))}</b><i class="eb104"><u></u></i></span><button type="button" class="b104 fd" data-feed="1" aria-label="${L('Besle')}">${G104.bup}</button></div>`;return}
+     const t=cap104(r.querySelector('small').textContent),m=t.match(/^(.*?)\s+(\S+)$/)||[0,t,''];h+=row104(j?'rlev':'rlup',m[1],(j&&TEL&&COINS[G.ci].boss&&COINS[G.ci].cat===G.cat&&S.rl[G.cat]>1?'':m[2])+(j&&COINS[G.ci].boss&&COINS[G.ci].cat===G.cat&&S.rl[G.cat]>1?(TEL?'Boss ':' · Boss ')+BLEV(G.ci,2**(S.rl[G.cat]-1))+'x':''),seg104(r.querySelector('.sg')),ctl104(r),r.dataset.tip)})}
+   if(!S.set.bobC)op.filter(n=>n!==b).forEach(n=>h+=body(n))}
+  else{h+=`<div class="tl104">${esc(T[g])}</div>`;op.forEach(n=>h+=body(n));if(lk)h+=sl(L('Kilitli'),lk)}
+  out.push(`<section class="gr104">${h}</section>`)}
+ const H=out.join('');if(o._h!==H){const fk=document.activeElement&&o.contains(document.activeElement)&&document.activeElement.dataset.a;o.innerHTML=o._h=H;if(fk){const f=o.querySelector(`[data-a="${fk}"]`);if(f)f.focus({preventScroll:true})}}
+ requestAnimationFrame(()=>{const mn=TEL?18:12;o.querySelectorAll('.mi104 b').forEach(e=>{if(!e.clientWidth)return;e.style.fontSize='';let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&z>mn)e.style.fontSize=(z-=.5)+'px'})});
+ en104()}
+function en104(){const u=document.querySelector('#sh104 .eb104 u');if(!u)return;const p=S.rob?Math.max(0,Math.min(100,S.en/CB[S.bc-1]*100)):0,w=Math.round(p)+'%';if(u.style.width!==w)u.style.width=w;const c=p<15?'lo':p<45?'mid':'';if(u.className!==c)u.className=c}
+{const r0=renderShop;renderShop=function(){const f=G.fx,r=r0.apply(this,arguments);try{shop104();if(f){const e=document.querySelector(`#sh104 [data-k="${f}"]`);if(e){e.classList.remove('fl104');void e.offsetWidth;e.classList.add('fl104')}}}catch(e){hataYaz&&hataYaz(e)}return r}}
+{const b0=bobUI;bobUI=function(){const r=b0.apply(this,arguments);en104();return r}}
+{const v0=setView;setView=function(){const r=v0.apply(this,arguments);try{shop104()}catch(e){}return r}}
+/* ---- para panelinde Bobby / Otomasyon kasası satırı: dokununca bankası açılır (tur sürerken değil) ---- */
+{const w0=wl79UI;wl79UI=function(){const r=w0.apply(this,arguments);const w=document.querySelector('#v62c .wl79');if(w&&!w._b104){w._b104=1;w.querySelectorAll('[data-w]').forEach(d=>{const bob=d.dataset.w==='bw',go=e=>{e.stopPropagation();if(G.st==='active'||S.dt80===1||FC80.on||!PW79())return;G.bt79=(S[d.dataset.w]||0n)>=stakeOf(bob?'bobby':'robot',G.ci)*2n?'out':'in';if(S.view==='auto')setView('main');const k=bob?'bnk':'oto';if(typeof has81==='function'&&!has81(k)){G.st103.d=k;openApp79('app')}else openApp79(k)};
+ d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-label',L(bob?'Bobby Bankası':'Otomasyon'));d.addEventListener('click',go);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}})})}return r}}
+/* ---- eğitim balonu gösterdiği düğmeyi örtmez; bildirim, pencere ya da fiş açıkken bekler ---- */
+{const d0=silDraw;silDraw=function(){d0.apply(this,arguments);const st=SIL.cur,m=$('#main'),el=$('#sil'),b=el&&el.querySelector('.sb');if(!st||!b||!m||!(st.rects||[]).includes('#main')||!m.offsetWidth)return;
+  const mr=m.getBoundingClientRect(),q=b.getBoundingClientRect();if(!hit99(q,mr))return;const y=Math.max(8,Math.round(mr.top-q.height-14)),x=$('#silc').getContext('2d');
+  x.save();x.globalCompositeOperation='source-over';x.fillStyle='rgba(10,8,16,.76)';x.beginPath();x.rect(q.left-4,y+q.height+4,q.width+8,Math.max(0,q.bottom-y-q.height));for(const s of st.rects){const t=$(s);if(t){const r=t.getBoundingClientRect();x.rect(r.left-4,r.top-4,r.width+8,r.height+8)}}x.clip('evenodd');x.clearRect(q.left-4,y+q.height+4,q.width+8,Math.max(0,q.bottom-y-q.height));x.fillRect(q.left-4,y+q.height+4,q.width+8,Math.max(0,q.bottom-y-q.height));x.restore();b.style.top=y+'px'}}
+{const p0=bp68;bp68=function(){if(G.bq68.length&&(G.mod||document.querySelector('#rsum.on'))){clearTimeout(G.bt68);const c=$('#bn');if(c)[...c.children].forEach(x=>x.remove());G.bo68=1;G.bt68=setTimeout(bp68,500);return}return p0.apply(this,arguments)}}
+{const st=document.createElement('style');st.id='v104';const X='#stage#stage#stage#stage#stage#stage';st.textContent=`
+/* ortak */
+#stage{--pl104:linear-gradient(180deg,#FBFCFD,#DCE1E7 52%,#C3C9D1 54%,#B7BEC7);--ps104:inset 0 1px 0 #FFF,inset 0 -1px 0 rgba(0,0,0,.18),0 0 0 1px #05070A,0 2px 4px rgba(0,0,0,.55);--rw104:linear-gradient(180deg,#262B33,#1B1F25);--rs104:inset 0 1px 0 rgba(255,255,255,.1),0 1px 0 rgba(0,0,0,.7);--mu104:#AEB7C3}
+/* sol: başlık */
+§ #list{-webkit-mask-image:none;mask-image:none}
+§ #list.sc63{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+§ #list .th72{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-rows:20px 5px;gap:6px 9px;align-content:center;height:54px;padding:0 10px}
+§ #list .th72 .bi72{display:none}
+§ #list .th72 .kn75{grid-row:1/3;grid-column:1;width:28px;height:28px;border-radius:7px;align-self:center;font-size:15px}
+§ #list .th72 .tt72{grid-row:1;grid-column:2;align-self:center;min-width:0}§ #list .th72 .tt72 b{font:600 15px/1.2 var(--font);color:#F5F7FA}
+§ #list .th72 .st72{grid-row:1;grid-column:3;align-self:center;display:flex;gap:8px}§ #list .th72 .st72 em{padding:0;background:none;box-shadow:none;font:600 12px/1 var(--font);font-variant-numeric:tabular-nums}
+§ #list .th72 .st72 .sj{color:#FFC54D}§ #list .th72 .st72 .ss{color:#8FD0FF}
+§ #list .th72 .pg75{grid-row:2;grid-column:2/4;align-self:center;gap:3px}§ #list .th72 .pg75 i{height:5px;border-radius:2px;background:rgba(255,255,255,.14)}§ #list .th72 .pg75 i.on{background:var(--kt-acc)}
+§ #list .th72 .hm94{position:static;grid-row:2;grid-column:3;justify-self:end;align-self:center;padding:0;background:none;color:color-mix(in srgb,var(--kt-acc) 45%,#fff);font:600 11px/1 var(--font)}§ #list .th72:has(.hm94) .pg75{grid-column:2/3}§.tel #list .th72 .hm94{font-size:20px}
+/* sol: kart */
+§ #list .cc78{gap:10px;padding:0 11px 0 8px;border-radius:9px;background:var(--rw104);box-shadow:var(--rs104)}
+§ #list .cc78[data-i]:hover{background:linear-gradient(180deg,#303640,#22272F)}
+§ #list .cc78.boss::before{display:none}
+§ #list .cc78 .md78{position:relative;overflow:visible;width:42px;height:42px;padding:2px;background:var(--kt-acc);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.6)}
+§ #list .cc78 .md78 .v-coin{background:color-mix(in srgb,var(--kt-acc) 26%,#0B0E13);box-shadow:inset 0 2px 3px rgba(0,0,0,.6)}
+§ #list .cc78 .md78 .v-coin svg{width:23px;height:23px;stroke:color-mix(in srgb,var(--kt-acc) 35%,#fff);filter:none}
+§ #list .cc78 .md78.lk{width:42px;height:42px;background:#3A414B;box-shadow:none}§ #list .cc78 .md78.lk .v-coin{background:#14171C;box-shadow:none}§ #list .cc78 .md78.lk .v-coin svg{width:17px;height:17px;stroke:#8E98A5}
+§ #list .cc78 .st78{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;gap:1px;padding:0;background:none;box-shadow:none}
+§ #list .cc78 .st78 i{width:15px;height:15px;display:none}§ #list .cc78 .st78 i.f{display:block}§ #list .cc78 .st78 svg{stroke-width:1.600;stroke:#0B0E13;stroke:#0B0E13}
+§ #list .cc78.lk:not(.nx) .md78{width:24px;height:24px;margin:0 9px}§ #list .cc78.lk:not(.nx) .md78 .v-coin svg{width:12px;height:12px}§ #list .cc78 .bd78{gap:7px}
+§ #list .cc78 .t78{gap:8px;justify-content:space-between}
+§ #list .cc78 .t78 b{font:600 15px/1.2 var(--font);color:#F5F7FA}
+§ #list .cc78 .pr72{flex:none;font:600 14px/1.2 var(--font);color:#FFFFFF;font-variant-numeric:tabular-nums}§ #list .cc78 .pr72 em{opacity:.7;font-weight:600;font-style:normal}
+§ #list .cc78.poor .pr72{color:#A9B1BC}
+§ #list .cc78 .u78{gap:0;justify-content:space-between;min-width:0}
+§ #list .cc78 .g78{gap:4px;color:#D5DBE4}§ #list .cc78 .g78 svg{flex:none;width:13px;height:13px;color:var(--kt-acc)}§ #list .cc78 .g78 b{font:600 12px/1 var(--font);color:inherit;font-variant-numeric:tabular-nums}
+§ #list .cc78 .g78.z{color:#8D97A4}§ #list .cc78 .g78.z svg{color:#6C7684}
+§ #list .cc78 .bs78{font:600 10px/1 var(--font);padding:4px 6px;background:#FF5A6A;color:#2A0516}
+§ #list .cc78 .h78,§ #list .cc78 .ok78{margin:0 0 0 4px;font-weight:600;font-size:10px}
+§ #list .cc78 .ok78{padding:3px 5px}
+/* seçili coin = gümüş plaka */
+§ #list .cc78.on,§ #list .cc78.on:hover{background:var(--pl104);box-shadow:var(--ps104);transform:none}
+§ #list .cc78.on .t78 b,§ #list .cc78.on .pr72{color:#10142A}§ #list .cc78.on.poor .pr72{color:#4A5262}
+§ #list .cc78.on .g78{color:#2A3142}§ #list .cc78.on .g78 svg{color:#2A3142}§ #list .cc78.on .g78.z{color:#5A6372}§ #list .cc78.on .g78.z svg{color:#6C7482}
+§ #list .cc78.on .ok78{background:#10142A;color:#F2F4F7;box-shadow:none}
+§ #list .cc78.lk{background:#15181D;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}§ #list .cc78.lk .t78 b{color:#98A2AF}
+§ #list .cc78.nx{background:var(--rw104);box-shadow:var(--rs104)}§ #list .cc78.nx .t78 b{color:#F5F7FA}§ #list .cc78 .nx78{font:600 14px/1.2 var(--font);color:#A9B1BC}
+§ #list .tr72.fd72 .cc78 .md78{width:36px;height:36px}§ #list .tr72.fd72 .cc78 .bd78{gap:4px}§ #list .tr72.fd72 .cc78 .st78 i{width:13px;height:13px}
+/* sağ: yükseltmeler */
+§ #up68 .uc68{height:62px;gap:9px;padding:0 8px;border-radius:9px;background:var(--rw104);box-shadow:var(--rs104)}
+§ #up68 .uc68 .ui68{background:none;box-shadow:none;width:26px;height:26px;color:#5ED8F5}§ #up68 .uc68 .ui68 svg{width:22px;height:22px}
+§ #up68 .uc68.lk68{background:#15181D}§ #up68 .uc68.lk68 .ui68{color:#8E98A5}§ #up68 .uc68.lk68 .um68 b{color:#C3CAD4}§ #up68 .uc68 .ul68{color:var(--mu104)}
+§ #up68 .lv68 small{font-size:13px}§ .sb104{display:block;position:relative;height:5px;width:100%;border-radius:0;overflow:hidden;background:rgba(255,255,255,.16);box-shadow:none;--w:calc(100%/var(--n,1));-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 calc(var(--w) - 2px),transparent calc(var(--w) - 2px) var(--w));mask-image:repeating-linear-gradient(90deg,#000 0 calc(var(--w) - 2px),transparent calc(var(--w) - 2px) var(--w))}
+§ .sb104 u{display:block;height:100%;border-radius:0;background:#5ED8F5}
+§ #up68 .ub68,§ .b104{flex:none;min-width:60px;height:34px;padding:0 8px;border:0;border-radius:8px;font:600 14px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer;background:#0D1014;color:#8E98A5;box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08)}
+§ #up68 .ub68.ok,§ #up68 .ub68.ok.pri70,§ .b104.ok,§ .b104.fd{background:var(--pl104);color:#10142A;box-shadow:var(--ps104)}
+§ #up68 .ub68.ok:hover,§ .b104.ok:hover,§ .b104.fd:hover{filter:brightness(1.06)}§ #up68 .ub68.ok:active,§ .b104.ok:active,§ .b104.fd:active{transform:translateY(1px)}
+/* sağ: mağaza */
+§ #shop #shopc{display:none}
+§ #shop #sh104{display:flex;flex-direction:column;gap:6px;padding:5px;border-radius:12px;background:linear-gradient(180deg,#07080B,#0E1015);box-shadow:inset 0 6px 10px -2px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.12),0 1px 0 rgba(255,255,255,.85)}§ #shop #sh104[hidden]{display:none}
+§ .gr104{display:flex;flex-direction:column;border-radius:9px;overflow:hidden;background:var(--rw104);box-shadow:var(--rs104)}
+§ .rw104,§ .hd104{display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 8px;box-sizing:border-box}§ .rw104+.rw104,§ .hd104+.rw104{border-top:1px solid rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+§ .hd104{min-height:60px}§ .nm104{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+§ .av104{flex:none;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;background:#0D1014;box-shadow:inset 0 2px 3px rgba(0,0,0,.8)}§ .av104 img{width:30px;height:30px;image-rendering:pixelated}
+§ .ic104{flex:none;width:24px;height:24px;display:grid;place-items:center;color:#5ED8F5}§ .ic104 svg{width:21px;height:21px}
+§ .mi104{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}§ .mi104 b{font:600 14px/1.15 var(--font);color:#F5F7FA;overflow-wrap:normal;word-break:normal}§ .mi104 small{font:500 12px/1.3 var(--font);color:var(--mu104);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+§ .b104.fd{min-width:44px;display:grid;place-items:center}§ .b104.fd svg{width:20px;height:20px}
+§ .eb104{display:block;height:6px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.16)}§ .eb104 u{display:block;height:100%;border-radius:3px;background:#57E39B;transition:width .4s linear}§ .eb104 u.mid{background:#FFC54D}§ .eb104 u.lo{background:#FF5A6A}
+§ .sw104{flex:none;position:relative;width:44px;height:24px;padding:0;border:0;border-radius:12px;background:#0D1014;box-shadow:inset 0 1px 3px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.1);cursor:pointer}§ .sw104 i{position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:var(--pl104);transition:transform .15s ease-out}§ .sw104.on{background:#1FA878}§ .sw104.on i{transform:translateX(20px)}
+§ .sw104::after{content:'';position:absolute;inset:-10px -6px}
+§ .mx104{flex:none;font:600 12px/1 var(--font);font-style:normal;color:var(--mu104)}
+§ .rw104:has(.sw104+.b104){flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:9px}§ .rw104:has(.sw104+.b104) .mi104{flex-basis:calc(100% - 60px)}§ .rw104:has(.sw104+.b104) .sw104{margin-left:35px}§ .rw104 .sw104+.b104{margin-left:auto}
+§ .tl104{padding:10px 10px 4px;font:600 12px/1 var(--font);color:var(--mu104)}
+§ .lk104{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 10px;border-radius:9px;background:#15181D;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}§ .lk104 b{font:600 13px/1 var(--font);color:#98A2AF}§ .lk104 span{display:flex;gap:4px;color:#6C7684}§ .lk104 svg{width:15px;height:15px}§ .gr104 .lk104{border-radius:0;background:rgba(0,0,0,.25);box-shadow:none}
+@keyframes fl104{0%{background-color:rgba(94,216,245,.35)}100%{background-color:rgba(94,216,245,0)}}§ .fl104{animation:fl104 .5s ease-out}
+/* küçük onarımlar: sayaç harfi etikete değmez, telefonda coin adı kırpılmaz, ağaçta düz satın alma düğmesi, başarım yazıları okunur */
+#stage#stage #hT,#stage#stage #hP{transform:translateY(4px)}#stage#stage.tel #hN{overflow:visible;flex:none}
+§ #ptree.p63 .p2-det .p2-act,§ #ptree.p63 .p2-det .p2-act.buy:active,§ #ptree.p63 .p2-det .p2-act.mx{transform:none;border-radius:8px}
+#stage #app79 .al79.g82 .ac79 .tx79 b{font-size:calc(var(--t82,128px)*.118)}#stage #app79 .al79.g82 .ac79 em,#stage #app79 .al79.g82 .ac79 .rw79{font-size:calc(var(--t82,128px)*.102)}
+§ #v62c .wl79 [data-w]{cursor:pointer;position:relative}§ #v62c .wl79 [data-w]::after{content:'';position:absolute;inset:-4px -8px}§.tel #v62c .wl79 [data-w]::after{inset:-22px -14px}
+/* fiş: yazıcı masanın üstünde durur, masa ince */
+§ #rsum .f-masa{height:126px}§ #rsum.r63 .f-cat{bottom:122px}§ #rsum.r63 .f-mid{top:20px;bottom:96px;justify-content:safe flex-end}§.tel #rsum .f-masa{height:112px}§.tel #rsum.r63 .f-cat{bottom:108px}§.tel #rsum.r63 .f-mid{top:14px;bottom:84px}
+§.tel #modal #mc{border-radius:12px}
+/* telefon */
+§.tel #list .th72{grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:32px 8px;gap:9px 14px;height:88px;padding:0 14px}§.tel #list .th72 .kn75{width:46px;height:46px;border-radius:11px;font-size:26px}§.tel #list .th72 .tt72 b{font-size:27px}§.tel #list .th72 .st72{gap:12px}§.tel #list .th72 .st72 em{font-size:21px}§.tel #list .th72 .pg75{gap:5px}§.tel #list .th72 .pg75 i{height:8px;border-radius:3px}
+§.tel #list .cc78{gap:14px;padding:0 16px 0 12px;border-radius:14px}§.tel #list .cc78 .md78,§.tel #list .cc78 .md78.lk{width:70px;height:70px;padding:3px}§.tel #list .cc78 .md78 .v-coin svg{width:38px;height:38px}§.tel #list .cc78 .md78.lk .v-coin svg{width:28px;height:28px}
+§.tel #list .cc78.lk:not(.nx) .md78{width:40px;height:40px;margin:0 15px}§.tel #list .cc78.lk:not(.nx) .md78 .v-coin svg{width:20px;height:20px}§.tel #list .cc78 .st78{bottom:-9px}§.tel #list .cc78 .st78 i{width:26px;height:26px}§.tel #list .cc78 .bd78{gap:11px}§.tel #list .cc78 .t78 b{font-size:27px}§.tel #list .cc78 .pr72,§.tel #list .cc78 .nx78{font-size:25px}
+§.tel #list .cc78 .g78{gap:5px}§.tel #list .cc78 .g78 svg{width:21px;height:21px}§.tel #list .cc78 .g78 b{font-size:21px}§.tel #list .cc78 .bs78,§.tel #list .cc78 .h78,§.tel #list .cc78 .ok78{font-size:15px;padding:5px 6px;border-radius:6px;margin-left:5px}§.tel #list .tr72.fd72 .cc78 .md78{width:64px;height:64px}
+§.tel #up68 .uc68{height:100px;gap:10px;padding:0 12px 0 10px;border-radius:14px}§.tel #up68 .uc68 .ui68{width:36px;height:36px}§.tel #up68 .uc68 .ui68 svg{width:34px;height:34px}§.tel #up68 .lv68 small{font-size:22px}§.tel .sb104{height:8px}
+§.tel #up68 .ub68,§.tel .b104{height:60px;min-width:88px;padding:0 10px;border-radius:12px;font-size:25px}
+§.tel #right #pgh68 b{font-size:26px}
+§.tel #shop #sh104{gap:10px;padding:12px;border-radius:18px}§.tel .gr104,§.tel .lk104{border-radius:14px}§.tel .rw104,§.tel .hd104{min-height:98px;gap:10px;padding:10px}§.tel .nm104{gap:14px}§.tel .av104{width:66px;height:66px;border-radius:14px}§.tel .av104 img{width:52px;height:52px}
+§.tel .ic104{width:36px;height:36px}§.tel .ic104 svg{width:33px;height:33px}§.tel .rw104:has(.sw104+.b104) .sw104{margin-left:46px}§.tel .mi104{gap:8px}§.tel .mi104 b{font-size:25px}§.tel .mi104 small{font-size:22px}§.tel .eb104{height:10px;border-radius:5px}§.tel .b104.fd{min-width:76px}§.tel .b104.fd svg{width:34px;height:34px}
+§.tel .sw104{width:80px;height:44px;border-radius:22px}§.tel .sw104 i{left:5px;top:5px;width:34px;height:34px;border-radius:17px}§.tel .sw104.on i{transform:translateX(36px)}§.tel .sw104::after{inset:-24px -8px}
+§.tel .mx104{font-size:22px}§.tel .tl104{padding:18px 16px 6px;font-size:22px}§.tel .lk104{height:68px;padding:0 16px}§.tel .lk104 b{font-size:24px}§.tel .lk104 span{gap:7px}§.tel .lk104 svg{width:26px;height:26px}
+body.rv77s #stage #sh104>*{animation:sh77 .6s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:.45s}
+body.rm #stage .sw104 i,body.rm #stage .eb104 u{transition:none}body.rm #stage .fl104,body.rm #stage #sh104>*{animation:none}
+@media (prefers-reduced-motion:reduce){#stage .sw104 i,#stage .eb104 u{transition:none}#stage .fl104,body.rv77s #stage #sh104>*{animation:none}}
+`.replace(/§/g,X);document.head.appendChild(st)}
+renderSide.k68='';SH='';SH68='';try{renderSide();renderShop();up68()}catch(e){}
+/* açılış: bütün katmanlar yüklendikten sonra bir kez tam çizim. Yavaş telefonda ilk çizim v79 öncesinde kalıyor, gizli olması gereken eski yazılar (Sonraki hedef, Zaman ×1) görünüyordu */
+try{ui()}catch(e){try{hataYaz(e)}catch(q){}}
+window.v104={shop104,pips104};
+/* ===================== v104 SON ===================== */
 
 /* ===================== v75 SON ===================== */
 </script></body></html>

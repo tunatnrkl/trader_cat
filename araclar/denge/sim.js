@@ -180,7 +180,7 @@ function play(G, typeName, r, tree, maxH = 6) {
     sk: 0, js: 0, ss: 0, nj: 0, bossW: 0, liqP: 0, dth: 0, lastShop: -1e9 };
   const ll1 = i => G.COINS[i].boss ? 1 : Math.min(e.lmax, 1 + e.ll0); st.ll[0] = ll1(0);
   const unl = { 0: st.t / 60 }, buys = [], SRC = { p: 0, b: 0, r: 0 }, STAR = { p: 0, b: 0, r: 0 };
-  const spd = () => st.tc, val = o => .5 * o.g + .5 * o.n;
+  const spd = () => st.tc, val = o => nextLocked() >= 0 ? .5 * o.g + .5 * o.n : o.n;   // v104: coin açarken brüt kâr eşiği doldurur; ikram aşamasında (eşik yok, UFD 0) yalnız net para önemli
   const nextLocked = () => { for (let i = 0; i <= last; i++) if (!st.open[i]) return i; return -1 };
   const levCap = () => T.lev10 && st.t < 600 ? T.lev10 : T.levCap || 1e9;
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };

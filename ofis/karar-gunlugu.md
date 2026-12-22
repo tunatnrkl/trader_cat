@@ -394,3 +394,8 @@
 - Sim düzeltmesi: iflasta kasalar ana kasaya çekilir; nakit bolken en yeni coin geliştirilir. Eski modelin "duvarlarının" bir kısmı bu iki eksikten geliyordu.
 - Katalog 1 yükseltmeleri yalnız ~%10 arttı; ×0,75 ve üstü `KM74[0]` Nova'da durduruyor.
 - Yeni 5 mini oyun para vermez (v81 kararı).
+
+## 2026-12-22 — v104 (var olanı iyileştirme + Bobby ayarı)
+- Katalog ve sağ panel tek dille yeniden çizildi: basılabilir ya da seçili olan gümüş, gerisi koyu gömme. Alım mantığı aynı.
+- Bobby'nin denge değişikliği kullanıcı isteğiyle yapıldı: seviyeler düzgün artar, 5 kaldıraç (16x), koşu 1'deki gizli yarı kazanç kalktı, Taze Su $22M → $16M. "20 dakika uzun" diye yorumlandı.
+- Reddedilen: boss'ta 5x ya da sınırsız Bobby kaldıracı (oyuncunun oynamaması daha kârlı oluyordu), 32x.

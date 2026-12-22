@@ -61,3 +61,6 @@
 - 2026-12-22 (v103): fiyat artışını düz çarpanla yapma; önce en uzun tek coini (duvar) bul, çarpanı orada düşür, yükü diğerlerine yay.
 - Simde "bitiremeyen" tohumu medyana bakıp geçme: o tohumu tek başına, nakit dökümüyle koş. Neden model hatası da olabilir.
 - Mini oyun nesnesinde `st, x, el, cv, k, kd, pd, t, score, ov, acc, raf` adları motorundur; oyun kendi alanlarına başka ad vermeli.
+- 2026-12-22 (v104): yavaş cihazda ilk `ui()` sonraki blokların sarmalayıcılarından önce çalışır; dosyanın sonunda bir kez daha `ui()` çağır. Açılış testini CPU 4× yavaşlatarak da yap.
+- Yükseltmeyi ölçerken tek tek her seviyenin kazancını yazdır; ortalama süreye bakmak boş seviyeleri gizler.
+- Gizli çarpan (`gB` gibi) koyma: oyuncu parasını verir, karşılığını göremez.
