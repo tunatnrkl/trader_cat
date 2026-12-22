@@ -52,3 +52,4 @@
 - "oyunu baştan oyna, eleştirileri not al, düzeltme k1'i yap; fiyatlar ve prestij fiyatları da; bir sonraki seviye yine 1 Pati olmaz; oyun çok kolaylaşıyor; 5 dakikada birçok hata fark ettim" → v99.
 
 - "sayıları elleme, sadece final ve final animasyonuyla ilgili k1; altın mamayı kaba koyduktan sonrası" → v100.
+- "final bölümü animasyonlarını daha iyileştir odadan çıktıktan sonrası için" → v101.

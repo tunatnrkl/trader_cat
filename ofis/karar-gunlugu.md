@@ -373,3 +373,9 @@
 - 16 madde: mama seli, gezen paket, sokağın yüzleri, martılar, yer adları, uçaklar, albüm, aile fotoğrafı deklanşörü, balkon, albüm indirme, jenerik fotoğrafları + konuklar, yarıda kalan finalin sürmesi, sessiz eğitim, Avrupa lekeleri, geçiş kenarı, telefon noktaları/önbellek.
 - Dokunmak ek mama vermez (v83 kararı); uçak yalnız hedef değiştirir.
 - Jenerikteki 20 "—" satırı isim gelene kadar gizli. Elenen: jeneriği kısaltmak. Sonraya: gece ışıkları.
+
+## 2026-12-22 — v101 (final animasyonları, oda sonrası)
+- Kullanıcı: "final bölümü animasyonlarını daha iyileştir odadan çıktıktan sonrası için." k1 değil, doğrudan uygulandı. Fiyat, Pati, eşik, `F86` aynı.
+- Karar: dünya → aile fotoğrafı arasındaki beyaz kesme yerine 3 sn eve dalış. Bulutlu yükseliş sahnesi geri gelmedi (v85 kararı); dalış bulutsuz ve kısa. Atla ve hareket azaltma eski kesmeyi kullanır.
+- Kapanış 1,8 sn uzadı. Smoke'ta sabit beklemeler koşula çevrildi; ölçütler aynı.
+- Bilinen bedel: ekran kartı olmayan makinede dalış ortanca 50 ms/kare (telefonda 17). Sonraya: dalış katmanlarını yarı çözünürlükte çizmek.

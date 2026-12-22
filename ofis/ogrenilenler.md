@@ -53,3 +53,5 @@
 
 - 2026-12-22 (v100): sahne değişiminde yeni sahnenin DOM etiketleri eskisinin üstünde bir an görünebilir; değişimi 0,5 sn arayla çek ve bak.
 - Smoke parçalarını 3 süreçle koşmak süre ölçen testleri düşürüyor; en çok 2 süreç. Sabit beklemeyi `waitForFunction` ile değiştir.
+- 2026-12-22 (v101): animasyonu montajla değil gerçek kare kaydıyla (CDP screencast) incele; tek karelik kusurlar (büyütülmüş kare, düz kenar) yalnız böyle görünüyor.
+- Küçülen katmanın kenarı ekrana girecekse önce katmanı aynalayıp uzat, sonra lekemsi maskele; maskeyi yalnız ekran örtülmüyorsa çalıştır.
