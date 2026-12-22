@@ -47,3 +47,14 @@
 - `I18N.en`'e kısa genel kelime ('Açık', 'Al', 'Kömür') eklemeden önce var mı bak: tek sözlük, son yazan kazanır.
 - `openTree(false)` Pati 0 iken ağacı açmaz; testte `openTree(true,'tree')` kullan ve açıldığını doğrula.
 - Fizik (v69) kare başına en çok 50 ms ilerler; test makinesi 20 fps altına inince duvar saati ölçümü yanlış düşer. Süre testini fiziğin kendi saatine (`step69`) bağla, eşiği gevşetme. Hız karşılaştırmasını en az 3 kez, sürümleri dönüşümlü koşarak yap.
+- 2026-12-22 (v99): testler tek tek özelliği dener, ilk 5 dakikanın akışını denemez. Her k1'de sıfırdan gerçek tıklamayla oyna (masa + telefon); üst üste açılan eğitimler yalnız böyle görülüyor.
+- Turun gerçek bitişi `G.tm` zamanlayıcısıdır; saati durduran her şey `G.last` yanında onu da ertelemeli (`hold99`).
+- Son blokta sarmalanacak işlev `const` ise sayfa yüklenirken hata verir ve bloğun kalanı hiç çalışmaz; önce konsol hatasına bak.
+
+- 2026-12-22 (v100): sahne değişiminde yeni sahnenin DOM etiketleri eskisinin üstünde bir an görünebilir; değişimi 0,5 sn arayla çek ve bak.
+- Smoke parçalarını 3 süreçle koşmak süre ölçen testleri düşürüyor; en çok 2 süreç. Sabit beklemeyi `waitForFunction` ile değiştir.
+- 2026-12-22 (v101): animasyonu montajla değil gerçek kare kaydıyla (CDP screencast) incele; tek karelik kusurlar (büyütülmüş kare, düz kenar) yalnız böyle görünüyor.
+- Küçülen katmanın kenarı ekrana girecekse önce katmanı aynalayıp uzat, sonra lekemsi maskele; maskeyi yalnız ekran örtülmüyorsa çalıştır.
+- 2026-12-22 (v102): finale yazı, etiket, küçük resim ve konuşma ekleme; kullanıcı yalnız animasyon istiyor. Yeni süs eklemeden önce "bu animasyonu mu iyileştiriyor?" diye sor.
+- Çözünürlüğü artırırken mantıksal ölçüyü sabit tut, yalnız tuvali sıklaştır; sahne kodu ve test sayıları değişmez.
+- Küçülen katmanı tam boyda maskeleme: ekrandaki boyuna yakın kopyada maskele, iş 4–16 kat azalır.

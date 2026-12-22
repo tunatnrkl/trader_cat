@@ -49,3 +49,8 @@
 
 ## 2026-12-22 — kullanıcı
 - "k1" (konu yok) → v98: önce yeni fikirler (`yenilik` skill), 13 yeni özellik; fiyatlara dokunulmadı.
+- "oyunu baştan oyna, eleştirileri not al, düzeltme k1'i yap; fiyatlar ve prestij fiyatları da; bir sonraki seviye yine 1 Pati olmaz; oyun çok kolaylaşıyor; 5 dakikada birçok hata fark ettim" → v99.
+
+- "sayıları elleme, sadece final ve final animasyonuyla ilgili k1; altın mamayı kaba koyduktan sonrası" → v100.
+- "final bölümü animasyonlarını daha iyileştir odadan çıktıktan sonrası için" → v101.
+- "animasyon olarak kusursuz hale getir; jenerik kendiliğinden gelsin; balkon konuşması kalksın; mamalar pencereden uçmasın; şehir/ülke isimleri, üst yazılar, sol alttaki fotolar olmasın; daha yüksek çözünürlüklü pixel art; mahalle yapısı değişebilir" → v102.
