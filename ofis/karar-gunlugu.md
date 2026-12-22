@@ -320,3 +320,45 @@
 ## 2026-12-18 — a1 (v87): final ekleri + kesintisiz uzaklaşma
 - Kullanıcı: şartnamenin adı a1; ekler (jenerik kayması, kedi konuşması, el yazısı Teşekkürler, kararma + iki seçenek) a1'in sonuna eklendi ve uygulandı.
 - Beyaz kesmeler kamera uzaklaşmasıyla değiştirildi (RM'de kesme kalır). Mahalle ara katmanı, katlanma ve küre bükme ertelendi (görsel risk/süre); denge değişmedi.
+
+## 2026-12-19 — v88: final düzeltmeleri + fiyatlar
+- Kullanıcı: Wi-Fi her coinde ×2, Bobby kaldıracı bir seviye daha (en yüksek 4x → 8x), balkon konuşması kalksın, jenerik kendiliğinden açılsın ve kaydırınca durmasın.
+- Sim (6 tohum, ortalama oyuncu): v87 517 dk → Wi-Fi ×2 + Bobby 8x 687 dk (koşu 1 Nova 52 → ~190 dk duvar; eşik kalibrasyonu çözemedi, darboğaz Wi-Fi merdiveni).
+- Karar: Wi-Fi ×2 her coinde, yalnız Kat.1'in ilk iki coini (Ember, Nova) eski fiyatta → toplam ~582 dk (185/128/120/148), UTH/ITEMP değişmedi. Nova 52, Zenith 40 dk (v87'de de 52/43).
+
+## 2026-12-19 — v90 (k1: g1 → a1 → a2 → a3)
+- Denge: `WFK89` Wi-Fi coin çarpanı, `HATC` .5 → .4, `UTH[2]` Vortex 4280 → 3000, Nebula 16700 → 12000. Sim 6 tohum: 582 → 567 dk, iyi 251 → 240, Zenith 40 → 25.
+- Teşhis: sim sütunu açılma süresi; Nova duvarı Ember evresinde erken nakit ($100'a ~20 dk). Wi-Fi/eşik/Ember fiyatı çözmedi; sim `cash0` okumuyor → sonraki iş.
+
+## 2026-12-20 — v91 (k1)
+- Denge: `LVK90` Pebble kaldıracı ½ fiyat. Sim 12 tohum 561 → 508 dk, iyi 237,6 → 237,5. ¼ denendi (koşu 2–3 bozuldu).
+- Ders: 6 tohum tek coin evresinde iki tepeli (Titan 19–71); karar 12 tohumla.
+
+## 2026-12-20 — v92 (k1, tur 2)
+- Denge dışı (oturumda 2 denge değişikliği yapıldı). Koşu 1 kaldıraç ipucu: kedi bir kez, koşullu; `TIP79` notu.
+- Kullanıcı uyarısı: k1'de g1/şartname öncesi koda geçilmişti → geri alındı, sıra baştan uygulandı; kural k1 skill'ine yazıldı.
+
+## 2026-12-21 — v93 (k1, tur 4, yeni oturum: tek denge hakkı)
+- Hatıra paketi: `UTH` koşu 2–4 Hatıra hücreleri ×0,6 + `HATC` 0,3. 6 aday 12 tohumla ölçüldü (tablo `docs/v93-prompt.md`). Seçilen 476 dk, hepsi bitirir.
+- Koşu 2'de bitirmeyen tohum 6: likidasyon 24, eşik kaynaklı değil; yeni değerlerle bitiriyor.
+- Kendini geliştir (kullanıcı): `.claude/skills/g1` oluşturuldu, k1 skill'ine dersler eklendi.
+
+## 2026-12-21 — v94 (k1, tur 5: yeni kural ≥ 10 konu, fiyat yok)
+- 12 madde, 12 konu: kayıt kalıcılığı, hata kaydı, dokunma alanı, klavye, kayıt yedeği, efekt sesi, ipucu, Hatıra damgası, koşu geçmişi, Bobby kumbara, rekor işlem, TR/EN taraması.
+- Sapmalar: lamba (canvas) hariç; koşu geçmişi telefonda yok; dokunma 40 yerine 24–36 px (monitör kenarı).
+
+## 2026-12-21 — v95 (k1, tur 6: Prestij Merkezi; Pati ölçeği kullanıcı isteği)
+- Kullanıcı: Stop-Loss / Take Profit gibi "saçma" düğümler gitsin; Pati ≈ 10 / 75 / 500 / 3500. "Fiyat yok" kuralına kullanıcının kendi isteğiyle istisna (yalnız Pati + ağaç fiyatı + dükkân açma Pati'si; coin/yükseltme/eşik aynı).
+- 15 madde, 15 konu. Otomatik satış düğümleri yerine elle oyun düğümleri (Sabırlı Eller, Mavi Vurgun, Açılış Primi).
+- Sim (12 tohum): 476 → ~488 dk; koşu 2 +12–18 dk (ilk prestij 10 Pati ile ağaç küçük). Usta Kaldıraç 60 → 15 olmazsa koşu 3 +20 dk. Pati 10 / 75 / ~500 / ~3500.
+- Göç `pm95`: eski oyuncunun Pati'si yeni ölçeğe, ağaç iade.
+
+## 2026-12-21 — v96 + v97 (iki k1 birlikte: Prestij + final)
+- Kullanıcı: koşu 1 Pati'si en az 10, en çok 15; diğer her şey serbest. Karar: `patiOf` r=0 kelepçesi `P1R=[10,15]`. PSC[0] 0,12 denendi → sim koşu 2 136,6 → 154,7 dk (24 tohum), geri alındı.
+- Final: Yeni Oyun+ (ağaç/Pati/kozmetik/madalya kalır), son ekran özeti, finali tekrar izleme, odaya dönüş ipucu, hata koruması.
+- Kullanıcı: "hata ayıkla demiyorum, yenilikçi ol" → `.claude/skills/yenilik` eklendi, g1/k1'e bağlandı (listenin en az yarısı yeni özellik, en az 3 büyük fikir).
+
+## 2026-12-22 — v98 (k1: Pencereye gelenler)
+- `yenilik` kuralıyla ilk k1: 13 yeni özellik, 13 ayrı konu, 4 büyük fikir (İsabet puanı, pencere komşuları, Mahalle Gazetesi, rekor filmi). Ödüller yalnız görsel/koleksiyon; para, Pati ve eşik değişmedi (saf bölüm aynı).
+- Sonraya: mum grafiği görünümü (kullanıcıya sorulmalı), robot sohbeti. Çıkan: tek işlem turu (ödülü denge ister).
+- Smoke 2 paralel sürece bölündü, düşen blok tek başına yeniden koşar; kontrol sayısı azalmadı. 3 süreç denendi: yük, süre ölçen testleri düşürdü.

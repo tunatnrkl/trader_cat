@@ -22,3 +22,28 @@
 ## 2026-12-11 (v75b)
 - "Biraz incelsin" = ölçünün yaklaşık yarısı kadar değişim; uç değere gitme (telefon çerçevesi 48 → 16 fazlaydı, 30 doğru).
 - Kullanıcının beğendiği bir ekranı (Prestij) "tasarım değişsin" genel isteğiyle baştan kurma; değişiklik istenen yeri değiştir (katalog yapısı), sorulmayanı yalnız renk/boyutla iyileştir.
+- 6 tohumlu sim tek coin evresinde iki tepeli çıkabiliyor (Titan 19–71 dk) → denge kararı 12 tohumla verilir → kesin (v91)
+- k1'de g1/şartname yazılmadan koda geçildi, kullanıcı 'kuralları çiğniyorsun' dedi → k1 sırası kesin: g1 → değerlendirme → a1 → değerlendirme → a2 → a3 → uygula → yayın; a3'ten önce index.html'e dokunma → kesin (12-20)
+- Eşik (UTH) tek başına darboğaz değil: Hatıra eşiği ×0,6 yalnız darboğazı sonraki yeni coine kaydırdı (Cosmos 4 → 12 dk); eşik ve yükseltme parası (`HATC`) birlikte ölçülür → v93
+- k1'de adayları scratchpad kopyalarında paralel sim et (3 aday ≈ 6 dk); baz sim'i g1 başında başlat, beklerken belge yaz → v93
+- Sim çıktısı medyandır; bitirmeyen tohumu bulmak için runMany'ye geçici log eklenmiş scratchpad kopyası yeterli (sim.js'e dokunmadan) → v93
+- k1'de tek maddelik paket (v91–v93) kullanıcıya 'hiçbir şey eklememişsin' dedirtti → k1 paketi en az 10 madde, 10 ayrı konu; denge en çok 1 → kural (12-21)
+- Kullanıcı 12-21: 'fiyatlarla oynama artık, farklı şeylerle ilgilen' → k1/g1'de fiyat/eşik/denge maddesi yok; oynanış, görsel, ses, rehber, içerik
+- Ayarlar çevirisi çizimden sonra uygulanıyor; EN taraması hemen yapılırsa sahte Türkçe kalıntı görünür → 0,5 sn bekle (v94)
+- Canvas öğeler (`.lamp66`) `::after` almaz; dokunma alanı için sarmalayıcı ya da başka bir tetik gerekir (v94)
+- Prestij Merkezi telefon düzeninde `.k1side` yok; sağ sütuna eklenen içerik telefonda ayrıca düşünülmeli (v94)
+- Sayfa kapanırken kaydetmek (pagehide), dışarıdan yazılmış kaydı (test, başka sekme) ezer → yalnız son yazdığın kayıt depoda duruyorsa yaz (v94)
+
+## 2026-12-21 (v95)
+- Pati/ağaç ölçeği değişince sim `POLBANK` (politika bankası) de değişmeli; yoksa ağaç simde eski kalır.
+- Koşu 2 ve 3 süresi ağacın ilk seviyelerine (Kendi Emeğin, Usta Kaldıraç) çok duyarlı; tek tek aday dene, 24 tohumla doğrula (12 tohumda bir bitirmeyen tohum medyanı 30 dk oynatıyor).
+- Göç eklerken eski göç smoke testlerini yeni bayrakla (`pm95:1`) yalıt; yoksa eski beklenen sayılar bozulur.
+
+- 2026-12-21 (v96): Pati'yi biraz artırmak bile sim ağaç politikasını değiştirir (bankada +2 → iki yeni düğüm) ve koşu süresini ciddi bozabilir. Pati değişince önce `polTree` çıktısını karşılaştır, sonra 24 tohum koşu 2 sim.
+- 2026-12-21: kullanıcı g1'in yalnız hata/cila listesi olmasını "tembellik" sayıyor. g1 = yeni fikir önce (`yenilik` skill).
+- Masaüstü `#os79` `#scene` içinde; `#mon` içine eklenen açılır kutular onun arkasında kalır.
+
+- 2026-12-22 (v98): kedi kutusu (`#catp/#catw`) pencerenin önünü boş yerde de kaplar; pencerede dokunulan öğe `#stage` içinde z-index 6 ister, sıkışık yerde mutlaka gerçek tıklama testi yaz.
+- `I18N.en`'e kısa genel kelime ('Açık', 'Al', 'Kömür') eklemeden önce var mı bak: tek sözlük, son yazan kazanır.
+- `openTree(false)` Pati 0 iken ağacı açmaz; testte `openTree(true,'tree')` kullan ve açıldığını doğrula.
+- Fizik (v69) kare başına en çok 50 ms ilerler; test makinesi 20 fps altına inince duvar saati ölçümü yanlış düşer. Süre testini fiziğin kendi saatine (`step69`) bağla, eşiği gevşetme. Hız karşılaştırmasını en az 3 kez, sürümleri dönüşümlü koşarak yap.

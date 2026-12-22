@@ -43,3 +43,9 @@
 
 ## 2026-12-02 (v64 sonrası)
 - Tema rengi düğmeler + katalog kutuları + bilgisayar rengini etkilesin (oda ayrı); grafik eskisi gibi düzgün (tırtıksız); prestij "yapay zekâ gibi" → yenile; kedi gözleri çok açık; robot grafikleri; mama paketi yeni ve masanın tam üstünde; kalemlik/kupa kalksın; ağaçtan seviyeli grafik sakinleştirme ve kaldıraç artırma kalksın; prestij+dükkân için ayrı detaylı prompt yaz ve **sormadan uygula** → v65 (`docs/v65-prompt.md`, `docs/tasarim/v65-tasarim.md`).
+
+## 2026-12-21 (v95 sonrası) — kullanıcı
+- "tekrardan prestij k1'i yap; ilk koşu sonrası minimum 10 maksimum 15 Pati olsun; bu kural hariç istediğini değiştirebilirsin; ve final k1'i yap aynı anda" → v96 (Prestij) + v97 (final) aynı turda, tek yayın.
+
+## 2026-12-22 — kullanıcı
+- "k1" (konu yok) → v98: önce yeni fikirler (`yenilik` skill), 13 yeni özellik; fiyatlara dokunulmadı.

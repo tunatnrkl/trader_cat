@@ -38,7 +38,8 @@ const { chromium } = require('playwright');
       prestigeFeed(); const pz = S.pz; pzs.push(pz);
       if (!pz) { bad(`Koşu ${r + 1}: prestij oluştu`, false); break }
       if (r === 3) { bad('Final koşusu: prestij yerine endGame', true); }
-      const chk = patiOf(r, { pj: pz.stars.pj + pz.stars.ps, n: pz.stars.j + pz.stars.s, jpp: E.jpp | 0, gm: pz.gm, ach: pz.ach.length }).tot;
+      const rw = pz.rw || { pj: pz.stars.pj + pz.stars.ps, gm: pz.gm };   // v95: fiş alanları ölçekli, ham girdi pz.rw
+      const chk = patiOf(r, { pj: rw.pj, n: pz.stars.j + pz.stars.s, jpp: E.jpp | 0, gm: rw.gm, ach: pz.ach.length }).tot;
       bad(`Koşu ${r + 1}: pz.tot = patiOf (${pz.tot})`, pz.tot === chk, pz.tot + ' vs ' + chk);
       bad(`Koşu ${r + 1}: Pati eklendi (+${pz.tot})`, S.pati === pati0 + pz.tot, pati0 + ' → ' + S.pati);
       /* fiş satırları toplamı = pz.tot */
