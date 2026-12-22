@@ -362,3 +362,9 @@
 - `yenilik` kuralıyla ilk k1: 13 yeni özellik, 13 ayrı konu, 4 büyük fikir (İsabet puanı, pencere komşuları, Mahalle Gazetesi, rekor filmi). Ödüller yalnız görsel/koleksiyon; para, Pati ve eşik değişmedi (saf bölüm aynı).
 - Sonraya: mum grafiği görünümü (kullanıcıya sorulmalı), robot sohbeti. Çıkan: tek işlem turu (ödülü denge ister).
 - Smoke 2 paralel sürece bölündü, düşen blok tek başına yeniden koşar; kontrol sayısı azalmadı. 3 süreç denendi: yük, süre ölçen testleri düşürdü.
+
+## 2026-12-22 — v99 (k1: düzeltme turu, fiyatlar açık)
+- Kullanıcı bu k1 için fiyatlara izin verdi. Kural: ağaçta her seviye bir öncekinden pahalı; toplam 1059 → 1523.
+- Büyük denge değişikliği (oturumun tek hakkı): Katalog 3–4 yükseltmeleri, koşu 4 eşikleri, ikram 3–4. Hatıra kısaltması (v93) korundu; zorluk yalnız yeni içerikte. Sim iyi 54/61/54/62 → 54/69/87/90 dk.
+- Ağaç göçü iade + sıfırlama değil: alınanlar durur, Sıfırla ödeneni iade eder.
+- Elenen: Nova/Zenith Wi-Fi indirimi (ölçülebilir etkisi yok), mum grafiği (kullanıcı cevaplamadı). Sonraya: Nova duvarı (ortalama oyuncu ~47 dk).

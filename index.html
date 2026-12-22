@@ -4707,7 +4707,7 @@ body:has(#cv79o.ct82) #catsay66{visibility:hidden}
 <div id="pop"><div class="pin"><svg class="p20" viewBox="-100 -100 200 200" shape-rendering="crispEdges"></svg><img class="pic" alt=""><div class="pt"></div></div></div>
 <div id="fl"></div><div id="spot"></div><div id="sdim"></div><div id="bigsack"></div><div id="toast"></div><div id="tip"></div>
 <script>/* v64 8.2: hata kaydı en başta — sonraki betiklerin sözdizimi hataları da yakalanır */
-const BUILD='v98 · b6cb640+ · 2026-12-22';
+const BUILD='v99 · 9e77dc0+ · 2026-12-22';
 /* ---- 8.2 cihazda hata kaydı: ayrı anahtar (kayıt anahtarına dokunmaz), son 30 hata ---- */
 const HKEY='trading-idle-hata';
 function hataYaz(m,src,ln){try{const a=JSON.parse(localStorage.getItem(HKEY)||'[]');a.push({t:new Date().toISOString().slice(0,19),m:String(m).slice(0,300),y:(src?String(src).split('/').pop():'')+':'+(ln||''),b:BUILD,e:innerWidth+'x'+innerHeight,u:navigator.userAgent.slice(0,90)});while(a.length>30)a.shift();localStorage.setItem(HKEY,JSON.stringify(a))}catch(e){}}
@@ -4784,7 +4784,7 @@ const PING79=[4,10,29,44,83,125,236,452],PDL79=[0,0,.05,.15,.35,.6,1,0];   /* ka
 const wTier79=(i,W)=>{const d=Math.max(0,8*(i+1)-W);return Math.min(8,1+Math.ceil(d/2))};   /* §3.2: her 2 eksik Wi-Fi bir kademe */
 const vOK79=(c,cl,an)=>c.boss||an>=3*(cl-1);   /* Volatilite Sv cl→cl+1 için o coinin Wi-Fi'si ≥ 3·(cl−1) */
 const wOK79=(c,cl,an)=>c.boss||cl-1>=Math.ceil((an+1)/3);   /* Wi-Fi an+1 için Volatilite Sv ⌈(an+1)/3⌉ */
-const ANM=[800n,3000n,5000n],VLM=[600n,2000n,3500n],LVK73=15n,KM74=[1000n,1200n,1200n,1200n],AMAX=WMAX79,FK68=[2700n,2700n,2700n,2700n];
+const ANM=[800n,3000n,5000n],VLM=[600n,2000n,3500n],LVK73=15n,KM74=[1000n,1000n,1700n,3000n],AMAX=WMAX79,FK68=[2700n,2700n,2700n,2700n];
 const sg2r=n=>{const s=n.toString();if(s.length<=2)return n;const m=10n**BigInt(s.length-2);return (n+m/2n)/m*m};
 const ladd68=(ms,PP,k)=>ms.map(x=>{const c=sg2r(PP*x*KM74[k]/1000000n);return c<10000n?10000n:c});   /* v74: sabit oran, 2 anlamlı basamak (gösterilen = ödenen) */
 /* v68 Analiz: kötü haber olayları (fiyat yolunun parçası; oyun ve sim aynı). NWS[sv] = [tur başına haber, düşüş, önceden uyarı sn] */
@@ -4842,7 +4842,7 @@ const errOf=(ci,L)=>Math.min(1,ERRC[COINS[ci].cat][L-1]/100*Math.pow(2,(ci%5)-4)
 /*PURE-END*/
 const BN='Boss';
 const $=s=>document.querySelector(s);
-const fm=u=>(u<0n?'-':'')+'$'+cp(u),sg=u=>(u>=0n?'+':'')+fm(u),pcs=x=>(x>=0?'+':'-')+'%'+(+Math.abs(x*100).toFixed(1)),fa=v=>cp(BigInt(Math.round(Math.max(0,v)*1e4)));
+const fm=u=>(u<0n?'-':'')+'$'+cp(u),sg=u=>(u>=0n?'+':'')+fm(u),pcs=x=>{const v=+Math.abs(x*100).toFixed(1),g=x>=0?'+':'-';return LANG==='en'?g+v+'%':g+'%'+v},fa=v=>cp(BigInt(Math.round(Math.max(0,v)*1e4)));
 const OLDP=[];DEF.forEach((cat,k)=>cat.forEach(r=>OLDP.push(P(r[1])*CM[k])));
 function RMP(u){const x=Number(u),o=OLDP.map(Number),n=COINS.map(c=>Number(c.p0));if(x<=o[4])return u;let i=o.length-2;for(let j=0;j<o.length-1;j++)if(x<o[j+1]){i=j;break}
  const v=x>=o[o.length-1]?x*n[n.length-1]/o[o.length-1]:n[i]*Math.pow(n[i+1]/n[i],Math.log(x/o[i])/Math.log(o[i+1]/o[i])),b=BigInt(Math.round(v)),s=b.toString();if(s.length<=2)return b;const m=10n**BigInt(s.length-2);return b/m*m}
@@ -4892,40 +4892,40 @@ const patiOf=(r,o)=>{const base=PATI[Math.min(3,r)],cb=CATB(r),a1=ACHP(r),yr=(o.
 /* v62 PATİ AĞACI (Scritchy yapısı): br 0 Tüccar, 1 Otomasyon, 2 Kasa, 3 Tecrübe (satın alınmaz, sarsıntıyla açılır).
    c = seviye başına Pati; q = ebeveyn (alınmış olmalı); n/en ad, d/de açıklama. Bütün etkiler yeni koşu başında uygulanır (econ). */
 const TREE=[
- {id:'tc2',br:0,n:'Kendi Emeğin',en:'Self-Made',c:[1,1,2,8],d:'Elle açtığın işlemlerin kârı artar.',de:'Profit from trades you make yourself increases.'},
- {id:'tc4',br:0,n:'Hızlı Parmaklar',en:'Quick Fingers',c:[1,1,1,2,4],q:'tc2',d:'2 saniyeden kısa tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held under 2 seconds earn more.'},
- {id:'tc5',br:0,n:'Seri',en:'Hot Streak',c:[1,2,8],q:'tc2',d:'Kârla biten her tur sonrakine +%5 ekler; zararlı ya da boş tur seriyi bitirir.',de:'Each profitable round adds +5% to the next; a losing or empty round ends the streak.'},
- {id:'tc6',br:0,n:'Büyük Vurgun',en:'Big Score',c:[1,1,2,8],q:'tc2',d:'Jackpot çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the jackpot line earn more (you and Bobby).'},
- {id:'tc7',br:0,n:'Sabırlı Eller',en:'Patient Hands',c:[1,3],q:'tc5',d:'5 saniyeden uzun tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held over 5 seconds earn more.'},
- {id:'tc8',br:0,n:'Usta Kaldıraç',en:'Master Leverage',c:[15],q:'tc6',d:'Kaldıraç sınırı 8x\'ten 16x\'e çıkar (boss hariç).',de:'Leverage cap rises from 8x to 16x (except bosses).'},
- {id:'tc9',br:0,n:'Mavi Vurgun',en:'Blue Score',c:[4],q:'tc4',d:'Mavi yıldız çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the blue star line earn more (you and Bobby).'},
- {id:'tc10',br:0,n:'Çöküş Radarı',en:'Crash Radar',c:[2,7],q:'tc8',d:'Boss turunda çöküş gelecekse grafikte önceden kırmızı uyarı şeridi çıkar.',de:'If a boss round will crash, a red warning strip appears on the chart in advance.'},
- {id:'tc11',br:0,n:'Soğukkanlı',en:'Cool Head',c:[1,2,6],q:'tc7',d:'Zararla kapanan işlemlerinde kaybın azalır.',de:'Your losing trades lose less.'},
- {id:'tc12',br:0,n:'Açılış Primi',en:'Opening Bell',c:[2,6],q:'tc9',d:'Her turdaki ilk işleminin kârı artar.',de:'The first trade you make each round earns more.'},
+ {id:'tc2',br:0,n:'Kendi Emeğin',en:'Self-Made',c:[1,2,4,10],d:'Elle açtığın işlemlerin kârı artar.',de:'Profit from trades you make yourself increases.'},
+ {id:'tc4',br:0,n:'Hızlı Parmaklar',en:'Quick Fingers',c:[1,2,3,5,9],q:'tc2',d:'2 saniyeden kısa tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held under 2 seconds earn more.'},
+ {id:'tc5',br:0,n:'Seri',en:'Hot Streak',c:[1,3,10],q:'tc2',d:'Kârla biten her tur sonrakine +%5 ekler; zararlı ya da boş tur seriyi bitirir.',de:'Each profitable round adds +5% to the next; a losing or empty round ends the streak.'},
+ {id:'tc6',br:0,n:'Büyük Vurgun',en:'Big Score',c:[1,2,4,12],q:'tc2',d:'Jackpot çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the jackpot line earn more (you and Bobby).'},
+ {id:'tc7',br:0,n:'Sabırlı Eller',en:'Patient Hands',c:[2,6],q:'tc5',d:'5 saniyeden uzun tuttuğun kârlı işlemler daha çok kazandırır.',de:'Profitable trades held over 5 seconds earn more.'},
+ {id:'tc8',br:0,n:'Usta Kaldıraç',en:'Master Leverage',c:[18],q:'tc6',d:'Kaldıraç sınırı 8x\'ten 16x\'e çıkar (boss hariç).',de:'Leverage cap rises from 8x to 16x (except bosses).'},
+ {id:'tc9',br:0,n:'Mavi Vurgun',en:'Blue Score',c:[6],q:'tc4',d:'Mavi yıldız çizgisini geçen işlemlerin kârı artar (sen ve Bobby).',de:'Trades that cross the blue star line earn more (you and Bobby).'},
+ {id:'tc10',br:0,n:'Çöküş Radarı',en:'Crash Radar',c:[20,30],q:'tc8',d:'Boss turunda çöküş gelecekse grafikte önceden kırmızı uyarı şeridi çıkar.',de:'If a boss round will crash, a red warning strip appears on the chart in advance.'},
+ {id:'tc11',br:0,n:'Soğukkanlı',en:'Cool Head',c:[3,6,14],q:'tc7',d:'Zararla kapanan işlemlerinde kaybın azalır.',de:'Your losing trades lose less.'},
+ {id:'tc12',br:0,n:'Açılış Primi',en:'Opening Bell',c:[7,15],q:'tc9',d:'Her turdaki ilk işleminin kârı artar.',de:'The first trade you make each round earns more.'},
  {id:'ot1',br:1,n:'Sadık Dost',en:'Loyal Friend',c:[1],d:'Her koşuya Bobby ile başlarsın. İlk prestijde hediye.',de:'Start every run with Bobby. A gift on your first prestige.'},
- {id:'ot2',br:1,n:'Antrenman Kampı',en:'Training Camp',c:[1,1,1,2,4],q:'ot1',d:'Bobby her koşuya fazladan seviye, kemik ve kapasiteyle başlar.',de:'Bobby starts each run with extra level, bone and capacity.'},
- {id:'ot3',br:1,n:'Hazır Tur',en:'Ready Rounds',c:[1,4],q:'ot1',d:'Koşuya Oto-Tur açık başlar; 2. seviyede bekleme 3 sn.',de:'Start runs with Auto-Round on; at level 2 the wait is 3 s.'},
- {id:'ot4',br:1,n:'Dolu Kap',en:'Full Bowl',c:[1,1,3],q:'ot2',d:'Bobby\'nin enerjisi daha yavaş biter.',de:'Bobby\'s energy drains more slowly.'},
- {id:'ot5',br:1,n:'Asistan',en:'Assistant',c:[18],q:'ot3',d:'Tur aralarında açık coinlerin volatilite seviyesini kendisi alır. Mağazada AÇIK/KAPALI.',de:'Buys volatility levels for unlocked coins between rounds. ON/OFF in the shop.'},
- {id:'ot6',br:1,n:'Robot Atölyesi',en:'Robot Workshop',c:[7,38],q:'ot3',d:'Otomasyon Merkezi her koşuda hazır; 2. seviyede bir robotla başlarsın.',de:'Automation Center is ready every run; level 2 starts you with one robot.'},
- {id:'ot7',br:1,n:'Titiz Robotlar',en:'Picky Robots',c:[2,7,18],q:'ot6',d:'Yeni robotlar daha doğru gelir; robot ve doğruluk yükseltmesi ucuzlar.',de:'New robots arrive more accurate; robots and accuracy upgrades cost less.'},
- {id:'ot8',br:1,n:'Yıldız Avcısı',en:'Star Hunter',c:[96],q:'ot7',d:'Robotların işlemleri de yıldız toplar.',de:'Robot trades can earn stars too.'},
- {id:'ot9',br:1,n:'Akıllı Kemik',en:'Smart Bone',c:[1,1,3],q:'ot4',d:'Bobby\'nin enerjisi bitince kemiğini kendisi yer (koşu başına seviye × 3 kez).',de:'When Bobby runs out of energy he eats a bone himself (level × 3 times per run).'},
- {id:'ot10',br:1,n:'Bobby Koçu',en:'Bobby Coach',c:[3,10],q:'ot9',d:'Bobby daha az hata yapar (gizli hata payı düşer).',de:'Bobby makes fewer mistakes (his hidden error rate drops).'},
- {id:'ot11',br:1,n:'Oto-Tur Ritmi',en:'Auto Rhythm',c:[2,7],q:'ot5',d:'Oto-Tur turlar arasında daha az bekler.',de:'Auto-Round waits less between rounds.'},
- {id:'ot12',br:1,n:'Robot Bakımı',en:'Robot Care',c:[4,15],q:'ot7',d:'Robot kaldıraç yükseltmeleri ucuzlar.',de:'Robot leverage upgrades cost less.'},
- {id:'ks1',br:2,n:'Sermaye',en:'Seed Money',c:[1,1,4],d:'Koşuya daha çok nakitle başlarsın.',de:'Start each run with more cash.'},
- {id:'ks2',br:2,n:'Mama Ustası',en:'Food Pro',c:[1,1,1,3,6],q:'ks1',d:'Mama paketi işinin ödülü, seçili coin fiyatının bu kadarı olur (en az $2).',de:'The food packet pays this share of the selected coin\'s price (min $2).'},
- {id:'ks3',br:2,n:'Jackpot Gücü',en:'Jackpot Power',c:[1,1,3,10,29],q:'ks1',d:'Her yıldız prestijde daha çok Pati değerinde.',de:'Each star is worth more Paws at prestige.'},
- {id:'ks4',br:2,n:'Gurme Mama',en:'Fine Dining',c:[4],q:'ks2',d:'Mama paketinde nadir "mama jackpotu" (%10) ve süperi (%3), koşuda birer kez.',de:'Rare food jackpot (10%) and super (3%) on the food packet, once per run each.'},
- {id:'ks5',br:2,n:'Boğa Piyasası',en:'Bull Market',c:[1,3,10],q:'ks3',d:'Grafikte ani sıçramalar daha sık, sert düşüşler daha seyrek.',de:'Sudden spikes come more often, hard drops less often.'},
- {id:'ks6',br:2,n:'Koleksiyoncu',en:'Collector',c:[2,6,18],q:'ks3',d:'Bu koşuda topladığın her sarı yıldız, senin ve Bobby\'nin kârını artırır.',de:'Each gold star this run boosts your and Bobby\'s profit.'},
- {id:'ks7',br:2,n:'Piyasa Hafızası',en:'Market Memory',c:[10,60],q:'ks6',d:'Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır.',de:'Coins in catalogs you finished before unlock more easily.'},
- {id:'ks8',br:2,n:'Çöküş Sigortası',en:'Crash Insurance',c:[44],q:'ks5',d:'Boss çöküşünde senin ve Bobby\'nin zararı en fazla %25.',de:'In a boss crash your and Bobby\'s loss is capped at 25%.'},
- {id:'ks9',br:2,n:'Altın Göz',en:'Golden Eye',c:[3,10],q:'ks8',d:'Sarı yıldız eşiği düşer: yıldızı daha küçük harekette alırsın.',de:'The gold star threshold drops: you earn it on a smaller move.'},
- {id:'ks10',br:2,n:'Kestirme',en:'Shortcut',c:[60,400],q:'ks7',d:'Katalog 1 bitmiş başlar: coinleri açık, yükseltmeleri son seviye, en az $600K nakit. Sv 1: 3. koşudan · Sv 2: 2. koşudan.',de:'Catalog 1 starts finished: coins open, upgrades maxed, at least $600K cash. Lv 1: from run 3 · Lv 2: from run 2.'},
- {id:'ks11',br:2,n:'Eski Defter',en:'Old Ledger',c:[4,16],q:'ks12',d:'Önceki koşularda bitirdiğin kataloglarda volatilite ve kaldıraç yükseltmeleri seviye başına %20 ucuz.',de:'In catalogs you finished in earlier runs, volatility and leverage upgrades are 20% cheaper per level.'},
- {id:'ks12',br:2,n:'Mama Sepeti',en:'Food Basket',c:[1],q:'ks4',d:'Mama paketi kaba iki kat hızlı dökülür (4 sn → 2 sn).',de:'The food packet pours twice as fast (4 s → 2 s).'},
+ {id:'ot2',br:1,n:'Antrenman Kampı',en:'Training Camp',c:[1,2,3,5,9],q:'ot1',d:'Bobby her koşuya fazladan seviye, kemik ve kapasiteyle başlar.',de:'Bobby starts each run with extra level, bone and capacity.'},
+ {id:'ot3',br:1,n:'Hazır Tur',en:'Ready Rounds',c:[2,6],q:'ot1',d:'Koşuya Oto-Tur açık başlar; 2. seviyede bekleme 3 sn.',de:'Start runs with Auto-Round on; at level 2 the wait is 3 s.'},
+ {id:'ot4',br:1,n:'Dolu Kap',en:'Full Bowl',c:[2,4,8],q:'ot2',d:'Bobby\'nin enerjisi daha yavaş biter.',de:'Bobby\'s energy drains more slowly.'},
+ {id:'ot5',br:1,n:'Asistan',en:'Assistant',c:[22],q:'ot3',d:'Tur aralarında açık coinlerin volatilite seviyesini kendisi alır. Mağazada AÇIK/KAPALI.',de:'Buys volatility levels for unlocked coins between rounds. ON/OFF in the shop.'},
+ {id:'ot6',br:1,n:'Robot Atölyesi',en:'Robot Workshop',c:[8,40],q:'ot3',d:'Otomasyon Merkezi her koşuda hazır; 2. seviyede bir robotla başlarsın.',de:'Automation Center is ready every run; level 2 starts you with one robot.'},
+ {id:'ot7',br:1,n:'Titiz Robotlar',en:'Picky Robots',c:[9,16,28],q:'ot6',d:'Yeni robotlar daha doğru gelir; robot ve doğruluk yükseltmesi ucuzlar.',de:'New robots arrive more accurate; robots and accuracy upgrades cost less.'},
+ {id:'ot8',br:1,n:'Yıldız Avcısı',en:'Star Hunter',c:[100],q:'ot7',d:'Robotların işlemleri de yıldız toplar.',de:'Robot trades can earn stars too.'},
+ {id:'ot9',br:1,n:'Akıllı Kemik',en:'Smart Bone',c:[3,6,12],q:'ot4',d:'Bobby\'nin enerjisi bitince kemiğini kendisi yer (koşu başına seviye × 3 kez).',de:'When Bobby runs out of energy he eats a bone himself (level × 3 times per run).'},
+ {id:'ot10',br:1,n:'Bobby Koçu',en:'Bobby Coach',c:[6,14],q:'ot9',d:'Bobby daha az hata yapar (gizli hata payı düşer).',de:'Bobby makes fewer mistakes (his hidden error rate drops).'},
+ {id:'ot11',br:1,n:'Oto-Tur Ritmi',en:'Auto Rhythm',c:[24,32],q:'ot5',d:'Oto-Tur turlar arasında daha az bekler.',de:'Auto-Round waits less between rounds.'},
+ {id:'ot12',br:1,n:'Robot Bakımı',en:'Robot Care',c:[10,24],q:'ot7',d:'Robot kaldıraç yükseltmeleri ucuzlar.',de:'Robot leverage upgrades cost less.'},
+ {id:'ks1',br:2,n:'Sermaye',en:'Seed Money',c:[1,3,8],d:'Koşuya daha çok nakitle başlarsın.',de:'Start each run with more cash.'},
+ {id:'ks2',br:2,n:'Mama Ustası',en:'Food Pro',c:[1,2,3,5,9],q:'ks1',d:'Mama paketi işinin ödülü, seçili coin fiyatının bu kadarı olur (en az $2).',de:'The food packet pays this share of the selected coin\'s price (min $2).'},
+ {id:'ks3',br:2,n:'Jackpot Gücü',en:'Jackpot Power',c:[2,4,7,14,32],q:'ks1',d:'Her yıldız prestijde daha çok Pati değerinde.',de:'Each star is worth more Paws at prestige.'},
+ {id:'ks4',br:2,n:'Gurme Mama',en:'Fine Dining',c:[5],q:'ks2',d:'Mama paketinde nadir "mama jackpotu" (%10) ve süperi (%3), koşuda birer kez.',de:'Rare food jackpot (10%) and super (3%) on the food packet, once per run each.'},
+ {id:'ks5',br:2,n:'Boğa Piyasası',en:'Bull Market',c:[3,7,16],q:'ks3',d:'Grafikte ani sıçramalar daha sık, sert düşüşler daha seyrek.',de:'Sudden spikes come more often, hard drops less often.'},
+ {id:'ks6',br:2,n:'Koleksiyoncu',en:'Collector',c:[4,10,24],q:'ks3',d:'Bu koşuda topladığın her sarı yıldız, senin ve Bobby\'nin kârını artırır.',de:'Each gold star this run boosts your and Bobby\'s profit.'},
+ {id:'ks7',br:2,n:'Piyasa Hafızası',en:'Market Memory',c:[14,64],q:'ks6',d:'Önceki koşularda bitirdiğin kataloglarda coinler daha kolay açılır.',de:'Coins in catalogs you finished before unlock more easily.'},
+ {id:'ks8',br:2,n:'Çöküş Sigortası',en:'Crash Insurance',c:[48],q:'ks5',d:'Boss çöküşünde senin ve Bobby\'nin zararı en fazla %25.',de:'In a boss crash your and Bobby\'s loss is capped at 25%.'},
+ {id:'ks9',br:2,n:'Altın Göz',en:'Golden Eye',c:[50,70],q:'ks8',d:'Sarı yıldız eşiği düşer: yıldızı daha küçük harekette alırsın.',de:'The gold star threshold drops: you earn it on a smaller move.'},
+ {id:'ks10',br:2,n:'Kestirme',en:'Shortcut',c:[70,420],q:'ks7',d:'Katalog 1 bitmiş başlar: coinleri açık, yükseltmeleri son seviye, en az $600K nakit. Sv 1: 3. koşudan · Sv 2: 2. koşudan.',de:'Catalog 1 starts finished: coins open, upgrades maxed, at least $600K cash. Lv 1: from run 3 · Lv 2: from run 2.'},
+ {id:'ks11',br:2,n:'Eski Defter',en:'Old Ledger',c:[7,20],q:'ks12',d:'Önceki koşularda bitirdiğin kataloglarda volatilite ve kaldıraç yükseltmeleri seviye başına %20 ucuz.',de:'In catalogs you finished in earlier runs, volatility and leverage upgrades are 20% cheaper per level.'},
+ {id:'ks12',br:2,n:'Mama Sepeti',en:'Food Basket',c:[6],q:'ks4',d:'Mama paketi kaba iki kat hızlı dökülür (4 sn → 2 sn).',de:'The food packet pours twice as fast (4 s → 2 s).'},
  {id:'tx1',br:3,tx:1,n:'Kas Hafızası',en:'Muscle Memory',c:[0],d:'Senin, Bobby\'nin ve robotların kârı artar (+%10).',de:'Profit for you, Bobby and robots increases (+10%).'},
  {id:'tx2',br:3,tx:2,n:'Harçlık',en:'Allowance',c:[0],d:'Her koşuya fazladan nakit (+$50).',de:'Extra cash every run (+$50).'},
  {id:'tx3',br:3,tx:3,n:'Süper Şans',en:'Super Lucky',c:[0],d:'Mavi yıldızlar daha kolay (eşik %20 düşük).',de:'Blue stars come easier (threshold 20% lower).'},
@@ -4948,7 +4948,7 @@ const UTH=[   /* v74 (2026-12-11): yükseltme fiyatı = coin fiyatı × sabit or
  [0,72,831,1650,1600,300,300,300,300,300,300,300,300,300,300,300,300,300,300,300],
  [0,180,942,846,606,548,325,2690,5220,6440,300,300,300,300,300,300,300,300,300,300],
  [0,1344,2658,184,1518,179,330,1290,251,1116,1380,3000,12000,1960,14400,300,300,300,300,300],
- [0,1722,2844,1914,2124,249,936,2634,900,2928,305,1044,3210,912,3378,2360,8340,7590,13200,8880]];
+ [0,1722,2844,1914,2124,249,936,2634,900,2928,305,1044,3210,912,3378,2900,10000,18000,28000,24000]];
 const UFD=[0,0,0,0];   /* v64: ikram boss açılınca hemen görünür (aşama eşiği yok); süre ITEMP fiyatıyla ayarlı. Eski: [129,449,1480,2710] */
 /* v62: ks7 Piyasa Hafızası seviye başına −%15 (önceki koşularda bitirilen kataloglar) */
 const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].cat<r?1-.15*e.mem:1)*(e&&e.soft?e.soft:1)*UTHK79*100))/10000n;   /* v79: eşik ×1,5 */
@@ -4956,7 +4956,7 @@ const needU=(r,i,e)=>COINS[i].p*BigInt(Math.round(UTH[r][i]*(e&&e.mem&&COINS[i].
 const SOFT={t0:600,k:.08,min:.35},softK=sec=>Math.max(SOFT.min,1-SOFT.k*Math.max(0,(sec-SOFT.t0)/60));
 /* v62 İKRAM fiyatı = sonraki kataloğun ilk coini (4. koşu: sanal 5. katalog ilk coini $80Sx); E.cf ile büyütülmez (telafi UFD ile) */
 /* v64 İKRAM fiyatı: zaman bütçeli (ortalama oyuncu boss açılışından ikrama 9 dk, final 11 dk; sim --kalibre ile). İkram boss açılınca hemen görünür (UFD 0). */
-const ITEMP=[P('7M'),P('7.5T'),P('6.2Qi'),P('2.2Sp')];   /* v74 sim: 7.49T / 6.20Qi / 2.16Sp (koşu 1 aynı).  v66 sim: 6.80M / 7.87T / 9.08Qi / 2.63Sp → yuvarlandı. v64: sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
+const ITEMP=[P('7M'),P('7.5T'),P('7Qi'),P('5Sp')];   /* v74 sim: 7.49T / 6.20Qi / 2.16Sp (koşu 1 aynı).  v66 sim: 6.80M / 7.87T / 9.08Qi / 2.63Sp → yuvarlandı. v64: sim: 5.30M / 8.82T / 8.40Qi / 3.11Sp → yuvarlandı (v64 sonrası: düzgün grafik + tc1/tc3 yok, koşu 3–4 yeniden kalibre) */
 const itemP=r=>ITEMP[Math.max(0,Math.min(3,r|0))];
 /* v64 HATIRA: önceki koşuda bitirilen kataloglarda yükseltmeler ×HATC ve koşu maliyet çarpanı (cf) yok; eşikler UTH'de ayrı kalibre */
 const HATC=.3;   /* v90: .5 → .4; v93: .4 → .3 + Hatıra eşikleri (UTH koşu 2–4, cat<r) ×0,6 — sim 12 tohum 507 → 476 dk */
@@ -5407,7 +5407,7 @@ function renderShop(){const ci=G.ci,c=COINS[ci],k=G.cat,act=G.st==='active',cl=S
  let hb='',ho='',hz='';const mx='<span class="mx">MAKS</span>',cI=`<img class="ic" src="${ICONS[ci]}" width="48" height="48" alt="">`,lev=Math.pow(2,rk-1);
  let h=c.boss?card('cup',cI,'VOLATİLİTE',c.n,'','<span class="mx">SABİT</span>','Boss coinin volatilitesi sabittir: 64 dönüm noktası.',''):card('cup',cI,'VOLATİLİTE',c.n,vseg(ci,cl),cl<c.max?go('cup',cc,!act&&afford(cc)):mx,`Volatilite = grafikteki tepe + dip (dönüm noktası) sayısı.\nHer seviye yarıya indirir (en az 8). Daha az dönüm noktası: zamanlaması daha kolay hareketler.\nŞimdi ${NPT(ci)}${cl<c.max?', sonraki seviyede '+VSEQ(ci)[cl]:''} dönüm noktası.`,cl<c.max&&!act&&afford(cc)?'can':'');
  h+=card('lup',icn('bolt',3),'KALDIRAÇ',`${c.n} · ${L}x`,c.boss?'':seg(ll,LMAX(ci)),c.boss?'<span class="mx">SABİT</span>':ll<LMAX(ci)?go('lup',lc,!act&&afford(lc)):mx,c.cat?'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür. Fiyat = coin fiyatı × hedef kaldıraç.':'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür. Fiyat = coin fiyatı × hedef kaldıraç.',ll<LMAX(ci)&&!act&&afford(lc)?'can':'');
- if(!vOK79(c,cl,an68)&&cl<c.max)h=card('cup',icn('lock',3),'VOLATİLİTE',L68('Wi-Fi Sv '+(8*ci+3*(cl-1))+' gerekli'),'','','','na lk68')+h.slice(h.indexOf('<div class="sc',1));   /* v78: Volatilite Sv n+1 için Analiz Sv n */
+ if(!vOK79(c,cl,an68)&&cl<c.max)h=card('cup',icn('lock',3),'VOLATİLİTE',L68('Wi-Fi '+3*(cl-1)+'/8 gerekli'),'','','','na lk68')+h.slice(h.indexOf('<div class="sc',1));   /* v78: Volatilite Sv n+1 için Analiz Sv n */
  {const acc=an68<AMAX?c.ac[an68]:0n;if(an68<AMAX&&!wOK79(c,cl,an68))h=card('aup68',icn('lock',3),'WI-FI',L68('Önce Volatilite Sv '+Math.ceil((an68+1)/3)),'','','','na lk68')+h;else h=card('aup68',icn(ICN.wifi?'wifi':'lens',3),'WI-FI',`${c.n} · ${L68('Sv')} ${an68?8*ci+an68:'—'}`,'',an68<AMAX?go('aup68',acc,!act&&afford(acc)):mx,'',an68<AMAX&&!act&&afford(acc)?'can':'')+h}
  if(!S.open[ci])h=lockN('aup68','WI-FI')+lockN('cup','VOLATİLİTE')+lockN('lup','KALDIRAÇ');   /* v49: coin kilitliyken seviyeleri de kilitli */
  /* BOBBY: satın alma, anahtar, seviye, kaldıraç ve enerji barı tek kartta */
@@ -5956,7 +5956,7 @@ const I18N={en:{
  "Bobby'nin kemik süresini uzatır.":"Extends Bobby's bone time.",'Tur bitince yenisini kendisi başlatır.':'Starts a new round when one ends.','Oyunu hızlandırır; istediğin an kapatabilirsin.':'Speeds up the game; turn it off anytime.',
  'Robotların otomatik işlem yaptığı merkezi açar.':'Opens the center where robots trade automatically.','Daha büyük ekranlı yeni bilgisayar (görsel yükseltme).':'A new computer with a bigger screen (visual upgrade).','Final: kedinin kabına sürüklenince oyun biter.':"Final: the game ends when dragged to the cat's bowl.",
  'Otomatik işlem yapan yeni bir robot ekler.':'Adds a new robot that trades automatically.','Kedi maması: kaba sürükle, 4 sn tut, +$2.':'Cat food: drag to the bowl, hold 4 s, +$2.','Kemik ver: tıkla ya da kaba sürükle.':'Give bone: click or drag to the bowl.',
- 'Oyna':'Play','Son işlemler':'Recent trades','Son işlemlerde kâr':'Profit in recent trades','Oyun süresi':'Play time','Açılan coin':'Coins unlocked','En iyi işlem':'Best trade','Bakiye':'Balance','Boss coininde kaldıraç kullanılamaz':'Leverage is not available on the boss coin','AL ·':'BUY ·','SAT ·':'SELL ·',"10$ biriktirince Pebble ile ilk trade'ini yapabilirsin. Devam etmek için tıkla":'Save $10 and you can make your first trade with Pebble. Click to continue',"Pebble coinini almak için 10$'a ihtiyacın var. Beni beslemeye devam et, para biriktir! (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla":'You need $10 to buy the Pebble coin. Keep feeding me and save up! (Not investment advice, meow.) Click to continue','Yaşasın! Artık Pebble coinini alabilirsin.':'Yay! Now you can buy the Pebble coin.',"Ama dikkatli ol, coin piyasası biraz canlıdır! BAŞLA'ya bas; fiyat dipteyken AL, tepedeyken SAT. Devam etmek için tıkla":'But be careful, the coin market is a bit lively! Press START; BUY at the dip, SELL at the top. Click to continue','Merak etme, onu sakinleştirmenin bir yolu var… (Devam etmek için tıkla)':'Don\'t worry, there is a way to calm it down… (Click to continue)','İşte mağaza!':'Here is the shop!','VOLATİLİTE seviyesini artırdıkça grafikteki dönüm noktaları azalır, grafik sakinleşir ve doğru anı yakalamak kolaylaşır. KALDIRAÇ seviyesini artırınca kârın da zararın da kaldıraç katı kadar büyür. Devam etmek için tıkla':'Raising the VOLATILITY level reduces the turning points, so the chart calms down and timing gets easier. Raising LEVERAGE multiplies both profit and loss by the leverage. Click to continue','Seviye arttıkça dönüm noktası azalır, grafik sakinleşir.':'Higher level means fewer turning points, a calmer chart.','Kilitli':'Locked','Burası coin piyasası!':'This is the coin market!','Buradaki coinleri alıp satarak daha çok para kazanabilirsin. (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla':'Buy and sell coins here to grow your in-game cash. (Not investment advice, meow.) Click to continue','Grafik biraz agresif mi geldi?':'Was the chart a bit aggressive?','İşte mağaza! Buradan coinin volatilitesini ve kaldıracını artırabilirsin. Devam etmek için tıkla':'Here is the shop! You can raise the coin\'s volatility and leverage here. Click to continue','Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Her mamada 2$ kazanırsın; 4$ olunca ekrandaki Tamir et düğmesine bas.':'Drag the bag over my bowl, drop it and wait a bit. You earn money each time; at $5 profit the computer gets fixed.','Mama paketini al ve kabıma dök!':'Grab the food bag and pour it into my bowl!','Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Her mamada para kazanırsın; 10$ biriktirince bilgisayarı onarabilirsin.':'Drag the bag over my bowl, drop it and wait a bit. You earn money each time; with $10 you can repair the computer.','BİLGİSAYARI ONAR':'REPAIR COMPUTER','Bozuk ekranı tamir et':'Fix the broken screen','Miyav… Çok açım!':'Meow… I am so hungry!','Karnım guruldiyor… Beni besler misin? (Devam etmek için herhangi bir yere tıkla)':'My tummy is rumbling… Will you feed me? (Click anywhere to continue)','Şu mama paketini al!':'Grab that food bag!','Paketi tut ve sürükle.':'Hold the bag and drag it.','…ve kabıma dök!':'…and pour it into my bowl!','Paketi kabımın üstüne bırak ve biraz bekle. Her mamada para kazanırsın; 10$ biriktirince bilgisayarı onarabilirsin.':'Drop the bag over my bowl and wait a bit. You earn money each time; with $10 you can repair the computer.','Miyav! Bilgisayar düzeldi.':'Meow! The computer is fixed.',"Artık trade yapabilirsin: fiyat dipteyken AL, tepedeyken SAT. Pebble'ı oynamak için 10$ gerekir. Devam etmek için tıkla":'Now you can trade: BUY at the dip, SELL at the top. You need $10 to play Pebble. Click to continue','Miyav! Bilgisayarı açtım.':'Meow! I turned on the computer.',"Pebble ile ilk trade'ini yap: fiyat dipteyken AL, tepedeyken SAT. Devam etmek için tıkla":'Make your first trade with Pebble: BUY at the dip, SELL at the top. Click to continue','Miyav… Karnım çok aç!':'Meow… I am so hungry!','Sol alttaki mama paketini kabıma sürükle. Her mamada kâr edersin; 15$ kâr edince bilgisayarı açarım. Devam etmek için tıkla':'Drag the food bag at the bottom left to my bowl. You profit each time; at $15 profit I will turn on the computer. Click to continue','ANA PC':'MAIN PC','Müzik':'Music','OTO-TUR AÇIK':'AUTO-ROUND ON','OTO-TUR KAPALI':'AUTO-ROUND OFF','DURDURULDU':'STOPPED','ROBOT COİNİ':'ROBOT COIN','Tüm robotlar bu coinde işlem yapar':'All robots trade this coin','Doyan hayvanlar':'Fed animals','Aç hayvanların üstüne mama dök! Basılı tut: daha bol döker.':'Pour food onto hungry animals! Hold to pour more.','Hav hav! Karnımız tok, sağ ol!':'Woof woof! Our bellies are full, thank you!','Teşekkürler! Bütün sokak hayvanlarını doyurdun.':'Thank you! You fed all the street animals.',"Bobby'yi beslemediğin için küstü ve gitti…":'Bobby got upset because you didn\'t feed him, and left…','Mağazadan yeniden sahiplenebilirsin. Devam etmek için tıkla':'You can adopt him again in the shop. Click to continue','OTOMASYON MERKEZİ':'AUTOMATION CENTER','Robot merkezi':'Robot center','Çıkış':'Quit Game','Geri':'Back','Görüşürüz!':'See you!','Menüye dön':'Back to menu','Ses':'Sound','Kedi Maması':'Cat Food','Sabit fiyattan başlar.':'Starts at a fixed price.','Ayarlar ve işlem geçmişi':'Settings and trade history',
+ 'Oyna':'Play','Son işlemler':'Recent trades','Son işlemlerde kâr':'Profit in recent trades','Oyun süresi':'Play time','Açılan coin':'Coins unlocked','En iyi işlem':'Best trade','Bakiye':'Balance','Boss coininde kaldıraç kullanılamaz':'Leverage is not available on the boss coin','AL ·':'BUY ·','SAT ·':'SELL ·',"$10 biriktir, sonra Pebble ile ilk işlemini yap. Devam etmek için tıkla":'Save up $10, then make your first trade with Pebble. Click to continue',"Pebble'ı oynamak için $10 gerek. Beni beslemeye devam et, para biriktir! (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla":'You need $10 to play Pebble. Keep feeding me and save up! (Not investment advice, meow.) Click to continue','Yaşasın! Artık Pebble coinini alabilirsin.':'Yay! Now you can buy the Pebble coin.',"Ama dikkatli ol, coin piyasası biraz canlıdır! BAŞLA'ya bas; fiyat dipteyken AL, tepedeyken SAT. Devam etmek için tıkla":'But be careful, the coin market is a bit lively! Press START; BUY at the dip, SELL at the top. Click to continue','Merak etme, onu sakinleştirmenin bir yolu var… (Devam etmek için tıkla)':'Don\'t worry, there is a way to calm it down… (Click to continue)','İşte mağaza!':'Here is the shop!','VOLATİLİTE seviyesini artırdıkça grafikteki dönüm noktaları azalır, grafik sakinleşir ve doğru anı yakalamak kolaylaşır. KALDIRAÇ seviyesini artırınca kârın da zararın da kaldıraç katı kadar büyür. Devam etmek için tıkla':'Raising the VOLATILITY level reduces the turning points, so the chart calms down and timing gets easier. Raising LEVERAGE multiplies both profit and loss by the leverage. Click to continue','Seviye arttıkça dönüm noktası azalır, grafik sakinleşir.':'Higher level means fewer turning points, a calmer chart.','Kilitli':'Locked','Burası coin piyasası!':'This is the coin market!','Buradaki coinleri alıp satarak daha çok para kazanabilirsin. (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla':'Buy and sell coins here to grow your in-game cash. (Not investment advice, meow.) Click to continue','Grafik biraz agresif mi geldi?':'Was the chart a bit aggressive?','İşte mağaza! Buradan coinin volatilitesini ve kaldıracını artırabilirsin. Devam etmek için tıkla':'Here is the shop! You can raise the coin\'s volatility and leverage here. Click to continue','Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Paket $1, ödülü $2. $4 olunca ekrandaki Onar düğmesine bas.':'Drag the bag over my bowl, drop it and wait a bit. You earn money each time; at $5 profit the computer gets fixed.','Mama paketini al ve kabıma dök!':'Grab the food bag and pour it into my bowl!','Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Her mamada para kazanırsın; 10$ biriktirince bilgisayarı onarabilirsin.':'Drag the bag over my bowl, drop it and wait a bit. You earn money each time; with $10 you can repair the computer.','BİLGİSAYARI ONAR':'REPAIR COMPUTER','Bozuk ekranı tamir et':'Fix the broken screen','Miyav… Çok açım!':'Meow… I am so hungry!','Karnım guruldiyor… Beni besler misin? (Devam etmek için herhangi bir yere tıkla)':'My tummy is rumbling… Will you feed me? (Click anywhere to continue)','Şu mama paketini al!':'Grab that food bag!','Paketi tut ve sürükle.':'Hold the bag and drag it.','…ve kabıma dök!':'…and pour it into my bowl!','Paketi kabımın üstüne bırak ve biraz bekle. Her mamada para kazanırsın; 10$ biriktirince bilgisayarı onarabilirsin.':'Drop the bag over my bowl and wait a bit. You earn money each time; with $10 you can repair the computer.','Miyav! Bilgisayar düzeldi.':'Meow! The computer is fixed.',"Artık trade yapabilirsin: fiyat dipteyken AL, tepedeyken SAT. Pebble'ı oynamak için 10$ gerekir. Devam etmek için tıkla":'Now you can trade: BUY at the dip, SELL at the top. You need $10 to play Pebble. Click to continue','Miyav! Bilgisayarı açtım.':'Meow! I turned on the computer.',"Pebble ile ilk trade'ini yap: fiyat dipteyken AL, tepedeyken SAT. Devam etmek için tıkla":'Make your first trade with Pebble: BUY at the dip, SELL at the top. Click to continue','Miyav… Karnım çok aç!':'Meow… I am so hungry!','Sol alttaki mama paketini kabıma sürükle. Her mamada kâr edersin; 15$ kâr edince bilgisayarı açarım. Devam etmek için tıkla':'Drag the food bag at the bottom left to my bowl. You profit each time; at $15 profit I will turn on the computer. Click to continue','ANA PC':'MAIN PC','Müzik':'Music','OTO-TUR AÇIK':'AUTO-ROUND ON','OTO-TUR KAPALI':'AUTO-ROUND OFF','DURDURULDU':'STOPPED','ROBOT COİNİ':'ROBOT COIN','Tüm robotlar bu coinde işlem yapar':'All robots trade this coin','Doyan hayvanlar':'Fed animals','Aç hayvanların üstüne mama dök! Basılı tut: daha bol döker.':'Pour food onto hungry animals! Hold to pour more.','Hav hav! Karnımız tok, sağ ol!':'Woof woof! Our bellies are full, thank you!','Teşekkürler! Bütün sokak hayvanlarını doyurdun.':'Thank you! You fed all the street animals.',"Bobby'yi beslemediğin için küstü ve gitti…":'Bobby got upset because you didn\'t feed him, and left…','Mağazadan yeniden sahiplenebilirsin. Devam etmek için tıkla':'You can adopt him again in the shop. Click to continue','OTOMASYON MERKEZİ':'AUTOMATION CENTER','Robot merkezi':'Robot center','Çıkış':'Quit Game','Geri':'Back','Görüşürüz!':'See you!','Menüye dön':'Back to menu','Ses':'Sound','Kedi Maması':'Cat Food','Sabit fiyattan başlar.':'Starts at a fixed price.','Ayarlar ve işlem geçmişi':'Settings and trade history',
  'Bilgisayar onarıldı · Pebble açıldı':'Computer repaired · Pebble unlocked','Bobby sahiplenildi':'Bobby adopted','Oto-Tur satın alındı':'Auto-Round bought','Bilgisayar Seviye 2':'Computer Level 2','Bilgisayar onarıldı':'Computer repaired','Kedi Maması (Final) satın alındı':'Cat Food (Final) bought','Otomasyon Merkezi':'Automation Center','Bobby Katalog':'Bobby Catalog','Kemik':'Bone','Kapasite':'Capacity','Robot':'Robot','ROBOT DEPOSU':'ROBOT DEPOT','Fiyat':'Price','Volatilite':'Volatility','dönüm noktası':'turning points','Sen ×':'You ×','Bobby ×':'Bobby ×','· Nakit':'· Cash','· Bobby':'· Bobby'},
  pat:[[/^(\d+) sa (\d+) dk$/,'$1 h $2 min'],[/^(\d+) dk$/,'$1 min'],[/^KATALOG (\d+)$/,'CATALOG $1'],[/^Katalog (\d+)$/,'Catalog $1'],[/^SONRAKİ COİN %(\d+)$/,'NEXT COIN %$1'],[/^ZAMAN ×(\d+)$/,'TIME ×$1'],[/^SEVİYE (\d+)\/(\d+)$/,'LEVEL $1/$2'],[/^KALDIRAÇ (\d+)x$/,'LEVERAGE $1x'],
   [/^(\d+) sn \/ kemik · Lv(\d+)$/,'$1 s / bone · Lv$2'],[/^([\d.]+) dk · Lv(\d+)$/,'$1 min · Lv$2'],[/^([\d.]+) sn$/,'$1 s'],[/^(\d+)x açık$/,'$1x on'],[/^(\d+)x kapalı$/,'$1x off'],[/^DOĞRULUK (\d+)\/(\d+)$/,'ACCURACY $1/$2'],[/^KALDIRAÇ (\d+)\/(\d+)$/,'LEVERAGE $1/$2'],
@@ -5969,7 +5969,9 @@ const I18N={en:{
 const _orig=new WeakMap();
 function L(s){if(LANG==='tr'||s==null)return s;const str=String(s),m=str.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core)return str;const D=I18N.en;
  if(D[core]!==undefined)return m[1]+D[core]+m[3];for(const [re,rep] of I18N.pat)if(re.test(core))return m[1]+core.replace(re,(...a)=>rep.replace(/\$(\d)/g,(_,i)=>{const v=a[+i];return D[v]!==undefined?D[v]:v}))+m[3];return str}
-function trNode(n){const p=n.parentNode;if(!p||p.nodeType!==1)return;const tg=p.tagName;if(tg==='SCRIPT'||tg==='STYLE')return;if(!_orig.has(n))_orig.set(n,n.nodeValue);const src=_orig.get(n),out=LANG==='tr'?src:L(src);if(n.nodeValue!==out){n.__tr=1;n.nodeValue=out}}
+/* v99 §12: İngilizcede yüzde işareti sayıdan sonra */
+function en99(t){if(t&&t.indexOf('1 Paws')>=0)t=t.replace(/(^|[^\d.,])1 Paws\b/g,(m,a)=>a+'1 Paw');return t&&t.indexOf('%')>=0?t.replace(/(^|[^\w%.,)])%(\d+(?:[.,]\d+)?)(?![\w%])/g,'$1$2%'):t}
+function trNode(n){const p=n.parentNode;if(!p||p.nodeType!==1)return;const tg=p.tagName;if(tg==='SCRIPT'||tg==='STYLE')return;if(!_orig.has(n))_orig.set(n,n.nodeValue);const src=_orig.get(n),out=LANG==='tr'?src:en99(L(src));if(n.nodeValue!==out){n.__tr=1;n.nodeValue=out}}
 function trTree(root){if(!root)return;if(root.nodeType===3){trNode(root);return}if(root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const l=[];let n;while((n=w.nextNode()))l.push(n);l.forEach(trNode)}
 const TROBS=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const n=m.target;if(n.__tr){n.__tr=0;continue}_orig.set(n,n.nodeValue);trNode(n)}else m.addedNodes.forEach(trTree)}if(LANG!=='tr'&&!window.__fp){window.__fp=1;requestAnimationFrame(()=>{window.__fp=0;fitPass()})}});
 TROBS.observe(document.body,{subtree:true,childList:true,characterData:true});
@@ -6186,7 +6188,7 @@ $('#sil').addEventListener('click',e=>{e.stopPropagation();silNext()});
 /* oyun başı / sıfırlama: 2 adım — önce kedi, sonra mama paketi ve kap birlikte */
 introCat=function(){if(S.fix||S.introDone||S.over||PAUSED||new URLSearchParams(location.search).has('nomenu'))return;S.introDone=1;save();
  setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],anchor:'#catc',t:L('Miyav… Çok açım!'),s:L('Karnım guruldiyor… Beni besler misin? (Devam etmek için herhangi bir yere tıkla)')},
-  {els:['#foodbag','#bowl'],anchor:'#bowl',t:L('Mama paketini al ve kabıma dök!'),s:L('Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Her mamada 2$ kazanırsın; 4$ olunca ekrandaki Tamir et düğmesine bas.')}])},600)};
+  {els:['#foodbag','#bowl'],anchor:'#bowl',t:L('Mama paketini al ve kabıma dök!'),s:L('Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Paket $1, ödülü $2. $4 olunca ekrandaki Onar düğmesine bas.')}])},600)};
 
 /* =====================================================================
    v52: AŞAMA KÂRI — her aşamada kâr sıfırdan sayılır (net: kâr - zarar). Aşama 0: 5$ kâr → bilgisayar kendiliğinden
@@ -6199,7 +6201,7 @@ function openCoin(i){const c=COINS[i];spotCoin(i);S.open[i]=1;S.stp=0n;S.hist.un
  if(nc){S.co[c.cat]=1;G.unl=c.cat;setTimeout(()=>{G.unl=-1;SD='';renderSide()},1500)}
  if(c.boss)reward('C','BOSS COIN AÇILDI',c.n+' · '+L('Katalog')+' '+(c.cat+1));else if(nc)reward('B',L('Katalog')+' '+(c.cat+1)+' '+L('açıldı'),c.n+' '+L('hazır'));else reward('B',L('Yeni coin:')+' '+c.n);save();SD='';SH=''}
 function autoFix(){document.body.classList.add('rvc');setTimeout(()=>document.body.classList.remove('rvc'),1500);S.fix=1;S.stp=0n;S.open[0]=1;S.co[0]=1;S.shopOn=0;S.hist.unshift({k:'u',x:'Bilgisayar onarıldı · Pebble açıldı',cost:0n});save();SD='';SH='';G.ci=0;G.cat=0;ready();crtOn();
- if(!new URLSearchParams(location.search).has('nomenu'))setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],anchor:'#catc',t:L('Miyav! Bilgisayar düzeldi.'),s:L("10$ biriktirince Pebble ile ilk trade'ini yapabilirsin. Devam etmek için tıkla")}])},1300);else S.shopOn=1}
+ if(!new URLSearchParams(location.search).has('nomenu'))setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],anchor:'#catc',t:L('Miyav! Bilgisayar düzeldi.'),s:L("$10 biriktir, sonra Pebble ile ilk işlemini yap. Devam etmek için tıkla")}])},1300);else S.shopOn=1}
 checkOpen=function(){syncTot();if(S.over)return;if(S.stp===undefined)S.stp=0n;if(!S.fix){return}const nl=S.open.indexOf(0);if(nl<0)return;const c=COINS[nl];if(S.stp*100n>=c.p*UNLK[c.cat])openCoin(nl)};
 /* para altındaki yazı: aşama kârı / gerekli kâr, bar her aşamada 0'dan */
 function stageUI(){const n=stageNeed(),t=$('#cnx');if(!t)return;if(n===null){if(t.textContent!=='MAXED')t.textContent='MAXED';setSeg($('#cbar'),20,20);return}
@@ -6246,7 +6248,7 @@ if(!S.open[0]&&!S.over){S.open[0]=1;S.co[0]=1;SD=''}
 {const fb=frameBroken;frameBroken=function(){frameFit()}}frameFit();
 const NOMENU=new URLSearchParams(location.search).has('nomenu');
 {const fd2=finishDrink;finishDrink=function(){const had=!!G.drink;const r=fd2.apply(this,arguments);
- if(had&&!S.mk1&&!S.over){S.mk1=1;save();if(!NOMENU)setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],rects:['#list'],anchor:'#catc',t:L('Burası coin piyasası!'),s:L("Pebble coinini almak için 10$'a ihtiyacın var. Beni beslemeye devam et, para biriktir! (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla")}])},700)}return r}}
+ if(had&&!S.mk1&&!S.over){S.mk1=1;save();if(!NOMENU)setTimeout(()=>{sfx2('meow');silFocus([{els:['#catc'],rects:['#list'],anchor:'#catc',t:L('Burası coin piyasası!'),s:L("Pebble'ı oynamak için $10 gerek. Beni beslemeye devam et, para biriktir! (Yatırım tavsiyesi değildir, miyav.) Devam etmek için tıkla")}])},700)}return r}}
 function pebbleCheer(){if(S.mk2||S.over||!S.fix||!S.open[0]||S.cash<COINS[0].p||SIL.cur||G.drink)return;S.mk2=1;save();if(NOMENU)return;
  sfx2('meow');silFocus([{els:['#catc'],rects:['#list','#main'],anchor:'#catc',t:L('Yaşasın! Artık Pebble coinini alabilirsin.'),s:L("Ama dikkatli ol, coin piyasası biraz canlıdır! BAŞLA'ya bas; fiyat dipteyken AL, tepedeyken SAT. Devam etmek için tıkla")}])}
 {const su2=stageUI;stageUI=function(){su2();const nb=!S.over&&(!S.fix||S.shopOn===0);document.body.classList.toggle('nobar',nb);$('#cnx').style.visibility='';$('#cbar').style.visibility=''}}
@@ -6327,7 +6329,7 @@ function ui(){if(!S.hintOff&&(S.open[1]||S.tot>=D(50)))S.hintOff=1;if(S.set.test
  $('#sackw').classList.remove('on');
  const M=$('#main'),lab=$('#mlab'),c=COINS[G.ci];let cls='',txt='BAŞLA',dis=false,note='';
  if(S.over||G.st==='over'){txt='OYUN BİTTİ';dis=true}
- else if(G.st==='ready'){const rs=rescueOk(),ok=S.cash>=c.p||rs;dis=!ok;note=rs?L('Kurtarma turu: tüm nakitle ($'+cp(S.cash)+') 1x oyna. Ya da kediye mama dök.'):S.cash<c.p?(G.ci===0&&!S.hintOff?L('En az $'+cp(c.p)+' gerek. Mama paketini kediye dök: $1 öde, $2 kazan.'):'Yetersiz bakiye · Gerekli: $'+cp(c.p)):'15 sn tur'+(spd()>1?' · oyun saati ×'+spd():'')+'. Sabit fiyattan başlar.'}
+ else if(G.st==='ready'){const rs=rescueOk(),ok=S.cash>=c.p||rs;dis=!ok;note=rs?L('Kurtarma turu: tüm nakitle ($'+cp(S.cash)+') 1x oyna. Ya da kediye mama dök.'):S.cash<c.p?(G.ci===0&&!S.hintOff?L('En az $'+cp(c.p)+' gerek. Mama paketini kediye dök: $1 öde, $2 kazan.'):typeof nt99==='function'?nt99(c):'Yetersiz bakiye · Gerekli: $'+cp(c.p)):'15 sn tur'+(spd()>1?' · oyun saati ×'+spd():'')+'. Sabit fiyattan başlar.'}
  else if(G.st==='active'){if(!G.pt){const rs=rescueOk(),ok=S.cash>=stakeOf('player',G.ci)||rs;txt='AL · '+fm(G.curU)+(G.lev>1&&!rs?' ('+G.lev+'x)':'');cls='buy';dis=!ok;note=G.msg||(rs?'Pozisyon: $'+cp(S.cash)+' (tüm nakit, 1x).':ok?'Pozisyon: $'+cp(stakeOf('player',G.ci))+' (katalog fiyatı).':'Yeterli nakit yok.')}
   else{const tr=G.pt,v=eq(tr,G.curU);txt=satTxt(tr);cls='sell '+(v>=tr.st?'up':'dn');note=(tr.lv>1?'Likidasyon: '+fm(tr.b*BigInt(tr.lv-1)/BigInt(tr.lv))+'. ':'')+"15. sn'de otomatik satılır."}}
  else{txt='YENİ TUR';note=S.auto&&S.autoOn&&S.cash>=c.p?'Oto-Tur: '+(+(OTD[S.al-1]/spd()).toFixed(2))+' sn sonra yeni tur…':''}
@@ -6381,12 +6383,13 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  if(G.pt&&G.pt.lv>1){const ly=Y(G.pt.bf*(1-1/G.pt.lv));x.setLineDash([6,7]);x.lineWidth=2;x.strokeStyle='#B07A3E';x.beginPath();x.moveTo(L,ly);x.lineTo(R,ly);x.stroke();x.setLineDash([])}
  /* al/sat işaretleri: konturlu yuvarlak rozetler + hap kâr etiketleri */
  const badge=(cx,cy,upw,col)=>{x.beginPath();x.arc(cx,cy,10,0,7);x.fillStyle=col;x.fill();x.lineWidth=3;x.strokeStyle=OLC;x.stroke();x.fillStyle='#F4EEE3';x.beginPath();if(upw){x.moveTo(cx,cy-5);x.lineTo(cx+5,cy+3);x.lineTo(cx-5,cy+3)}else{x.moveTo(cx,cy+5);x.lineTo(cx+5,cy-3);x.lineTo(cx-5,cy-3)}x.closePath();x.fill()};
- if(act&&S.set.mk){const used=[];
+ if(act&&S.set.mk){const used=[],cl99=TEL?G.tl.filter(t=>!t.open).slice(-3):null;   /* v99: telefonda yalnız son 3 işlemin etiketi */
   for(const t of G.tl){const bot=t.w!=='Sen',bx=X(t.t0),by=Y(t.bf);
    if(!t.open){const sx=X(t.t1),sy=Y(t.sf),good=t.pp>=0,col=good?'#5CE0B0':'#E8A760';x.lineWidth=2;x.setLineDash([3,5]);x.strokeStyle=good?'rgba(92,224,176,.5)':'rgba(232,167,96,.5)';x.beginPath();x.moveTo(bx,by);x.lineTo(sx,sy);x.stroke();x.setLineDash([])}
    badge(bx,by,true,'#35CDBE');if(bot&&S.set.lb&&DOGI.complete){x.imageSmoothingEnabled=false;x.drawImage(DOGI,bx-16,by+14,32,32)}
    if(!t.open){const sx=X(t.t1),sy=Y(t.sf),good=t.pp>=0,col=good?'#5CE0B0':'#E8A760';badge(sx,sy,false,col);if(bot&&S.set.lb&&DOGR.complete){x.imageSmoothingEnabled=false;x.drawImage(DOGR,sx-16,sy+14,32,32)}
-    x.font='900 '+(TEL?28:17)+'px '+KF;const txt=(t.pp>=0?'▲ ':'▼ ')+pcs(t.pp),w=x.measureText(txt).width+20,ph=TEL?40:26;let px=Math.min(R-w,Math.max(L,sx-w/2)),py=Math.max(T+2,sy-46);for(let k=0;k<6&&used.some(u=>px<u[0]+u[2]&&px+w>u[0]&&py<u[1]+u[3]&&py+ph>u[1]);k++)py=Math.max(T+2,py-ph-2);used.push([px,py,w,ph]);
+    if(cl99&&!cl99.includes(t))continue;
+    x.font='900 '+(TEL?28:17)+'px '+KF;const txt=(t.pp>=0?'▲ ':'▼ ')+pcs(t.pp),w=x.measureText(txt).width+20,ph=TEL?40:26;let px=Math.min(R-w,Math.max(L,sx-w/2)),py=Math.max(T+2,sy-46);for(let k=0;k<6&&used.some(u=>px<u[0]+u[2]&&px+w>u[0]&&py<u[1]+u[3]&&py+ph>u[1]);k++){if(py>T+3)py=Math.max(T+2,py-ph-2);else px=Math.min(R-w,px+w*.55)}used.push([px,py,w,ph]);
     rr(x,px,py+3,w,ph,ph/2);x.fillStyle=OLC;x.fill();rr(x,px,py,w,ph,ph/2);x.fillStyle=good?'#5CE0B0':'#1B2C6B';x.fill();x.lineWidth=2.5;x.strokeStyle=OLC;x.stroke();x.fillStyle=good?'#0E3326':'#E8A760';x.textAlign='left';x.fillText(txt,px+10,py+ph/2+1)}}}
  /* son fiyat: konturlu beyaz nokta (sakin nefes, yanıp sönme yok) + hap fiyat etiketi */
  if(act){x.setLineDash([3,6]);x.strokeStyle=`rgba(${cg},.55)`;x.lineWidth=2;x.beginPath();x.moveTo(ex,ey);x.lineTo(R,ey);x.stroke();x.setLineDash([])}
@@ -6395,7 +6398,7 @@ function drawChart(now){const cv=$('#cv'),x=cv.getContext('2d'),c=COINS[G.ci];x.
  x.beginPath();x.arc(ex,ey,8,0,7);x.fillStyle='#F4EEE3';x.fill();x.lineWidth=3.5;x.strokeStyle=OLC;x.stroke();x.beginPath();x.arc(ex,ey,3.5,0,7);x.fillStyle=cc;x.fill();
  {const th=TEL?42:26,ty=Math.min(B-12,Math.max(T+12,ey)),tx=fa(G.cur),tw=SW-R-12;rr(x,R+4,ty-th/2+3,tw,th,th/2);x.fillStyle=OLC;x.fill();rr(x,R+4,ty-th/2,tw,th,th/2);x.fillStyle=cc;x.fill();x.lineWidth=2.5;x.strokeStyle=OLC;x.stroke();
   x.fillStyle='#060A20';x.font=fitF(x,tx,tw-14,TEL?30:18).replace('800','900');x.textAlign='center';x.fillText(tx,R+4+tw/2,ty+1);x.textAlign='left'}
- if(G.st==='ready'||G.st==='over'){const msg=(G.st==='over'||POPON||document.querySelector('.rc67'))?'':LANG==='en'?'Ready! Press start':'Hazır! Başla’ya bas';if(msg){x.font='650 '+(TEL?30:22)+'px '+KF;const w=x.measureText(msg).width+44,cx=(L+R)/2,cy=(T+B)/2-34,hh=TEL?56:44;
+ if(G.st==='ready'||G.st==='over'){const msg=(G.st==='over'||POPON||document.querySelector('.rc67'))?'':typeof rd99==='function'?rd99():'';if(msg){x.font='650 '+(TEL?30:22)+'px '+KF;const w=x.measureText(msg).width+44,cx=(L+R)/2,cy=(T+B)/2-34,hh=TEL?56:44;
   rr(x,cx-w/2,cy-hh/2,w,hh,12);x.fillStyle='rgba(16,23,52,.92)';x.fill();x.lineWidth=1.5;x.strokeStyle='rgba(150,172,255,.28)';x.stroke();x.fillStyle='#DCE3F7';x.textAlign='center';x.fillText(msg,cx,cy+1);x.textAlign='left'}}}
 /* Tur 2/Adım 4: SAT etiketi ve başlıktaki büyük yüzde aynı fonksiyondan, aynı karede (fark 0) */
 function satTxt(tr){const v=eq(tr,G.curU);return 'SAT · '+fm(v)+(TEL?'\n':' ')+'('+(v>=tr.st?'▲ ':'▼ ')+pcs(Number(v-tr.st)/Number(tr.st))+')'}
@@ -6989,7 +6992,7 @@ function jpDraw(){const cv=$('#cv'),x=cv.getContext('2d');if(G.y0==null||G.y1==n
  if(pos&&G.ci<=lastCi()){const ci=G.ci,th=JPT[ci];let lx=L0+6;
   [[0,'#FFD23F','#1A1204',S.js],[1,'#5CC8FF','#03192B',S.ss]].forEach(([k,col,ink,m])=>{if((m|0)&bit(ci))return;const q=th[k]*(k?(E.sup||1):(E.jg||1));let y=Y(pos.bf*(1+q)),off=false;if(y<T){y=T;off=true}
    x.save();x.setLineDash([8,6]);x.lineWidth=2;x.strokeStyle=col;x.globalAlpha=off?.6:1;x.beginPath();x.moveTo(L0,y);x.lineTo(R,y);x.stroke();x.restore();
-   const lb=(off?'↑ ':'')+'★ +%'+Math.round(q*100),fs=TEL?26:13,h=TEL?36:20;x.font='800 '+fs+'px '+KF;const w=x.measureText(lb).width+(TEL?22:14);
+   const lb=(off?'↑ ':'')+'★ '+(LANG==='en'?'+'+Math.round(q*100)+'%':'+%'+Math.round(q*100)),fs=TEL?26:13,h=TEL?36:20;x.font='800 '+fs+'px '+KF;const w=x.measureText(lb).width+(TEL?22:14);
    rr(x,lx,y-h/2,w,h,h/2);x.fillStyle=col;x.fill();x.fillStyle=ink;x.textAlign='left';x.fillText(lb,lx+(TEL?11:7),y+1);lx+=w+8})}
  const cr=G.K&&G.K.crash,cc=COINS[G.ci];if(E.radar&&cc&&cc.boss&&cr&&G.st==='active'&&G.tn>=cr.t-E.radar&&G.tn<cr.t){const h=TEL?44:28,txt=L('ÇÖKÜŞ YAKLAŞIYOR')+' · '+Math.max(0,cr.t-G.tn).toFixed(1)+' '+L('sn');x.fillStyle='rgba(255,77,94,.16)';x.fillRect(L0,T,PW,PH);x.fillStyle='#3A0F2A';x.fillRect(L0,T,PW,h);x.fillStyle='#FF4D5E';x.fillRect(L0,T,4,h);x.font='700 '+(TEL?30:14)+'px '+KF;x.fillStyle='#FFA3AD';x.textAlign='left';x.fillText(txt,L0+14,T+h/2+1)}
  const fx=G.jpFx;if(fx){const dt=performance.now()-fx.t0;if(dt>600||fx.K!==G.K||S.set.rm){G.jpFx=null;return}const k=dt/600,s=k<.5?.6+1.2*k:1.2*(1-(k-.5)*2),cx=X(fx.tt),cy=Math.min(B,Math.max(T,Y(fx.p))),rad=(TEL?40:22)*s,rot=k*20*Math.PI/180;
@@ -7027,7 +7030,7 @@ const TIC2={tc1:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V
  tx3:'<circle cx="9" cy="9" r="3.2"/><circle cx="15" cy="9" r="3.2"/><circle cx="9" cy="15" r="3.2"/><circle cx="15" cy="15" r="3.2"/><path d="M14 18l4 4"/>',tx4:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>'};
 const LOCKI='<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 const tnode2=id=>TREE.find(n=>n.id===id),buyable=n=>!n.tx;
-const tPaid=()=>TREE.filter(buyable).reduce((a,n)=>{const lv=tlv(n.id);let s=0;for(let i=0;i<lv;i++)s+=n.c[i];if(n.id==='ot1'&&S.tree.g1&&lv>0)s-=n.c[0];return a+s},0);
+let tPaid=()=>TREE.filter(buyable).reduce((a,n)=>{const lv=tlv(n.id);let s=0;for(let i=0;i<lv;i++)s+=n.c[i];if(n.id==='ot1'&&S.tree.g1&&lv>0)s-=n.c[0];return a+s},0);
 const txOn=n=>(S.dth|0)>=n,txAct=n=>!!S.tree['tx'+n];
 let TRSEL2='tc2',BTAB=0,RSPC=0;
 /* ŞİMDİ → SONRAKİ (EK G) */
@@ -7173,8 +7176,8 @@ function runJackpotTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  _v62rs(k);out.ok=Object.values(out).every(v=>v===true);console.table(out);return out}
 function runPrestigeTests(){const k=_v62bk(),out={};const ok=(n,v)=>{out[n]=!!v};
  try{TMOFF=false;
-  ok('İkram fiyatı zaman bütçeli tablo (v74: 7M / 7.5T / 6.2Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='7M'&&cp(itemP(1))==='7.5T'&&cp(itemP(2))==='6.2Qi'&&UFD.every(v=>v===0));
-  ok('4. koşu ikramı $2.2Sp (v74)',itemP(3)===P('2.2Sp')&&cp(itemP(3))==='2.2Sp');
+  ok('İkram fiyatı zaman bütçeli tablo (v99: 7M / 7.5T / 7Qi)',itemP(0)===ITEMP[0]&&cp(itemP(0))==='7M'&&cp(itemP(1))==='7.5T'&&cp(itemP(2))==='7Qi'&&UFD.every(v=>v===0));
+  ok('4. koşu ikramı $5Sp (v99)',itemP(3)===P('5Sp')&&cp(itemP(3))==='5Sp');
   ok('Ağaç: en az 3 dal, en az 40 düğüm, her düğümün TR/EN adı ve açıklaması, ebeveynler geçerli',new Set(TREE.filter(n=>!n.tx).map(n=>n.br)).size>=3&&TREE.length>=40&&TREE.every(n=>n.n&&n.en&&n.d&&n.de&&(!n.q||TREE.some(x=>x.id===n.q)))&&TREE.filter(n=>!n.tx).every(n=>TIC2[n.id]&&TP62[n.id]));
   ok('İkramlar: Su, Süt, Ton Balığı, Altın Mama',ITEMS.map(x=>x.n).join()==='Taze Su,Süt,Ton Balığı,Altın Mama');
   /* koşu 2: Katalog 1 boss'u açılınca ikram yok, Katalog 2 açılır */
@@ -8407,7 +8410,7 @@ lampSync();setInterval(()=>{const l=document.querySelector('.lamp66');if(l&&!l.t
    v66 EK 1 — açılış akışı: tamir düğmesi ($4), para $0 → "Bu seferlik benden", ilk mama → katalog kartı → sol katalog
    ===================================================================== */
 Object.assign(I18N.en,{'Tamir et':'Repair','gerek':'needed','Bu seferlik benden!':'This one is on me!','Ücretsiz':'Free','Katalog 1':'Catalog 1','Dokun, aç':'Tap to open','Kedinin coin kataloğu geldi':'The cat\'s coin catalog arrived',
- 'Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Her mamada 2$ kazanırsın; 4$ olunca ekrandaki Tamir et düğmesine bas.':'Grab the bag, drag it over my bowl, drop it and wait a little. Each feeding earns $2; at $4 press Repair on the screen.','Bilgisayar bozuk':'Computer is broken'});
+ 'Paketi tutup kabımın üstüne sürükle, bırak ve biraz bekle. Paket $1, ödülü $2. $4 olunca ekrandaki Onar düğmesine bas.':'Grab the bag, drag it over my bowl, drop it and wait a little. A bag costs $1 and pays $2. At $4 press Repair on the screen.','Bilgisayar bozuk':'Computer is broken'});
 /* B2: tamir düğmesi ekranın ortasında; ekranın geri kalanı bozuk */
 {const w=$('#mon .swrap');if(w&&!$('#fix66')){const d=document.createElement('div');d.id='fix66';d.innerHTML=`<small></small><button type="button"></button>`;w.appendChild(d)}}
 function fix66Sync(){const d=$('#fix66');if(!d)return;const on=!S.fix&&!S.over;d.style.display=on?'flex':'none';if(!on)return;const ok=S.cash>=FIXT,b=d.querySelector('button'),t=d.querySelector('small');
@@ -8589,7 +8592,7 @@ txTxt=function(n){return L('Sarsıntı')+' '+Math.min(S.dth|0,n)+'/'+n+' → '+L
 const cap67=t=>{t=L(t);return t.charAt(0)+t.slice(1).toLocaleLowerCase(LANG==='en'?'en':'tr')};
 function dep67(n){let d=0,x=n;while(x&&x.q&&d<9){d++;x=tnode2(x.q)}return d}
 function st67(n){const s=K1.durum(n);if(s==='max')return 'mxd67';if(s==='al')return 'al';if(s==='av')return S.pati>=tCost(n)?'av':'np';return 'lk'}
-function nd67(n){const s=st67(n),lv=tlv(n.id),mx=n.c.length;return `<button class="nd67 ${s} ${TRSEL2===n.id?'sel':''}" data-tn2="${n.id}" data-q="${n.q||''}" aria-label="${L(n.n)}" title="${L(n.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${TIC2[n.id]||''}</svg>${s==='av'?`<em>${L('Al')}</em>`:''}${mx>1?`<span class="pp67">${n.c.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</span>`:''}</button>`}
+function nd67(n){const s=st67(n),lv=tlv(n.id),mx=n.c.length;return `<button class="nd67 ${s} ${TRSEL2===n.id?'sel':''}" data-tn2="${n.id}" data-q="${n.q||''}" aria-label="${L(n.n)}" title="${L(n.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${TIC2[n.id]||''}</svg>${s==='av'?`<em>${LANG==='en'?'Buy':'Al'}</em>`:''}${mx>1?`<span class="pp67">${n.c.map((_,i)=>`<i class="${i<lv?'f':''}"></i>`).join('')}</span>`:''}</button>`}
 function col67(b){const ns=TREE.filter(n=>n.br===b),own=ns.filter(n=>tlv(n.id)>0).length,rows=[];ns.forEach(n=>{const d=dep67(n);(rows[d]=rows[d]||[]).push(n)});
  for(let d=1;d<rows.length;d++){if(!rows[d]||!rows[d-1])continue;const ix=id=>rows[d-1].findIndex(x=>x.id===id);rows[d]=rows[d].map((n,i)=>[n,ix(n.q)*10+i]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}   /* çizgiler kesişmesin: ebeveyn sırasına göre */
  return `<section class="tc67" style="--bc:${BR62[b][1]}"><header><b>${cap67(BR62[b][0])}</b><span>${own}/${ns.length} ${L('açık')}</span><i><u style="width:${Math.round(own/ns.length*100)}%"></u></i></header><div class="tr67"><svg class="ln67" aria-hidden="true"></svg>${rows.filter(Boolean).map(r=>`<div class="rw67">${r.map(nd67).join('')}</div>`).join('')}</div></section>`}
@@ -8604,8 +8607,8 @@ addEventListener('resize',()=>setTimeout(link67,150));
 {const ot=openTree;openTree=function(){const r=ot.apply(this,arguments);try{if(S.pz&&!S.pulse67){S.pulse67=1;save();setTimeout(()=>document.querySelectorAll('#ptree .nd67.av').forEach(n=>n.classList.add('pulse67')),400)}}catch(e){}return r}}
 /* ---- v67 §4.2–4.3: ayrıntı ve dükkân metinleri ---- */
 {const dh=detHTML;detHTML=function(){let d=dh.apply(this,arguments);try{const n=tnode2(TRSEL2)||tnode2('tc2');if(n&&!n.tx){const cs=tCost(n);
-  d=d.replace(/<button class="p2-act nm"([^>]*)>[^<]*<\/button>/,(m,a)=>`<button class="p2-act nm"${a} disabled>${L('Al')} · ${cs} ${L('Pati')}</button><small class="p2-miss">${cs-(S.pati|0)} ${L('Pati eksik')}</small>`);
-  d=d.replace(/<button class="p2-act buy"([^>]*)>[\s\S]*?<\/button>/,(m,a)=>`<button class="p2-act buy"${a}>${L('Al')} · ${cs} ${L('Pati')}</button>`);
+  d=d.replace(/<button class="p2-act nm"([^>]*)>[^<]*<\/button>/,(m,a)=>`<button class="p2-act nm"${a} disabled>${pa99(cs)}</button><small class="p2-miss">${cs-(S.pati|0)} ${L('Pati eksik')}</small>`);
+  d=d.replace(/<button class="p2-act buy"([^>]*)>[\s\S]*?<\/button>/,(m,a)=>`<button class="p2-act buy"${a}>${pa99(cs)}</button>`);
   d=d.replace(/<div class="p2-act mx">[^<]*<\/div>/,`<div class="p2-act mxd67">${L('Tamamlandı')}</div>`)}}catch(e){}return d}}
 function shop67(){const o=$('#ptree');if(!o)return;const g=o.querySelector('.ps-grid');if(g){const ys=[...g.children].filter(x=>x.matches('.ps-it[data-try=""]'));const k=g.children.length;if(ys.some((y,i)=>y!==g.children[k-ys.length+i]))ys.forEach(y=>g.appendChild(y))}
  o.querySelectorAll('.ps-b.buy.nm').forEach(b=>{const m=(b.textContent||'').match(/(\d+)\s*\/\s*(\d+)/);if(m&&!b.dataset.m67){b.dataset.m67=1;b.textContent=(+m[2]-(+m[1]))+' '+L('Pati eksik')}})}
@@ -8678,10 +8681,10 @@ function up68(){const box=$('#upc68');if(!box)return;const ci=G.ci,c=COINS[ci],o
  const key=[ci,op,an,cl,ll,act,LANG,aC!==null&&afford(aC),vC!==null&&afford(vC),lC!==null&&afford(lC)].join('|');if(key===SH68)return;SH68=key;
  const bar=(v,m)=>`<span class="lv68"><small>${L('Sv')} ${v}/${m}</small><i><u style="width:${m?Math.round(v/m*100):100}%"></u></i></span>`;
  const card=(k,ic,n,v,m,cost,lock,tip)=>{const done=cost===null&&!lock,can=cost!==null&&!lock&&afford(cost)&&!act;
-  return `<div class="uc68 ${lock?'lk68':''}" data-k="${k}" data-tip="${esc(L(tip))}"><span class="ui68 k-${k}">${lock?SVG68.lock:ic}</span><span class="um68"><b>${L(n)}</b>${lock?`<small class="ul68">${L(lock)}</small>`:m===-1?`<span class="lv68 wf79"><small>${L('Sv')} ${v<0?'—':v}</small></span>`:bar(v,m)}</span>${done?`<em class="ud68">${L('Tamamlandı')}</em>`:lock?'':`<button type="button" class="ub68 ${can?'ok':'no'}" data-u68="${k}">$${cp(cost)}</button>`}</div>`};
+  return `<div class="uc68 ${lock?'lk68':''}" data-k="${k}" data-tip="${esc(L(tip))}"><span class="ui68 k-${k}">${lock?SVG68.lock:ic}</span><span class="um68"><b>${L(n)}</b>${lock?`<small class="ul68">${L(lock)}</small>`:m===-1?`<span class="lv68 wf79"><small>${v<0?'':L('Sv')+' '+v+' · '}${an}/${AMAX}</small></span>`:bar(v,m)}</span>${done?`<em class="ud68">${L('Tamamlandı')}</em>`:lock?'':`<button type="button" class="ub68 ${can?'ok':'no'}" data-u68="${k}">$${cp(cost)}</button>`}</div>`};
  let h='';
  if(!op)h=`<div class="uc68 lk68x"><span class="ui68">${SVG68.lock}</span><span class="um68"><b>${L('Kilitli')}</b></span></div>`;
- else{const vL=vC!==null&&!vOK79(c,cl,an)?'Wi-Fi Sv '+(8*ci+3*(cl-1))+' gerekli':false,aL=aC!==null&&!wOK79(c,cl,an)?'Önce Volatilite Sv '+Math.ceil((an+1)/3):false;   /* v79: V1 → Wi-Fi 1–3 → V2 → Wi-Fi 4–6 → V3 → Wi-Fi 7–8 */   /* v78: sıra Volatilite 1 → Analiz 1 → Volatilite 2 → Analiz 2 … */
+ else{const vL=vC!==null&&!vOK79(c,cl,an)?'Wi-Fi '+3*(cl-1)+'/8 gerekli':false,aL=aC!==null&&!wOK79(c,cl,an)?'Önce Volatilite Sv '+Math.ceil((an+1)/3):false;   /* v79: V1 → Wi-Fi 1–3 → V2 → Wi-Fi 4–6 → V3 → Wi-Fi 7–8 */   /* v78: sıra Volatilite 1 → Analiz 1 → Volatilite 2 → Analiz 2 … */
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-cup">${SVG68.wave}</span><span class="um68"><b>${L('Boss: volatilite yok')}</b></span></div>`:card('cup',SVG68.wave,'Volatilite',cl-1,c.max-1,vC,vL,'Volatilite = grafikteki tepe + dip sayısı. Her seviye yarıya indirir.');
   h+=card('aup68',SVG68.wifi||SVG68.lens,'Wi-Fi',an?8*ci+an:-2,-1,aC,aL,'Wi-Fi: Daha yüksek coinler daha iyi internet ister. Yetmezse işlemlerin gecikir, sonunda bağlantı kopar. Her 3 Wi-Fi sonraki Volatilite\'yi açar.');
   h+=c.boss?`<div class="uc68 bs68"><span class="ui68 k-lup">${SVG68.bolt}</span><span class="um68"><b>${L('Kaldıraç')}</b><small class="ul68">${L('Sabit')} · 1x</small></span></div>`:card('lup',SVG68.bolt,'Kaldıraç',ll-1,lm-1,lC,false,'Kaldıraç: kâr ve zarar kaldıraç katı kadar büyür.')}
@@ -10125,7 +10128,7 @@ Object.assign(I18N.en,{'Wi-Fi':'Wi-Fi','Bağlantı hatası':'Connection error','
  'Wi-Fi: Daha yüksek coinler daha iyi internet ister. Yetmezse işlemlerin gecikir, sonunda bağlantı kopar. Her 3 Wi-Fi sonraki Volatilite\'yi açar.':'Wi-Fi: Higher coins need better internet. Without it your trades lag, and in the end the connection drops. Every 3 Wi-Fi unlocks the next Volatility.',
  'Sıradaki':'Next','Bu kutu benden yaşlı.':'This box is older than me.','Işıklar yanıyorsa her şey yolunda… sanırım.':'If the lights are on, all is fine… I think.','Anten! Artık uydu gibiyiz.':"An antenna! We're basically a satellite now.",
  'Modemi yeniledik, mama hızlandı.':'New modem, faster food.','Bu kule mahalleye internet dağıtır.':'This tower could run the whole street.','Fiber! Ping o kadar düşük ki zaman geriye akıyor.':'Fiber! The ping is so low time runs backwards.'});
-I18N.pat.push([/^Wi-Fi Sv (\d+) gerekli$/,'Wi-Fi Lv $1 needed']);
+I18N.pat.push([/^Wi-Fi (\d+\/8) gerekli$/,'Needs Wi-Fi $1']);
 /* ---- v79b (§4): ayrı kasalar — Bobby S.bw, Otomasyon S.rw; para kutusu satırları; ince ilerleme çubuğu ---- */
 KEEP79.push('wl79');
 const BOBL79=['Hav! Kumbaram boş.','Bana biraz harçlık?','Kemik parası bile kalmadı.','Bankaya bir bak, patron.','Boş kumbara, boş mide.'];
@@ -11362,7 +11365,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 AP79.push(['gzt','Mahalle Gazetesi']);APS79.gzt='Mahalle Gazetesi: haberler, günün işleri ve komşular burada.';
 {const a0=apps81;apps81=function(){const r=a0();if(dk81().got.gzt&&!r.includes('gzt'))r.push('gzt');return r}}
 /* gazete kapıya gelir: ilk komşu ya da 3 puanlı tur; masaüstü tanıtımından sonra */
-function arrive98(){const D=dk81(),v=sv98();if(D.got.gzt||(S.dt80|0)<2||!(met98().length||v.ac.n>=3))return false;D.got.gzt=1;if(!item81('gzt')){const c=firstFree81();D.it.push({k:'gzt',x:c.x,y:c.y,in:null})}v.nw=1;save();try{rd81(1)}catch(e){}notify62(L('Gazete geldi'),L('Masaüstünde seni bekliyor'),'i');return true}
+function arrive98(){const D=dk81(),v=sv98();if(D.got.gzt||(S.dt80|0)<2||!(met98().length||v.ac.n>=3))return false;D.got.gzt=1;if(!item81('gzt')){const c=firstFree81();D.it.push({k:'gzt',x:c.x,y:c.y,in:null})}v.nw=1;save();try{rd81(1)}catch(e){}notify62(L('Gazete geldi'),L('Masaüstünde'),'i');return true}
 {const c0=cnt81;cnt81=function(k){return k==='gzt'?(sv98().nw?1:0):c0.apply(this,arguments)}}
 {const i0=ico79;ico79=function(id){if(id!=='gzt')return i0.apply(this,arguments);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),r=(a,b,w,h,f)=>{x.fillStyle=f;x.fillRect(a,b,w,h)};r(7,5,21,22,'#B9AC94');r(4,4,21,23,'#1A1420');r(5,5,19,21,'#F1E8D6');r(7,7,15,3,'#2A241C');r(7,12,7,6,'#C8643A');[12,14,16].forEach(y=>r(16,y,6,1,'#7C705C'));[20,22,24].forEach(y=>r(7,y,15,1,'#7C705C'));return c}}
 function snap98(r){const v=sv98(),s=st79().r;return {r,t:Date.now(),rt:S.rt||0,n:s.n|0,liq:s.liq|0,bu:typeof s.bu==='bigint'?s.bu:0n,an:v.ra.n,as:v.ra.s,ab:v.ra.b,nb:Math.max(0,met98().length-(v.rb|0)),st:(S.js|0)+(S.ss|0),w:wxState73().w}}
@@ -11416,7 +11419,7 @@ Object.assign(I18N.en,{'Kartal göz':'Eagle eye','Usta göz':'Expert eye','Keski
  'Pencerede biri var':'Someone is at the window','Yeni komşu':'New neighbour','Pencereye yemlik asıldı':'A feeder now hangs on the window','Mahalle Gazetesi':'Neighbourhood News','Pati izi':'Paw print','Sen yokken {a} uğradı. İzine dokun!':'{a} dropped by while you were away. Tap the prints!','Sen yokken pencereye biri geldi. İzine dokun!':'Someone came to the window while you were away. Tap the prints!','Dilek tut':'Make a wish','Dilek tuttun: bak bakalım kim gelecek.':'You made a wish: let us see who comes.',
  '5 kârlı işlem yap':'Make 5 winning trades','3 farklı coinde işlem yap':'Trade 3 different coins','5 sn ya da daha uzun tutup kârla sat':'Hold for 5 s or more and sell at a profit','Bir turda %60 isabet yakala':'Reach 60% accuracy in a round','Penceredeki komşuyu selamla':'Greet the neighbour at the window','Kediyi okşa':'Stroke the cat','Kediye mama ver':'Feed the cat','Lambayı aç ya da kapat':'Turn the lamp on or off',
  'Günün damgası':"Today's stamp",'Üç iş de bitti. Pencereye yeni biri geliyor.':'All three jobs done. Someone new is coming to the window.','Günün işi bitti':'Job done','Mırr. Sokakta bunu hayal ederdim.':'Purr. I used to dream of this on the street.','Biraz daha sola. Tam orası.':'A bit to the left. Right there.','Bobby görmesin, kıskanır.':'Do not let Bobby see, he gets jealous.','Elin sıcakmış.':'Your hand is warm.','Bugün iyi bir gün.':'Today is a good day.','Hava sesi':'Weather sound',
- 'Mahalle Gazetesi: haberler, günün işleri ve komşular burada.':'Neighbourhood News: headlines, daily jobs and neighbours.','Gazete geldi':'Your paper is here','Masaüstünde seni bekliyor':'Waiting on your desktop','{n} kez tasfiye oldu, yine ayağa kalktı':'Liquidated {n} times, still standing','Kartal göz! %{n} isabetle dibi buldu':'Eagle eye! Found the dip with {n}% accuracy','{n} yeni komşu pencerede görüldü':'{n} new neighbours seen at the window','{n} yıldız birden parladı':'{n} stars lit up at once','{n} işlem: masada ışık hiç sönmedi':'{n} trades: the desk light never went out','Mahallede yeni bir trader var':'A new trader in the neighbourhood',
+ 'Mahalle Gazetesi: haberler, günün işleri ve komşular burada.':'Neighbourhood News: headlines, daily jobs and neighbours.','Gazete geldi':'Your paper is here','Masaüstünde':'On your desktop','{n} kez tasfiye oldu, yine ayağa kalktı':'Liquidated {n} times, still standing','Kartal göz! %{n} isabetle dibi buldu':'Eagle eye! Found the dip with {n}% accuracy','{n} yeni komşu pencerede görüldü':'{n} new neighbours seen at the window','{n} yıldız birden parladı':'{n} stars lit up at once','{n} işlem: masada ışık hiç sönmedi':'{n} trades: the desk light never went out','Mahallede yeni bir trader var':'A new trader in the neighbourhood',
  'Manşet':'Headline','Günün İşleri':'Daily Jobs','Komşular':'Neighbours','Rekor Filmi':'Record Replay','Bugünün baskısı':"Today's edition",'Borsa':'Market','İşlem sayısı: {n}. En iyi işlem: {a}.':'Trades: {n}. Best trade: {a}.','Göz testi':'Eye test','Henüz puanlı tur yok. Al, sat, isabetini gör.':'No scored round yet. Buy, sell, see your accuracy.','Ortalama isabet %{n}, en iyisi %{a}.':'Average accuracy {n}%, best {a}%.','Yeni komşu sayısı: {n}. Hava: {a}.':'New neighbours: {n}. Weather: {a}.','Arşiv':'Archive','Bugün':'Today','Koşu':'Run',
  'Bugün tamam. Yarın üç yeni iş var.':'Done for today. Three new jobs tomorrow.','Üçü bitince takvime damga, pencereye yeni bir komşu gelir.':'Finish all three for a calendar stamp and a new neighbour at the window.','Yemlik asılı: komşular daha sık gelir.':'The feeder is up: neighbours come more often.','6 komşuda pencereye yemlik asılır.':'At 6 neighbours a feeder is hung on the window.','Tekrar oynat':'Replay','Kârlı bir işlem yap; en iyisi burada film olur.':'Make a winning trade; the best one becomes a film here.',
  'Beni okşayabilirsin: basılı tut, elini gezdir.':'You can stroke me: hold and move your hand.','Pencereye bak: komşular hava ve saate göre gelir.':'Watch the window: neighbours come by weather and time.','Tur bitince altın halkalar en iyi alış ve satışı gösterir.':'After a round, gold rings show the best buy and sell.'});
@@ -13481,6 +13484,81 @@ window.fin83={prep:()=>FIN83.prep(),get ready(){return FIN83.ready},win:cb=>win8
 Object.assign(I18N.en,{'Hadi dışarı bakalım!':"Let's look outside!",'Mama kendiliğinden akıyor · imleçle yön ver':'Food flows on its own · steer with the pointer','Mahalle doyuyor · imleçle yön ver':'The neighborhood is eating · steer with the pointer',
  'İstanbul doyuyor · imleçle yön ver':'Istanbul is eating · steer with the pointer','Yükseliyoruz…':'Rising…','Avrupa ve Türkiye doyuyor · imleçle yön ver':'Europe and Türkiye are eating · steer with the pointer','Bütün dünya doyuyor · sürükle: döndür':'The whole world is eating · drag: spin'});
 /* ===================== v83 SON ===================== */
+/* ===================== v99 BAŞLA: düzeltme turu (docs/v99-prompt.md) ===================== */
+{const st=document.createElement('style');st.id='v99';st.textContent=`#main.wf99{cursor:pointer}
+/* §6 telefonda kâğıt: ölçek ve zoom konumu kaydırıyordu (havada kalıyordu) */
+#stage.tel .cat68.c69{zoom:1;scale:none}
+#stage#stage#stage#stage #main.wf99 #mlab{text-transform:none}
+/* §8 Süre / Değişim etiketleri: sayıya ve dişliye değmez */
+#stage:not(.tel) .tstrip .tr[data-l75]::before{right:36px;top:-12px}
+#stage:not(.tel) .tstrip .tl[data-l75]::before{top:-14px}
+#stage.tel .tstrip .tl[data-l75]::before,#stage.tel .tstrip .tr[data-l75]::before{top:-37px}
+/* §12 İngilizce masaüstü: Experience sütunu ve Leverage tek satır */
+html[lang="en"] #stage#stage#stage#stage#stage#stage:not(.tel) #ptree .tc67.tx67 header{flex-wrap:wrap;gap:4px 2px;padding:4px 0}
+html[lang="en"] #stage#stage#stage#stage#stage#stage:not(.tel) #ptree .tc67.tx67 header b{font-size:13px;letter-spacing:0}
+html[lang="en"] #stage#stage#stage#stage#stage#stage:not(.tel) #ptree .tc67.tx67 small{font-size:10.5px;white-space:nowrap;letter-spacing:-.02em}
+html[lang="en"] #stage#stage#stage#stage#stage#stage:not(.tel) #ptree .tc67.tx67 .txd67{font-size:10.5px}
+#stage:not(.tel) #up68 .uc68{column-gap:6px}
+html[lang="en"] #stage.tel #dsk79 .ic79 span{letter-spacing:-.06em}
+html[lang="en"] #stage#stage#stage#stage#stage #up68 .um68 b{letter-spacing:-.05em}
+html[lang="en"] #stage#stage#stage#stage#stage:not(.tel) #up68 .ub68{padding-left:5px;padding-right:5px;min-width:0}
+html[lang="en"] #stage#stage#stage#stage#stage.tel #up68 .ub68{padding-left:8px;padding-right:8px;min-width:88px}
+/* §12 telefonda ad kırpılmaz: biten yükseltmede kısa işaret */
+#stage#stage#stage#stage#stage.tel #up68 .ud68{font-size:0;padding:5px 8px}
+#stage.tel #up68 .ud68::after{content:'✓';font:700 26px/1 Inter,system-ui,sans-serif}`;document.head.appendChild(st)}
+/* §1 göç: alınmış düğümler durur; Sıfırla, gerçekten ödenen Pati'yi iade eder (td99 = yeni − eski bedel) */
+const TOLD99={tc2:[1,1,2,8],tc4:[1,1,1,2,4],tc5:[1,2,8],tc6:[1,1,2,8],tc7:[1,3],tc8:[15],tc9:[4],tc10:[2,7],tc11:[1,2,6],tc12:[2,6],ot2:[1,1,1,2,4],ot3:[1,4],ot4:[1,1,3],ot5:[18],ot6:[7,38],ot7:[2,7,18],ot8:[96],ot9:[1,1,3],ot10:[3,10],ot11:[2,7],ot12:[4,15],ks1:[1,1,4],ks2:[1,1,1,3,6],ks3:[1,1,3,10,29],ks4:[4],ks5:[1,3,10],ks6:[2,6,18],ks7:[10,60],ks8:[44],ks9:[3,10],ks10:[60,400],ks11:[4,16],ks12:[1]};
+KEEP79.push('td99','pm99');
+{const p0=tPaid;tPaid=function(){return Math.max(0,p0()-(S.td99|0))}}
+function pm99(){if(S.pm99)return -1;S.pm99=1;let d=0;try{TREE.filter(buyable).forEach(n=>{const o=TOLD99[n.id];if(!o)return;for(let i=0;i<Math.min(tlv(n.id),o.length);i++)d+=n.c[i]-o[i]});S.td99=d;
+ if(d)setTimeout(()=>{try{notify62(L('Ağaç bedelleri değişti'),L('Aldıkların duruyor.'),'i')}catch(e){}},4600)}catch(e){S.td99=0;try{hataYaz('pm99: '+(e&&e.message||e))}catch(_){}}save();return d}
+pm99();
+{const r0=respec;respec=function(){const r=r0.apply(this,arguments);if(TREE.filter(buyable).every(n=>!tlv(n.id)||n.id==='ot1')){S.td99=0;save()}return r}}
+{const ra=resetAll;resetAll=function(){const r=ra.apply(this,arguments);S.pm99=1;S.td99=0;save();return r}}
+/* §3 tek Volatilite eğitimi: kedi (cv79). Eski pencere yalnız ayarlardan/geliştiriciden açılır */
+vtWatch68=function(){};
+{const d0=dev67;dev67=function(a){const r=d0.apply(this,arguments);if(a==='tut')setTimeout(()=>{try{vt68Show()}catch(e){}},300);return r}}
+/* §4 eğitim açıkken tur saati durur (Bobby ve robot aynı saati kullanır) */
+function hold99(){return !!(SIL.cur||FC80.on||$('#cv79o')||$('#vt68'))}
+{const f0=frame;frame=function(){if(G.st==='active'&&!PAUSED&&hold99()){if(!G.h99){G.h99=1;clearTimeout(G.tm);G.tm=0}G.last=performance.now();cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(frame);return}
+  if(G.h99){G.h99=0;if(G.st==='active'&&!PAUSED){G.last=performance.now();clearTimeout(G.tm);G.tm=setTimeout(finish,Math.max(60,(15-G.gt)*1000/(G.sp||1)+60))}}
+  return f0.apply(this,arguments)}
+ const f1=finish;finish=function(){if(G.st==='active'&&hold99()&&G.gt<14.9)return;return f1.apply(this,arguments)}}
+/* §5 masaüstü tanıtımı: geri düğmesi tur sürerken de çalışır (saat zaten durur) */
+{const g0=goDesk79;goDesk79=function(user){if(FC80.on&&(S.dt80|0)===1)return g0.call(this,false);return g0.apply(this,arguments)}}
+/* §6 masadaki kâğıt hatırlatması (20 sn, sonra 60 sn'de bir) + telefonda kâğıt masa çizgisinde */
+{let t0=0,el=null;setInterval(()=>{try{const b=document.querySelector('#dw68 .cat68.lnd:not(.flat)');if(!b||b!==el){el=b;t0=performance.now();return}
+ if(document.hidden||PAUSED||hold99()||G.st==='active'){return}const n=performance.now();if(n-t0>=(b._r99||20000)){t0=n;b._r99=60000;catSay66(L('Masadaki kâğıda dokun. İçinde yeni bir şey var.'))}}catch(e){}},500)}
+/* §7 kedi balonu ve kazanç pulu ana düğmeyi örtmez */
+const hit99=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
+{const c0=cb81;cb81=function(){{const b=$('#catsay66');if(b)b.style.maxWidth=''}let r=c0.apply(this,arguments);try{const b=$('#catsay66'),m=$('#main'),p=$('#catp');if(b&&m&&m.offsetWidth&&!deskOn79()){
+  /* önce daralt: balon kedinin üstünde kalır, düğmenin sağına sığar; olmazsa yukarı kayar */
+  {const k=p.getBoundingClientRect().width/(p.offsetWidth||1)||1,mr=m.getBoundingClientRect(),w=($('#stage').getBoundingClientRect().right-mr.right)/k-20;if(w>=220&&hit99(b.getBoundingClientRect(),mr)){b.style.maxWidth=Math.floor(w)+'px';r=c0.apply(this,arguments)}}
+  const k=p.getBoundingClientRect().width/(p.offsetWidth||1)||1,q=b.getBoundingClientRect(),mr=m.getBoundingClientRect(),g=22*k;
+  const v={left:q.left,right:q.right,top:q.top,bottom:q.bottom};if(hit99(v,mr))b.style.top=Math.round(parseFloat(b.style.top)-(v.bottom-mr.top)/k)+'px'}}catch(e){}return r}}
+{const c0=catSay66;catSay66=function(){const r=c0.apply(this,arguments);requestAnimationFrame(()=>{try{cb81()}catch(e){}});return r}}   /* çeviri yazıyı uzatınca balon yeniden yerleşir */
+{const n0=notifyPL;notifyPL=function(){const l=document.body.lastElementChild,r=n0.apply(this,arguments);try{const d=document.body.lastElementChild,m=$('#main');if(d&&d!==l&&d.classList.contains('pl')&&m){const mr=m.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,x=parseFloat(d.style.left),y=parseFloat(d.style.top);
+  if(hit99({left:x-w/2,right:x+w/2,top:y-h/2,bottom:y+h/2},mr)){d.style.left=Math.round(Math.min(innerWidth-w/2-6,mr.left+mr.width/2))+'px';d.style.top=Math.round(mr.top-h/2-10)+'px'}}}catch(e){}return r}}
+/* §8 telefonda ağaç açıkken bildirim alt şeritte: düğüm ve sekme örtülmez */
+{const b0=bnPlace;bnPlace=function(){const r=b0.apply(this,arguments);try{const c=$('#bn'),t=document.querySelector('#ptree.on .pc-sum');if(c&&t&&TEL){const q=t.getBoundingClientRect(),h=c.offsetHeight||0;c.style.top=Math.round(Math.min(q.top,q.bottom-h))+'px'}}catch(e){}return r}}
+/* §9 + §11 ana düğme ne yapılacağını söyler */
+function wfNo99(){try{return !S.over&&!!S.open[G.ci]&&tier79(G.ci)>=8}catch(e){return false}}
+function best99(){let j=-1;for(let i=0;i<COINS.length;i++)try{if(S.open[i]&&S.cash>=COINS[i].p&&tier79(i)<8)j=i}catch(e){}return j}
+function nt99(c){const j=best99();return L('Gerekli:')+' $'+cp(c.p)+(j>=0&&j!==G.ci?' · '+L('Oynayabileceğin:')+' '+L(COINS[j].n):'')}
+function rd99(){if(wfNo99())return L('Önce Wi-Fi');let ok=true;try{ok=S.cash>=COINS[G.ci].p||rescueOk()}catch(e){}return ok?L('Hazır! Başla’ya bas'):L('Önce para biriktir')}
+function wfGo99(){let j=G.ci,m=99;for(let i=0;i<G.ci;i++)if(S.open[i]&&((S.an||[])[i]|0)<Math.min(AMAX,m)){m=(S.an||[])[i]|0;j=i}return j}
+{const u0=ui;ui=function(){const r=u0.apply(this,arguments);try{const M=$('#main'),on=G.st==='ready'&&wfNo99();if(M.classList.contains('wf99')!==on)M.classList.toggle('wf99',on);
+ if(on){setMainLab(L('Wi-Fi gerekli'));M.disabled=false;const t=L('Şunun Wi-Fi\'sini yükselt:')+' '+L(COINS[wfGo99()].n),n=$('#note');if(n&&n.textContent!==t)n.textContent=t}}catch(e){}return r}}
+{const s0=start;start=function(){if(G.st==='ready'&&(G.uin79||G.key79)&&wfNo99()){const j=wfGo99();ce79(false);if(j!==G.ci){G.ci=j;G.cat=COINS[j].cat;G.lev=Math.pow(2,(S.ll[j]||1)-1);LH='';SH='';SD='';ready()}ui();try{pulse68('aup68')}catch(e){}return}return s0.apply(this,arguments)}}
+/* §12 İngilizce: "Buy · 1 Paw" */
+function pa99(n){return LANG==='en'?'Buy · '+n+(n===1?' Paw':' Paws'):L('Al')+' · '+n+' '+L('Pati')}
+{const e0=eff2;eff2=function(){const r=e0.apply(this,arguments);return LANG==='en'?en99(r):r}}
+/* §13 telefonda tur fişi ana düğmenin üstünde biter */
+{const s0=showReceipt;showReceipt=function(){const r=s0.apply(this,arguments);const fit=()=>{try{const e=$('#receipt'),m=$('#main'),p=$('#rcpt');if(!e||!m||!p)return;e.style.zoom='';const a=st2l79(p).y+e.offsetHeight,b=st2l79(m).y-10,h=e.offsetHeight;if(TEL&&h&&a>b)e.style.zoom=Math.max(.6,(h-(a-b))/h).toFixed(3)}catch(e){}};fit();requestAnimationFrame(fit);return r}}
+Object.assign(I18N.en,{'Ağaç bedelleri değişti':'Tree prices changed','Aldıkların duruyor.':'You keep everything you bought.','Masadaki kâğıda dokun. İçinde yeni bir şey var.':'Tap the paper on the desk. Something new is inside.',
+ 'Gerekli:':'Needed:','Oynayabileceğin:':'You can play:','Önce Wi-Fi':'Wi-Fi first','Hazır! Başla’ya bas':'Ready! Press start','Önce para biriktir':'Save up first','Wi-Fi gerekli':'Needs Wi-Fi','Şunun Wi-Fi\'sini yükselt:':'Upgrade the Wi-Fi of:'});
+window.v99={pm99,hold99,best99,wfGo99,en99,pa99,TOLD99};
+/* ===================== v99 SON ===================== */
 
 /* ===================== v75 SON ===================== */
 </script></body></html>

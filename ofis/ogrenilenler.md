@@ -47,3 +47,6 @@
 - `I18N.en`'e kısa genel kelime ('Açık', 'Al', 'Kömür') eklemeden önce var mı bak: tek sözlük, son yazan kazanır.
 - `openTree(false)` Pati 0 iken ağacı açmaz; testte `openTree(true,'tree')` kullan ve açıldığını doğrula.
 - Fizik (v69) kare başına en çok 50 ms ilerler; test makinesi 20 fps altına inince duvar saati ölçümü yanlış düşer. Süre testini fiziğin kendi saatine (`step69`) bağla, eşiği gevşetme. Hız karşılaştırmasını en az 3 kez, sürümleri dönüşümlü koşarak yap.
+- 2026-12-22 (v99): testler tek tek özelliği dener, ilk 5 dakikanın akışını denemez. Her k1'de sıfırdan gerçek tıklamayla oyna (masa + telefon); üst üste açılan eğitimler yalnız böyle görülüyor.
+- Turun gerçek bitişi `G.tm` zamanlayıcısıdır; saati durduran her şey `G.last` yanında onu da ertelemeli (`hold99`).
+- Son blokta sarmalanacak işlev `const` ise sayfa yüklenirken hata verir ve bloğun kalanı hiç çalışmaz; önce konsol hatasına bak.
