@@ -368,3 +368,8 @@
 - Büyük denge değişikliği (oturumun tek hakkı): Katalog 3–4 yükseltmeleri, koşu 4 eşikleri, ikram 3–4. Hatıra kısaltması (v93) korundu; zorluk yalnız yeni içerikte. Sim iyi 54/61/54/62 → 54/69/87/90 dk.
 - Ağaç göçü iade + sıfırlama değil: alınanlar durur, Sıfırla ödeneni iade eder.
 - Elenen: Nova/Zenith Wi-Fi indirimi (ölçülebilir etkisi yok), mum grafiği (kullanıcı cevaplamadı). Sonraya: Nova duvarı (ortalama oyuncu ~47 dk).
+
+## 2026-12-22 — v100 (k1: yalnız final, sayılara dokunulmadı)
+- 16 madde: mama seli, gezen paket, sokağın yüzleri, martılar, yer adları, uçaklar, albüm, aile fotoğrafı deklanşörü, balkon, albüm indirme, jenerik fotoğrafları + konuklar, yarıda kalan finalin sürmesi, sessiz eğitim, Avrupa lekeleri, geçiş kenarı, telefon noktaları/önbellek.
+- Dokunmak ek mama vermez (v83 kararı); uçak yalnız hedef değiştirir.
+- Jenerikteki 20 "—" satırı isim gelene kadar gizli. Elenen: jeneriği kısaltmak. Sonraya: gece ışıkları.

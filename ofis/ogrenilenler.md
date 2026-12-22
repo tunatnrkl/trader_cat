@@ -50,3 +50,6 @@
 - 2026-12-22 (v99): testler tek tek özelliği dener, ilk 5 dakikanın akışını denemez. Her k1'de sıfırdan gerçek tıklamayla oyna (masa + telefon); üst üste açılan eğitimler yalnız böyle görülüyor.
 - Turun gerçek bitişi `G.tm` zamanlayıcısıdır; saati durduran her şey `G.last` yanında onu da ertelemeli (`hold99`).
 - Son blokta sarmalanacak işlev `const` ise sayfa yüklenirken hata verir ve bloğun kalanı hiç çalışmaz; önce konsol hatasına bak.
+
+- 2026-12-22 (v100): sahne değişiminde yeni sahnenin DOM etiketleri eskisinin üstünde bir an görünebilir; değişimi 0,5 sn arayla çek ve bak.
+- Smoke parçalarını 3 süreçle koşmak süre ölçen testleri düşürüyor; en çok 2 süreç. Sabit beklemeyi `waitForFunction` ile değiştir.
