@@ -55,3 +55,6 @@
 - Smoke parçalarını 3 süreçle koşmak süre ölçen testleri düşürüyor; en çok 2 süreç. Sabit beklemeyi `waitForFunction` ile değiştir.
 - 2026-12-22 (v101): animasyonu montajla değil gerçek kare kaydıyla (CDP screencast) incele; tek karelik kusurlar (büyütülmüş kare, düz kenar) yalnız böyle görünüyor.
 - Küçülen katmanın kenarı ekrana girecekse önce katmanı aynalayıp uzat, sonra lekemsi maskele; maskeyi yalnız ekran örtülmüyorsa çalıştır.
+- 2026-12-22 (v102): finale yazı, etiket, küçük resim ve konuşma ekleme; kullanıcı yalnız animasyon istiyor. Yeni süs eklemeden önce "bu animasyonu mu iyileştiriyor?" diye sor.
+- Çözünürlüğü artırırken mantıksal ölçüyü sabit tut, yalnız tuvali sıklaştır; sahne kodu ve test sayıları değişmez.
+- Küçülen katmanı tam boyda maskeleme: ekrandaki boyuna yakın kopyada maskele, iş 4–16 kat azalır.

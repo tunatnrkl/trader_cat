@@ -379,3 +379,9 @@
 - Karar: dünya → aile fotoğrafı arasındaki beyaz kesme yerine 3 sn eve dalış. Bulutlu yükseliş sahnesi geri gelmedi (v85 kararı); dalış bulutsuz ve kısa. Atla ve hareket azaltma eski kesmeyi kullanır.
 - Kapanış 1,8 sn uzadı. Smoke'ta sabit beklemeler koşula çevrildi; ölçütler aynı.
 - Bilinen bedel: ekran kartı olmayan makinede dalış ortanca 50 ms/kare (telefonda 17). Sonraya: dalış katmanlarını yarı çözünürlükte çizmek.
+
+## 2026-12-22 — v102 (final: ince pikselli sahneler, yazısız akış)
+- Kullanıcı kaldırttı: pencereden akan mama, balkon, yer adları, üst yazılar, sol alt fotoğraflar, tıklayarak açılan jenerik. v100'de eklenen dört fikir geri alındı.
+- Karar: piksel sıklığı iki kat (`Q102=2`), sokak yerine meydan; jenerik gece manzarasının üstünden kendiliğinden akar. Fiyat, Pati, eşik, `F86` aynı.
+- Smoke'ta yalnız bilerek değişen davranışların satırları güncellendi. Süre sınırı (en uzun kare < 60 ms) gevşetilmedi; kare hızlandırıldı.
+- Bilinen bedel: masaüstünde geçişlerin en uzun karesi 67 → 83 ms (ekran kartı olmayan makine). Telefon 60 kare.

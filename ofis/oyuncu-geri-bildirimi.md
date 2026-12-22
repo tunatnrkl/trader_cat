@@ -53,3 +53,4 @@
 
 - "sayıları elleme, sadece final ve final animasyonuyla ilgili k1; altın mamayı kaba koyduktan sonrası" → v100.
 - "final bölümü animasyonlarını daha iyileştir odadan çıktıktan sonrası için" → v101.
+- "animasyon olarak kusursuz hale getir; jenerik kendiliğinden gelsin; balkon konuşması kalksın; mamalar pencereden uçmasın; şehir/ülke isimleri, üst yazılar, sol alttaki fotolar olmasın; daha yüksek çözünürlüklü pixel art; mahalle yapısı değişebilir" → v102.

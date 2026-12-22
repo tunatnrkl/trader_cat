@@ -108,6 +108,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v101 (2026-12-22, yalnız final animasyonları, oda sonrası; sayı yok):** belge `docs/tasarim/v101-tasarim.md`, ekran `docs/tasarim/v101-ekran/`; kod `win83`, `drawIntro`, `street81/mahalle83/photo84`, `FIN83.jobs` ve `fn81Start` içinde (ayrı blok yok).
   Pencere: `cb();un83()` aynı karede (final tuvali `#rot` içinde, büyütülmüş kare olmasın). Sokak: `burst101` (ev taşar), gölge/sıra; geçişler: drone eğimi `tiltDraw` (`ext101` aynalı şerit), lekemsi kenar `org101/masked/effS`, küreye sarılma `meshDraw`; "…doydu!" ışık halkası `wave101`; küre bulut/hale `CLD/ATM`, `goldLand101`.
   **Eve dalış** `diveDraw` (`DVT` 3 sn, `tc` −3 → 0; Atla ve RM'de yok, eski kesme) → canlı aile `famDraw` → balkon. Süreler `VF0/AU0/SPT`. Test `fn81.dive/burst/family`, smoke "v101".
+- **v102 (2026-12-22, yalnız final; sayı yok):** belge `docs/tasarim/v102-tasarim.md`, ekran `docs/tasarim/v102-ekran/`. **Kullanıcı kaldırttı, geri getirme:** pencereden akan mama, balkon sahnesi/konuşması, yer adları, üst yazılar, sol alt fotoğraflar, tıklayınca açılan jenerik.
+  **İnce piksel** `Q102=2` (mantıksal ölçü W×H aynı; tuval `.q`, `cnvQ/ctxQ/lw102/lh102/fit102`, `drawImage` sarmalı). Yeni **meydan** (`S1`, `day102/fore1`, `mahalle102/strait102/euL102/globe102`), pencerede sokağın ilk karesi `view102` (`.vw102`), kapanış: aile fotoğrafı → akşam → çatıda kedi + Bobby → jenerik kendiliğinden (`nt102`, `#nt102` + `crOpen81`) → son ekran.
+  v81–v101 notlarındaki `street81/mahalle82/83/photo84/eu85/balkon/pl100/FX.win/st86/done86` artık kodda yok. Finalde bildirim çıkmaz (`fin100()`).
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## "a1" / "a2" ile başlayan mesaj (kullanıcı, 2026-12-19)
