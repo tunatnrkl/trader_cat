@@ -357,3 +357,8 @@
 - Kullanıcı: koşu 1 Pati'si en az 10, en çok 15; diğer her şey serbest. Karar: `patiOf` r=0 kelepçesi `P1R=[10,15]`. PSC[0] 0,12 denendi → sim koşu 2 136,6 → 154,7 dk (24 tohum), geri alındı.
 - Final: Yeni Oyun+ (ağaç/Pati/kozmetik/madalya kalır), son ekran özeti, finali tekrar izleme, odaya dönüş ipucu, hata koruması.
 - Kullanıcı: "hata ayıkla demiyorum, yenilikçi ol" → `.claude/skills/yenilik` eklendi, g1/k1'e bağlandı (listenin en az yarısı yeni özellik, en az 3 büyük fikir).
+
+## 2026-12-22 — v98 (k1: Pencereye gelenler)
+- `yenilik` kuralıyla ilk k1: 13 yeni özellik, 13 ayrı konu, 4 büyük fikir (İsabet puanı, pencere komşuları, Mahalle Gazetesi, rekor filmi). Ödüller yalnız görsel/koleksiyon; para, Pati ve eşik değişmedi (saf bölüm aynı).
+- Sonraya: mum grafiği görünümü (kullanıcıya sorulmalı), robot sohbeti. Çıkan: tek işlem turu (ödülü denge ister).
+- Smoke 2 paralel sürece bölündü, düşen blok tek başına yeniden koşar; kontrol sayısı azalmadı. 3 süreç denendi: yük, süre ölçen testleri düşürdü.

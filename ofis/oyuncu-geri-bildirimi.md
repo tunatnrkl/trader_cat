@@ -46,3 +46,6 @@
 
 ## 2026-12-21 (v95 sonrası) — kullanıcı
 - "tekrardan prestij k1'i yap; ilk koşu sonrası minimum 10 maksimum 15 Pati olsun; bu kural hariç istediğini değiştirebilirsin; ve final k1'i yap aynı anda" → v96 (Prestij) + v97 (final) aynı turda, tek yayın.
+
+## 2026-12-22 — kullanıcı
+- "k1" (konu yok) → v98: önce yeni fikirler (`yenilik` skill), 13 yeni özellik; fiyatlara dokunulmadı.
