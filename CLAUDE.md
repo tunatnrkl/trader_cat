@@ -111,6 +111,9 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **v102 (2026-12-22, yalnız final; sayı yok):** belge `docs/tasarim/v102-tasarim.md`, ekran `docs/tasarim/v102-ekran/`. **Kullanıcı kaldırttı, geri getirme:** pencereden akan mama, balkon sahnesi/konuşması, yer adları, üst yazılar, sol alt fotoğraflar, tıklayınca açılan jenerik.
   **İnce piksel** `Q102=2` (mantıksal ölçü W×H aynı; tuval `.q`, `cnvQ/ctxQ/lw102/lh102/fit102`, `drawImage` sarmalı). Yeni **meydan** (`S1`, `day102/fore1`, `mahalle102/strait102/euL102/globe102`), pencerede sokağın ilk karesi `view102` (`.vw102`), kapanış: aile fotoğrafı → akşam → çatıda kedi + Bobby → jenerik kendiliğinden (`nt102`, `#nt102` + `crOpen81`) → son ekran.
   v81–v101 notlarındaki `street81/mahalle82/83/photo84/eu85/balkon/pl100/FX.win/st86/done86` artık kodda yok. Finalde bildirim çıkmaz (`fin100()`).
+- **v103 (2026-12-22, fiyatlar kullanıcı isteğiyle):** belge `docs/tasarim/v103-tasarim.md`, ekran `docs/tasarim/v103-ekran/`, "v103 BAŞLA … v103 SON" JS + `<style id="v103">` (JS ile eklenir).
+  **Açılış** meydanda aç hayvanlarla (`OP103/opStart103`, `S.op103`, yalnız yeni oyun), ana menü arkasında canlı meydan (`mnOn103`). **Mağaza** tek raf (`APX79.app`, `G.st103`, vitrin/arama/ayrıntı), +5 oyun (`mgu/mgb/mgz/mgm/mgf`), +5 uygulama (`hsp/saa/rhb/bya/rdy`, `S.v103`).
+  **Fiyat:** `UTHK79` 2,775, `WFM79`/`VLM` ×1,8, `LVK73` 24, `KM74` 600/720/1700/2700, `ITEMP` 22M/21T/19Qi/14Sp, `SOFT` 15. dk %7. Sim (model iki yerde düzeltildi) ortalama 536 → 740 dk, iyi 288 → 443. Ayarlarda anahtar `.tg103` (`.pbtn` sınıfı kalkar). `RNG102` (dağ simgeleri) yok; geri getirme. Test `window.op103/v103`, smoke "v103".
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## "a1" / "a2" ile başlayan mesaj (kullanıcı, 2026-12-19)
@@ -119,7 +122,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **ö1:** kod yazma; adı verilen ya da son şartnameyi en fazla 100 kelimeyle özetle. Skill: `.claude/skills/o1`.
 - **a3:** kod yazma; uzunluk sınırı olmayan, eksiksiz tam şartname (genelde a2'nin üstüne). Skill: `.claude/skills/a3`.
 - **k1 (kombo):** "k1" demek tüm zincir, uygulama dahil: g1 → g1'i değerlendir → a1 → a1'i değerlendir → a2 → a3 (a2'ye göre) → oyuna uygula → `surum.sh` ile GitHub. Skill: `.claude/skills/k1`.
-- **k1 paketi (kullanıcı 12-21):** g1'den en az 10 madde uygulanır, 10'u da ayrı konu; **fiyat/eşik/denge maddesi yok** (kullanıcı 12-21: "fiyatlarla oynama artık"; yeniden izin verene kadar), hepsi oynanış/görsel/ses/rehber vb. (rehber, görsel, ses, mobil, erişilebilirlik, Prestij, final, hata kaydı, test, TR/EN, performans…).
+- **k1 paketi (kullanıcı 12-21):** g1'den en az 10 madde uygulanır, 10'u da ayrı konu; **fiyat/eşik/denge maddesi yok** (kullanıcı 12-21: "fiyatlarla oynama artık"; yeniden izin verene kadar), hepsi oynanış/görsel/ses/rehber vb. (v103 için 12-22'de bir kez izin verildi) (rehber, görsel, ses, mobil, erişilebilirlik, Prestij, final, hata kaydı, test, TR/EN, performans…).
 - **Yenilik (kullanıcı 12-21):** g1/k1 tembel olmaz — `.claude/skills/yenilik` her g1'de: listenin en az yarısı yeni özellik, en az 3 büyük fikir; hata/cila "bakım" sayılır.
 - a1/a2/a3'te "uygula" denmeden uygulanmaz; k1 istisnadır (zincir uygulamayı içerir). Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
 
@@ -140,7 +143,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (416 kontrol; v98’den beri 2 paralel süreç, düşen blok tek başına yeniden koşar; `SMOKE_N=1` tek süreç, `SMOKE_ONLY=3,7` seçili bloklar; yeni blok ` if(SH()){…}` ile başlar; QUICK=1 kısa; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (435 kontrol; v98’den beri 2 paralel süreç, düşen blok tek başına yeniden koşar; `SMOKE_N=1` tek süreç, `SMOKE_ONLY=3,7` seçili bloklar; yeni blok ` if(SH()){…}` ile başlar; QUICK=1 kısa; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

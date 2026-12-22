@@ -254,6 +254,9 @@ function play(G, typeName, r, tree, maxH = 6) {
           const wp = cs.find(c => c.k === 'analiz' && c.i === hi) || cs.find(c => c.k !== 'analiz' && c.i === hi) || cs.filter(c => c.k === 'analiz').sort((a, b) => a.step - b.step)[0];
           if (wp && !(st.cash - wp.step < reserve && !(st.cash - wp.step >= 0 && reserve === 0))) {   // parası yetince önce Wi-Fi (yetmezse diğer alımlar sürer)
             st.cash -= wp.step; (wp.ap1 || wp.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'wifi:' + wp.k + ':' + G.COINS[wp.i].n }); continue } } }   // v78: açılacak coinin öncesi — oyuncu onu bitirmeye öncelik verir
+      { let hi = -1; for (let i = 0; i <= last; i++) if (st.open[i]) hi = i;   // v103: nakit bolken (basamak ≤ nakdin %10'u) en yeni coinin yükseltmesi geri dönüşe bakılmadan alınır; yoksa model ucuz yükseltmeyi almayıp saatlerce bekliyordu
+        const bol = candidates().filter(c => c.i === hi && c.step !== undefined && Math.abs(c.cost - c.step) < 1e-9 && c.step <= .1 * st.cash && st.cash - c.step >= reserve).sort((x, y) => x.step - y.step)[0];
+        if (bol) { st.cash -= bol.step; (bol.ap1 || bol.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'bol:' + bol.k + ':' + G.COINS[bol.i].n }); chk78(); continue } }
       for (const c of candidates()) {
         const cost = c.cost + (c.extra || 0), now = (c.step || c.cost) + (c.extra || 0);
         if (st.cash - now < reserve && !(st.cash - now >= 0 && reserve === 0)) continue;
@@ -275,7 +278,7 @@ function play(G, typeName, r, tree, maxH = 6) {
   const openN = nl => { st.open[nl] = 1; st.stp = 0; unl[nl] = st.t / 60; st.stS = st.t; st.ll[nl] = Math.max(st.ll[nl], ll1(nl)) };
   const chk78 = () => { if (ESKI78) return; for (let g = 0; g < 25; g++) { const nl = nextLocked(); if (nl >= 0 && maxed(nl - 1)) openN(nl); else break } };
   // v79 §12.2: ayrı kasalar — ortalama oyuncu Bobby/robot kasasında 5× işlem payı tutar, yarıya inince doldurur, 10×'u aşınca fazlasını çeker
-  function wal(k, stake) { const tg = 5 * stake; st[k] = st[k] || 0; if (st[k] < tg / 2) { const a = Math.min(tg - st[k], Math.max(0, st.cash)); st.cash -= a; st[k] += a } else if (st[k] > 10 * stake) { st.cash += st[k] - tg; st[k] = tg } }
+  function wal(k, stake) { const tg = 5 * stake; st[k] = st[k] || 0; if (st[k] < tg / 2) { if (st.t < (st.kz || 0)) return; const a = Math.min(tg - st[k], Math.max(0, st.cash)); st.cash -= a; st[k] += a } else if (st[k] > 10 * stake) { st.cash += st[k] - tg; st[k] = tg } }
   function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
     const nl = nextLocked(); if (nl >= 0) { if (ESKI78 ? st.stp >= G.need(r, nl, e) : maxed(nl - 1)) openN(nl) }
     else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
@@ -288,7 +291,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   while (st.t < lim) {
     shop();
     if (st.fu && st.cash >= fp * (G.softK ? G.softK(st.t - (st.stS || 0)) : 1)) { st.t += 20; unl.food = st.t / 60; break }
-    const p = best(st), L = p ? Lr(st) : 5.5;
+    let p = best(st); if (!p && (st.bw || 0) + (st.rw || 0) > 0) { st.cash += (st.bw || 0) + (st.rw || 0); st.bw = st.rw = 0; st.kz = st.t + 300; st.t += 20; p = best(st) }   // v103: iflasta kasalar ana kasaya çekilir (oyundaki "Ana kasaya çek"), 5 dk yeniden doldurulmaz
+    const L = p ? Lr(st) : 5.5;
     const pv = p ? val(adj(PL(p.ci, st.cl[p.ci], p.lv, spd(), pdOf(st, p.ci)), 'p')) * G.price[p.ci] : 0;
     if (!p || (r === 0 && pv / L < 1 / 5.5 && st.cash < 50 && !T.idle) || (T.idle && !st.auto && !st.rob && st.cash < 50)) { credit(1, 1); st.t += 5.5 }   // kediye mama (+1$ net, aşama +1$)
     else {

@@ -385,3 +385,12 @@
 - Karar: piksel sıklığı iki kat (`Q102=2`), sokak yerine meydan; jenerik gece manzarasının üstünden kendiliğinden akar. Fiyat, Pati, eşik, `F86` aynı.
 - Smoke'ta yalnız bilerek değişen davranışların satırları güncellendi. Süre sınırı (en uzun kare < 60 ms) gevşetilmedi; kare hızlandırıldı.
 - Bilinen bedel: masaüstünde geçişlerin en uzun karesi 67 → 83 ms (ekran kartı olmayan makine). Telefon 60 kare.
+
+## 2026-12-22 — v103 (mahalleden açılış, zor ekonomi, tek raflı mağaza)
+- Kullanıcı fiyatlara yeniden izin verdi ("fiyatları bayağı bi artır"). Oturumun büyük denge değişikliği budur.
+- Karar: yükseltmeler ×1,6–1,8, coin eşiği ×1,85, ikramlar ×2,7–3,1. Sim ortalama 536 → 740 dk, iyi 288 → 443 dk.
+- Reddedilen: her şeyi düz ×2 yapmak (ortalama oyuncu koşu 1'de 338 dk'ya kadar takıldı). Darboğaz coinler `WFK89/LVK90/KM74/UTH` ile yumuşatıldı.
+- Pati Ağacı, `PATI`, `P1R` ve tamir $4 aynı.
+- Sim düzeltmesi: iflasta kasalar ana kasaya çekilir; nakit bolken en yeni coin geliştirilir. Eski modelin "duvarlarının" bir kısmı bu iki eksikten geliyordu.
+- Katalog 1 yükseltmeleri yalnız ~%10 arttı; ×0,75 ve üstü `KM74[0]` Nova'da durduruyor.
+- Yeni 5 mini oyun para vermez (v81 kararı).
