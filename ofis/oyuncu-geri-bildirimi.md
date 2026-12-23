@@ -57,3 +57,4 @@
 - "oyunu mahalleden başlat, sokak hayvanları en başta aç görünsün; dünya haritasından dağ emojilerini kaldır; fiyatları bayağı artır, zorlaştır; Uygulamalar gerçek mağaza gibi tek yerde olsun, daha çok oyun ve uygulama; gerisini gümüş yapıyı bozmadan iyileştir" → v103.
 - "oyunu daha da iyileştir, çok detay ekleme, olan şeyleri iyileştir" ve "katalog ve sağ mağaza tasarımlarını da değiştirebilirsin, gümüş yapıyı ve genel yapıyı bozmadan" → v104.
 - "Bobby seviyelerini çok iyi ayarlamak istiyorum, gerekirse kaldıraç seviye sayısını artır; dün suyu boss coinden itibaren 20 dakikada açtım" → v104 (13 dk hedefi).
+- "biraz daha uzat, zorlaştır; ilk açılışı iyileştir; finalde mahalleden dünyaya geçişi düzelt; gümüş yapıyı bozmadan tasarımı iyileştir, yapay zeka olduğu belli olmasın" → v105.

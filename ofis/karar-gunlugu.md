@@ -399,3 +399,8 @@
 - Katalog ve sağ panel tek dille yeniden çizildi: basılabilir ya da seçili olan gümüş, gerisi koyu gömme. Alım mantığı aynı.
 - Bobby'nin denge değişikliği kullanıcı isteğiyle yapıldı: seviyeler düzgün artar, 5 kaldıraç (16x), koşu 1'deki gizli yarı kazanç kalktı, Taze Su $22M → $16M. "20 dakika uzun" diye yorumlandı.
 - Reddedilen: boss'ta 5x ya da sınırsız Bobby kaldıracı (oyuncunun oynamaması daha kârlı oluyordu), 32x.
+
+## 2026-12-23 — v105 (biraz daha uzun, yeni açılış, final geçişleri, elde yapılmış görünüm)
+- Fiyat ve eşik kullanıcı isteğiyle arttı: sim toplamı iyi 410 → 456 dk, ortalama 599 → 680 dk; boss → Taze Su iyi 13 → 17 dk.
+- Reddedilen: Wi-Fi ×1,1 + Volatilite ×1,14 (Katalog 1'de Nova ortalama oyuncuda 30 → 61 dk takılıyordu).
+- "Yapay zeka belli olmasın" somut listeye çevrildi: büyük harfli aralıklı etiket, başlık çizgisi, ok işaretli düğme, sol renk şeritli bildirim, ortalanmış kart, Inter yazı tipi kalktı.

@@ -64,3 +64,6 @@
 - 2026-12-22 (v104): yavaş cihazda ilk `ui()` sonraki blokların sarmalayıcılarından önce çalışır; dosyanın sonunda bir kez daha `ui()` çağır. Açılış testini CPU 4× yavaşlatarak da yap.
 - Yükseltmeyi ölçerken tek tek her seviyenin kazancını yazdır; ortalama süreye bakmak boş seviyeleri gizler.
 - Gizli çarpan (`gB` gibi) koyma: oyuncu parasını verir, karşılığını göremez.
+- 2026-12-23 (v105): eğilip küreye sarılan katman parça parça çizilirken yarı saydam kaynak çizgi bırakır; önce opak çiz, kenar maskesini sonra tek parça uygula.
+- Geçiş süresi değişirse smoke'taki sabit beklemeler de değişmeli (`go(n)` sonrası en az süre + 1 sn).
+- Yazı tipi değişince satır kutusu da değişir: `ascent-override/descent-override` ile eskisine eşitle, yoksa y/g kuyrukları kesilir.
