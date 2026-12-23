@@ -122,6 +122,10 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
   **Süre:** `UTHK79` 3,3, `LVK73` 27, `KM74` 640/900/2200/3450, `ITEMP` 24M/31T/28Qi/20Sp (Wi-Fi/Volatilite tabanı aynı: ikisi artınca Nova'da duvar). Sim iyi 410 → 456, ortalama 599 → 680 dk; boss → Taze Su iyi ~17 dk.
   **Açılış:** boş kaba yakın plan (`C.close`, `OP103.A0/A1/Z0/Z1`) → meydan → pencere ışığı ekranı doldurur → oda (`.lit105`); menü plakası solda. **Final:** `org101` yumuşak kenar, `goldFine105` (f<0), geniş harita `FC.ZW/wide105` (Avrupa → küre), `ez105` hız eğrisi, `ROOF105`; süreler 4,3/4,4/3,8 sn.
   **Görünüm (kullanıcı: "yapay zeka belli olmasın"):** Barlow yazı tipi (Inter yok), büyük harfli/aralıklı etiket yok, başlıklar sola dayalı, kedi balonu piksel köşeli `--px105`, sol renk şeridi yok, ok işaretli düğme yok. Yeni arayüzde bunları geri getirme. Test `fn81.wide`, `op103.end/close`, smoke "v105".
+- **v106 (2026-12-23, görünüm + açılış; fiyat yok):** belge `docs/tasarim/v106-tasarim.md`, ekran `docs/tasarim/v106-ekran/`, "v106 BAŞLA … v106 SON" JS + `<style id="v106">`.
+  **Açılış** ~41 sn, 9 yazılı hikâye (dolu kaplar → zam tahtası → boş kaplar → yağmur → tek ışıklı pencere), dokun = sonraki yazıya hızlı sar (`OP103.ff`), `tint106/board106/rain106`. **Başlıklar el yazısı:** `--hand` (Caveat 700, `"Caveat79"`; 600'lük eski dosyada `; ’ " + %` yok, hep 700 kullan).
+  **Katalog:** başlık levhanın üstünde "1. Katalog" + altında boss adı, coinler gömme yuvada; `.kn75/.pg75` ve "Coinler" başlığı yok. **Para:** `#v62c` düz banka yeşili #12332A, fildişi `--money` (STIX Two Text, `"Para106"`); el yazısı değil. Menüde kedi plakanın üstünde oturur.
+  **Uygulamalar:** çizgiyle ayrılan iki sütun liste, ad + komşunun el yazısı sözü (`.qt106`); vitrin/nokta/puan yok. Ekrandaki " · " birleştirmeleri virgül oldu. Smoke "v106" + yasak listesi denetimi.
 - Mobilde PWA, ekran yatay (dikeyde CSS ile döndürülür).
 
 ## "a1" / "a2" ile başlayan mesaj (kullanıcı, 2026-12-19)
@@ -133,6 +137,15 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 - **k1 paketi (kullanıcı 12-21):** g1'den en az 10 madde uygulanır, 10'u da ayrı konu; **fiyat/eşik/denge maddesi yok** (kullanıcı 12-21: "fiyatlarla oynama artık"; yeniden izin verene kadar), hepsi oynanış/görsel/ses/rehber vb. (v103 için 12-22'de bir kez izin verildi) (rehber, görsel, ses, mobil, erişilebilirlik, Prestij, final, hata kaydı, test, TR/EN, performans…).
 - **Yenilik (kullanıcı 12-21):** g1/k1 tembel olmaz — `.claude/skills/yenilik` her g1'de: listenin en az yarısı yeni özellik, en az 3 büyük fikir; hata/cila "bakım" sayılır.
 - a1/a2/a3'te "uygula" denmeden uygulanmaz; k1 istisnadır (zincir uygulamayı içerir). Not: `docs/a1-prompt.md` eski bir şartnamenin adıdır, komutla karışmasın.
+
+## Yasaklar: yapay zeka işi gibi görünen tasarım (kullanıcı 12-23, KALICI)
+Kullanıcı: "bu saatten sonra bu tarz yapay zekayla yapılma ibareler yasak". Yeni ekranda da eskisinde de bunlar olmaz; smoke "v106 yasak listesi" 8 ekranda denetler.
+- Numara kutucuğu/dairesi (başlığın solunda "1"), kutu içinde simge, simge karosu.
+- Hap rozet ("Yeni", "Boss", "Öne çıkan"), başlığın üstünde küçük etiket, büyük harfli ya da aralıklı etiket.
+- Afiş + kaydırma noktaları, birbirinin aynı yuvarlak kart ızgarası, uydurma yıldız puanı/istatistik sırası, parçalı süs çubuğu.
+- " · " ile birleştirilmiş yazı ("Al · 1 Pati" yerine "1 Pati ile al"), düğmede "→", sol renk şeridi, Inter, renk geçişli süs, parıltı.
+- Bunun yerine: el yazısı başlık (`--hand`), düz cümle, ince çizgiyle ayrılan liste, oyunun kendi piksel çizimi, gümüş levha + gömme yuva. Para ve düğme el yazısı olmaz.
+- Yeni ekran bitince sor: "Bunu bir insan çizer miydi, yoksa hazır şablon mu?" Şablonsa yeniden çiz.
 
 ## Değişmez kurallar
 - **Kayıt:** localStorage anahtarı `trading-idle-save`, sürüm alanı `v` (`defS()`). Kaydı bozmak yasak. Yeni alan eklenirse eski kayıt varsayılan değerle yüklenmeli (`loadSave` migrasyon bloğu).
@@ -151,7 +164,7 @@ Ayrıntılı kod haritası: `docs/kod-haritasi.md` (satır numaraları yaklaşı
 
 ## Test
 - Tarayıcı konsolunda: `runTradeTests()`, `runBobbyTests()`, `runRobotE2E()`, `runBobbyE2E()`, `runJackpotTests()`, `runPrestigeTests()` — durumu yedekleyip geri yükler.
-- `node araclar/qa/smoke.js` (453 kontrol; v98’den beri 2 paralel süreç, düşen blok tek başına yeniden koşar; `SMOKE_N=1` tek süreç, `SMOKE_ONLY=3,7` seçili bloklar; yeni blok ` if(SH()){…}` ile başlar; QUICK=1 kısa; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
+- `node araclar/qa/smoke.js` (469 kontrol; v98’den beri 2 paralel süreç, düşen blok tek başına yeniden koşar; `SMOKE_N=1` tek süreç, `SMOKE_ONLY=3,7` seçili bloklar; yeni blok ` if(SH()){…}` ile başlar; QUICK=1 kısa; v79 3u–3x: Wi-Fi, kasalar, masaüstü, başarımlar, eğitim/ikram/kâğıt, final; v75 tek sağ panel/bildirim/renkler; v73 gümüş metal/mağaza sağda/fiyatlar/besleme/hava/prestij/forma/hakem; v72 katalog tepsileri/pencere; v71 metal/vida/lamba/yansıma; v70 görünüm/siren/kedi + muzik70; v69 masa fiziği/askı/katalog/Bornoz/Yelek/telefon; v65 Prestij kalıp + Ayna; gerçek tıklama akışı, v53 göçü; v63: kart taşması, sprite paleti+ölçek, forma+hakem, sticker yalnız çerçevede, monitör kontrastı), ekran görüntüleri `node araclar/qa/v62-ekran.js <klasör> [masa|tel|hepsi]`.
 - URL parametreleri: `?nomenu` (menü/tanıtımı atlar), `?lang=en|tr`.
 - Ayarlardaki test kipi (`S.set.test`) bakiyeyi çok yükseltir — yalnız test için.
 - Playwright + Chromium ortamda kurulu; sayfa `file://.../index.html` ile açılır.

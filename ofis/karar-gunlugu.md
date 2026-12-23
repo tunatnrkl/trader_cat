@@ -404,3 +404,10 @@
 - Fiyat ve eşik kullanıcı isteğiyle arttı: sim toplamı iyi 410 → 456 dk, ortalama 599 → 680 dk; boss → Taze Su iyi 13 → 17 dk.
 - Reddedilen: Wi-Fi ×1,1 + Volatilite ×1,14 (Katalog 1'de Nova ortalama oyuncuda 30 → 61 dk takılıyordu).
 - "Yapay zeka belli olmasın" somut listeye çevrildi: büyük harfli aralıklı etiket, başlık çizgisi, ok işaretli düğme, sol renk şeritli bildirim, ortalanmış kart, Inter yazı tipi kalktı.
+
+## 2026-12-23 — v106 (hikâyeli açılış, el yazısı başlıklar, ciddi para, yasak listesi)
+- El yazısı yalnız başlıklarda ve komşu sözlerinde; para, fiyat ve düğmelerde yok (okunurluk ve ciddiyet).
+- Para için 8 rakam yazısı denendi, STIX Two Text + düz banka yeşili seçildi. Reddedilen: krem zemin + serif (hazır şablon görünümü), parlak siyah ekran.
+- Uygulamalar'da vitrin, nokta, puan ve kart ızgarası kalktı; yerine komşuların el yazısı sözleriyle liste.
+- Yapay zeka işi görünen izler kalıcı yasak: `CLAUDE.md` "Yasaklar" + smoke denetimi.
+- Fiyat, eşik ve denge değişmedi.

@@ -67,3 +67,6 @@
 - 2026-12-23 (v105): eğilip küreye sarılan katman parça parça çizilirken yarı saydam kaynak çizgi bırakır; önce opak çiz, kenar maskesini sonra tek parça uygula.
 - Geçiş süresi değişirse smoke'taki sabit beklemeler de değişmeli (`go(n)` sonrası en az süre + 1 sn).
 - Yazı tipi değişince satır kutusu da değişir: `ascent-override/descent-override` ile eskisine eşitle, yoksa y/g kuyrukları kesilir.
+- 2026-12-23 (v106): gömülü eski Caveat (600) alt kümesinde `; ’ " + − %` yok; el yazısı hep 700. Yeni yazı tipi eklerken ekrandaki gerçek yazı tipini tarayıcıya sor (`CSS.getPlatformFontsForNode`), hesaplanan stil yanıltabilir.
+- Eski `.n` kuralları `!important`; panel özelinde kapatmak için `.n:where(:not(#v62c *))` (özgüllük artmaz). Düz `:not(#id)` özgüllüğü artırıp başka fiyatları bozar.
+- Tasarım izi (kutucuk, hap, nokta) tek tek değil, her pencerede gezen bir denetimle yakalanır.
