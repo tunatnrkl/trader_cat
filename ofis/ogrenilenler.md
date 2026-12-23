@@ -70,3 +70,6 @@
 - 2026-12-23 (v106): gömülü eski Caveat (600) alt kümesinde `; ’ " + − %` yok; el yazısı hep 700. Yeni yazı tipi eklerken ekrandaki gerçek yazı tipini tarayıcıya sor (`CSS.getPlatformFontsForNode`), hesaplanan stil yanıltabilir.
 - Eski `.n` kuralları `!important`; panel özelinde kapatmak için `.n:where(:not(#v62c *))` (özgüllük artmaz). Düz `:not(#id)` özgüllüğü artırıp başka fiyatları bozar.
 - Tasarım izi (kutucuk, hap, nokta) tek tek değil, her pencerede gezen bir denetimle yakalanır.
+- 2026-12-23 (v107): fişin/balonun kapladığı yeri ölçerken grafik ölçeğinin (`G.y0/G.y1`) hâlâ kaydığını unutma; hedef değeri hesaba kat.
+- Test kaydında `kat68`, `en/enT` ve `rev` eksikse katalog kartı ya da "Bobby küstü" perdesi açılıp tıklamaları yutar.
+- Eski bir smoke kontrolü düşerse önce kullanıcı kuralı mı diye şartnamesine bak; testi değil tasarımı düzeltmek gerekebilir.

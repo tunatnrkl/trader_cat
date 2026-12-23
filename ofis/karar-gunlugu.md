@@ -411,3 +411,9 @@
 - Uygulamalar'da vitrin, nokta, puan ve kart ızgarası kalktı; yerine komşuların el yazısı sözleriyle liste.
 - Yapay zeka işi görünen izler kalıcı yasak: `CLAUDE.md` "Yasaklar" + smoke denetimi.
 - Fiyat, eşik ve denge değişmedi.
+
+## 2026-12-23 — v107 (ilk dakikalar, tur fişi, pencereler)
+- Yeni oyuncu gibi oynanınca iki gerçek engel çıktı: hızlı bırakılan mama paketi masaya düşüyordu, işlem yapmayan oyuncu neden para kazanmadığını anlamıyordu. İkisi de giderildi.
+- Pati Dükkânı ödemede kullanılmayan Pati'yi gösteriyordu; artık puanı gösterir.
+- Reddedilen: telefonda başarım kartlarını geniş levha yapmak (v82 kullanıcı kuralı: kare, iki cihazda aynı).
+- Fiyat, eşik ve denge değişmedi.

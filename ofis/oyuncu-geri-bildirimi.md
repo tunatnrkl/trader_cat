@@ -60,3 +60,4 @@
 - "biraz daha uzat, zorlaştır; ilk açılışı iyileştir; finalde mahalleden dünyaya geçişi düzelt; gümüş yapıyı bozmadan tasarımı iyileştir, yapay zeka olduğu belli olmasın" → v105.
 - "oyunun başı daha hikâyesel ve uzun olsun; ana başlıklar el yazısı; coin kataloğunun üstünde 1. Katalog yazsın; solundaki 1 kutucuğu yapay zekayla yapıldığını belli ediyor, bu tarz ibareler yasak" → v106.
 - "çoğu başlık el yazısı olsun; sol üstteki para ciddiye alınacak bir yazı tipi ve arka plana sahip olsun ama sade olsun; Uygulamalar'ın tasarımı yapay zeka olduğu çok belli, düzelt; kendine yasak koy" → v106 + kalıcı yasak listesi.
+- "oyunu geliştir ve iyileştir" → v107 (ilk dakikalar, tur fişi, bilgisayardaki pencereler).
