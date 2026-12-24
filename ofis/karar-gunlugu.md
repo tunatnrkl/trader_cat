@@ -417,3 +417,10 @@
 - Pati Dükkânı ödemede kullanılmayan Pati'yi gösteriyordu; artık puanı gösterir.
 - Reddedilen: telefonda başarım kartlarını geniş levha yapmak (v82 kullanıcı kuralı: kare, iki cihazda aynı).
 - Fiyat, eşik ve denge değişmedi.
+
+## 2026-12-24 — v108 (genel düzeltme, yeni fiyat tablosu, Otomasyon Merkezi uygulaması)
+- Kullanıcının tablosu birebir uygulandı; katalog, coin ve koşu çarpanlarının hepsi kalktı. Sim ortalama 679 → 760 dk, iyi 459 → 343 dk: koşu 1 uzadı, koşu 4 kısaldı.
+- Eşik fiyatın 1,5 katı. Süt ve ton balığı beklemesi uzadı (iyi oyuncu 33–42 dk); ikram fiyatına izin istenmeden dokunulmadı, kullanıcıya soruldu.
+- "Bakiye coin fiyatından azsa tur başlamaz" kuralı kurtarma turunu gereksiz kıldı; kaldırıldı. Kilitlenme yok: $10 altındaki oyuncu kediyi besler.
+- Yüksek pingde donma ve bağlantı penceresi kalktı: kullanıcı 200 ms'den başlayan, her zaman oynanan bir sistem istedi.
+- Otomasyon Merkezi k1: 12 madde alındı; robota ders verme ve robot giysisi sonraya kaldı, robot gece dersi (çevrimdışı deneyim) dengeyi değiştireceği için çıkarıldı.

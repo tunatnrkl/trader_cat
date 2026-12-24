@@ -73,3 +73,7 @@
 - 2026-12-23 (v107): fişin/balonun kapladığı yeri ölçerken grafik ölçeğinin (`G.y0/G.y1`) hâlâ kaydığını unutma; hedef değeri hesaba kat.
 - Test kaydında `kat68`, `en/enT` ve `rev` eksikse katalog kartı ya da "Bobby küstü" perdesi açılıp tıklamaları yutar.
 - Eski bir smoke kontrolü düşerse önce kullanıcı kuralı mı diye şartnamesine bak; testi değil tasarımı düzeltmek gerekebilir.
+- 2026-12-24 (v108): bir sistemi kaldırınca adlarını testlerde de ara (`grep`); tanımsız ad smoke bloğunu yarıda keser. Kaldırmadan önce `eslint no-undef` ile dosyayı tara.
+- Yayın öncesi tek tek blok koşmak (2 süreç) tam smoke'u beklemekten hızlıdır; en son bir kez tamamı koşar.
+- Testte "ilk an" ölçümü (bekleyen emir gibi) sayfanın içinde yakalanmalı; dışarıdan okuma yavaş makinede geç kalır.
+- `NUMOBS` sayıları `<span>` içine alır: yeni CSS'te çocuk seçici kullan.

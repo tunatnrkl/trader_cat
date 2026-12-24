@@ -23,7 +23,7 @@ async function trade(p){
     if(!p._custom)await p.screenshot({path:p._out});errs.push(...p.errs.map(e=>name+': '+e));await p.context().close();console.log('ok',name)};
   await shot('desk_tr_ana',()=>ready(b,DESK,'tr'));
   await shot('desk_tr_islem',async()=>{const p=await ready(b,DESK,'tr');p._out=path.join(OUT,'desk_tr_islem.png');await trade(p);p._custom=1;return p});
-  await shot('desk_tr_oto',async()=>{const p=await ready(b,DESK,'tr');await p.evaluate(()=>setView('auto'));await p.waitForTimeout(500);return p});
+  await shot('desk_tr_oto',async()=>{const p=await ready(b,DESK,'tr');await p.evaluate(()=>{S.spc=1;S.rw=P('5M');v108.sync();openApp79('oto')});await p.waitForTimeout(500);return p});
   await shot('desk_tr_ayar',async()=>{const p=await ready(b,DESK,'tr');await p.evaluate(()=>{G.mod='s';renderMod()});await p.waitForTimeout(400);return p});
   await shot('desk_tr_menu',async()=>{const p=await open(b,{ctx:DESK,lang:'tr',q:''});await p.waitForTimeout(800);return p});
   await shot('desk_en_ana',()=>ready(b,DESK,'en'));

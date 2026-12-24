@@ -20,7 +20,7 @@ function loadGame(file, seed) {
   const a = L.findIndex(l => l.includes('/*PURE-START*/')), b = L.findIndex(l => l.startsWith('const BONEC'));
   const pick = p => { const l = L.find(x => x.startsWith(p)); if (!l) throw new Error('yok: ' + p); return l };
   const code = 'let S={};\n' + L.slice(a, b + 1).join('\n') + '\n' + pick('const VSEQ') + '\n' +
-    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH,UFD,needU,needF,itemP,softK:typeof softK==="function"?softK:null,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null,LVK:typeof LVK73!=="undefined"?Number(LVK73)/10:1,KM:typeof KM74!=="undefined"?KM74.map(x=>Number(x)/1000):[1,1,1,1],wTier79:typeof wTier79==="function"?wTier79:null,PDL79:typeof PDL79!=="undefined"?PDL79:null,LVK90:typeof LVK90!=="undefined"?LVK90:null};';
+    'this.G={COINS,genK,ratioAt,botPlan,crashEv,errOf,ROBD,ROBF,BMAXL,BMAXR,RC,rlcost,TCC,OTC,OTD,ROBP,AUTOP,EB,CB,BONEC,CAPC,SPCP,RMAX,RSLOT,RACCC,RLEVC,rD,rF,raErr,VSEQ,STK,RVMAX,PRG,PATI,TREE,BTM,RTM,econ,UTH:typeof UTH!=="undefined"?UTH:null,UFD,needU,needF,itemP,softK:typeof softK==="function"?softK:null,ITEMP:typeof ITEMP!=="undefined"?ITEMP:null,HATC:typeof HATC!=="undefined"?HATC:1,JPT,JPV,jpVal,TMCAP,PMOD,BLEV:typeof BLEV==="function"?BLEV:null,patiOf:typeof patiOf==="function"?patiOf:null,LVK:typeof LVK73!=="undefined"?Number(LVK73)/10:1,KM:typeof KM74!=="undefined"?KM74.map(x=>Number(x)/1000):[1,1,1,1],wTier79:typeof wTier79==="function"?wTier79:null,PDL79:typeof PDL79!=="undefined"?PDL79:null,LVK90:typeof LVK90!=="undefined"?LVK90:null,vW108:typeof vW108==="function"?vW108:null,dly108:typeof dly108==="function"?dly108:null};';
   const ctx = vm.createContext({ console });
   vm.runInContext(`(function(){let s=${seed >>> 0};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})()`, ctx);
   vm.runInContext(code, ctx);
@@ -94,6 +94,7 @@ const ESKI78 = !process.env.V78,   // v79: v78 kuralı kalktı, eski eşik (need
 const POLORD = (process.env.POLORD || '0,1,2').split(',').map(Number);   // dal önceliği (varsayılan Tüccar → Otomasyon → Kasa)
 const POLBANK = (process.env.POLBANK || '0,10,87,587').split(',').map(Number);
 const treeFor = (G, r) => process.env.AGAC === 'ref' || (!G.patiOf && process.env.AGAC !== 'pol') ? REF[r] : polTree(G, POLBANK[r], r).tree;
+const SIRA108 = G => process.env.SIRA ? process.env.SIRA === '1' : !!G.vW108;
 const BUY_OVH = 2, INTRO = 75, MC = 50;
 
 /* ---------------- tur motorları (sonuç 'stake' biriminde) ----------------
@@ -171,7 +172,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   const PL = (ci, cl, lev, spd, pd) => mc(`p${ci}|${cl}|${lev}|${spd}|${pd}`, () => humanRound(G, ci, cl, lev, T, spd, e.stop, e.ins, 0, pd), ci);
   // v79 Wi-Fi: W = açık coinlerdeki Wi-Fi toplamı; kademe 8'de coin oynanamaz (Infinity); donma ortalama gecikmeye katılır (k6 %10×0,5 sn, k7 1 sn/5 sn)
   const Wof = s => s.an.reduce((a, v, i) => a + (s.open[i] ? v : 0), 0);
-  const pdOf = (s, ci) => { if (!G.wTier79 || process.env.PINGYOK) return 0; const t = G.wTier79(ci, Wof(s)); return t >= 8 ? Infinity : G.PDL79[t - 1] + (t === 6 ? .05 : t === 7 ? .1 : 0) };
+  const pdOf = (s, ci) => { if (G.dly108) return process.env.PINGYOK ? 0 : G.dly108(ci, s.an[ci]);   // v108: ping coin başına
+    if (!G.wTier79 || process.env.PINGYOK) return 0; const t = G.wTier79(ci, Wof(s)); return t >= 8 ? Infinity : G.PDL79[t - 1] + (t === 6 ? .05 : t === 7 ? .1 : 0) };
   const bLev = (ci, k, s) => G.bossLev(ci, 2 ** (s.rl[k] - 1));
   const BB = (ci, cl, lv, lev, an) => mc(`b${ci}|${cl}|${lv}|${lev}|${an}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an), [d, f, er] = bobbyParams(G, ci, lv, e.coach); return botRound(G, K, d, f, er, lev, false, G.BTM(lv), e.ins) }, ci);
   const RR = (ci, cl, a, v, an) => mc(`r${ci}|${cl}|${a}|${v}|${an}`, () => { const N = G.VSEQ(ci)[Math.min(G.VSEQ(ci).length, cl) - 1], K = G.genK(ci, N, cl, an); return botRound(G, K, G.rD(a), G.rF(a), G.raErr(a) / 100, 2 ** (v - 1), false, G.RTM(a)) }, ci);
@@ -185,8 +187,8 @@ function play(G, typeName, r, tree, maxH = 6) {
   const levCap = () => T.lev10 && st.t < 600 ? T.lev10 : T.levCap || 1e9;
   const levs = (ci, s) => { const m = G.COINS[ci].boss ? 1 : Math.min(levCap(), 2 ** (s.ll[ci] - 1)), a = []; for (let l = 1; l <= m; l *= 2) a.push(l); return a };
   const Lr = s => 15 / spd() + Math.min(T.ovh, s.auto ? G.OTD[s.al - 1] * e.otd / spd() : 1e9);
-  const hk = i => G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : cf;   // v64 Hatıra: bitmiş katalogda cf yok, ×HATC (×Eski Defter)
-  const acost = (i, lv) => G.acost0[i][lv] * hk(i), vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => (G.LVK90 ? G.LVK90[i] / 1000 : 1) * G.price[i] * 2 ** ll * hk(i) * G.LVK * G.KM[G.COINS[i].cat];   // oyundaki levC ile aynı
+  const hk = i => G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : G.vW108 ? 1 : cf;   /* v108: coin yükseltmesinde koşu çarpanı yok */   // v64 Hatıra: bitmiş katalogda cf yok, ×HATC (×Eski Defter)
+  const acost = (i, lv) => G.acost0[i][lv] * hk(i), vcost = (i, lv) => G.vcost0[i][lv] * hk(i), lcost = (i, ll) => G.vW108 ? G.price[i] * 5 * 2 ** (ll - 1) * (G.COINS[i].cat < r ? G.HATC * (e.hd || 1) : 1) : (G.LVK90 ? G.LVK90[i] / 1000 : 1) * G.price[i] * 2 ** ll * hk(i) * G.LVK * G.KM[G.COINS[i].cat];   // oyundaki levC ile aynı
   // ağaç kâr çarpanı (prestij hariç, ×4 tavan); aktör 'p' oyuncu, 'b' Bobby, 'r' robot
   const tm = (who, q, j) => { let m = e.gX; if (who !== 'r') m *= 1 + e.col * st.nj; if (who === 'p') m *= e.gP * (1 + Math.min(e.skc, .05 * st.sk)) * (q ? 1 + e.gQ : 1); if (who !== 'r' && j) m *= 1 + e.gJ; return Math.min(G.TMCAP, m) };
   const stk = who => who === 'p' ? G.STK.player : who === 'b' ? G.STK.bobby : G.STK.robot;
@@ -213,10 +215,10 @@ function play(G, typeName, r, tree, maxH = 6) {
   function candidates() {
     const c = [];
     for (let i = 0; i <= last; i++) {
-      if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length && (G.COINS[i].boss || st.cl[i] - 1 >= Math.ceil((st.an[i] + j) / 3)); j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68; v78: Analiz Sv n için Volatilite Sv n
+      if (st.open[i] && G.acost0[i].length && !process.env.ANALIZYOK) for (let j = 1; st.an[i] + j <= G.acost0[i].length && (G.vW108 || G.COINS[i].boss || st.cl[i] - 1 >= Math.ceil((st.an[i] + j) / 3)); j++) { let cost = 0; for (let q = 0; q < j; q++) cost += acost(i, st.an[i] + q); c.push({ k: 'analiz', i, cost, step: acost(i, st.an[i]), ap: s => s.an[i] += j, ap1: s => s.an[i]++ }) }   // v68; v78: Analiz Sv n için Volatilite Sv n
       if (!st.open[i] || G.COINS[i].boss) continue;
       if (!process.env.ANALIZYOK) for (let j = 1; st.cl[i] - 1 + j <= G.COINS[i].max - 1; j++) {   // v68: Volatilite için Analiz Sv 2 gerekir; eksik Analiz basamakları alıma eklenir
-        const need = 3 * (st.cl[i] - 1 + j - 1), need1 = 3 * (st.cl[i] - 1);   // v79: Volatilite Sv v+1 için Wi-Fi ≥ 3v (V1 → W1–3 → V2 → W4–6 → V3 → W7–8)   // v78: Volatilite Sv v+1 için Analiz Sv v (sıra V1 → A1 → V2 → A2 …); eksik Analiz basamakları alıma eklenir
+        const need = G.vW108 ? G.vW108(G.COINS[i], st.cl[i] + j - 1) : 3 * (st.cl[i] - 1 + j - 1), need1 = G.vW108 ? G.vW108(G.COINS[i], st.cl[i]) : 3 * (st.cl[i] - 1);   // v79: Volatilite Sv v+1 için Wi-Fi ≥ 3v (V1 → W1–3 → V2 → W4–6 → V3 → W7–8)   // v78: Volatilite Sv v+1 için Analiz Sv v (sıra V1 → A1 → V2 → A2 …); eksik Analiz basamakları alıma eklenir
         let pre = 0; for (let q = st.an[i]; q < need; q++) pre += acost(i, q);
         let pre1 = 0; for (let q = st.an[i]; q < need1; q++) pre1 += acost(i, q);
         let cost = pre; for (let q = 0; q < j; q++) cost += vcost(i, st.cl[i] - 1 + q);
@@ -249,14 +251,20 @@ function play(G, typeName, r, tree, maxH = 6) {
       let bestC = null, bestPB = Infinity;
       const nlP = ESKI78 ? -9 : nextLocked() - 1; let priC = null, priN = 0;
       // v79 §12.2: seçilen (en yüksek açık) coinde ping kademesi ≥ wifiT (ortalama 4, iyi 3) → Wi-Fi öncelikli: o coinin Wi-Fi'si, kilitliyse Volatilite'si, yoksa en ucuz Wi-Fi
-      if (G.wTier79 && !process.env.PINGYOK) { let hi = -1; for (let i = 0; i <= last; i++) if (st.open[i]) hi = i;
-        if (hi >= 0 && G.wTier79(hi, Wof(st)) >= (T.wifiT || 4)) { const cs = candidates().filter(c => /^(analiz|cup|analiz\+cup)$/.test(c.k) && Math.abs(c.cost - c.step) < 1e-9);
+      if ((G.wTier79 || G.dly108) && !process.env.PINGYOK) { let hi = -1; for (let i = 0; i <= last; i++) if (st.open[i]) hi = i;
+        if (hi >= 0 && (G.dly108 ? G.dly108(hi, st.an[hi]) >= (T.wifiT === 3 ? .08 : .15) : G.wTier79(hi, Wof(st)) >= (T.wifiT || 4))) { const cs = candidates().filter(c => /^(analiz|cup|analiz\+cup)$/.test(c.k) && Math.abs(c.cost - c.step) < 1e-9);
           const wp = cs.find(c => c.k === 'analiz' && c.i === hi) || cs.find(c => c.k !== 'analiz' && c.i === hi) || cs.filter(c => c.k === 'analiz').sort((a, b) => a.step - b.step)[0];
           if (wp && !(st.cash - wp.step < reserve && !(st.cash - wp.step >= 0 && reserve === 0))) {   // parası yetince önce Wi-Fi (yetmezse diğer alımlar sürer)
             st.cash -= wp.step; (wp.ap1 || wp.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'wifi:' + wp.k + ':' + G.COINS[wp.i].n }); continue } } }   // v78: açılacak coinin öncesi — oyuncu onu bitirmeye öncelik verir
       { let hi = -1; for (let i = 0; i <= last; i++) if (st.open[i]) hi = i;   // v103: nakit bolken (basamak ≤ nakdin %10'u) en yeni coinin yükseltmesi geri dönüşe bakılmadan alınır; yoksa model ucuz yükseltmeyi almayıp saatlerce bekliyordu
         const bol = candidates().filter(c => c.i === hi && c.step !== undefined && Math.abs(c.cost - c.step) < 1e-9 && c.step <= .1 * st.cash && st.cash - c.step >= reserve).sort((x, y) => x.step - y.step)[0];
         if (bol) { st.cash -= bol.step; (bol.ap1 || bol.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'bol:' + bol.k + ':' + G.COINS[bol.i].n }); chk78(); continue } }
+      if (SIRA108(G)) {   // v108: insan alımı — en yeni coinin sıradaki Volatilite'si (kilidi açıksa), yoksa Wi-Fi'si parası yetince alınır. Eski model "kazancı artırmıyor" diye almayıp saatlerce bekliyordu.
+        let hi = -1; for (let i = 0; i <= last; i++) if (st.open[i]) hi = i;
+        for (let i = hi; i >= Math.max(0, hi - 1); i--) { const res = st.cash >= G.price[i] ? G.price[i] : i ? G.price[i - 1] : 0, cs = candidates().filter(c => c.i === i && Math.abs(c.cost - c.step) < 1e-9 && /^(analiz|cup)$/.test(c.k));
+          const p = cs.find(c => c.k === 'cup') || cs.find(c => c.k === 'analiz' && (!G.COINS[i].boss || st.an[i] < 6));
+          if (p) { if (st.cash - p.step >= res) { st.cash -= p.step; (p.ap1 || p.ap)(st); st.t += T.buyOvh || BUY_OVH; buys.push({ t: +(st.t / 60).toFixed(1), k: 'sira:' + p.k + ':' + G.COINS[i].n }); chk78(); bestC = 1 } break } }
+        if (bestC) continue }
       for (const c of candidates()) {
         const cost = c.cost + (c.extra || 0), now = (c.step || c.cost) + (c.extra || 0);
         if (st.cash - now < reserve && !(st.cash - now >= 0 && reserve === 0)) continue;
@@ -281,7 +289,7 @@ function play(G, typeName, r, tree, maxH = 6) {
   function wal(k, stake) { const tg = 5 * stake; st[k] = st[k] || 0; if (st[k] < tg / 2) { if (st.t < (st.kz || 0)) return; const a = Math.min(tg - st[k], Math.max(0, st.cash)); st.cash -= a; st[k] += a } else if (st[k] > 10 * stake) { st.cash += st[k] - tg; st[k] = tg } }
   function credit(g, n) { st.cash = Math.max(0, st.cash + n); st.tot = Math.max(0, st.tot + n); st.stp += g; if (G.softK) e.soft = G.softK(st.t - (st.stS || 0));
     const nl = nextLocked(); if (nl >= 0) { if (ESKI78 ? st.stp >= G.need(r, nl, e) : maxed(nl - 1)) openN(nl) }
-    else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; st.stS = st.t } }
+    else if (!st.fu && st.stp >= G.needFood(r, e)) { st.fu = 1; st.stp = 0; unl.fu = st.t / 60; if (!G.vW108) st.stS = st.t } }
   // yıldız: likidasyonla kapanmayan işlemin ham hareketi eşiği geçerse (koşu başına coin başına bir sarı, bir mavi)
   const star = (ci, trs, who) => { for (const t of trs) { if (t.liq) continue; const b = 1 << ci;
     if (!(st.js & b) && t.chg >= G.JPT[ci][0] * e.jg && (!T.ps || who === 'r' || G.rng() < T.ps[0])) { st.js |= b; st.nj++; STAR[who]++ }

@@ -61,3 +61,4 @@
 - "oyunun başı daha hikâyesel ve uzun olsun; ana başlıklar el yazısı; coin kataloğunun üstünde 1. Katalog yazsın; solundaki 1 kutucuğu yapay zekayla yapıldığını belli ediyor, bu tarz ibareler yasak" → v106.
 - "çoğu başlık el yazısı olsun; sol üstteki para ciddiye alınacak bir yazı tipi ve arka plana sahip olsun ama sade olsun; Uygulamalar'ın tasarımı yapay zeka olduğu çok belli, düzelt; kendine yasak koy" → v106 + kalıcı yasak listesi.
 - "oyunu geliştir ve iyileştir" → v107 (ilk dakikalar, tur fişi, bilgisayardaki pencereler).
+- "hava sesleri 2 dakikada bir, müziği etkilemesin; masaüstü 2. tur bitince; katalog düşmesi kalksın, parıltıyla açılsın; bakiye coin fiyatından azsa tur başlamasın; ping Al düğmesinin solunda, 200 → 4 (ilk coin 100); Wi-Fi numarası sürsün; önce Wi-Fi; eşik ×1,5; yeni fiyat tablosu; Otomasyon Merkezi'ne k1, masaüstü uygulaması olsun" → v108.

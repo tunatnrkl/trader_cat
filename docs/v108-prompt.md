@@ -64,18 +64,18 @@ Smoke tam geçer. Sim: 12 tohum, iki oyuncu tipi, dört koşu da biter. TR/EN, m
 # a2 — koda bağlı hâli
 
 ## Ölçüm: tablo süreyi nasıl değiştiriyor? (deneme kopyası, `index.html`'e dokunulmadan)
-Toplam süre, dk. v107 12 tohum; v108 denemesi 2 tohum (kesin sonuç uygulamadan sonra 12 tohumla yazılır).
+Toplam süre, dk. İkisi de 12 tohum, uygulanmış oyunla; dört koşunun hepsi 12/12 bitiyor.
 
 | | koşu 1 | koşu 2 | koşu 3 | koşu 4 | toplam |
 |---|---|---|---|---|---|
 | Ortalama, v107 | 122 | 157 | 201 | 199 | 679 |
-| Ortalama, v108 | 159 | 204 | 222 | 150 | 735 |
+| Ortalama, v108 | 173 | 208 | 219 | 159 | 760 |
 | İyi, v107 | 70 | 109 | 137 | 143 | 459 |
-| İyi, v108 | 80 | 88 | 98 | ölçülecek | — |
+| İyi, v108 | 81 | 90 | 97 | 76 | 343 |
 
 - Coin eşikleri çok düşüyor (v107'de koşu 4'ün son coinlerinde fiyatın yüzlerce katıydı). Yükseltmeler pahalanıyor (Ember: x'in 36 katından 54 katına). İkisi birbirini dengeliyor.
 - Uzayan yer: 64 dönümlü ilk grafikte 200 ms ping oynatmıyor; oyuncu yeni coinde önce ~8x tutarında Wi-Fi + Volatilite alıyor. Emir kullanıcının; değiştirilmez.
-- İkram çubuğu bekleyişi uzatıyor: Taze Su iyi oyuncuda 17 → ~24 dk, Süt ortalama oyuncuda 25 → ~61 dk. İkram fiyatı emirde yok, dokunulmaz; raporda söylenir.
+- İkram çubuğu bekleyişi uzatıyor: Taze Su iyi oyuncuda 17 → 23 dk; Süt iyi 33, ortalama 64 dk; Ton Balığı iyi 42, ortalama 65 dk. İkram fiyatı emirde yok, dokunulmaz; raporda söylenir.
 - Sim oyuncusunun alım kuralı değişir: v107 modeli "kazancı hemen artırmayan" yükseltmeyi almıyordu ve 390 dk'lık sahte süre veriyordu. Yeni kural: sıradaki yükseltme parası yetince alınır (`SIRA108`).
 
 ## A. Kod yerleri

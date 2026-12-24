@@ -74,7 +74,7 @@ sc('19-sticker-duzenle', async (p) => {
   await ev(p, BASE); await ev(p, () => { S.cos.shop = 1; S.cos.own = Object.assign(S.cos.own || {}, { spati: 1, skalp: 1, sroket: 1 }); S.cos.stk = [{ id: 'spati', x: .08, y: .9, r: -8 }, { id: 'skalp', x: .93, y: .93, r: 6 }, { id: 'sroket', x: .5, y: .97, r: 0 }]; save(); applyCos(); stkEdit(true) }); await W(p, 600);
 });
 sc('20-otomasyon-merkezi', async (p) => {
-  await ev(p, BASE); await ev(p, () => { S.spc = 1; S.rb = [{ ci: 5, a: 4, v: 2, h: [1, 1, -1, 1, 1, -1, 1, 1], e: 0 }, { ci: 6, a: 2, v: 1, h: [1, -1, 1, 1], e: 0 }]; try { RBK = '' } catch (e) { } setView('auto'); ui(); }); await W(p, 900);
+  await ev(p, BASE); await ev(p, () => { S.spc = 1; S.rb = [{ ci: 5, a: 4, v: 2, h: [1, 1, -1, 1, 1, -1, 1, 1], e: 0 }, { ci: 6, a: 2, v: 1, h: [1, -1, 1, 1], e: 0 }]; try { RBK = '' } catch (e) { } S.rw = P('5M'); v108.sync(); openApp79('oto'); ui(); }); await W(p, 900);
 });
 sc('21-ayarlar', async (p) => { await ev(p, BASE); await ev(p, () => { G.mod = 's'; renderMod() }); await W(p, 500); });
 sc('22-rapor', async (p) => {

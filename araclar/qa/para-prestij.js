@@ -19,17 +19,15 @@ const { chromium } = require('playwright');
       /* koşu r sonu: Katalog 1..r+1 açık, birkaç yıldız, ikram alınmış */
       S.pr = r; S.pz = 0; S.over = 0; econSync();
       const cf = E.cf, last = 5 * r + 4;
-      /* Hatıra fiyatları: katalog < r yarı fiyat ve cf yok; yeni katalog cf'li */
-      if (r >= 1) {
-        const c0 = COINS[1], cN = COINS[5 * r + 1];
-        const hk = BigInt(Math.round(HATC * (E.hd || 1) * 1000));
-        bad(`Koşu ${r + 1}: Hatıra coin (${c0.n}) yükseltmesi c0×${HATC}`, c0.costs[0] === sig2(c0.c0[0] * hk / 1000n), cp(c0.costs[0]) + ' vs ' + cp(sig2(c0.c0[0] * hk / 1000n)));
-        bad(`Koşu ${r + 1}: yeni coin (${cN.n}) yükseltmesi c0×cf`, cN.costs[0] === sig2(cN.c0[0] * BigInt(Math.round(cf * 1000)) / 1000n), cp(cN.costs[0]));
-        bad(`Koşu ${r + 1}: Hatıra kaldıraç fiyatı yeni katalogdan ucuz oranda`, levC(c0, 1) < sig2(c0.p * 2n * BigInt(Math.round(cf * 1000)) / 1000n) || cf === 1, cp(levC(c0, 1)));
-        bad(`Koşu ${r + 1}: Hatıra coin eşiği (needU) yeni coinden oransal olarak düşük`, Number(needU(r, 1, E) * 10000n / COINS[1].p) < Number(needU(r, 5 * r + 1, E) * 10000n / COINS[5 * r + 1].p) * 1.0, Number(needU(r, 1, E) * 100n / COINS[1].p) + '% vs ' + Number(needU(r, 5 * r + 1, E) * 100n / COINS[5 * r + 1].p) + '%');
+      /* v108: yükseltme fiyatı her katalog ve koşuda coin fiyatının sabit katı; eşik fiyatın 1,5 katı */
+      const oran = (v, p, k) => Math.abs(Number(v * 10000n / p) / 10000 - k) <= k * .06;
+      for (const i of r >= 1 ? [1, 5 * r + 1] : [1]) {
+        const c = COINS[i], W = [.2, .3, .5, .7, 1.1, 1.6, 2.4, 4], V = [.5, 1.2, 2.7, 3.5];
+        bad(`Koşu ${r + 1}: ${c.n} Wi-Fi/Volatilite/Kaldıraç fiyatları tabloda`, c.ac.every((v, j) => big(v) && oran(v, c.p, W[j])) && c.costs.length === 4 && c.costs.every((v, j) => oran(v, c.p, V[j])) && [5n, 10n, 20n].every((k, j) => levC(c, j + 1) === c.p * k), c.ac.concat(c.costs).map(cp).join(' '));
+        bad(`Koşu ${r + 1}: ${c.n} eşiği fiyatın 1,5 katı`, needU(r, i, E) === c.p * 3n / 2n, cp(needU(r, i, E)));
       }
       bad(`Koşu ${r + 1}: ikram fiyatı ITEMP[${r}] = $${cp(ITEMP[r])}`, FOOD === ITEMP[r] && big(FOOD), cp(FOOD));
-      bad(`Koşu ${r + 1}: ikram eşiği 0 (boss açılınca görünür)`, needF(r, E) === 0n, String(needF(r, E)));
+      bad(`Koşu ${r + 1}: ikram eşiği fiyatın 1,5 katı (Altın Mama'da eşik yok)`, needF(r, E) === (r < 3 ? ITEMP[r] * 3n / 2n : 0n), cp(needF(r, E)));
       /* ikram fiyatı / son boss fiyatı oranı */
       out.push({ k: `Koşu ${r + 1}: ikram / son boss fiyatı`, ok: true, d: (Number(ITEMP[r]) / Number(COINS[last].p)).toFixed(1) + '×  (ikram $' + cp(ITEMP[r]) + ', boss $' + cp(COINS[last].p) + ')' });
       /* prestij: Pati hesabı */
