@@ -238,7 +238,7 @@ Satır numaraları yaklaşıktır, `grep -n` ile doğrulanır.
 
 ### Kayıt
 - Anahtar ve sürüm (53) değişmez. Yeni alanlar: `S.rb[].l`, `S.v109={g:1}`. Göç bir kez çalışır.
-- Eski robot, doğruluk ve kaldıracını geçmeyen en yüksek seviyeye çevrilir (doğruluk 10 ve 4x → Sv 7). Aynı coindeki robotlardan ilki orada kalır, diğerleri robotu olmayan en pahalı açık coinlere geçer. Yer kalmazsa ödediği para iade edilir.
+- Eski robot, turdaki kazancı eskisinin altında kalmayan en düşük seviyeye çevrilir (doğruluk 10 ve 4x → Sv 7; doğruluk 10 ve 1x → Sv 4). Aynı coindeki robotlardan ilki orada kalır, diğerleri robotu olmayan en pahalı açık coinlere geçer. Yer kalmazsa ödediği para iade edilir.
 - `S.tc` 5 ya da 6 olan oyuncu bu koşuda hızını korur. Bobby seviyeleri aynen kalır. `S.bl` ve `S.bc` okunur; kap seviyesi, ikisinin altında kalmayan en düşük seviyedir.
 - Robot adları (`S.v108.nm`) sırayla yeni robotlara taşınır. Para BigInt; oranlar binde tam sayı.
 
