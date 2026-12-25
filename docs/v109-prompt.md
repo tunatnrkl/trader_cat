@@ -2,17 +2,18 @@
 
 Durum: yalnız prompt. Oyun kodu değişmedi; "uygula" denince uygulanır. Sayılar oyunun ayrı bir kopyasında ölçüldü (bölüm 9).
 Sürüm 2 (kullanıcı 12-25): Otomasyon Merkezi **3. katalogun ortasında** açılır; robot sayısı ve bütün serbest fiyatlar buna göre yenilendi.
+Sürüm 3 (kullanıcı 12-25): ilk robot pahalılaştı; seviye robot robot değil **bütün ekip için** alınır ve Wi-Fi ile Volatilite şartına bağlıdır.
 
 ## 1. Amaç
 1. Su, süt ve ton balığı alındığında önce kedinin kabına dökülür. Sonra pencereden mahalleye çıkılır ve aç hayvanların boş kapları o ikramla doldurulur. Her katalog böyle biter.
-2. Otomasyon 3. katalogun ortasında gelir; merkez açılır açılmaz ilk robota para yeter ve fiyatlar coinle birlikte büyür.
+2. Otomasyon 3. katalogun ortasında gelir; ilk robot merkezin yarı fiyatıdır; ekip, coinlerin Wi-Fi ve Volatilite seviyesiyle birlikte güçlenir.
 3. Dördüncü katalogda elle işlem yapmak zorunlu olmaz. Oyuncu yalnız seviye alır; işlemi robotlar, boss'u Bobby yapar.
 4. Coin fiyatı, coin yükseltmeleri (Wi-Fi, Volatilite, Kaldıraç) ve 1,5 kat eşik **değişmez**. Diğer bütün fiyatlar serbesttir.
 
 ### Kullanıcı cümlelerinin yorumu
 | Cümle | Yorum |
 |---|---|
-| "ilk coini otomasyonu açtıktan sonra alalım" | Merkez boş açılır. İlk iş 3. katalogun ilk coini Aurora'nın robotunu almaktır ve o anda parası yeter |
+| "ilk coini otomasyonu açtıktan sonra alalım" | Merkez boş açılır. İlk iş 3. katalogun ilk coini Aurora'nın robotunu almaktır ($25T, merkezin yarısı) |
 | "3. katalog ortasında açılacak" | 3. katalogun üçüncü coini **Nebula** açılınca |
 | "son boss coini sadece Bobby ile" | Robotlar hiçbir boss coinde çalışmaz (bugünkü kural). Big Bang'i kendi kendine oynayan yalnız Bobby'dir. Oyuncunun elle oynaması yasaklanmaz |
 | "coin yükseltme fiyatları hariç hepsini" | Merkez, robot, Bobby, kap, Oto-Tur, kapsül ve ikram fiyatları bu belgeyle belirlenir |
@@ -31,52 +32,71 @@ Sürüm 2 (kullanıcı 12-25): Otomasyon Merkezi **3. katalogun ortasında** aç
 ## 3. Yeni kurgu: 3. ve 4. katalogun her coinine bir robot
 **8 robot.** Boss olmayan son sekiz coinin kendi robotu vardır: Aurora, Vortex, Nebula, Cosmos, Eclipse, Pulsar, Singularity, Infinity. Bu sayı seçildi çünkü:
 - Merkez açıldığında ilk iki katalogun coinleri çok ucuz kalır. Onlara robot koymak, kazancı hissedilmeyen sekiz satır demek olurdu.
-- Sekiz robotun hepsi işe yarar. Merkez açılınca üç robot hemen alınabilir, sonra her yeni coin yeni bir robot getirir.
+- Sekiz robotun hepsi işe yarar. Merkez açılınca sırayla üç robot alınır, sonra her yeni coin yeni bir robot getirir.
 - Atölyedeki dört masa aynen kalır, iki salon olur: Kara Delik ve Big Bang katalogları.
 
-Bir robot bir coini oynar, coini değişmez. Coin seçme listesi, doğruluk ve kaldıraç yükseltmeleri kalkar. Robotun tek bir **Seviye 1–10** çizgisi ve tek düğmesi vardır.
+Bir robot bir coini oynar, coini değişmez. Coin seçme listesi, robot başına doğruluk ve kaldıraç yükseltmeleri kalkar. Robotların kendi seviyesi yoktur; hepsi tek bir **Ekip Seviyesi** ile birlikte güçlenir. Atölyede bu yüzden iki tür alım vardır: yeni robot ve ekip seviyesi.
 
-### 3.1 Seviyeler
-Kazanç, robotun bir turda (15 sn işlem, 1 sn ara) getirdiği net paranın coin fiyatına oranıdır. Pulsar'da, volatilite en üst seviyedeyken, prestij ve ağaç katkısı olmadan ölçüldü.
+### 3.1 Ekip seviyesi ne verir?
+Satırlar bütün robotlara aynı anda uygulanır. Kazanç, tek robotun bir turda (15 sn işlem, 1 sn ara) getirdiği net paranın coin fiyatına oranıdır. Pulsar'da, volatilite en üst seviyedeyken, prestij ve ağaç katkısı olmadan ölçüldü.
 
 | Sv | Doğruluk | Kaldıraç | Turda kazanç | Oyuncunun gördüğü cümle |
 |---|---|---|---|---|
-| 1 | 3 | 1x | 0,18 | İşe yeni başladı. |
-| 2 | 5 | 1x | 0,26 | Dipleri daha iyi görüyor. |
-| 3 | 5 | 2x | 0,53 | 2x kaldıraçla çalışıyor. |
-| 4 | 7 | 2x | 0,72 | Daha çok işlem yapıyor. |
-| 5 | 6 | 4x | 1,23 | 4x kaldıraçla çalışıyor. |
-| 6 | 8 | 4x | 1,69 | Tepeyi kaçırmıyor. |
-| 7 | 10 | 4x | 2,42 | Neredeyse hiç yanılmıyor. |
-| 8 | 8 | 8x | 3,65 | 8x kaldıraçla çalışıyor. |
-| 9 | 9 | 8x | 4,20 | Eli iyice alıştı. |
-| 10 | 10 | 8x | 4,74 | Usta oldu. Bütün ekip %4 fazla kazanıyor. |
+| 1 | 3 | 1x | 0,18 | İşe yeni başladılar. |
+| 2 | 5 | 1x | 0,26 | Dipleri daha iyi görüyorlar. |
+| 3 | 5 | 2x | 0,53 | 2x kaldıraçla çalışıyorlar. |
+| 4 | 7 | 2x | 0,72 | Daha çok işlem yapıyorlar. |
+| 5 | 6 | 4x | 1,23 | 4x kaldıraçla çalışıyorlar. |
+| 6 | 8 | 4x | 1,69 | Tepeyi kaçırmıyorlar. |
+| 7 | 10 | 4x | 2,42 | Neredeyse hiç yanılmıyorlar. |
+| 8 | 8 | 8x | 3,65 | 8x kaldıraçla çalışıyorlar. |
+| 9 | 9 | 8x | 4,20 | Elleri iyice alıştı. |
+| 10 | 10 | 8x | 4,74 | Ekip ustalaştı. |
 
-**Usta kuralı:** 10. seviyedeki her robot, bütün robotların kazancını %4 artırır (8 ustada +%32). Böylece Aurora'nın robotunu bitirmek 4. katalogda da işe yarar.
+Eski robotlar yeni seviyeyle birlikte güçlendiği için ayrıca ekip bonusu yoktur.
 
 Ekranda doğruluk sayısı gösterilmez; yalnız kaldıraç ve ortalama kazanç yazılır.
 
-### 3.2 Fiyat kuralı
-`robot seviyesi = coin fiyatı × seviye oranı × katalog katsayısı`
-- Seviye oranı: **0,5 / 0,8 / 1,2 / 2 / 3 / 4,5 / 6,5 / 9 / 12 / 16** (toplam 55,5)
-- Katalog katsayısı: 3. katalog **5**, 4. katalog **25**. Kapsül hızı, prestij ve ağaç 4. katalogda kazancı büyüttüğü için katsayı artar.
+### 3.2 Robot fiyatları
+Robotlar coin sırasıyla alınır; Aurora alınmadan Vortex'in düğmesi çıkmaz.
 
-| Coin | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Toplam |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Aurora | $2T | $3.2T | $4.8T | $8T | $12T | $18T | $26T | $36T | $48T | $64T | $222T |
-| Vortex | $25T | $40T | $60T | $100T | $150T | $225T | $325T | $450T | $600T | $800T | $2.77Qa |
-| Nebula | $312.5T | $500T | $750T | $1.25Qa | $1.88Qa | $2.81Qa | $4.06Qa | $5.62Qa | $7.5Qa | $10Qa | $34.69Qa |
-| Cosmos | $4Qa | $6.4Qa | $9.6Qa | $16Qa | $24Qa | $36Qa | $52Qa | $72Qa | $96Qa | $128Qa | $444Qa |
-| Eclipse | $3.12Qi | $5Qi | $7.5Qi | $12.5Qi | $18.75Qi | $28.12Qi | $40.62Qi | $56.25Qi | $75Qi | $100Qi | $346.88Qi |
-| Pulsar | $40Qi | $64Qi | $96Qi | $160Qi | $240Qi | $360Qi | $520Qi | $720Qi | $960Qi | $1.28Sx | $4.44Sx |
-| Singularity | $500Qi | $800Qi | $1.2Sx | $2Sx | $3Sx | $4.5Sx | $6.5Sx | $9Sx | $12Sx | $16Sx | $55.5Sx |
-| Infinity | $6.25Sx | $10Sx | $15Sx | $25Sx | $37.5Sx | $56.25Sx | $81.25Sx | $112.5Sx | $150Sx | $200Sx | $693.75Sx |
+| Robot | Fiyat | Merkeze ya da coine göre |
+|---|---|---|
+| Merkez | $50T | |
+| Aurora | $25T | Merkezin yarısı (önceki taslakta $2T) |
+| Vortex | $100T | Coinin 10 katı |
+| Nebula | $500T | Coinin 4 katı |
+| Cosmos | $8Qa | Coinin 5 katı |
+| Eclipse | $5Qi | Coinin 20 katı |
+| Pulsar | $64Qi | Coinin 20 katı |
+| Singularity | $800Qi | Coinin 20 katı |
+| Infinity | $10Sx | Coinin 20 katı |
 
-Kapsül 3x iken 3. katalogda bir seviye, prestij ve ağaç katkısı sayılmadan yaklaşık 1–5 dakikada kendini öder; 9 ve 10 yaklaşık 10–13 dakika sürer. Uygularken 9 ve 10 daha uzun ölçülür, gerekirse ucuzlatılır.
+Aurora robotu tek başına yavaş öder; asıl değeri ekip seviyesini açmasıdır. Bu bilerek böyledir: ilk robot ciddi bir karar gibi hissettirir.
+
+### 3.2b Ekip seviyesinin fiyatı ve şartı
+Parası olan seviye alamaz; önce o coinin interneti ve grafiği hazır olmalıdır. Böylece robotlar oyuncunun önüne geçemez, coinle birlikte büyür.
+
+| Ekip Sv | Fiyat | Şart: coin | Wi-Fi (coin içinde) | Ekranda yazan Wi-Fi | Volatilite |
+|---|---|---|---|---|---|
+| 2 | $250T | Nebula | 2/8 | Sv 98 | Sv 2 |
+| 3 | $750T | Nebula | 4/8 | Sv 100 | Sv 3 |
+| 4 | $2.5Qa | Nebula | 8/8 | Sv 104 | Sv 5 |
+| 5 | $16Qa | Cosmos | 6/8 | Sv 110 | Sv 4 |
+| 6 | $80Qa | Cosmos | 8/8 | Sv 112 | Sv 5 |
+| 7 | $50Qi | Eclipse | 8/8 | Sv 128 | Sv 4 |
+| 8 | $800Qi | Pulsar | 8/8 | Sv 136 | Sv 5 |
+| 9 | $10Sx | Singularity | 8/8 | Sv 144 | Sv 5 |
+| 10 | $125Sx | Infinity | 8/8 | Sv 152 | Sv 5 |
+
+- 3. koşuda en çok 6. seviye alınabilir; 7–10 yalnız 4. katalogla açılır.
+- Ekranda Wi-Fi numarası coinler boyunca sürdüğü için şart da oyuncunun gördüğü sayıyla yazılır, "8/8" yazılmaz.
+- Şart eksikse düğme yerine tek cümle: "Nebula'da Wi-Fi Sv 100 ve Volatilite Sv 3 gerekli." Dokununca o coine götürür. Tamamlanan şart cümleden düşer.
+- Şart yalnız alım anında bakılır; prestij dışında seviye geri düşmez.
 
 ### 3.3 Merkezin açılışı
 - Uygulamalar'da **Nebula açılınca** görünür, fiyatı **$50T** (Nebula fiyatının 0,4 katı). Nebula'yı açan oyuncu $187,5T kâr etmiş olur; merkez bunun yaklaşık dörtte biridir.
-- İndirilince atölye ışığı yanar, dört masa boştur. Kedi: "Önce Aurora için bir robot tutalım." Yalnız Aurora masasında düğme vardır: "Robotu al $2T". Hemen ardından Vortex ve Nebula masaları açılır.
+- İndirilince atölye ışığı yanar, dört masa boştur. Kedi: "Önce Aurora için bir robot tutalım." Yalnız Aurora masasında düğme vardır: "Robotu al $25T". Sonra sıra Vortex masasına geçer. İlk ekip seviyesi düğmesi ilk robotla birlikte görünür.
 - Sandık düşer, robot çıkar, kendi ekranını açar, ilk turuna başlar. Bu an 3 saniyedir ve dokununca geçer.
 - Robot alınırken cepten bir kez coin fiyatının 2 katı kasaya konur. Bu para harcanmaz. Düğmenin altında yazar: "Ayrıca $1.6T kasaya geçer."
 - 4. koşuda merkez yine Nebula'da gelir. Robot Atölyesi (`ot6`) alınmışsa koşunun başından hazırdır; robotlar Aurora açılınca başlar.
@@ -96,9 +116,9 @@ Kapsül 3x iken 3. katalogda bir seviye, prestij ve ağaç katkısı sayılmadan
 | 3 | Yarısına kadar aynı; Nebula'da robotlar gelir | Merkez, 4 robot, kapsül 3x, Bobby kendi yer |
 | 4 | Son katalogda yalnız seviye alırsın | 8 robot, kapsül 4x, boss'ta Bobby |
 
-- **Hepsini yükselt:** 4 robottan sonra atölyede görünür. En ucuz sıradaki seviyeden başlayıp parası yettiği kadar alır, cepte son açılan coinin 3 katını bırakır. Düğmede ödenecek toplam yazar. Coin yükseltmesi almaz. (Koşu 4'te 80 seviye var; tek tek basmak iş olur.)
+- **Tek düğme:** Bir koşuda en çok 8 robot ve 9 ekip seviyesi alınır; seksen ayrı basış ve "Hepsini yükselt" düğmesi yoktur.
 - **Boss açılınca** kedi bir kez söyler: "Robotlar buna yanaşmıyor. Bobby halleder." Oto-Tur kapalıysa aynı balonda açma düğmesi çıkar.
-- Oyuncu elle oynarsa yine daha hızlıdır: koşu 4 elle 111, son katalogda elle işlemsiz 146 dakika. Oynamak ödüllüdür, zorunlu değildir.
+- Oyuncu elle oynarsa yine daha hızlıdır: koşu 4 elle 121, son katalogda elle işlemsiz 125 dakika. Oynamak ödüllüdür, zorunlu değildir.
 
 ## 5. Diğer fiyatlar
 ### 5.1 Zaman Kapsülü
@@ -150,8 +170,8 @@ Model Bobby'yi hep tok sayar. Bu yüzden 3. seviye, elle işlemsiz oyunun şart�
 |---|---|---|---|
 | Taze Su | $24M | $2.5M | 38 → 20 dk, 23 → 11 dk |
 | Süt | $31T | $4T | 64 → 19 dk, 33 → 12 dk |
-| Ton Balığı | $28Qi | $4Qi | 65 → 18 dk, 42 → 14 dk |
-| Altın Mama | $20Sp | $2Sp | 40 → 18 dk, 25 → 10 dk |
+| Ton Balığı | $28Qi | $4Qi | 65 → 20 dk, 42 → 15 dk |
+| Altın Mama | $20Sp | $2Sp | 40 → 17 dk, 25 → 8 dk |
 
 İlk üçünün çubuğu fiyatın 1,5 katıdır; Altın Mama'da çubuk yoktur.
 
@@ -160,9 +180,9 @@ Pati fiyatları ve sırası değişmez; yalnız robotla ilgili etkiler yeni yap�
 
 | Düğüm | Yeni etki |
 |---|---|
-| Robot Atölyesi `ot6` | Merkezi bir kez açmış oyuncuda işler (4. koşu). 1: merkez hazır. 2: Aurora'nın robotu 4. seviyede başlar. Kartında "4. koşuda işe yarar" yazar |
-| Titiz Robotlar `ot7` | Robot alımı ve seviyeleri her seviyede %15 ucuz |
-| Robot Bakımı `ot12` | Usta payı %4 yerine %5, sonra %6 |
+| Robot Atölyesi `ot6` | Merkezi bir kez açmış oyuncuda işler (4. koşu). 1: merkez hazır. 2: Aurora'nın robotu Aurora açılınca bedava gelir. Kartında "4. koşuda işe yarar" yazar |
+| Titiz Robotlar `ot7` | Robot alımı her seviyede %15 ucuz |
+| Robot Bakımı `ot12` | Ekip seviyeleri her seviyede %20 ucuz |
 | Akıllı Kemik `ot9` | Aynı; kap 3. seviyeye gelene kadar işe yarar |
 | Yıldız Avcısı `ot8`, Oto-Tur `ot3`, `ot11`, Asistan `ot5` | Aynı |
 
@@ -170,10 +190,11 @@ Pati fiyatları ve sırası değişmez; yalnız robotla ilgili etkiler yeni yap�
 Tek çizilmiş oda, iki salon. Uygulama çerçevesi, gümüş yapı ve bugünkü piksel sahne kalır.
 
 - **Salonlar:** arka duvardaki kapıdan yan salona geçilir. Kapının üstünde el yazısıyla katalog adı yazar. 4. katalog açılmadan ikinci kapı kapalıdır, ışığı yanmaz. Telefonda sahneyi kaydırmak da salon değiştirir.
-- **Masa:** robotun ekranında kendi coininin grafiği akar. Robot alınmamışsa örtülü masa, coin açılmamışsa boş zemin görünür. Usta robotun masasında pirinç lamba yanar.
-- **Sahnenin altı:** seçili robot için düz iki satır ve tek düğme. Örnek: el yazısı "Vida", altında "Aurora coininde çalışıyor, 6. seviye. Turda ortalama $1.4T kazandırıyor." Düğme: "Yükselt $26T". Yanında sıradaki seviyenin cümlesi.
+- **Masa:** robotun ekranında kendi coininin grafiği akar. Robot alınmamışsa örtülü masa, coin açılmamışsa boş zemin görünür. Ekip seviyesi yükselince bütün robotlar aynı anda başını kaldırır; 10. seviyede masalarda pirinç lambalar yanar.
+- **Sahnenin altı, sol:** seçili robot. El yazısı "Vida", altında "Aurora coininde çalışıyor. Turda ortalama $425B kazandırıyor." Alınmamışsa "Robotu al $100T".
+- **Sahnenin altı, sağ:** ekip. "Ekip 3. seviyede, 2x kaldıraçla çalışıyor." Altında sıradaki seviyenin cümlesi ve düğme "Ekibi yükselt $2.5Qa", şart eksikse şart cümlesi.
 - **Üst satır:** "3 robot çalışıyor, dakikada $90T getiriyor." Bobby'nin geliri buna girmez.
-- **Zorlanmayan sıra:** en kısa sürede kendini ödeyecek robot sahnede el kaldırır. Rozet ve sayı yok.
+- **Hazır olunca:** ekip seviyesinin şartı ve parası tamamsa robotlardan biri el kaldırır. Rozet ve sayı yok.
 - **Adlar:** Vida, Somun, Çark, Pil (var olan), Yay, Conta, Kablo, Rulman. Oyuncu adı değiştirebilir.
 - Vardiya defteri, ayın elemanı, şalter, Bobby ziyareti ve atölye sesi kalır. Defter tek tur yerine dakikada bir özet yazar; 8 robotla satır yağmuru olmaz.
 
@@ -219,22 +240,22 @@ Satır numaraları yaklaşıktır, `grep -n` ile doğrulanır.
 
 | Konu | Yer | Yapılacak |
 |---|---|---|
-| Robot tabloları | saf bölüm ~4798–4804: `SPCP, RMAX, RSLOT, RACCC, RLEVC, RVMAX` | `RL109` (doğruluk, kaldıraç), `RPR109` (oran, binde), `RK109=[0,0,5,25]`, `robC(ci,sv)`, `USTA=4`, `SPCP` $50T, açılma şartı `S.open[12]`; `RVMAX` 4; eskiler silinir |
+| Robot tabloları | saf bölüm ~4798–4804: `SPCP, RMAX, RSLOT, RACCC, RLEVC, RVMAX` | `RL109` (doğruluk, kaldıraç), `RH109` (8 robot fiyatı), `ET109` (ekip seviyesi: coin, Wi-Fi, Volatilite, fiyat), `etOk109(sv)`, `SPCP` $50T, açılma şartı `S.open[12]`; `RVMAX` 4; eskiler silinir |
 | Kapsül | `TCC` ~4808, `tcu` 5377, `spd` 6204 | 3 seviye; robot motoru `spd()` yerine `S.tc` kullanır |
 | Bobby | `RC`, `rlcost` 4794–4796, `BONEC/CAPC` 4901, `bup/cpup` 5372 | tablo 5.2 ve 5.3 |
 | İkram | `ITEMP` ~4893 | 4M, 5T, 4Qi, 2Sp; `UFD` ve `SOFT` aynı |
-| Motor | `robStart, rOpen, rSettle, robEnd, robTick` 5611–5629 | `S.rb` kaydına `l` (seviye); `a` ve `v` seviyeden okunur. İşlem yine `calculateTradeResult` ile. Usta payı `tmod('robot')` içinde, yalnız kâra |
-| Alım | `robAct` 5634, `robSetCoin` 5630 | `radd` coin alır, `rlv` seviye; `racc/rkal`, coin seçimi kalkar |
+| Motor | `robStart, rOpen, rSettle, robEnd, robTick` 5611–5629 | `a` ve `v` ekip seviyesinden okunur (`S.v109.et`); yükseltme sıradaki turda geçerli olur. İşlem yine `calculateTradeResult` ile |
+| Alım | `robAct` 5634, `robSetCoin` 5630 | `radd` sıradaki coinin robotunu, `eup` ekip seviyesini alır; `racc/rkal`, coin seçimi kalkar. Şart `S.an[ci]` ve `S.cl[ci]` ile denetlenir |
 | Kasa | ~14382–14392 | 3.4 kuralı |
-| Ekran | `room108/draw108/bot108/scr108/left108/right108` | salon kaydırma, tek düğme, `Hepsini yükselt` |
+| Ekran | `room108/draw108/bot108/scr108/left108/right108` | salon kaydırma, robot ve ekip satırı |
 | Ağaç | `TREE` 4853–4859, `econ`, 6751, 14355 | 5.5 |
 | Başarımlar | 8718, 8719, 10311 | "4 robot" sözleri aynı; `every([0,1,2,3])` yerine herhangi 4 robot |
 | Sokak | `prestigeFeed` 6820, `pourSeq`, `win83` 13349, `opPrep103/opCast103/bowlE103` | yeni `st109Start(r,cb)`: `pourSeq` ile `runSummary` arasına girer; açılışın sahnesini, kaplarını ve hayvanlarını kullanır |
-| Sim | `araclar/denge/sim.js` | 3. ve 4. katalogda coin başına robot, seviye alımı, kasa kuralı, `yonetici` tipi |
+| Sim | `araclar/denge/sim.js` | 3. ve 4. katalogda coin başına robot, ekip seviyesi ve şartı, kasa kuralı, `yonetici` tipi |
 
 ### Kayıt
-- Anahtar ve sürüm (53) değişmez. Yeni alanlar: `S.rb[].l`, `S.v109={g:1}`. Göç bir kez çalışır.
-- **Nebula açıksa** merkez kalır. Eski robot, turdaki kazancı eskisinin altında kalmayan en düşük seviyeye çevrilir (doğruluk 10 ve 4x → Sv 7; doğruluk 10 ve 1x → Sv 4). Robotlar 3. ve 4. katalogun açık coinlerine en pahalıdan başlayarak dağılır; yer bulamayanın ödenen parası iade edilir.
+- Anahtar ve sürüm (53) değişmez. Yeni alanlar: `S.v109={g:1,et:1}` (`et` = ekip seviyesi, koşuda sıfırlanır). Göç bir kez çalışır.
+- **Nebula açıksa** merkez kalır. Ekip seviyesi, en güçlü eski robotun turdaki kazancının altında kalmayan en düşük seviye olur (doğruluk 10 ve 4x → Sv 7; doğruluk 10 ve 1x → Sv 4); bu bir kerelik geçişte şart aranmaz. Robotlar 3. ve 4. katalogun açık coinlerine en pahalıdan başlayarak dağılır; yer bulamayanın ödenen parası iade edilir.
 - **Nebula açık değilse** merkez kapanır. Merkez, robotlar ve yükseltmeler için o koşuda ödenen para ile kasadaki para kuruşu kuruşuna cebe döner. Kedi bir kez söyler: "Robotlar Nebula açılınca dönecek, paranı geri verdiler." İade coin eşiğine sayılmaz. Eski fiyat tabloları yalnız bu hesap için göç bölümünde durur.
 - `S.tc` 5 ya da 6 olan oyuncu bu koşuda hızını korur. Bobby seviyeleri aynen kalır. `S.bl` ve `S.bc` okunur; kap seviyesi, ikisinin altında kalmayan en düşük seviyedir.
 - Robot adları (`S.v108.nm`) sırayla yeni robotlara taşınır. Para BigInt; oranlar binde tam sayı.
@@ -253,54 +274,58 @@ Satır numaraları yaklaşıktır, `grep -n` ile doğrulanır.
 | 4. koşuda işe yarar. | Useful in run 4. |
 | Robotu al | Hire the robot |
 | Ayrıca {x} kasaya geçer. | {x} also goes into the safe. |
-| {c} coininde çalışıyor, {n}. seviye. | Working on {c}, level {n}. |
+| {c} coininde çalışıyor. | Working on {c}. |
+| Ekip {n}. seviyede. | The team is at level {n}. |
+| Ekibi yükselt | Upgrade the team |
+| {c} coininde Wi-Fi Sv {a} ve Volatilite Sv {b} gerekli. | {c} needs Wi-Fi Lv {a} and Volatility Lv {b}. |
 | Turda ortalama {x} kazandırıyor. | Earns about {x} per round. |
 | {n} robot çalışıyor, dakikada {x} getiriyor. | {n} robots at work, earning {x} a minute. |
-| Hepsini yükselt | Upgrade them all |
 | Robotlar buna yanaşmıyor. Bobby halleder. | The robots won't touch this one. Bobby will handle it. |
 | Bobby'nin kabı | Bobby's bowl |
 | Artık acıkınca kendisi yiyor. | He now eats by himself when he's hungry. |
-| Usta oldu. Bütün ekip %4 fazla kazanıyor. | A master now. The whole team earns 4% more. |
+| Ekip ustalaştı. | The team has mastered it. |
 
 ## 9. Ölçüm (12 tohum, dakika)
 | Oyuncu | Koşu 1 | Koşu 2 | Koşu 3 | Koşu 4 | Toplam |
 |---|---|---|---|---|---|
 | Ortalama, bugün | 173 | 208 | 219 | 159 | 760 |
-| Ortalama, v109 | 148 | 179 | 157 | 111 | 595 |
+| Ortalama, v109 | 148 | 179 | 168 | 121 | 616 |
 | İyi, bugün | 81 | 90 | 97 | 76 | 343 |
-| İyi, v109 | 71 | 70 | 65 | 67 | 273 |
-| Katalog 4'te elle işlem yok, v109 | | | | 146 | |
+| İyi, v109 | 71 | 70 | 64 | 61 | 265 |
+| Katalog 4'te elle işlem yok, v109 | | | | 125 | |
 
 - Bütün koşular 12/12 bitiyor.
-- Robotların gelir payı ortalama oyuncuda koşu 3'te %36, koşu 4'te %40; son katalogda elle oynamayanda %25, gerisi Bobby.
-- Merkez ortalama oyuncuda koşu 3'ün yaklaşık 115. dakikasında gelir. Merkez alındıktan sonra ilk robot 1 dakika içinde alınıyor, sonraki 25 dakikada 40'a yakın robot alımı yapılıyor.
+- Robotların gelir payı ortalama oyuncuda koşu 3'te %18, koşu 4'te %37; son katalogda elle oynamayanda %21, gerisi Bobby.
+- Merkez ortalama oyuncuda koşu 3'ün yaklaşık 115. dakikasında gelir. Örnek bir oyun: Aurora robotu merkezden hemen sonra, Vortex 9, Nebula 14 dakika sonra; ekip 2. seviye 15., 6. seviye 33. dakikada.
+- Şartlar işe yarıyor: 4. katalogda 7–10. seviyeler coinler açıldıkça geliyor, hepsi birden alınamıyor.
+- Model, parası yeten oyuncunun sıradaki robotu ve şart için gereken Wi-Fi ile Volatiliteyi aldığını varsayar.
 - **Bilinen bedel 1:** ilk koşudaki Nova beklemesi 55 dakikada kalır; robotlar artık o boşluğu dolduramaz. Bunu coin yükseltme fiyatları belirliyor, onlar kullanıcının tablosu.
 - **Bilinen bedel 2:** oyun ortalama oyuncuda beşte bir kısalır; sebebi ucuzlayan ikramlar, Bobby ve öne gelen kapsüldür.
-- **Zayıf nokta:** son katalogda elle hiç oynamayan oyuncu Singularity'yi yaklaşık 28 dakika bekler; uygularken ilk bakılacak yer.
-- **Ölçülmeyen:** Bobby'nin kabı, `ot12`'nin yeni etkisi ve sokak sahnesinin süresi (koşu başına yaklaşık 20 sn). Uygularken modele eklenir.
+- **Zayıf nokta:** son katalogda elle hiç oynamayan oyuncu Singularity'yi yaklaşık 12 dakika bekler; son katalogdaki en uzun coin beklemesi budur.
+- **Ölçülmeyen:** Bobby'nin kabı ve sokak sahnesinin süresi (koşu başına yaklaşık 20 sn). Uygularken modele eklenir.
 
 ## 10. Kabul ölçütleri
-1. Merkez Nebula açılmadan hiçbir yerde görünmez; $50T'ye alınır. Aurora robotu ve kasa parası $3.6T tutar; ilk robot 60 saniye içinde alınabiliyor.
-2. 8 robotun 80 fiyatı 3.2 tablosuyla birebir; düğmede yazan = ödenen.
+1. Merkez Nebula açılmadan hiçbir yerde görünmez; $50T'ye alınır. Aurora robotu $25T, ayrıca kasaya $1.6T; Vortex Aurora'dan önce alınamıyor.
+2. 8 robot ve 9 ekip seviyesinin fiyatı tablolarla birebir; düğmede yazan = ödenen. Şart eksikken para yetse de seviye alınamaz; şartta yazan sayı coin kartında görünen sayıdır.
 3. Hiçbir robot boss coinde işlem açmaz.
 4. Coin yükseltme fiyatları ve 1,5 kat eşik v108 ile bire bir aynı.
 5. Katalog 4'te elle hiç işlem yapmadan, Oto-Tur açıkken Altın Mama alınabiliyor (sim 12/12, tarayıcıda hızlandırılmış bir deneme).
 6. Boss'tan ikrama bekleme ortalama oyuncuda en çok 21, iyi oyuncuda en çok 15 dk.
 7. Dört koşu, iki oyuncu tipi 12/12 bitiyor; ortalama toplam 550–650 dk.
-8. "Hepsini yükselt" cebi son coinin 3 katının altına indirmez.
+8. Ekip seviyesi alınınca bütün robotlar sıradaki turlarında yeni seviyeyle oynar.
 9. Su, süt ve ton balığında sıra: kap, pencere, meydan, beş kap, fiş. Dokunmadan 30 saniyede biter. Altın Mama'da bugünkü final aynen çalışır.
 10. Sahnenin ortasında yenilenen sayfa Koşu Özeti'nden açılır; Pati bir kez verilir.
 11. Eski kayıtlar (v53, v108 ve 4 robotlu, kapsülü 6x olan) hatasız açılır; hiçbir robot zayıflamaz, iade edilen para ödenenle aynıdır.
 12. 8 robot 4x hızda çalışırken en uzun kare 50 ms'yi, kayıt sayısı saniyede 1'i geçmez.
 13. TR/EN, masaüstü ve telefon yatayında taşma yok; yasak listesi denetimi temiz.
 
-Testler: smoke'a "v109 robot fiyatı", "v109 göç", "v109 kasa", "v109 sokak" ve "v109 elle işlemsiz" blokları; `runRobotE2E` ve `para-prestij.js` yeni tabloya göre.
+Testler: smoke'a "v109 robot ve ekip şartı", "v109 göç", "v109 kasa", "v109 sokak" ve "v109 elle işlemsiz" blokları; `runRobotE2E` ve `para-prestij.js` yeni tabloya göre.
 
 ## 11. Uygulama sırası
 1. Saf bölüm ve sim; 12 tohumla tabloyu doğrula. Tutmazsa önce bu belge düzeltilir.
 2. Kayıt göçü ve robot motoru.
 3. Kapsül, Bobby, kap, ikram fiyatları; ağaç etkileri.
-4. Atölye ekranı ve "Hepsini yükselt".
+4. Atölye ekranı, ekip satırı ve şart cümlesi.
 5. Sokak sahnesi.
 6. Metinler, smoke, ekran görüntüleri (`docs/tasarim/v109-ekran/`), belge, `araclar/surum.sh`.
 
